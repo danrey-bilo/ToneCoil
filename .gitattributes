@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.webp binary
+*.jpg binary
+*.wav binary
+*.tcm binary
+*.tcn binary
+*.wasm binary
+*.tonecoilpreset text eol=lf
+*.bin binary
+*.dat binary
+*.raw binary
+*.spring binary
+*.cab binary
+*.loads binary

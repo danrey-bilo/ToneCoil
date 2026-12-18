@@ -1,0 +1,56 @@
+# ToneCoil editor
+
+The standalone app and plug-ins share one editor. JUCE owns the session, library, audio graph and devices. React displays snapshots and sends typed requests through the [local bridge](src/api/index.ts).
+
+**Signal chain** opens the board. Click the preset name to browse factory and personal presets. Click **Library** to search the built-in devices and your imported NAM models or WAV impulse responses. **Tuner** works with the live input. **Settings** contains audio, language, zoom, local imports and advanced sound checks.
+
+## Run and verify
+
+Use Node.js 22 or newer and npm in this directory. The lockfile pins esbuild for both the development server and the embedded production build. After a bundler update, check the loopback preview and rebuild a native target so WebView loads the same assets.
+
+```sh
+npm ci
+npm run build
+npm test
+npm run dev
+```
+
+The build validates the [translation catalog](src/i18n/catalog.json) and diagnostic aliases, checks TypeScript and writes the production bundle to `dist/`. The optional development server prints a loopback URL. Its browser preview uses an empty model. Test audio, file imports, device changes, preset persistence and live gestures in a [native build](../docs/development.md).
+
+[Web.cmake](Web.cmake) uses a separate copy of the frontend under the CMake build directory and embeds the resulting HTML, JavaScript, CSS and localization data. Keep runtime imports under `src/` and `node_modules/`.
+
+## Pedalboard
+
+The two channel converters use a shared [fork graphic](src/board/ChannelFork.tsx) with a 64 px separation between L and R ports at 100% zoom. Both stereo cables pass straight through consecutive shared devices. A single-channel pedal only diverts its own cable. During placement, the upper, middle and lower positions indicate L, Stereo and R. A click in the library adds the module to all current channels.
+
+[PatchBoard](src/board/PatchBoard.tsx) keeps the full width of the window. **Library** opens the centered [ModuleBrowser](src/modules/ModuleBrowser.tsx). [usePlacement](src/board/usePlacement.tsx) captures the pointer on a library card or an existing module. The dialog and backdrop disappear during a drag. Keeping the card mounted preserves capture and the library subscription until release or cancellation. In a scrolling list, vertical swipes on the name scroll the results while the icon always starts a drag.
+
+[boardLayout](src/board/boardLayout.ts) supplies both the drawn cable geometry and the insertion targets for [dropTarget](src/board/dropTarget.ts). An empty board accepts a drop anywhere on the canvas. During a drag, `makeRoom` offsets the displayed tiles and paths while the original segments remain the hit targets. [PatchNodes](src/board/PatchNodes.tsx) draws a device preview only during a drag. The plain canvas uses passive SVG paths. Hidden React Flow handles keep the port geometry. Keyboard focus stays on the devices. A patched insert carries the exact destination, previous source, both port numbers and the version captured on pointer down. A serial insert uses the chosen channel and the following instance or the end sentinel. Moving preserves the instance ID. Dropping over the bin removes an effect. A new board gets its mono, L and R cables from the native routing map. Mono to Stereo supplies both lanes directly and Stereo to Mono takes both inputs. Drop an effect on the desired lane. A single physical monitor folds the two routes at the output. The older port editor is available for existing wired presets.
+
+[useBoardView](src/board/useBoardView.ts) controls panning, focus and explicit zoom. Its bounds include empty branches. With an icon and declared `tile` dimensions the device has its own footprint. Other modules use the desktop fallback square. Board length never changes the scale. The desktop client targets Full HD and larger workspaces with a fixed 116 CSS pixel fallback tile. [useBoardZoom](src/shared/useBoardZoom.ts) persists the zoom chosen in **Settings → Interface** in local storage. With storage disabled the setting lasts for the current editor session. Panning and zoom leave the preset clean.
+
+The preset title opens the preset browser. The editor uses preset generation and edit revision to reject stale requests. The native session owns the undo stack. The [keyboard handler](src/shared/useEditorShortcuts.ts) supports opening and saving presets and leaves native text editing shortcuts alone.
+
+## Input and output
+
+[InputStatus](src/shared/Levels.tsx) shows the input mute button in the header. Sample rate and DSP load appear in [Settings](src/pages/Settings.tsx). While muted the native bridge suppresses unchanged live readings and stops the tuner timer. A forced snapshot always seeds a new editor. [Levels](src/shared/Levels.tsx) overlays a [Range](src/shared/Range.tsx) on each meter bank. The meter shows peaks from −72 to 0 dBFS. The handle sets gain from −60 to +12 dB in 0.1 dB steps. Clicking a gain readout sends `trim` with 0 dB for input or the initial output level for output (−12 dB by default). Clearing a clip uses a separate command.
+
+## Working with modules
+
+1. [ModuleBrowser](src/modules/ModuleBrowser.tsx) filters the host's available modules by family and searches their names, original and translated families, collections and descriptions. Unknown families keep their publisher text. The host supplies placement permissions. A snapshot can omit an unchanged `library` field. `applySnapshot` retains only that list and accepts a fresh array on any change.
+2. [Chain](src/board/Chain.tsx) selects by slot instance and preset generation. A click opens the centered device panel or the generic inspector. A drop selects a module and leaves the board visible. Click the backdrop to close the panel. Only a newer `slotParameters` update for the selected instance can override the fields in a full snapshot.
+3. [EquipmentPanel](src/modules/EquipmentPanel.tsx) reads the panel layout and binds artwork anchors to prepared parameter keys. [ModuleParameters](src/modules/ModuleParameters.tsx) supplies the inspector for devices without equipment artwork. A combo exposes only the amplifier and cabinet views. Missing artwork in a declared view shows a localized error. Retry the image or use **Module settings** for direct controls. A panel can expose choices, stepped or continuous controls and compatible banks of faders.
+4. [ModuleRecovery](src/modules/ModuleRecovery.tsx) groups missing instances by opaque module ID. The host's `localAudio` flag determines whether to offer the original file import. For a missing built-in device, open the slot to replace it or turn on bypass.
+
+Keep device defaults, artwork and labels in the corresponding collection. Use the existing [commands](src/api/commands.ts) for edits. Keep the [native commands](../src/adapters/web/CommandNames.def) and [host handlers](../src/infrastructure/desktop/editor/WebCommands.cpp) in step with the editor.
+
+## Tests
+
+| Suite | Coverage |
+| --- | --- |
+| [Web API](tests/api.test.mjs) | Standalone client, subscription lifetime, command transport, incompatible versions and incremental snapshots |
+| [Board routing](tests/boardRouting.test.mjs) | Fan-out, cycles, signal tracing, nested branches, cable hit detection, preview offsets, stale drops, tile labels and a 256-slot viewport |
+| [Localization](tests/localization.test.mjs) | Language fallback, placeholders and native diagnostics |
+| [Module panels](tests/modulePanels.test.mjs) | Catalog search, unknown categories, recovery, draggable cards and server-rendered controls for synthetic descriptors |
+
+Node tests run without a browser or audio device. Also exercise the affected interactions inside a native WebView.

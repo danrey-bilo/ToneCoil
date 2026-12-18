@@ -1,0 +1,274 @@
+{
+  "Drive_MesaMKIIILead": {
+    "index": 0,
+    "default": 8.171875,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Drive"
+  },
+  "Volume_MesaMKIIILead": {
+    "index": 1,
+    "default": 8.804688453674316,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Volume"
+  },
+  "Treble_MesaMKIIILead": {
+    "index": 2,
+    "default": 4.747653961181641,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Treble"
+  },
+  "Bass_MesaMKIIILead": {
+    "index": 3,
+    "default": 5.190625190734863,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Bass"
+  },
+  "Middle_MesaMKIIILead": {
+    "index": 4,
+    "default": 5.071094989776611,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Middle"
+  },
+  "Master_MesaMKIIILead": {
+    "index": 5,
+    "default": 3.601562976837158,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Master"
+  },
+  "Presence_MesaMKIIILead": {
+    "index": 6,
+    "default": 1.6328129768371582,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Presence"
+  },
+  "Reverb_MesaMKIIILead": {
+    "index": 7,
+    "default": 1.600000023841858,
+    "type": "float",
+    "range": [
+      1,
+      10
+    ],
+    "label": "Reverb"
+  },
+  "Bright_MesaMKIIILead": {
+    "index": 8,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Lead Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "TrebleShift_MesaMKIIILead": {
+    "index": 9,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Treble Shift",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "BassShift_MesaMKIIILead": {
+    "index": 10,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Bass Shift",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Rhythm2_MesaMKIIILead": {
+    "index": 11,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Rhythm 2",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Deep_MesaMKIIILead": {
+    "index": 12,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Deep",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Eq_MesaMKIIILead": {
+    "index": 13,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Graphic EQ",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Band80Hz_MesaMKIIILead": {
+    "index": 14,
+    "default": 4.772727012634277,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "EQ 80 Hz"
+  },
+  "Band240Hz_MesaMKIIILead": {
+    "index": 15,
+    "default": 4.545454978942871,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "EQ 240 Hz"
+  },
+  "Band750Hz_MesaMKIIILead": {
+    "index": 16,
+    "default": 4.545454978942871,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "EQ 750 Hz"
+  },
+  "Band2200Hz_MesaMKIIILead": {
+    "index": 17,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "EQ 2200 Hz"
+  },
+  "Band6600Hz_MesaMKIIILead": {
+    "index": 18,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "EQ 6600 Hz"
+  },
+  "Lead_MesaMKIIILead": {
+    "index": 20,
+    "default": 1,
+    "type": "choice",
+    "range": [0, 1],
+    "label": "Channel",
+    "choices": ["Rhythm", "Lead"],
+    "native_choices": ["0", "1"]
+  },
+  "VolumeBright_MesaMKIIILead": {
+    "index": 21,
+    "default": 0,
+    "type": "choice",
+    "range": [0, 1],
+    "label": "Volume Bright",
+    "choices": ["Off", "On"],
+    "native_choices": ["0", "1"]
+  },
+  "Class_MesaMKIIILead": {
+    "index": 22,
+    "default": 1,
+    "type": "choice",
+    "range": [0, 1],
+    "label": "Power amp class",
+    "choices": ["Class A", "Simul-Class"],
+    "native_choices": ["0", "1"]
+  },
+  "LeadMaster_MesaMKIIILead": {
+    "index": 23,
+    "default": 4,
+    "type": "float",
+    "range": [1, 10],
+    "label": "Lead Master"
+  }
+}

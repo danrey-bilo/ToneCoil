@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>ToneCoil</title>
+    <options customize="never" hostArchitectures="arm64"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <volume-check>
+        <allowed-os-versions><os-version min="13.0"/></allowed-os-versions>
+    </volume-check>
+    <choices-outline>
+        <line choice="tonecoil"/>
+    </choices-outline>
+    <choice id="tonecoil" visible="false">
+        <pkg-ref id="com.tonecoil.audio.installer"/>
+    </choice>
+    <pkg-ref id="com.tonecoil.audio.installer">ToneCoil.pkg</pkg-ref>
+</installer-gui-script>

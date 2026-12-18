@@ -1,0 +1,326 @@
+{
+  "Ch1Gain_Diezel": {
+    "index": 0,
+    "default": 8.600000381469727,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Gain"
+  },
+  "Ch1Volume_Diezel": {
+    "index": 1,
+    "default": 8.890000343322754,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Volume"
+  },
+  "Ch1Treble_Diezel": {
+    "index": 2,
+    "default": 5.949999809265137,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Treble"
+  },
+  "Ch1Mid_Diezel": {
+    "index": 3,
+    "default": 4.260000228881836,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Mid"
+  },
+  "Ch1Bass_Diezel": {
+    "index": 4,
+    "default": 5.550000190734863,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Bass"
+  },
+  "Ch2Gain_Diezel": {
+    "index": 5,
+    "default": 5.070000171661377,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Gain"
+  },
+  "Ch2Volume_Diezel": {
+    "index": 6,
+    "default": 8.6899995803833,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Volume"
+  },
+  "Ch2Treble_Diezel": {
+    "index": 7,
+    "default": 2.240000009536743,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Treble"
+  },
+  "Ch2Mid_Diezel": {
+    "index": 8,
+    "default": 7.079999923706055,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Mid"
+  },
+  "Ch2Bass_Diezel": {
+    "index": 9,
+    "default": 8.050000190734863,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Bass"
+  },
+  "Ch3Gain_Diezel": {
+    "index": 10,
+    "default": 6.859999656677246,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch3 Gain"
+  },
+  "Ch3Volume_Diezel": {
+    "index": 11,
+    "default": 6.2300004959106445,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch3 Volume"
+  },
+  "Ch3Treble_Diezel": {
+    "index": 12,
+    "default": 6.539999961853027,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch3 Treble"
+  },
+  "Ch3Mid_Diezel": {
+    "index": 13,
+    "default": 3.7599997520446777,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch3 Mid"
+  },
+  "Ch3Bass_Diezel": {
+    "index": 14,
+    "default": 6.949999809265137,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch3 Bass"
+  },
+  "Ch4Gain_Diezel": {
+    "index": 15,
+    "default": 6.239999771118164,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch4 Gain"
+  },
+  "Ch4Volume_Diezel": {
+    "index": 16,
+    "default": 6.909999847412109,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch4 Volume"
+  },
+  "Ch4Treble_Diezel": {
+    "index": 17,
+    "default": 7.579999923706055,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch4 Treble"
+  },
+  "Ch4Mid_Diezel": {
+    "index": 18,
+    "default": 3.7599997520446777,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch4 Mid"
+  },
+  "Ch4Bass_Diezel": {
+    "index": 19,
+    "default": 5.03000020980835,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch4 Bass"
+  },
+  "Deep_Diezel": {
+    "index": 20,
+    "default": 3.5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Deep"
+  },
+  "Presence_Diezel": {
+    "index": 21,
+    "default": 7.099999904632568,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence"
+  },
+  "Volume_Diezel": {
+    "index": 22,
+    "default": 9.800000190734863,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Volume"
+  },
+  "Ch1Bright_Diezel": {
+    "index": 23,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch1 Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch2Bright_Diezel": {
+    "index": 24,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch2 Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch3Bright_Diezel": {
+    "index": 25,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch3 Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch4Bright_Diezel": {
+    "index": 26,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch4 Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "ChannelSwitch_Diezel": {
+    "index": 27,
+    "default": 2,
+    "type": "choice",
+    "range": [
+      0,
+      3
+    ],
+    "label": "Channel",
+    "choices": [
+      "Ch1",
+      "Ch2",
+      "Ch3",
+      "Ch4"
+    ],
+    "native_choices": [
+      "Ch1Switch",
+      "Ch2Switch",
+      "Ch3Switch",
+      "Ch4Switch"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "hiamp": {
+    "choices": {
+      "Bright_HiAmp": 1
+    },
+    "controls": {
+      "NormalVolume_HiAmp": 5.23438,
+      "BrightVolume_HiAmp": 5.0,
+      "Bass_HiAmp": 5.23438,
+      "Middle_HiAmp": 5.97656,
+      "Treble_HiAmp": 6.84375,
+      "Presence_HiAmp": 5.9375,
+      "Master_HiAmp": 4.5
+    }
+  },
+  "hiwatt-cab": {
+    "choices": {
+      "cab.profile": 8
+    },
+    "controls": {}
+  },
+  "jca100h": {
+    "choices": {
+      "OverdriveNormal_JCA100": 0
+    },
+    "controls": {
+      "PreNormal_JCA100": 4.5,
+      "PreOverdrive_JCA100": 5.0,
+      "Bass_JCA100": 4.57812,
+      "Middle_JCA100": 4.50781,
+      "Treble_JCA100": 4.36719,
+      "MasterNormal_JCA100": 3.2,
+      "MasterOverdrive_JCA100": 3.8,
+      "Presence_JCA100": 3.29688
+    }
+  },
+  "mesa-cab": {
+    "choices": {
+      "cab.profile": 24
+    },
+    "controls": {}
+  },
+  "powerball": {
+    "choices": {
+      "Channel_GermanGain": 1,
+      "OpenFocused_GermanGain": 0,
+      "LoHiGain_GermanGain": 1,
+      "Bright_GermanGain": 0,
+      "Bottom_GermanGain": 1,
+      "LoLeadBottom_GermanGain": 0,
+      "HiLeadBottom_GermanGain": 1
+    },
+    "controls": {
+      "Ch1Gain_GermanGain": 3.67188,
+      "Ch1Bass_GermanGain": 4.375,
+      "Ch1Middle_GermanGain": 6.09375,
+      "Ch1TrebleClean_GermanGain": 6.01562,
+      "Ch1TrebleCrunch_GermanGain": 5.5,
+      "Ch1CleanVolume_GermanGain": 3.75,
+      "Ch1CrunchVolume_GermanGain": 4.375,
+      "Ch2Gain_GermanGain": 6.17188,
+      "Ch2Bass_GermanGain": 6.79688,
+      "Ch2MidOpen_GermanGain": 3.59375,
+      "Ch2MidFocused_GermanGain": 3.67188,
+      "Ch2Treble_GermanGain": 6.17188,
+      "Ch2LoLedVolume_GermanGain": 3.98438,
+      "Ch2HiLedVolume_GermanGain": 4.53125,
+      "Presence_GermanGain": 1.32812,
+      "DepthPunch_GermanGain": 1.95312,
+      "Master_GermanGain": 3.1
+    }
+  },
+  "shimmer": {
+    "choices": {
+      "Mode": 0
+    },
+    "controls": {
+      "Mix": 28,
+      "Decay": 40.0,
+      "Size": 55.8048,
+      "Shift": 12.0,
+      "Modulation": 0.0,
+      "ModRate": 0.0
+    }
+  },
+  "vh4": {
+    "choices": {
+      "Ch1Bright_Diezel": 1,
+      "Ch2Bright_Diezel": 1,
+      "Ch3Bright_Diezel": 0,
+      "Ch4Bright_Diezel": 0,
+      "ChannelSwitch_Diezel": 2
+    },
+    "controls": {
+      "Ch1Gain_Diezel": 7.95481,
+      "Ch1Volume_Diezel": 10.0,
+      "Ch1Treble_Diezel": 5.95,
+      "Ch1Mid_Diezel": 6.10442,
+      "Ch1Bass_Diezel": 7.82397,
+      "Ch2Gain_Diezel": 5.07,
+      "Ch2Volume_Diezel": 8.69,
+      "Ch2Treble_Diezel": 2.24,
+      "Ch2Mid_Diezel": 7.08,
+      "Ch2Bass_Diezel": 8.05,
+      "Ch3Gain_Diezel": 6.86,
+      "Ch3Volume_Diezel": 6.23,
+      "Ch3Treble_Diezel": 6.54,
+      "Ch3Mid_Diezel": 3.76,
+      "Ch3Bass_Diezel": 6.95,
+      "Ch4Gain_Diezel": 6.24,
+      "Ch4Volume_Diezel": 6.91,
+      "Ch4Treble_Diezel": 7.58,
+      "Ch4Mid_Diezel": 3.76,
+      "Ch4Bass_Diezel": 5.03,
+      "Deep_Diezel": 4.8,
+      "Presence_Diezel": 5.1,
+      "Volume_Diezel": 6.1
+    }
+  }
+}

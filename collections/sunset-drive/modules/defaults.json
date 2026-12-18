@@ -1,0 +1,58 @@
+{
+  "mark-iii": {
+    "choices": {
+      "Bright_MesaMKIIILead": 0,
+      "TrebleShift_MesaMKIIILead": 0,
+      "BassShift_MesaMKIIILead": 0,
+      "Rhythm2_MesaMKIIILead": 0,
+      "Deep_MesaMKIIILead": 0,
+      "Eq_MesaMKIIILead": 1,
+      "cab.profile": 4,
+      "Lead_MesaMKIIILead": 1,
+      "VolumeBright_MesaMKIIILead": 0,
+      "Class_MesaMKIIILead": 1
+    },
+    "controls": {
+      "Drive_MesaMKIIILead": 3.8125,
+      "Volume_MesaMKIIILead": 8.80469,
+      "Treble_MesaMKIIILead": 4.67734,
+      "Bass_MesaMKIIILead": 5.33125,
+      "Middle_MesaMKIIILead": 3.4539,
+      "Master_MesaMKIIILead": 4.16406,
+      "Presence_MesaMKIIILead": 7.1875,
+      "Reverb_MesaMKIIILead": 1.0,
+      "Band80Hz_MesaMKIIILead": 4.77273,
+      "Band240Hz_MesaMKIIILead": 3.86364,
+      "Band750Hz_MesaMKIIILead": 3.18182,
+      "Band2200Hz_MesaMKIIILead": 5.0,
+      "Band6600Hz_MesaMKIIILead": 5.45455,
+      "LeadMaster_MesaMKIIILead": 4.2
+    }
+  },
+  "metal-zone": {
+    "choices": {},
+    "controls": {
+      "Gain": 6.5625,
+      "Bass": 3.75,
+      "Frequency": 0.0,
+      "Mid": 1.5,
+      "Treble": 0.0,
+      "Volume": 3.1
+    }
+  },
+  "super-sonic": {
+    "choices": {
+      "cab.profile": 23,
+      "mic.b": 0
+    },
+    "controls": {
+      "Gain1_Supersonic": 6.79688,
+      "Gain2_Supersonic": 6.4,
+      "Treble_Supersonic": 4.70312,
+      "Bass_Supersonic": 3.96875,
+      "Middle_Supersonic": 4.67188,
+      "Volume_Supersonic": 1.6,
+      "Reverb_Supersonic": 1.17188
+    }
+  }
+}

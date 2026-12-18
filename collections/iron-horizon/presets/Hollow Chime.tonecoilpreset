@@ -1,0 +1,17 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="913db945-c3a9-4e96-ad17-9c8d1053d913" version="1.0.0" revision="db129e5e5142cf9fe37b15d34901be3b023ffced1e7e1a36580c2ec7142826ab">
+    <Choice key="OverdriveNormal_JCA100" index="0" />
+    <Control key="PreNormal_JCA100" value="3.14062" />
+    <Control key="PreOverdrive_JCA100" value="5.0" />
+    <Control key="Bass_JCA100" value="5.42188" />
+    <Control key="Middle_JCA100" value="1.69531" />
+    <Control key="Treble_JCA100" value="6.75781" />
+    <Control key="MasterNormal_JCA100" value="5.6875" />
+    <Control key="MasterOverdrive_JCA100" value="4.85938" />
+    <Control key="Presence_JCA100" value="6.95312" />
+  </Effect>
+  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.0" revision="0c4b6a2b132c3ad38f8fcba5e3b56f7daa513b5ae612fb44cd45d84680fe2c6d">
+    <Choice key="cab.profile" index="33" />
+  </Effect>
+</ToneCoil>

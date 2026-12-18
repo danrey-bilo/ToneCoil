@@ -1,0 +1,100 @@
+{
+  "PreNormal_JCA100": {
+    "index": 0,
+    "default": 4.125,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Normal preamp"
+  },
+  "PreOverdrive_JCA100": {
+    "index": 1,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Overdrive preamp"
+  },
+  "Bass_JCA100": {
+    "index": 2,
+    "default": 4.999999523162842,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Bass"
+  },
+  "Middle_JCA100": {
+    "index": 3,
+    "default": 4.999999523162842,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Middle"
+  },
+  "Treble_JCA100": {
+    "index": 4,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Treble"
+  },
+  "MasterNormal_JCA100": {
+    "index": 5,
+    "default": 4.562500953674316,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Normal master"
+  },
+  "MasterOverdrive_JCA100": {
+    "index": 6,
+    "default": 3.799999952316284,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Overdrive master"
+  },
+  "Presence_JCA100": {
+    "index": 7,
+    "default": 1.328125,
+    "type": "float",
+    "range": [
+      0,
+      9
+    ],
+    "label": "Presence"
+  },
+  "OverdriveNormal_JCA100": {
+    "index": 8,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Channel",
+    "choices": [
+      "Normal",
+      "Overdrive"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  }
+}

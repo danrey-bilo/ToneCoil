@@ -1,0 +1,728 @@
+{
+  "Mode_MarshallJVMSatriani": {
+    "index": 0,
+    "default": 3,
+    "type": "choice",
+    "range": [
+      0,
+      3
+    ],
+    "label": "Channel",
+    "choices": [
+      "Clean",
+      "Crunch",
+      "OD1",
+      "OD2"
+    ],
+    "native_choices": [
+      "Clean",
+      "Crunch",
+      "OD1",
+      "OD2"
+    ]
+  },
+  "Clean_Mode_MarshallJVMSatriani": {
+    "index": 1,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Clean Mode",
+    "choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ],
+    "native_choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ]
+  },
+  "Crunch_Mode_MarshallJVMSatriani": {
+    "index": 2,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Crunch Mode",
+    "choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ],
+    "native_choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ]
+  },
+  "OD1_Mode_MarshallJVMSatriani": {
+    "index": 3,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "OD1 Mode",
+    "choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ],
+    "native_choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ]
+  },
+  "OD2_Mode_MarshallJVMSatriani": {
+    "index": 4,
+    "default": 2,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "OD2 Mode",
+    "choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ],
+    "native_choices": [
+      "Green",
+      "Orange",
+      "Red"
+    ]
+  },
+  "Clean_Gate_MarshallJVMSatriani": {
+    "index": 5,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Gate"
+  },
+  "Clean_Green_GateOn_MarshallJVMSatriani": {
+    "index": 6,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Clean Green GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Clean_Orange_GateOn_MarshallJVMSatriani": {
+    "index": 7,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Clean Orange GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Clean_Red_GateOn_MarshallJVMSatriani": {
+    "index": 8,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Clean Red GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Clean_Volume_MarshallJVMSatriani": {
+    "index": 9,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Volume"
+  },
+  "Clean_Bass_MarshallJVMSatriani": {
+    "index": 10,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Bass"
+  },
+  "Clean_Middle_MarshallJVMSatriani": {
+    "index": 11,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Middle"
+  },
+  "Clean_Treble_MarshallJVMSatriani": {
+    "index": 12,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Treble"
+  },
+  "Clean_Gain_MarshallJVMSatriani": {
+    "index": 13,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Gain"
+  },
+  "Crunch_Gate_MarshallJVMSatriani": {
+    "index": 14,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Gate"
+  },
+  "Crunch_Green_GateOn_MarshallJVMSatriani": {
+    "index": 15,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Crunch Green GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Crunch_Orange_GateOn_MarshallJVMSatriani": {
+    "index": 16,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Crunch Orange GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Crunch_Red_GateOn_MarshallJVMSatriani": {
+    "index": 17,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Crunch Red GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Crunch_Volume_MarshallJVMSatriani": {
+    "index": 18,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Volume"
+  },
+  "Crunch_Bass_MarshallJVMSatriani": {
+    "index": 19,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Bass"
+  },
+  "Crunch_Middle_MarshallJVMSatriani": {
+    "index": 20,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Middle"
+  },
+  "Crunch_Treble_MarshallJVMSatriani": {
+    "index": 21,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Treble"
+  },
+  "Crunch_Gain_MarshallJVMSatriani": {
+    "index": 22,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Gain"
+  },
+  "OD1_Gate_MarshallJVMSatriani": {
+    "index": 23,
+    "default": 2,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Gate"
+  },
+  "OD1_Green_GateOn_MarshallJVMSatriani": {
+    "index": 24,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD1 Green GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD1_Orange_GateOn_MarshallJVMSatriani": {
+    "index": 25,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD1 Orange GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD1_Red_GateOn_MarshallJVMSatriani": {
+    "index": 26,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD1 Red GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD1_Volume_MarshallJVMSatriani": {
+    "index": 27,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Volume"
+  },
+  "OD1_Bass_MarshallJVMSatriani": {
+    "index": 28,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Bass"
+  },
+  "OD1_Middle_MarshallJVMSatriani": {
+    "index": 29,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Middle"
+  },
+  "OD1_MidShift_MarshallJVMSatriani": {
+    "index": 30,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD1 MidShift",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD1_Treble_MarshallJVMSatriani": {
+    "index": 31,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Treble"
+  },
+  "OD1_Gain_MarshallJVMSatriani": {
+    "index": 32,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD1 Gain"
+  },
+  "OD2_Gate_MarshallJVMSatriani": {
+    "index": 33,
+    "default": 2,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Gate"
+  },
+  "OD2_Green_GateOn_MarshallJVMSatriani": {
+    "index": 34,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD2 Green GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD2_Orange_GateOn_MarshallJVMSatriani": {
+    "index": 35,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD2 Orange GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD2_Red_GateOn_MarshallJVMSatriani": {
+    "index": 36,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD2 Red GateOn",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD2_Volume_MarshallJVMSatriani": {
+    "index": 37,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Volume"
+  },
+  "OD2_Bass_MarshallJVMSatriani": {
+    "index": 38,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Bass"
+  },
+  "OD2_Middle_MarshallJVMSatriani": {
+    "index": 39,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Middle"
+  },
+  "OD2_MidShift_MarshallJVMSatriani": {
+    "index": 40,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD2 MidShift",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD2_Treble_MarshallJVMSatriani": {
+    "index": 41,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Treble"
+  },
+  "OD2_Gain_MarshallJVMSatriani": {
+    "index": 42,
+    "default": 4.5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "OD2 Gain"
+  },
+  "Clean_MasterType_MarshallJVMSatriani": {
+    "index": 43,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Clean MasterType",
+    "choices": [
+      "Master1",
+      "Master2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Crunch_MasterType_MarshallJVMSatriani": {
+    "index": 44,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Crunch MasterType",
+    "choices": [
+      "Master1",
+      "Master2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD1_MasterType_MarshallJVMSatriani": {
+    "index": 45,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD1 MasterType",
+    "choices": [
+      "Master1",
+      "Master2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OD2_MasterType_MarshallJVMSatriani": {
+    "index": 46,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "OD2 MasterType",
+    "choices": [
+      "Master1",
+      "Master2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Master1_Volume_MarshallJVMSatriani": {
+    "index": 47,
+    "default": 6.300000190734863,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master1 Volume"
+  },
+  "Master1_Reso_MarshallJVMSatriani": {
+    "index": 48,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master1 Reso"
+  },
+  "Master1_Presence_MarshallJVMSatriani": {
+    "index": 49,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master1 Presence"
+  },
+  "Master2_Volume_MarshallJVMSatriani": {
+    "index": 50,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master2 Volume"
+  },
+  "Master2_Reso_MarshallJVMSatriani": {
+    "index": 51,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master2 Reso"
+  },
+  "Master2_Presence_MarshallJVMSatriani": {
+    "index": 52,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master2 Presence"
+  }
+}

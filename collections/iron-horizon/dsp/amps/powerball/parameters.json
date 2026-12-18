@@ -1,0 +1,298 @@
+{
+  "Channel_GermanGain": {
+    "index": 0,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Channel",
+    "choices": [
+      "Channel 1",
+      "Channel 2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "OpenFocused_GermanGain": {
+    "index": 1,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Open / Focused",
+    "choices": [
+      "Open",
+      "Focused"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "LoHiGain_GermanGain": {
+    "index": 2,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Low / High Gain",
+    "choices": [
+      "Low",
+      "High"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch1Gain_GermanGain": {
+    "index": 3,
+    "default": 4.296875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 1 Gain"
+  },
+  "Bright_GermanGain": {
+    "index": 4,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Bottom_GermanGain": {
+    "index": 5,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Bottom",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch1Bass_GermanGain": {
+    "index": 6,
+    "default": 4.375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 1 Bass"
+  },
+  "Ch1Middle_GermanGain": {
+    "index": 7,
+    "default": 2.65625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 1 Mid"
+  },
+  "Ch1TrebleClean_GermanGain": {
+    "index": 8,
+    "default": 5.546875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Treble"
+  },
+  "Ch1TrebleCrunch_GermanGain": {
+    "index": 9,
+    "default": 5.703125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Treble"
+  },
+  "Ch1CleanVolume_GermanGain": {
+    "index": 10,
+    "default": 3.984375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Clean Volume"
+  },
+  "Ch1CrunchVolume_GermanGain": {
+    "index": 11,
+    "default": 4.296875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Crunch Volume"
+  },
+  "Ch2Gain_GermanGain": {
+    "index": 12,
+    "default": 6.171875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 2 Gain"
+  },
+  "LoLeadBottom_GermanGain": {
+    "index": 13,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Low Lead Bottom",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "HiLeadBottom_GermanGain": {
+    "index": 14,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "High Lead Bottom",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch2Bass_GermanGain": {
+    "index": 15,
+    "default": 6.796875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 2 Bass"
+  },
+  "Ch2MidOpen_GermanGain": {
+    "index": 16,
+    "default": 6.015624523162842,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Open Mid"
+  },
+  "Ch2MidFocused_GermanGain": {
+    "index": 17,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Focused Mid"
+  },
+  "Ch2Treble_GermanGain": {
+    "index": 18,
+    "default": 4.140625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Channel 2 Treble"
+  },
+  "Ch2LoLedVolume_GermanGain": {
+    "index": 19,
+    "default": 4.375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Low Lead Volume"
+  },
+  "Ch2HiLedVolume_GermanGain": {
+    "index": 20,
+    "default": 4.609375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "High Lead Volume"
+  },
+  "Presence_GermanGain": {
+    "index": 21,
+    "default": 1.328125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence"
+  },
+  "DepthPunch_GermanGain": {
+    "index": 22,
+    "default": 1.953125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Depth Punch"
+  },
+  "Master_GermanGain": {
+    "index": 23,
+    "default": 4.699999809265137,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master"
+  }
+}

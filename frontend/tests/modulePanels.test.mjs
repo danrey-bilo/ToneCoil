@@ -1,0 +1,562 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+const bundle = await build({
+  stdin: {
+    contents: `
+      export { applyParameters, applySnapshot, empty } from './api';
+      export { parseTags, matchesPreset } from './pages/presetPreferences';
+      export { parameterGroups } from './modules/ModuleParameters';
+      export { snapControl } from './modules/controlValue';
+      export { translator } from './i18n';
+      export { filterModules, ModuleBrowser } from './modules/ModuleBrowser';
+      export { EquipmentPanel, equipmentFor } from './modules/EquipmentPanel';
+      export { tileFaces } from './board/tiles';
+      export { ModuleInspector } from './modules/ModuleInspector';
+      export { Levels } from './shared/Levels';
+      export { PresetDialogs } from './pages/PresetDialogs';
+      export { AudioSettings } from './pages/AudioSettings';
+      export { healthMessages, SignalHealth, showDawBackupHint } from './shared/SignalHealth';
+      export { Settings } from './pages/Settings';
+    `,
+    resolveDir: fileURLToPath(new URL('../src', import.meta.url))
+  },
+  bundle: true, write: false, format: 'esm', platform: 'node',
+  define: { 'window.__JUCE__': 'undefined' },
+  loader: { '.css': 'empty' },
+  // Use the renderer's React instance so components can call hooks.
+  plugins: [{
+    name: 'shared-react',
+    setup(builder) {
+      builder.onResolve({ filter: /^react(-dom)?(\/|$)/ }, ({ path }) => ({
+        path: import.meta.resolve(path), external: true
+      }));
+    }
+  }]
+});
+const source = Buffer.from(bundle.outputFiles[0].contents).toString('base64');
+const {
+  applySnapshot, empty, EquipmentPanel, parameterGroups, ModuleInspector, ModuleBrowser, filterModules, translator,
+  AudioSettings, Levels, healthMessages, parseTags, matchesPreset, applyParameters, PresetDialogs,
+  Settings, SignalHealth, showDawBackupHint, equipmentFor, tileFaces, snapControl
+} = await import('data:text/javascript;base64,' + source);
+const tr = translator('en');
+const mode = { kind: 'choice', key: 'shape.v2', name: 'Shape', items: ['One', 'Two', 'Three', 'Four'], value: 3 };
+const slot = { id: 'vendor.shape', instance: '7', name: 'Shaper', family: 'Custom', fields: [mode] };
+
+function inspector(module) {
+  const model = { language: 'en', chain: [module], generation: '1' };
+  return renderToStaticMarkup(createElement(ModuleInspector, { slot: module, model, tr, index: 0 }));
+}
+
+test('knobs and typed values use the same steps and reach both ends of a range', () => {
+  assert.equal(snapControl(.1 + .2, 0, 1, .1), .3);
+  assert.equal(snapControl(-1.72, -4, 4, .5), -1.5);
+  assert.equal(snapControl(1, 0, 1, .3), 1);
+  assert.equal(snapControl(-10, -5, 5, 0), -5);
+  assert.equal(snapControl(.1234567, 0, 1, 0), .1234567);
+});
+
+test('the save dialog explains compatibility before replacing a versioned preset or DAW state', () => {
+  const dialogs = { save: { name: 'Lead', copy: false } };
+  const render = (entry, standalone) => renderToStaticMarkup(createElement(PresetDialogs, {
+    model: { ...empty, chain: [entry], standalone }, dialogs, tr
+  }));
+  const pinned = render({ ...slot, version: '1.2.3' }, false);
+  assert.ok(pinned.includes(tr('preset.format13')) && pinned.includes(tr('preset.dawCopy')));
+  assert.ok(pinned.includes(tr('preset.exportHint')) && pinned.includes('data-action="compatible-preset"'));
+  const standalone = render({ ...slot, version: '1.2.3' }, true);
+  assert.ok(standalone.includes(tr('preset.format13')) && !standalone.includes(tr('preset.dawCopy')));
+  assert.ok(!render(slot, true).includes(tr('preset.format13')));
+});
+
+test('only a ready factory module offers a full reset in the parameter inspector', () => {
+  const ready = { ...slot, hasFactoryDefaults: true };
+  for (const language of ['en', 'ru']) {
+    const model = { language, chain: [ready], generation: '7' };
+    const translate = translator(language);
+    const html = renderToStaticMarkup(createElement(ModuleInspector, { slot: ready, model, tr: translate, index: 0 }));
+    assert.ok(html.includes(translate('controls.restoreFactory')));
+    assert.equal(html.match(/data-action="reset-module"/g)?.length, 1);
+    assert.equal(html.match(/class="tc-reset"/g)?.length, 1);
+  }
+  for (const target of [slot, { ...ready, missing: true }, { ...ready, parametersFailed: true },
+    { ...ready, parametersReady: false }, { ...ready, fields: [] }])
+    assert.doesNotMatch(inspector(target), /data-action="reset-module"/);
+  const amp = { kind: 'amp', anchors: { [mode.key]: [300, 180] }, power: [70, 80] };
+  assert.doesNotMatch(equipmentPanel(amp, ready.fields, ready), /data-action="reset-module"/);
+});
+
+test('the inspector abbreviates fractional readings and keeps the original value in the title', () => {
+  const view = inspector({ ...slot, fields: [
+    { kind: 'control', key: 'level', name: 'Level', unit: 'dB', min: -10, max: 10, step: 0, value: 4.296875 }
+  ] });
+  assert.match(view, /value="4\.297"/);
+  assert.match(view, /title="4\.296875 dB/);
+});
+
+test('ASIO uses one interface for both directions and keeps the driver menu available without hardware', () => {
+  const device = {
+    types: ['Windows Audio', 'ASIO'], type: 'ASIO', separate: false,
+    output: 'Studio USB', outputs: ['Studio USB'], input: 'Studio USB', inputs: ['Studio USB'],
+    panel: true, outputReady: true, rate: 48000, rates: [44100, 48000], buffer: 128, buffers: [64, 128]
+  };
+  for (const language of ['en', 'ru']) {
+    const translate = translator(language);
+    const show = data => renderToStaticMarkup(createElement(AudioSettings, { device: data, tr: translate }));
+    const connected = show(device);
+    assert.equal(connected.match(/<select/g)?.length, 4);
+    assert.equal(connected.match(/value="Studio USB"/g)?.length, 1);
+    assert.ok(connected.includes(translate('audio.driverControlPanel')));
+    assert.ok(connected.includes('src="asio.png"'));
+    const empty = show({ ...device, outputs: [], inputs: [], input: '', output: '', outputReady: false, panel: false });
+    assert.match(empty, /value="ASIO" selected/);
+    assert.ok(empty.includes(translate('audio.noAsioDriver')));
+    assert.ok(!empty.includes(translate('audio.driverControlPanel')));
+  }
+});
+
+test('a selected output name is insufficient for a test tone', () => {
+  const device = { types: [], output: 'Headphones', outputReady: false, outPorts: [{ name: 'Main', active: true }] };
+  const view = renderToStaticMarkup(createElement(AudioSettings, { device, tr }));
+  assert.match(view, /<button disabled=""[^>]*>Test output/);
+  assert.ok(view.includes(tr('audio.noActiveOutput')));
+  assert.match(view, /<input type="checkbox" disabled/);
+  const ready = renderToStaticMarkup(createElement(AudioSettings, { device: { ...device, outputReady: true }, tr }));
+  assert.match(ready, /<button>Test output/);
+});
+
+test('project details show missing devices and bypassed slots without host paths', () => {
+  const marker = 'private-example';
+  const model = { ...empty, presetFile: marker, chain: [
+    { ...slot, missing: true }, { ...slot, instance: '8', bypassed: true }
+  ] };
+  const view = renderToStaticMarkup(createElement(SignalHealth, { model, tr, open: true }));
+  assert.ok(view.includes(tr('board.missing')) && view.includes(tr('board.bypassed')));
+  assert.equal(view.match(/data-action="inspect-slot"/g)?.length, 2);
+  assert.ok(!view.includes(marker));
+});
+
+test('the library offers local audio import even when the device list is empty', () => {
+  for (const language of ['en', 'ru']) {
+    const translate = translator(language);
+    const model = { ...empty, pickerOpen: true, libraryReady: true };
+    const view = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'add', tr: translate }));
+    assert.ok(view.includes(translate('library.getStarted')));
+    assert.ok(view.includes(translate('library.importNamWav')));
+  }
+});
+
+test('audio failures keep priority without losing save or local import notices', () => {
+  const audio = { id: 'status.graphBudget' };
+  const model = { ...empty, audioWarnings: [audio], status: [audio], notice: { id: 'preset.sourceChanged' } };
+  model.status.push({ text: 'Cannot read this file' });
+  const live = { fault: 0 };
+  assert.deepEqual(healthMessages(model, live, tr), {
+    warning: true, messages: [tr('status.graphBudget'), tr('preset.sourceChanged'), 'Cannot read this file']
+  });
+  assert.equal(healthMessages(model, { ...live, fault: 2 }, tr).messages[0], tr('status.bypassing', { slot: 2 }));
+  assert.deepEqual(healthMessages(empty, { muted: true }, tr).messages, [tr('health.muted')]);
+  assert.deepEqual(healthMessages({ ...empty, standalone: true }, { muted: true }, tr).messages, [tr('health.mutedApp')]);
+});
+
+test('only actionable sound issues interrupt playing, even on an older factory preset', () => {
+  const render = (patch, live = {}, open = false) => renderToStaticMarkup(createElement(SignalHealth, {
+    model: { ...empty, libraryReady: true, outputReady: true, ...patch }, live, tr, open
+  }));
+  const legacy = { ...slot, revisionIssue: { legacy: true, installedVersion: '1.0.0' } };
+  for (const audioReady of [true, false]) {
+    const model = { chain: [legacy], audioReady, status: [{ id: 'status.releaseUnknown' }] };
+    assert.equal(render(model), '');
+    assert.match(render(model, {}, true), /signal-dialog/);
+  }
+  assert.match(render({}, { clipOut: true }), /data-action="signal-alert"/);
+  assert.match(render({ chain: [{ ...slot, missing: true }] }), /data-action="signal-alert"/);
+  assert.match(render({ chain: [{ ...slot, revisionIssue: { legacy: false } }] }), /data-action="signal-alert"/);
+  assert.equal(render({ chain: [{ ...slot, revisionIssue: { retained: true } }] }), '');
+});
+
+test('Advanced settings offer only sound comparison and diagnostics, including during A/B playback', () => {
+  for (const language of ['en', 'ru']) {
+    const translate = translator(language);
+    const render = model => renderToStaticMarkup(createElement(Settings, {
+      tr: translate, language, zoom: 1, model, live: { rate: 48000, dsp: 4 }
+    }));
+    const advanced = view => view.match(/<details[^>]*data-action="advanced"[^>]*>.*?<\/details>/s)?.[0];
+    const actions = html => Array.from(html.matchAll(/<button[^>]+data-action="([^"]+)"/g), match => match[1]);
+    for (const model of [empty, { ...empty, chain: [slot], selected: slot.instance }]) {
+      const view = render(model);
+      const tools = advanced(view);
+      assert.ok(tools.includes(translate('settings.advanced')));
+      assert.doesNotMatch(tools, /<details[^>]* open/);
+      assert.deepEqual(actions(tools), ['compare', 'signal-check']);
+      assert.ok(view.includes('48 kHz') && view.includes('4.0%'));
+    }
+    const active = advanced(render({ ...empty, comparison: 'B' }));
+    assert.match(active, /<details[^>]* open/);
+    assert.deepEqual(actions(active), ['compare', 'compare-switch', 'signal-check']);
+    assert.ok(active.includes(translate('compare.switch', { side: 'A' })));
+  }
+});
+
+test('library settings include both file and folder import for personal sounds', () => {
+  for (const language of ['en', 'ru']) {
+    const translate = translator(language);
+    const model = { ...empty, clientVersion: '1.0.0' };
+    const html = renderToStaticMarkup(createElement(Settings, { tr: translate, language, zoom: 1, model }));
+    assert.ok(html.includes('ToneCoil 1.0.0'));
+    for (const key of ['library.importNamWav', 'settings.namWavFolder', 'settings.refresh'])
+      assert.ok(html.includes(translate(key)));
+  }
+});
+
+test('the plug-in shows a backup tip for file-backed or extended DAW state, without a preset save dialog', () => {
+  const plugin = { ...empty, standalone: false };
+  assert.equal(showDawBackupHint(plugin), false);
+  assert.equal(showDawBackupHint({ ...plugin, chain: [slot] }, { trimIn: 4, trimOut: -7 }), false);
+  assert.equal(showDawBackupHint(plugin, { muted: true }), true);
+  for (const state of [{ presetFile: 'current' }, { chain: [{ ...slot, version: '1.2.3' }] }]) {
+    assert.equal(showDawBackupHint({ ...plugin, ...state }), true);
+    assert.equal(showDawBackupHint({ ...plugin, ...state, standalone: true }, { muted: true }), false);
+  }
+});
+
+test('playable presets keep their equipment and hide technical release details until requested', () => {
+  const equipment = { kind: 'amp' };
+  const device = { ...slot, iconUrl: 'amp-icon', equipmentUrl: 'amp-front', panel: { equipment } };
+  const legacy = { legacy: true, expectedVersion: '', expectedRevision: '', installedVersion: '1.0.0', installedRevision: 'digest' };
+  for (const revisionIssue of [undefined, legacy, { ...legacy, legacy: false, retained: true }]) {
+    const playable = { ...device, revisionIssue };
+    assert.equal(equipmentFor(playable), equipment);
+    const [tile] = tileFaces([playable]);
+    assert.equal(tile.art, 'amp-icon');
+    assert.equal(tile.releaseMissing, false);
+  }
+  const old = inspector({ ...device, revisionIssue: legacy });
+  assert.match(old, /<details class="revision-info"[^>]*><summary>/);
+  assert.doesNotMatch(old, /<details class="revision-info"[^>]* open/);
+  assert.ok(old.includes('data-action="use-installed"') && old.includes('data-parameter="shape.v2"'));
+  const incompatible = { ...device, revisionIssue: { ...legacy, legacy: false } };
+  assert.equal(tileFaces([incompatible])[0].releaseMissing, true);
+  for (const item of [incompatible, { ...device, missing: true }, { ...device, parametersFailed: true },
+    { ...device, equipmentUrl: undefined }]) assert.equal(equipmentFor(item), undefined);
+});
+
+test('the project version keeps controls, a missing release allows repair and explicit migration', () => {
+  const revisionIssue = { expectedVersion: '1.0', installedVersion: '2.0', expectedRevision: 'older', installedRevision: 'newer' };
+  const unavailable = inspector({ ...slot, revisionIssue });
+  assert.ok(unavailable.includes('older') && unavailable.includes('newer') && unavailable.includes('data-action="use-installed"'));
+  assert.ok(unavailable.includes(tr('module.restoreReleaseHint')));
+  assert.ok(!unavailable.includes(tr('recovery.importOriginalNamWav')));
+  const same = inspector({ ...slot, revisionIssue: { ...revisionIssue, installedRevision: 'older' } });
+  assert.ok(same.includes(tr('module.restoreReleaseHint')) && !same.includes('data-action="use-installed"'));
+  assert.ok(!unavailable.includes('data-parameter="shape.v2"'));
+  const retained = inspector({ ...slot, revisionIssue: { ...revisionIssue, retained: true } });
+  assert.ok(retained.includes(tr('revision.retained')) && retained.includes('data-parameter="shape.v2"'));
+  assert.ok(!retained.includes(tr('module.restoreReleaseHint')));
+  const missing = inspector({ ...slot, revisionIssue: { ...revisionIssue, installedRevision: '' }, missing: true });
+  assert.ok(!missing.includes('data-action="use-installed"') && missing.includes('class="tc-bypass"'));
+});
+
+test('a control edit reaches both the inspector and the amplifier without changing adjacent settings', () => {
+  const gain = { key: 'gain', kind: 'control', min: 0, max: 10, value: 3, step: .1, name: 'Gain', unit: 'dB' };
+  const bright = { key: 'bright', kind: 'choice', value: 1, name: 'Bright', items: ['Off', 'On'] };
+  const amp = { kind: 'amp', anchors: { gain: [150, 500], bright: [320, 500] }, power: [100, 100] };
+  const model = { ...empty, selected: slot.instance, chain: [{ ...slot, fields: [gain, bright] }] };
+  const changed = applyParameters(model, { instance: slot.instance, generation: model.generation, presetEdits: '1',
+    fields: [{ ...gain, value: 6.5 }, bright] });
+  const selected = changed.chain[0];
+  const panel = equipmentPanel(amp, selected.fields);
+  const controls = inspector(selected);
+  for (const view of [controls, panel]) {
+    const dial = view.match(/<button[^>]*data-parameter="gain"[^>]*>/)?.[0];
+    assert.match(dial, /role="slider"[^>]*aria-valuenow="6.5"[^>]*aria-valuetext="6.5 dB"/);
+    assert.doesNotMatch(dial, /disabled/);
+  }
+  assert.match(controls, /<input[^>]*value="6\.5"/);
+  assert.ok(controls.includes(tr('controls.reset', { name: gain.name })));
+  assert.match(panel, /data-parameter="bright"[^>]*aria-pressed="true"/);
+  assert.equal(model.chain[0].fields[0].value, 3);
+});
+
+test('the fader bank and the two independent gain trims keep their own values', () => {
+  const fields = ['Low', 'Mid', 'High'].map((name, i) => ({
+    kind: 'control', key: name, name, min: -10, max: 10, step: .1, unit: 'dB', value: i - 1
+  }));
+  const section = { layout: 'faders', title: { en: 'EQ' }, controls: fields.map(field => field.key) };
+  const faders = inspector({ ...slot, fields, panel: { sections: [section] } });
+  const ranges = html => Array.from(html.matchAll(/<input[^>]*type="range"[^>]*value="([^"]+)"/g), match => match[1]);
+  assert.deepEqual(ranges(faders), ['-1', '0', '1']);
+  assert.equal(faders.match(/aria-orientation="vertical"/g)?.length, 3);
+  const live = { trimIn: -6, trimOut: 2.5, initialOutputDb: -12, peaks: [-72, -72, -72, -72] };
+  const levels = renderToStaticMarkup(createElement(Levels, { live, tr }));
+  assert.match(levels, /Reset Input gain to 0 dB/);
+  assert.match(levels, /Reset Output gain to -12 dB/);
+  assert.deepEqual(ranges(levels), ['-6', '2.5']);
+  assert.match(levels, /aria-valuetext="-6.0 dB"/);
+  assert.match(levels, /aria-valuetext="\+2.5 dB"/);
+});
+
+function equipmentPanel(equipment, fields, extra) {
+  return renderToStaticMarkup(createElement(EquipmentPanel, {
+    slot: { ...slot, fields, equipmentUrl: '/art/test.webp', ...extra }, tr, equipment, generation: '1'
+  }));
+}
+
+test('model updates keep unchanged library rows and explicitly clear them when closed', () => {
+  const { library, ...rest } = { ...empty, pickerOpen: true, library: [slot] };
+  const full = applySnapshot(empty, { ...rest, library });
+  const next = applySnapshot(full, { ...rest, selected: '9' });
+  assert.equal(next.library, library);
+  assert.equal(next.selected, '9');
+  assert.deepEqual(applySnapshot(next, empty).library, []);
+});
+
+test('Undo immediately after turning a dial uses the value and edit count from the same event', () => {
+  const model = { ...empty, chain: [slot], selected: slot.instance, generation: '7', presetEdits: '9999999999999999' };
+  const edit = { generation: '7', instance: slot.instance, presetEdits: '10000000000000000',
+    fields: [{ ...mode, value: 1 }], canUndo: true, canRedo: false, dirty: true };
+  const next = applyParameters(model, edit);
+  assert.equal(next.presetEdits, edit.presetEdits);
+  assert.equal(next.chain[0].fields[0].value, 1);
+  assert.ok(next.canUndo && next.dirty && !next.canRedo);
+  assert.equal(applyParameters(next, edit), next);
+  assert.equal(applyParameters(model, { ...edit, generation: '6' }), model);
+  assert.equal(applyParameters(model, { ...edit, instance: '0' }), model);
+});
+
+test('preset search includes tags, favorites and dependencies', () => {
+  const preset = { bank: 'Mine', name: 'Lead', modules: ['Tape Echo'] };
+  const prefs = { tags: parseTags('  dry, crisp, dry,   ,'), favorite: true };
+  assert.deepEqual(prefs.tags, ['dry', 'crisp']);
+  assert.ok(matchesPreset(preset, prefs, 'Echo', ':favorites'));
+  assert.ok(matchesPreset(preset, prefs, 'CRISP', 'Mine'));
+  assert.equal(matchesPreset(preset, prefs, 'dry', ':mine'), false);
+  assert.equal(matchesPreset(preset, { ...prefs, favorite: false }, 'dry', ':favorites'), false);
+});
+
+test('the picker matches original and translated families, publisher text and unknown categories', () => {
+  const ru = translator('ru');
+  const echo = { id: 'external.1', name: 'Orbit', family: 'Delay', collection: 'Космос', description: 'Wide repeats' };
+  const library = [slot, echo];
+  for (const query of ['orbit', ' DElay ', ru('family.delay'), 'КОСМОС', 'repeats'])
+    assert.deepEqual(filterModules(library, { query, family: '' }, ru), [echo]);
+  assert.deepEqual(filterModules(library, { query: 'custom', family: 'Custom' }, ru), [slot]);
+  assert.deepEqual(filterModules(library, { query: 'orbit', family: 'Custom' }, ru), []);
+  assert.deepEqual(filterModules(library, { query: '', family: '' }, ru), library);
+});
+
+test('the picker searches collection names and filters families without changing the catalog', () => {
+  const amp = { id: 'head', name: 'Lead', family: 'Amps', collection: 'Summer Tour' };
+  const cab = { id: 'cab', name: 'Studio', family: 'Cabinets', collection: 'Summer Tour' };
+  const library = Object.freeze([amp, cab, slot]);
+  assert.deepEqual(filterModules(library, { query: ' summer ', family: '' }, tr), [amp, cab]);
+  assert.deepEqual(filterModules(library, { query: 'TOUR', family: 'Amps' }, tr), [amp]);
+  const model = { ...empty, pickerOpen: true, libraryReady: true, hasModules: true,
+    library, chain: [slot], selected: slot.instance };
+  for (const mode of ['add', 'insert', 'replace']) {
+    const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, tr }));
+    assert.doesNotMatch(html, /value="Routing"|class="library-group routing"/);
+    for (const item of library) assert.ok(html.includes('data-module="' + item.id + '"'));
+    assert.ok(html.includes(amp.collection));
+  }
+  assert.deepEqual(library, [amp, cab, slot]);
+});
+
+test('stereo insertion leaves channel choice to the cable and keeps the module type filter', () => {
+  const effect = { ...slot, canAppend: true, canInsert: true, canAppendSide: true, canInsertSide: true };
+  const model = { ...empty, pickerOpen: true, hasModules: true, library: [effect], chain: [slot], selected: slot.instance };
+  for (const mode of ['add', 'insert']) {
+    const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, tr }));
+    assert.equal(html.match(/<select\b/g)?.length, 1);
+    assert.ok(html.includes(tr('library.moduleType')));
+    assert.doesNotMatch(html, />[LR]<\/option>|disabled=""/);
+    assert.match(html, /data-module="vendor.shape"/);
+  }
+});
+
+test('routing cards show the two directions with a fork and one name per card', () => {
+  const library = ['split', 'sum'].map((conversion, index) => ({
+    id: conversion, family: 'Routing', converter: true, conversion, canAppend: true,
+    name: tr(index ? 'board.sumName' : 'board.splitName')
+  }));
+  const view = renderToStaticMarkup(createElement(ModuleBrowser, { model: { ...empty, library }, mode: 'add', tr }));
+  assert.equal(view.match(/class="channel-fork"/g)?.length, 2);
+  assert.doesNotMatch(view, /1 → 2|2 → 1/);
+  for (const effect of library) assert.equal(view.split(effect.name).length - 1, 1);
+});
+
+test('only the add dialog offers dragging, even for a module that cannot be appended', () => {
+  const effect = { ...slot, iconUrl: 'tile.png', photoUrl: 'photo.png', canAppend: false, canReplace: false };
+  const model = { ...empty, pickerOpen: true, library: [effect] };
+  const render = (mode, placement) => renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, placement, tr }));
+  const add = render('add', { active: false });
+  assert.match(add, /data-library-id="vendor.shape"/);
+  assert.match(add, /src="tile.png"/);
+  assert.match(add, /Cannot append/);
+  assert.doesNotMatch(add, /disabled=""/);
+  assert.match(render('add', { active: true }), /class="module-dialog placing"/);
+  const replace = render('replace');
+  assert.match(replace, /src="photo.png"/);
+  assert.match(replace, /disabled=""/);
+  assert.doesNotMatch(replace, /data-library-id/);
+});
+
+test('unknown publisher categories and unlisted field keys survive the panel fallback', () => {
+  const html = inspector({ ...slot, family: 'constructor', panel: { sections: [] } });
+  assert.match(html, /constructor · 1\/1/);
+  assert.match(html, /data-parameter="shape.v2"/);
+  assert.match(html, /value="3" selected="">Four/);
+});
+
+test('the host decides how to recover a missing asset, even when a package resembles a local ID', () => {
+  const missing = { ...slot, id: 'local-nam-external', missing: true, fields: [] };
+  const builtIn = inspector({ ...missing, localAudio: false });
+  assert.ok(builtIn.includes(tr('module.missingDeviceHint')));
+  assert.ok(!builtIn.includes(tr('recovery.importOriginalNamWav')));
+  const local = inspector({ ...missing, id: 'opaque', localAudio: true });
+  assert.ok(local.includes(tr('module.restoreAudioHint')));
+  assert.ok(local.includes(tr('recovery.importOriginalNamWav')));
+});
+
+test('a selector follows the published order and only renders prepared anchors', () => {
+  const amp = { kind: 'amp', anchors: { [mode.key]: [250, 500], absent: [0, 0] }, power: [100, 100] };
+  const html = equipmentPanel(amp, [mode]);
+  assert.match(html, /aria-valuenow="3" aria-valuetext="Four"/);
+  assert.doesNotMatch(html, /data-parameter="absent"/);
+});
+
+test('a three-way lever, binary EQ and a pair of channel switches use the signed frames', () => {
+  const frame = [15, 20, 35, 40];
+  const positions = (key, count) => Object.fromEntries(
+    Array.from({ length: count }, (_, i) => ['lever.' + i + '.' + key, frame]));
+  const amp = {
+    kind: 'amp', anchors: { mode: [100, 250], eq: [220, 250], channel: [920, 250] }, power: [70, 70],
+    sprites: {
+      photoControls: frame, ...positions('mode', 3), ...positions('eq', 2),
+      ...positions('channel', 2), 'override.channel': [800, 230, 40, 40]
+    }
+  };
+  const html = equipmentPanel(amp, [
+    { ...mode, key: 'mode', items: ['Bright', 'Normal', 'Soak'], value: 1 },
+    { ...mode, key: 'eq', items: ['Off', 'On'], value: 1 },
+    { ...mode, key: 'channel', items: ['CH 1', 'CH 2', 'CH 3'], value: 2 }
+  ], { equipmentSpritesUrl: '/art/sprites.webp' });
+  assert.match(html, /data-precision="true"/);
+  assert.match(html, /data-parameter="mode" data-lever="mode" data-position="1"/);
+  assert.match(html, /data-parameter="eq" data-lever="mode" data-position="1"/);
+  assert.match(html, /data-lever="override" data-position="1".*left:82%;top:25%/);
+  assert.match(html, /data-lever="select" data-position="0"/);
+  assert.doesNotMatch(html, /role="slider"/);
+});
+
+test('VH4 keeps the spindle still and selects the original frames through the full sweep', () => {
+  const amp = {
+    kind: 'amp', anchors: { treble: [329, 733] }, power: [920, 580],
+    sprites: { 'dial.treble': [324, 8, 39, 82] }
+  };
+  for (const [value, viewBox] of [[0, '0 2'], [5, '0 674'], [10, '0 1346']]) {
+    const field = { kind: 'control', key: 'treble', name: 'Treble', min: 0, max: 10, step: .01, value };
+    const html = equipmentPanel(amp, [field], {
+      id: '185e9cde-535b-42ab-abd1-4fbdb52d4808', equipmentSpritesUrl: '/art/sprites.webp'
+    });
+    assert.ok(html.includes('viewBox="' + viewBox + ' 112 112"'));
+    assert.match(html, /vh4Dial\.webp/);
+    assert.match(html, /left:32.9%;top:73.3%/);
+  }
+});
+
+test('Powerball uses the shaft as its origin and keeps the original 292 degree scale', () => {
+  const amp = {
+    kind: 'amp', anchors: { gain: [166, 642] }, power: [920, 580],
+    sprites: { 'dial.gain': [2, 6, 54, 143], 'dial292.gain': [2, 6, 54, 143] }
+  };
+  for (const [value, angle] of [[0, -146], [5, 0], [10, 146]]) {
+    const field = { kind: 'control', key: 'gain', name: 'Gain', min: 0, max: 10, step: .01, value };
+    const html = equipmentPanel(amp, [field], {
+      id: '88d927a0-e399-4a1d-ac68-0699eee85f02', equipmentSpritesUrl: '/art/sprites.webp'
+    });
+    assert.ok(html.includes('--angle:' + angle + 'deg'));
+    assert.match(html, /viewBox="-55 -55 110 110"/);
+    assert.match(html, /powerballDial\.webp/);
+    assert.ok(html.includes('translate(-127.3 -138.2)'));
+  }
+});
+
+test('partial lever sheets fall back to a visible selector', () => {
+  const amp = {
+    kind: 'amp', anchors: { mode: [500, 300] }, power: [0, 0],
+    sprites: { 'lever.0.mode': [10, 10, 25, 30] }
+  };
+  const html = equipmentPanel(amp, [{ ...mode, key: 'mode' }], { equipmentSpritesUrl: '/art/sprites.webp' });
+  assert.match(html, /role="slider"/);
+  assert.doesNotMatch(html, /data-lever/);
+});
+
+test('shared controls use section indices even if DSP fields arrive in another order', () => {
+  const frame = [15, 20, 35, 40];
+  const amp = {
+    kind: 'amp', anchors: { first: [200, 200], gate: [400, 200] }, power: [0, 0],
+    sprites: { 'bind.0.1.2.1': frame, 'enable.3.2.2.3': frame, 'bind.0.9.9.1': frame }
+  };
+  const fields = ['second', 'gate', 'channel', 'first'].map(key =>
+    ({ ...mode, key, value: 1, items: key === 'gate' ? ['Off', 'On'] : mode.items }));
+  const panel = { sections: [{ controls: ['first', 'second'] }, { controls: ['channel', 'gate'] }] };
+  const html = equipmentPanel(amp, fields, { equipmentSpritesUrl: '/art/sprites.webp', panel });
+  assert.match(html, /data-parameter="second"/);
+  assert.doesNotMatch(html, /data-parameter="first"/);
+  assert.match(html, /data-parameter="gate"[^>]+disabled/);
+});
+
+test('the mode sprite keeps its counterclockwise scale and published label', () => {
+  const amp = {
+    kind: 'amp', anchors: { [mode.key]: [250, 500] }, power: [100, 100],
+    sprites: { mode: [0, 0, 1000, 1000] }
+  };
+  const html = equipmentPanel(amp, [mode], { equipmentSpritesUrl: '/art/sprites.webp' });
+  assert.match(html, /aria-valuenow="0" aria-valuetext="Four"/);
+});
+
+test('cabinet profiles support plain names and measured captures at package-defined keys', () => {
+  const cabinet = {
+    kind: 'cabinet', area: [0, 0, 1000, 1000], profileKey: 'configuration',
+    micKeys: ['source.a', 'source.b'], profileMics: [[2, 2]]
+  };
+  const fields = cabinet.micKeys.map((key, index) => ({
+    kind: 'choice', key, name: key, value: 0, items: ['Profile', 'Off', index ? 'Ribbon · X 0 Y 0 D 1' : 'Dynamic']
+  }));
+  const html = equipmentPanel(cabinet, fields);
+  assert.match(html, /aria-label="source.a · Dynamic"/);
+  assert.match(html, /aria-label="source.b · Ribbon"/);
+  const coordinates = ['x', 'y'].map(axis => ({
+    kind: 'control', key: 'source.a.' + axis, min: 0, max: 1, value: .4
+  }));
+  const placed = equipmentPanel(cabinet, [...fields, ...coordinates]);
+  assert.match(placed, /data-mic="A"[^>]*data-movable="true"/);
+  assert.match(placed, /data-mic="B"[^>]*data-movable="false"/);
+  assert.match(html, /left:50%;top:50%/);
+  const controls = inspector({ ...slot, fields, panel: { equipment: cabinet } });
+  assert.match(controls, /value="0" selected="">From profile · Dynamic/);
+  assert.match(controls, /value="1">Off/);
+  assert.match(controls, /value="2">Dynamic/);
+});
+
+test('the centered inspector follows package order, skip absent keys and localize the actual dial value', () => {
+  const fields = ['a', 'b', 'c', 'd', 'e'].map(key => ({
+    kind: 'control', name: 'Knob ' + key, key, min: 0, max: 1, step: 0.0001, unit: '', value: 0.0002
+  }));
+  const panel = { sections: [{ title: { en: 'Panel' }, controls: ['d', 'absent', 'a', 'd', 'e'] }] };
+  const device = { ...slot, fields, panel };
+  const groups = parameterGroups(device, 'ru', translator('ru'));
+  assert.deepEqual(groups.flatMap(group => group.entries.map(field => field.key)), ['d', 'a', 'e', 'b', 'c']);
+  const html = renderToStaticMarkup(createElement(ModuleInspector, {
+    slot: device, model: { language: 'ru', chain: [device], generation: '1' }, tr: translator('ru'), index: 0
+  }));
+  assert.match(html, /aria-valuetext="0,02 %"/);
+  assert.match(html, /value="0,02"/);
+  assert.doesNotMatch(html, /quick-controls|data-action="board-controls"|close-dialog/);
+});

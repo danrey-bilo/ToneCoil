@@ -1,0 +1,72 @@
+{
+  "Gain1_Supersonic": {
+    "index": 0,
+    "default": 6.328125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Gain1"
+  },
+  "Gain2_Supersonic": {
+    "index": 1,
+    "default": 5.546875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Gain2"
+  },
+  "Treble_Supersonic": {
+    "index": 2,
+    "default": 4.3125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Treble"
+  },
+  "Bass_Supersonic": {
+    "index": 3,
+    "default": 5.21875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bass"
+  },
+  "Middle_Supersonic": {
+    "index": 4,
+    "default": 4.59375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Middle"
+  },
+  "Volume_Supersonic": {
+    "index": 5,
+    "default": 2.421875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Volume"
+  },
+  "Reverb_Supersonic": {
+    "index": 6,
+    "default": 0.20000000298023224,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Reverb"
+  }
+}

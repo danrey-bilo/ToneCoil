@@ -1,0 +1,28 @@
+{
+  "banks": [
+    {
+      "file": "spring.bin",
+      "symbol": "velvet_amp_asset",
+      "sourceId": "ac08939a-32bf-496c-96ac-5d6c530abf14",
+      "sourceVersion": "1.0.0",
+      "sourceSha256": "d1202920aea71a30b835c872004167f2432bb58d22fe177adeb13c35ea1acfcf",
+      "sha256": "23611411fb281b1ec560ac30a65a9a3d08c90a3a4f878708dfbc76d3f893573e"
+    },
+    {
+      "file": "cabinet.bin",
+      "symbol": "velvet_asset",
+      "sourceId": "bf2d84e9-613a-530e-87e4-83fafab9830a",
+      "sourceVersion": "1.0.0",
+      "sourceSha256": "383a75c37528715099aa16a46f03d85bed697f9d8855d7949d73351c9aff7924",
+      "sha256": "db2592d9ce0115299a0da95ce132ed4dcda27add362ec3128703602faf04f005"
+    },
+    {
+      "file": "speaker-load.bin",
+      "symbol": "velvet_load",
+      "sourceId": "23735a2d-7d50-5d0a-9902-4d8d5648a1b6",
+      "sourceVersion": "1.0.0",
+      "sourceSha256": "cde70746f3807c1ddaa36914b369e1cf82bb21f4e9fd5fdb5906ec7fbcd1d9a5",
+      "sha256": "42e722409975eabaf9c3f00612645d4d3f0f7ae7cb2b79f1df9902d7282302f2"
+    }
+  ]
+}

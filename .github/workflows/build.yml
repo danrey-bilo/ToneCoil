@@ -1,0 +1,114 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-2025-vs2026
+            artifact: windows-x64
+          - name: macOS Apple Silicon
+            runner: macos-15
+            artifact: macos-arm64
+          - name: Ubuntu 24.04 x64
+            runner: ubuntu-24.04
+            artifact: linux-x86_64
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the factory library
+        run: python -B tools/check_catalog.py
+
+      - name: Build and test Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe"
+          $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual C++ tools were not found' }
+          $python = (Get-Command python).Source
+          & "$vs/Common7/Tools/Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTONECOIL_BUILD_TESTS=ON "-DPython3_EXECUTABLE=$python"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build --parallel 3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ctest --test-dir build --output-on-failure
+      - name: Package the Windows installer and portable ZIP
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'inno-7.1.1.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') { throw 'Inno Setup checksum mismatch' }
+          $dir = Join-Path $env:RUNNER_TEMP 'inno'
+          $install = Start-Process $setup -Wait -PassThru -WindowStyle Hidden -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dir`""
+          if ($install.ExitCode) { throw 'Installing Inno Setup failed' }
+          python -B packaging/windows/package.py --build-dir build --output-dir dist --iscc "$dir/ISCC.exe"
+
+      - name: Build, test and package macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          command -v ninja || brew install ninja
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTONECOIL_BUILD_TESTS=ON \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
+            -DCMAKE_OSX_SYSROOT="$(xcrun --show-sdk-path)" -DPython3_EXECUTABLE="$(command -v python3)"
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+          bash packaging/macos/package.sh build dist
+
+      - name: Build, test and package Linux
+        if: runner.os == 'Linux'
+        env:
+          CC: clang
+          CXX: clang++
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang build-essential ninja-build pkg-config dpkg-dev \
+            desktop-file-utils libasound2-dev libjack-jackd2-dev libfreetype-dev libfontconfig1-dev \
+            libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxinerama-dev libxrandr-dev \
+            libxrender-dev libxi-dev libwebkit2gtk-4.1-dev libcurl4-openssl-dev xvfb xauth
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTONECOIL_BUILD_TESTS=ON \
+            -DPython3_EXECUTABLE="$(command -v python3)"
+          xvfb-run -a cmake --build build
+          xvfb-run -a ctest --test-dir build --output-on-failure
+          bash packaging/linux/package.sh build dist
+
+      - name: Save packages for release review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            dist/ToneCoil-*.zip
+            dist/ToneCoil-*.exe
+            dist/ToneCoil-*.pkg
+            dist/ToneCoil-*.deb
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

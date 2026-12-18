@@ -1,0 +1,116 @@
+.tc-dependencies {
+  border-bottom: 1px solid #6c553f;
+  background: #332d27;
+  padding: 0 15px;
+  color: #e8d2b7;
+}
+.tc-dependencies > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 9px 0;
+  margin: 0;
+  color: #f5d7af;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tc-restore-link {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tc-recovery-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 0 0 12px;
+}
+.tc-selected-missing {
+  padding: 10px 16px;
+  display: grid;
+  gap: 7px;
+  background: #2c2823;
+}
+.tc-recovery-body p,
+.tc-selected-missing p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e2d8ca;
+}
+.tc-dependency-list {
+  max-height: min(230px, 36dvh);
+  min-width: 0;
+  overflow: auto;
+  list-style: none;
+  padding: 0 3px 0 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.tc-dependency-list li {
+  border-radius: 5px;
+  border: 1px solid #5b5146;
+  background: #282722;
+  padding: 6px 9px;
+  min-width: 0;
+}
+.tc-dependency-list li div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.tc-dependency-list strong {
+  overflow-wrap: anywhere;
+}
+.tc-dependency-list li span {
+  color: #bfb5a7;
+}
+.tc-dependency-list input,
+.tc-selected-missing input {
+  display: block;
+  width: 100%;
+  font:
+    12px/1.4 'IBM Plex Mono',
+    Consolas,
+    monospace !important;
+  color: #dfc7a6 !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 2px 0 !important;
+  min-width: 0;
+}
+.tc-recovery-import {
+  color: #eee2d3;
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 32px;
+}
+
+@media (max-height: 540px) {
+  .tc-dependencies > button {
+    padding-block: 6px;
+  }
+}
+.recovery-dialog {
+  width: min(92vw, 600px);
+  max-height: 92dvh;
+  overflow: auto;
+  scroll-padding: 50px 0 8px;
+}
+.recovery-dialog header {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  z-index: 1;
+}

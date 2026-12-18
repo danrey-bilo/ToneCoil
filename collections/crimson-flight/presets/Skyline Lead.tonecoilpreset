@@ -1,0 +1,40 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="5558e374-6d37-4674-a05e-2e005830d24e" version="1.0.0" revision="b056e7bd5b6074754106005af5e0e388728be791e5b17cd3f3ca320915106b6b">
+    <Choice key="Channel_CarvinV3M" index="2" />
+    <Choice key="BoostActive_CarvinV3M" index="1" />
+    <Choice key="Power_CarvinV3M" index="1" />
+    <Choice key="LedButton_CarvinV3M" index="1" />
+    <Choice key="LedColor_CarvinV3M" index="0" />
+    <Choice key="MultiSwitch1_CarvinV3M" index="1" />
+    <Choice key="MultiSwitch2_CarvinV3M" index="2" />
+    <Choice key="MultiSwitch3_CarvinV3M" index="0" />
+    <Choice key="EqX1_CarvinV3M" index="0" />
+    <Choice key="EqX2_CarvinV3M" index="0" />
+    <Choice key="EqX3_CarvinV3M" index="1" />
+    <Control key="Master_CarvinV3M" value="7.1875" />
+    <Control key="Reverb_CarvinV3M" value="2.96875" />
+    <Control key="Boost_CarvinV3M" value="6.09375" />
+    <Control key="Gain1_CarvinV3M" value="7.42188" />
+    <Control key="Bass1_CarvinV3M" value="2.5" />
+    <Control key="Mid1_CarvinV3M" value="5.78125" />
+    <Control key="Treble1_CarvinV3M" value="7.89063" />
+    <Control key="Presence1_CarvinV3M" value="7.65625" />
+    <Control key="Volume1_CarvinV3M" value="6.40625" />
+    <Control key="Gain2_CarvinV3M" value="4.14062" />
+    <Control key="Bass2_CarvinV3M" value="5.3125" />
+    <Control key="Mid2_CarvinV3M" value="7.26562" />
+    <Control key="Treble2_CarvinV3M" value="7.26562" />
+    <Control key="Presence2_CarvinV3M" value="5.0" />
+    <Control key="Volume2_CarvinV3M" value="8.51562" />
+    <Control key="Gain3_CarvinV3M" value="6.79688" />
+    <Control key="Bass3_CarvinV3M" value="5.54688" />
+    <Control key="Mid3_CarvinV3M" value="7.34375" />
+    <Control key="Treble3_CarvinV3M" value="8.125" />
+    <Control key="Presence3_CarvinV3M" value="6.64062" />
+    <Control key="Volume3_CarvinV3M" value="3.28125" />
+  </Effect>
+  <Effect id="fcc87812-7411-5df6-a20f-6dca83ca767e" version="1.0.0" revision="0584b864681cc04efbdc4f2efab3189e265e463c4b7bf74feb3666b56310d01a">
+    <Choice key="cab.profile" index="6" />
+  </Effect>
+</ToneCoil>

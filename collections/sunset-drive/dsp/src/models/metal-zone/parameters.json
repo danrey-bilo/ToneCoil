@@ -1,0 +1,56 @@
+{
+  "Gain": {
+    "index": 0,
+    "default": 8.35938,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ]
+  },
+  "Bass": {
+    "index": 1,
+    "default": 3.75,
+    "type": "float",
+    "range": [
+      -15,
+      15
+    ]
+  },
+  "Frequency": {
+    "index": 2,
+    "default": 0,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ]
+  },
+  "Mid": {
+    "index": 3,
+    "default": -2.34375,
+    "type": "float",
+    "range": [
+      -15,
+      15
+    ]
+  },
+  "Treble": {
+    "index": 4,
+    "default": 0,
+    "type": "float",
+    "range": [
+      -15,
+      15
+    ]
+  },
+  "Volume": {
+    "index": 5,
+    "default": 5.9375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ]
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "Channel_CarvinV3M": {
+    "index": 0,
+    "default": 2,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Channel",
+    "choices": [
+      "1",
+      "2",
+      "3"
+    ],
+    "native_choices": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "Master_CarvinV3M": {
+    "index": 1,
+    "default": 7.699999809265137,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master"
+  },
+  "Reverb_CarvinV3M": {
+    "index": 2,
+    "default": 0.703125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Reverb"
+  },
+  "BoostActive_CarvinV3M": {
+    "index": 3,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Boost On",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Boost_CarvinV3M": {
+    "index": 4,
+    "default": 6.09375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Boost"
+  },
+  "Power_CarvinV3M": {
+    "index": 5,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Power",
+    "choices": [
+      "7 W",
+      "22 W",
+      "50 W"
+    ],
+    "native_choices": [
+      "7W",
+      "22W",
+      "50W"
+    ]
+  },
+  "LedButton_CarvinV3M": {
+    "index": 6,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Panel LEDs",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "LedColor_CarvinV3M": {
+    "index": 7,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "LED Color",
+    "choices": [
+      "Blue",
+      "Red"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "MultiSwitch1_CarvinV3M": {
+    "index": 8,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Channel 1 Mode",
+    "choices": [
+      "Intense",
+      "Normal",
+      "Thick"
+    ],
+    "native_choices": [
+      "Intense",
+      "Normal",
+      "Thick"
+    ]
+  },
+  "MultiSwitch2_CarvinV3M": {
+    "index": 9,
+    "default": 2,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Channel 2 Mode",
+    "choices": [
+      "Intense",
+      "Normal",
+      "Thick"
+    ],
+    "native_choices": [
+      "Intense",
+      "Normal",
+      "Thick"
+    ]
+  },
+  "MultiSwitch3_CarvinV3M": {
+    "index": 10,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      2
+    ],
+    "label": "Channel 3 Mode",
+    "choices": [
+      "Bright",
+      "Normal",
+      "Soak"
+    ],
+    "native_choices": [
+      "Bright",
+      "Normal",
+      "Sock"
+    ]
+  },
+  "EqX1_CarvinV3M": {
+    "index": 11,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "EqX1",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "EqX2_CarvinV3M": {
+    "index": 12,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "EqX2",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "EqX3_CarvinV3M": {
+    "index": 13,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "EqX3",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Gain1_CarvinV3M": {
+    "index": 14,
+    "default": 5.46875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Gain1"
+  },
+  "Bass1_CarvinV3M": {
+    "index": 15,
+    "default": 2.5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bass1"
+  },
+  "Mid1_CarvinV3M": {
+    "index": 16,
+    "default": 7.34375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Mid1"
+  },
+  "Treble1_CarvinV3M": {
+    "index": 17,
+    "default": 7.734375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Treble1"
+  },
+  "Presence1_CarvinV3M": {
+    "index": 18,
+    "default": 5.699999809265137,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence1"
+  },
+  "Volume1_CarvinV3M": {
+    "index": 19,
+    "default": 6.09375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Volume1"
+  },
+  "Gain2_CarvinV3M": {
+    "index": 20,
+    "default": 4.140625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Gain2"
+  },
+  "Bass2_CarvinV3M": {
+    "index": 21,
+    "default": 5.3125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bass2"
+  },
+  "Mid2_CarvinV3M": {
+    "index": 22,
+    "default": 7.265625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Mid2"
+  },
+  "Treble2_CarvinV3M": {
+    "index": 23,
+    "default": 7.265625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Treble2"
+  },
+  "Presence2_CarvinV3M": {
+    "index": 24,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence2"
+  },
+  "Volume2_CarvinV3M": {
+    "index": 25,
+    "default": 8.515625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Volume2"
+  },
+  "Gain3_CarvinV3M": {
+    "index": 26,
+    "default": 6.796875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Gain3"
+  },
+  "Bass3_CarvinV3M": {
+    "index": 27,
+    "default": 5.546875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bass3"
+  },
+  "Mid3_CarvinV3M": {
+    "index": 28,
+    "default": 7.34375,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Mid3"
+  },
+  "Treble3_CarvinV3M": {
+    "index": 29,
+    "default": 8.125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Treble3"
+  },
+  "Presence3_CarvinV3M": {
+    "index": 30,
+    "default": 7.890625,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence3"
+  },
+  "Volume3_CarvinV3M": {
+    "index": 31,
+    "default": 3.28125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Volume3"
+  }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Golden Hour",
+    "chain": [
+      "split",
+      "super-sonic"
+    ]
+  },
+  {
+    "name": "Mid Shift",
+    "chain": [
+      "split",
+      "super-sonic"
+    ]
+  },
+  {
+    "name": "Neon Solo",
+    "chain": [
+      "split",
+      "super-sonic"
+    ]
+  },
+  {
+    "name": "Steel Riff",
+    "chain": [
+      "metal-zone",
+      "split",
+      "mark-iii"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+#pragma once
+#include "hiwatt103_core.h"
+#include "hiwatt103_clock.h"
+#include "mapped_module.h"
+namespace reyfx {struct Hiwatt103Traits {
+ using Raw=Hiwatt103Raw;inline static constexpr unsigned count=9,bypass=8,rateWord=1;
+ inline static constexpr std::array<const char*,9>names{{"NormalVolume_HiAmp","BrightVolume_HiAmp","Bass_HiAmp","Middle_HiAmp","Treble_HiAmp","Presence_HiAmp","Master_HiAmp","Bright_HiAmp","Bypass"}};
+ inline static constexpr std::array<float,9>defaults{{6.328125f,6.953125f,4.296875f,5.585937023162842f,4.578125f,2.53125f,3.5f,0.0f,0.0f}},low{{0,0,0,0,0,0,0,0,0}},high{{10,10,10,10,10,10,10,1,1}};
+ inline static constexpr std::array<bool,9>discrete{{false,false,false,false,false,false,false,true,true}};inline static constexpr const char*tag="HWA1";
+ inline static constexpr auto skipped=hiwatt103Skipped;inline static constexpr auto resetAt=hiwatt103ResetAt;
+ static float rate(const Raw&r){return r.channels[0].f(1);}static float mapped(unsigned i,float v){switch(i){case 0:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 1:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 2:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 3:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 4:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 5:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 6:return std::max(0.0f,std::min(1.0f,((v-0.0f)*1.0f)/10.0f));case 7:{constexpr float values[]{0.0f,1.0f};return values[unsigned(v)];}default:return v;}}
+ static void update(Raw&r,const std::array<float,9>&v){constexpr unsigned indices[]{5,205,206,207,212,213},fixed[]{1065353216u,1142309294u,3212836864u,3212836864u,1065353231u,1017650384u};for(unsigned c=0;c<2;++c){auto&q=r.channels[c];for(unsigned i=0;i<6;++i)q.w[indices[i]]=fixed[i];q.w[204]=(q.w[204]&~255u)|1u;if(((q.w[3]>>0)&255)!=1)r.rawSet(c,9,1);if(((q.w[3]>>8)&255)!=1)r.rawSet(c,10,1);{const float value=mapped(0,v[0]);if(q.f(276)!=value)r.rawSet(c,3,value);}{const float value=mapped(1,v[1]);if(q.f(277)!=value)r.rawSet(c,4,value);}{const float value=mapped(2,v[2]);if(q.f(278)!=value)r.rawSet(c,5,value);}{const float value=mapped(3,v[3]);if(q.f(279)!=value)r.rawSet(c,6,value);}{const float value=mapped(4,v[4]);if(q.f(280)!=value)r.rawSet(c,7,value);}{const float value=mapped(5,v[5]);if(q.f(281)!=value)r.rawSet(c,8,value);}{const float value=mapped(6,v[6]);if(q.f(214)!=hiwatt103_native::reyfx_powf(value,hiwatt103_native::_DAT_183c96d10))r.rawSet(c,2,value);}{const float value=mapped(7,v[7]);if(((q.w[4]>>0)&4294967295u)!=unsigned(value))r.rawSet(c,1,value);}}}
+};using Hiwatt103Module=MappedModule<Hiwatt103Traits>;}

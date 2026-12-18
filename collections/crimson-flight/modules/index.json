@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "ds-1",
+    "id": "67f25e2b-1c3f-40ff-9ad2-635d782416af",
+    "name": "BOSS DS-1",
+    "category": "distortion",
+    "version": "1.0.0",
+    "sha256": "8954af886f64d6d58ef6710c87693557e52103f42712d7616c9d5d5904c4c37d"
+  },
+  {
+    "slug": "jvm410hjs",
+    "id": "57c43635-a976-46e0-a5c1-ef843bbba616",
+    "name": "Marshall JVM410HJS",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "c8bef482a4e1ecc8fd077f0c195a700f46b1d219bf4af1f7c944c17c74f12cdb"
+  },
+  {
+    "slug": "od-1",
+    "id": "fc48618d-3dc3-4d3a-9183-fa3362bd277d",
+    "name": "BOSS OD-1",
+    "category": "overdrive",
+    "version": "1.0.0",
+    "sha256": "d4433cc2962841a3cac581488ad1a301dc4aee10905c4fdc1b51b1a19d00a3aa"
+  },
+  {
+    "slug": "satch-60",
+    "id": "d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3",
+    "name": "Satch 60 4×12",
+    "category": "cabinet",
+    "version": "1.0.0",
+    "sha256": "f4ee003ca7a5e3f822b844e598b5c2cf5d7ba4ecc92161560d385bad2103f9aa"
+  },
+  {
+    "slug": "satch-green",
+    "id": "731c81dc-7cb5-5ce6-b218-34595969adc7",
+    "name": "Satch Green 4×12",
+    "category": "cabinet",
+    "version": "1.0.0",
+    "sha256": "8c85cb6b867e934020dfccb798dd448ec36ac96fb7312f7e7a86370093879db4"
+  },
+  {
+    "slug": "sj50",
+    "id": "1e170e52-9ff7-40ff-995f-fab2cdef7cf5",
+    "name": "Peavey 5150",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "f1ff5f2c7b405a9340dae89a68a8666c5a7725505ba00c9d1694917820864658"
+  },
+  {
+    "slug": "tube-driver",
+    "id": "be3bb897-6e7d-4d9a-ba58-8a034919dc3b",
+    "name": "Chandler Tube Driver",
+    "category": "overdrive",
+    "version": "1.0.0",
+    "sha256": "53b6ef6a33790f63ad3f37d5ba7f67727992e62bcca970c574d102bbbc9610ac",
+    "description": {
+      "en": "Tube overdrive with separate bass and treble controls. Try it with the OD-1 in Stacked Drive.",
+      "ru": "Ламповый перегруз с раздельной регулировкой низких и высоких частот. Попробуйте его вместе с OD-1 в Stacked Drive."
+    }
+  },
+  {
+    "slug": "ultimate-octave",
+    "id": "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2",
+    "name": "Fulltone Ultimate Octave",
+    "category": "fuzz",
+    "version": "1.0.0",
+    "sha256": "b0b53b973f79a0df75120990e4112e028814bbf8226870faba13831de11259a1"
+  },
+  {
+    "slug": "v3m",
+    "id": "5558e374-6d37-4674-a05e-2e005830d24e",
+    "name": "Carvin V3M",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "c78629e9f0e6afaf4756c4368cb41e3afab9380b9afebaae176c22ca4e2f8556"
+  },
+  {
+    "slug": "v3m-212",
+    "id": "fcc87812-7411-5df6-a20f-6dca83ca767e",
+    "name": "Carvin 2×12",
+    "category": "cabinet",
+    "version": "1.0.0",
+    "sha256": "11812949fb6fbc222789c45ff430a17810d435c648c4ebe5407e4704ff7eabff"
+  }
+]

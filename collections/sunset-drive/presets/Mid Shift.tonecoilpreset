@@ -1,0 +1,14 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="f4b89ab3-8ca6-44ee-b90b-a570040c8a3d" version="1.1.3" revision="8cd81cc0b81e36e2121c818ad5f420bda47ac890ca280a210ff8b0a138d3f440">
+    <Control key="Gain1_Supersonic" value="5.23438" />
+    <Control key="Gain2_Supersonic" value="10" />
+    <Control key="Treble_Supersonic" value="1.01562" />
+    <Control key="Bass_Supersonic" value="0.9375" />
+    <Control key="Middle_Supersonic" value="10" />
+    <Control key="Volume_Supersonic" value="1.5625" />
+    <Control key="Reverb_Supersonic" value="1.17188" />
+    <Choice key="cab.profile" index="26" />
+    <Choice key="mic.b" index="1" />
+  </Effect>
+</ToneCoil>

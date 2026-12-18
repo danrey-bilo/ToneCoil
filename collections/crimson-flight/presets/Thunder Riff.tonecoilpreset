@@ -1,0 +1,28 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="67f25e2b-1c3f-40ff-9ad2-635d782416af" version="1.0.0" revision="dc0384f95924011a996e1a0a5164321a26e26c75c6d0197aa245478e25e029bc">
+    <Control key="Dist" value="0" />
+    <Control key="Level" value="10" />
+    <Control key="Tone" value="1.78125" />
+  </Effect>
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="1e170e52-9ff7-40ff-995f-fab2cdef7cf5" version="1.0.0" revision="885576c3b227d3da3936daca0ee19165335b983309d7d33fc7c11480c211bae4">
+    <Choice key="Channel_Peavey5150Satriani" index="1" />
+    <Choice key="Ch1_Bright_Peavey5150Satriani" index="1" />
+    <Choice key="Ch1_Crunch_Peavey5150Satriani" index="0" />
+    <Control key="Ch1_PreGain_Peavey5150Satriani" value="9.0" />
+    <Control key="Ch1_Low_Peavey5150Satriani" value="5.85" />
+    <Control key="Ch1_Mid_Peavey5150Satriani" value="5.9" />
+    <Control key="Ch1_High_Peavey5150Satriani" value="6.6" />
+    <Control key="Ch1_PostGain_Peavey5150Satriani" value="8.1" />
+    <Control key="Ch2_PreGain_Peavey5150Satriani" value="2.03125" />
+    <Control key="Ch2_Low_Peavey5150Satriani" value="8.20313" />
+    <Control key="Ch2_Mid_Peavey5150Satriani" value="5.82813" />
+    <Control key="Ch2_High_Peavey5150Satriani" value="1.45625" />
+    <Control key="Ch2_PostGain_Peavey5150Satriani" value="6.5625" />
+    <Control key="Resonance_Peavey5150Satriani" value="10" />
+    <Control key="Presence_Peavey5150Satriani" value="10" />
+  </Effect>
+  <Effect id="731c81dc-7cb5-5ce6-b218-34595969adc7" version="1.0.0" revision="0d2298d5bc05bcefbec57bfd90790f434ae9673924afbce79cf1db83425a297f">
+    <Choice key="cab.profile" index="1" />
+  </Effect>
+</ToneCoil>

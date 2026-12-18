@@ -1,0 +1,20 @@
+{
+  "jazz-combo": {
+    "choices": {
+      "Bright_Roland120": 1,
+      "VibChr_Roland120": 0,
+      "load.model": 0,
+      "cab.profile": 5
+    },
+    "controls": {
+      "Bass_Roland120": 5.0,
+      "Depth_Roland120": 5.0,
+      "Distortion_Roland120": 0.0,
+      "Mid_Roland120": 5.0,
+      "Reverb_Roland120": 2.89063,
+      "Speed_Roland120": 5.0,
+      "Treble_Roland120": 5.07813,
+      "Volume_Roland120": 2.2
+    }
+  }
+}

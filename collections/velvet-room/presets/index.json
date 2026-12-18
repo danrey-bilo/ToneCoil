@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Jazz Tone",
+    "chain": [
+      "split",
+      "jazz-combo"
+    ]
+  },
+  {
+    "name": "Stereo Jazz Clean 1",
+    "chain": [
+      "split",
+      "jazz-combo"
+    ]
+  },
+  {
+    "name": "Stereo Jazz Clean 2",
+    "chain": [
+      "split",
+      "jazz-combo"
+    ]
+  }
+]

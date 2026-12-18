@@ -1,0 +1,207 @@
+.tc-inspector {
+  min-width: 0;
+  border: 1px solid var(--tc-frame);
+  background: var(--tc-shell);
+  border-radius: 12px;
+  overflow: clip;
+}
+
+.tc-position,
+.tc-routing-options,
+.tc-sections {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-edit-strip button,
+.tc-routing-options button,
+.tc-sections button,
+.tc-bypass {
+  cursor: pointer;
+  border: 1px solid #494d4c;
+  border-radius: 6px;
+  background: #282d2e;
+  color: var(--tc-text);
+  font-size: 12px;
+  font-weight: 580;
+  min-height: 31px;
+  padding: 5px 10px;
+}
+.tc-sections button[aria-pressed='true'] {
+  border-color: #d0ad78;
+  color: #f1d4ab;
+  background: #3a342c;
+}
+
+.tc-bypass > span {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #89918e;
+}
+.tc-inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.tc-inspector-head h2 {
+  font-size: clamp(18px, 2.1vw, 25px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.tc-unit-title {
+  min-width: 0;
+  flex: 1;
+}
+.tc-unit-title small {
+  color: var(--tc-subtle);
+  font-size: 11px;
+}
+.tc-inspector-head {
+  border-left: 3px solid var(--panel-accent);
+  background: linear-gradient(115deg, #313536, #242829);
+}
+.tc-unit-photo {
+  width: clamp(64px, 9vw, 100px);
+  height: 58px;
+  object-fit: contain;
+  background: #161919;
+  border-radius: 6px;
+}
+.tc-bypass {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tc-bypass[aria-pressed='true'] {
+  background: #3a352c;
+  color: #f5d399;
+  border-color: #b19162;
+}
+.tc-bypass[aria-pressed='true'] > span {
+  background: var(--tc-amber);
+}
+.tc-description,
+.tc-no-params {
+  padding: 10px 16px;
+  color: var(--tc-subtle);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+.tc-description {
+  padding-bottom: 0;
+}
+
+.tc-routing-options select {
+  background: #1b2020;
+  border: 1px solid #59605c;
+  border-radius: 5px;
+  color: var(--tc-text);
+  padding: 4px 6px;
+  min-height: 28px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tc-edit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid var(--tc-frame);
+  padding: 8px 16px;
+}
+.tc-edit-strip .tc-position {
+  gap: 0;
+}
+.tc-position button:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.tc-position button:last-child {
+  border-radius: 0 5px 5px 0;
+  border-left: 0;
+}
+.tc-edit-strip button:disabled {
+  opacity: 0.35;
+}
+.revision-info {
+  margin: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.revision-info summary { cursor: pointer; padding: 6px 0; }
+.revision-info > :not(summary) { margin-top: 8px; }
+.revision-info[data-warning=true] {
+  border: 1px solid #8a7250;
+  background: #312a23;
+  padding: 14px;
+  border-radius: 9px;
+}
+.revision-info[data-warning=true] > summary { color: #ffcd8d; font-weight: 600; }
+.revision-info code { display: block; font-size: 13px; color: var(--muted); }
+.tc-routing {
+  border-top: 1px solid var(--tc-frame);
+  padding: 0 16px;
+}
+.tc-routing summary {
+  font-size: 12px;
+  color: var(--tc-subtle);
+  cursor: pointer;
+  width: max-content;
+  margin: 8px 0;
+}
+.tc-routing-options {
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 4px 0 12px;
+}
+.tc-routing-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.tc-photo-button {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  cursor: zoom-in !important;
+}
+.tc-large-photo {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  max-height: 62vh;
+}
+
+@media (max-width: 760px) {
+  .tc-inspector-head {
+    padding: 8px 11px;
+  }
+  .tc-edit-strip {
+    padding: 7px 11px;
+  }
+}
+
+@media (max-height: 540px) {
+  .tc-inspector-head {
+    padding: 6px 11px;
+    gap: 8px;
+  }
+  .tc-inspector-head h2 {
+    font-size: 18px;
+  }
+  .tc-unit-photo {
+    height: 37px;
+    width: 62px;
+  }
+  .tc-description {
+    padding: 5px 11px 0;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "modules": [
+    {
+      "slug": "mark-iii",
+      "id": "4af9d89a-c06b-4c8f-b137-af72bc58fded",
+      "category": "amp",
+      "model": "MarkIII",
+      "header": "MarkIII.h",
+      "cabinet": {
+        "slug": "mb-112",
+        "id": "ea7269cf-ee9f-5bed-a626-5c0692a04d89",
+        "profile": 4
+      }
+    },
+    {
+      "slug": "super-sonic",
+      "id": "f4b89ab3-8ca6-44ee-b90b-a570040c8a3d",
+      "category": "amp",
+      "model": "SupersonicModule",
+      "header": "supersonic_module.h",
+      "cabinet": {
+        "slug": "sonic-112",
+        "id": "167d7066-6871-550b-8ea1-2e117ef29ce6",
+        "profile": 23
+      }
+    },
+    {
+      "slug": "metal-zone",
+      "id": "1910832b-2b47-46ff-b14c-46ec168e50e6",
+      "category": "distortion",
+      "model": "MT2Module",
+      "header": "mt2_module.h"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ToneCoil
+GenericName=Guitar effects
+Comment=Play through guitar amplifiers, cabinets and pedals
+Exec=/usr/bin/tonecoil
+Icon=tonecoil
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=Guitar;Amp;Pedal;VST3;

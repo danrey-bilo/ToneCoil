@@ -1,0 +1,16 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="26fbbf20-f88e-46de-a76f-5aabd2c8fd8d" version="1.0.0" revision="a4effbb888840d8453e8dd72a6e0e5e908a681747a4a89bf05e1eefdae42992a">
+    <Choice key="Bright_HiAmp" index="1" />
+    <Control key="NormalVolume_HiAmp" value="5.23438" />
+    <Control key="BrightVolume_HiAmp" value="5.0" />
+    <Control key="Bass_HiAmp" value="5.23438" />
+    <Control key="Middle_HiAmp" value="5.97656" />
+    <Control key="Treble_HiAmp" value="6.84375" />
+    <Control key="Presence_HiAmp" value="5.9375" />
+    <Control key="Master_HiAmp" value="5.39062" />
+  </Effect>
+  <Effect id="b323d6f4-b013-5075-a95f-c2e501348ced" version="1.0.0" revision="7b18463c7a2c747b35cd5c36867f9c0d887c5f9322b7ff8427d9999ac81ddb88">
+    <Choice key="cab.profile" index="8" />
+  </Effect>
+</ToneCoil>

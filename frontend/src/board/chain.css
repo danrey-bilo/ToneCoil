@@ -1,0 +1,37 @@
+.tc-workspace {
+  --tc-amber: #efc07c;
+  --tc-live: #a4d5b9;
+  --tc-text: #f0ede6;
+  --tc-subtle: #b7bab8;
+  --tc-frame: #3d4141;
+  --tc-shell: #202425;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  color: var(--tc-text);
+}
+.tc-board {
+  min-width: 0;
+  border: 1px solid var(--tc-frame);
+  background: var(--tc-shell);
+  border-radius: 12px;
+  overflow: clip;
+}
+.tc-workspace button,
+.tc-workspace input,
+.tc-workspace select {
+  font: inherit;
+}
+.tc-workspace button:focus-visible,
+.tc-workspace input:focus-visible,
+.tc-workspace summary:focus-visible,
+.tc-workspace select:focus-visible {
+  outline: 2px solid #ffdb9c;
+  outline-offset: 2px;
+}
+
+@media (max-height: 540px) {
+  .tc-workspace {
+    gap: 8px;
+  }
+}

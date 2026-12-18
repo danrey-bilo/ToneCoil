@@ -1,0 +1,176 @@
+{
+  "Channel_Peavey5150Satriani": {
+    "index": 0,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Channel",
+    "choices": [
+      "Ch 1",
+      "Ch 2"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch1_PreGain_Peavey5150Satriani": {
+    "index": 1,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 PreGain"
+  },
+  "Ch1_Bright_Peavey5150Satriani": {
+    "index": 2,
+    "default": 1,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch1 Bright",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch1_Crunch_Peavey5150Satriani": {
+    "index": 3,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Ch1 Crunch",
+    "choices": [
+      "Off",
+      "On"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  },
+  "Ch1_Low_Peavey5150Satriani": {
+    "index": 4,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Low"
+  },
+  "Ch1_Mid_Peavey5150Satriani": {
+    "index": 5,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 Mid"
+  },
+  "Ch1_High_Peavey5150Satriani": {
+    "index": 6,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 High"
+  },
+  "Ch1_PostGain_Peavey5150Satriani": {
+    "index": 7,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch1 PostGain"
+  },
+  "Ch2_PreGain_Peavey5150Satriani": {
+    "index": 8,
+    "default": 4,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 PreGain"
+  },
+  "Ch2_Low_Peavey5150Satriani": {
+    "index": 9,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Low"
+  },
+  "Ch2_Mid_Peavey5150Satriani": {
+    "index": 10,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 Mid"
+  },
+  "Ch2_High_Peavey5150Satriani": {
+    "index": 11,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 High"
+  },
+  "Ch2_PostGain_Peavey5150Satriani": {
+    "index": 12,
+    "default": 8,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Ch2 PostGain"
+  },
+  "Resonance_Peavey5150Satriani": {
+    "index": 13,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Resonance"
+  },
+  "Presence_Peavey5150Satriani": {
+    "index": 14,
+    "default": 5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence"
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "hiamp",
+    "id": "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d",
+    "name": "Hiwatt DR103 Custom 100",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "ae5d4fb87fa0b85adec544f1d3b78dcc08364a26a277d34f8a99c2b679576db1"
+  },
+  {
+    "slug": "hiwatt-cab",
+    "id": "b323d6f4-b013-5075-a95f-c2e501348ced",
+    "name": "Hiwatt SE4123 4×12",
+    "category": "cabinet",
+    "version": "1.0.0",
+    "sha256": "4762db29e31a9abac71001994de515d6ddb0e431017e65c8241e4ea09d6022ce"
+  },
+  {
+    "slug": "jca100h",
+    "id": "913db945-c3a9-4e96-ad17-9c8d1053d913",
+    "name": "Jet City JCA100H",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "4fdb7d10fec659acbd24d8098a7a58307dd1cbdfec7c2987bf2cb940d9d3dcbb"
+  },
+  {
+    "slug": "mesa-cab",
+    "id": "b679a441-726c-5dcb-b839-a02b2ccf9b21",
+    "name": "Mesa/Boogie 4×12 Rectifier Standard Slant",
+    "category": "cabinet",
+    "version": "1.0.0",
+    "sha256": "6f1e0dd66efc14b085bc2a2b1e36eaaf71b858360edd979719c7fda391e9570f"
+  },
+  {
+    "slug": "powerball",
+    "id": "88d927a0-e399-4a1d-ac68-0699eee85f02",
+    "name": "ENGL Powerball E645",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "3020611a796eea69c7866d06d5aea1b4fbae69296ed19a8ce8ba7ebc4e0d204f"
+  },
+  {
+    "slug": "shimmer",
+    "id": "1520c0ae-a27f-4b36-a73f-942f9cd3e262",
+    "name": "ToneCoil Shimmer Reverb",
+    "category": "reverb",
+    "version": "1.0.0",
+    "sha256": "490edc8414bf3399880286168ac3df42b00b2665fa9a8c32a78b21f9e00f6e48"
+  },
+  {
+    "slug": "vh4",
+    "id": "185e9cde-535b-42ab-abd1-4fbdb52d4808",
+    "name": "Diezel VH4",
+    "category": "amp",
+    "version": "1.0.0",
+    "sha256": "81b4eeba7b05c2e657bed2e26bab3e4baf54e85cb5cf57dbb93879c09ddecc1e"
+  }
+]

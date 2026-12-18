@@ -1,0 +1,45 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="185e9cde-535b-42ab-abd1-4fbdb52d4808" version="1.0.0" revision="d07059823f34cbec3bba53037cfad48d482929e6d6c1d0581daa7cb99bb78fde">
+    <Choice key="Ch1Bright_Diezel" index="1" />
+    <Choice key="Ch2Bright_Diezel" index="1" />
+    <Choice key="Ch3Bright_Diezel" index="0" />
+    <Choice key="Ch4Bright_Diezel" index="0" />
+    <Choice key="ChannelSwitch_Diezel" index="0" />
+    <Control key="Ch1Gain_Diezel" value="7.95481" />
+    <Control key="Ch1Volume_Diezel" value="10" />
+    <Control key="Ch1Treble_Diezel" value="5.95" />
+    <Control key="Ch1Mid_Diezel" value="6.10442" />
+    <Control key="Ch1Bass_Diezel" value="7.82397" />
+    <Control key="Ch2Gain_Diezel" value="5.07" />
+    <Control key="Ch2Volume_Diezel" value="8.69" />
+    <Control key="Ch2Treble_Diezel" value="2.24" />
+    <Control key="Ch2Mid_Diezel" value="7.08" />
+    <Control key="Ch2Bass_Diezel" value="8.05" />
+    <Control key="Ch3Gain_Diezel" value="6.86" />
+    <Control key="Ch3Volume_Diezel" value="6.23" />
+    <Control key="Ch3Treble_Diezel" value="6.54" />
+    <Control key="Ch3Mid_Diezel" value="3.76" />
+    <Control key="Ch3Bass_Diezel" value="6.95" />
+    <Control key="Ch4Gain_Diezel" value="6.24" />
+    <Control key="Ch4Volume_Diezel" value="6.91" />
+    <Control key="Ch4Treble_Diezel" value="7.58" />
+    <Control key="Ch4Mid_Diezel" value="3.76" />
+    <Control key="Ch4Bass_Diezel" value="5.03" />
+    <Control key="Deep_Diezel" value="10" />
+    <Control key="Presence_Diezel" value="3.97527" />
+    <Control key="Volume_Diezel" value="7.3526" />
+  </Effect>
+  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.0" revision="0c4b6a2b132c3ad38f8fcba5e3b56f7daa513b5ae612fb44cd45d84680fe2c6d">
+    <Choice key="cab.profile" index="5" />
+  </Effect>
+  <Effect id="1520c0ae-a27f-4b36-a73f-942f9cd3e262" version="1.0.0" revision="b1380621ccd8932135e9a418411f0411f18afa84ff77b1cdb06b51ff0c3ff8d2">
+    <Choice key="Mode" index="0" />
+    <Control key="Mix" value="39.4222" />
+    <Control key="Decay" value="40.0" />
+    <Control key="Size" value="55.8048" />
+    <Control key="Shift" value="12" />
+    <Control key="Modulation" value="0" />
+    <Control key="ModRate" value="0" />
+  </Effect>
+</ToneCoil>

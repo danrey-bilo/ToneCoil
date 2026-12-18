@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "sj50",
+    "id": "1e170e52-9ff7-40ff-995f-fab2cdef7cf5",
+    "model": "Sj50Module",
+    "header": "sj50_module.h"
+  },
+  {
+    "slug": "jvm410hjs",
+    "id": "57c43635-a976-46e0-a5c1-ef843bbba616",
+    "model": "JvmSatrianiModule",
+    "header": "jvm_satriani_module.h"
+  },
+  {
+    "slug": "v3m",
+    "id": "5558e374-6d37-4674-a05e-2e005830d24e",
+    "model": "V3mModule",
+    "header": "v3m_module.h",
+    "tail": 4.0
+  }
+]

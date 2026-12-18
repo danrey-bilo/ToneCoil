@@ -1,0 +1,173 @@
+{
+  "ds-1": {
+    "choices": {},
+    "controls": {
+      "Dist": 5.2,
+      "Level": 5.7,
+      "Tone": 4
+    }
+  },
+  "jvm410hjs": {
+    "choices": {
+      "Mode_MarshallJVMSatriani": 1,
+      "Clean_Mode_MarshallJVMSatriani": 0,
+      "Crunch_Mode_MarshallJVMSatriani": 1,
+      "OD1_Mode_MarshallJVMSatriani": 0,
+      "OD2_Mode_MarshallJVMSatriani": 2,
+      "Clean_Green_GateOn_MarshallJVMSatriani": 0,
+      "Clean_Orange_GateOn_MarshallJVMSatriani": 0,
+      "Clean_Red_GateOn_MarshallJVMSatriani": 0,
+      "Crunch_Green_GateOn_MarshallJVMSatriani": 0,
+      "Crunch_Orange_GateOn_MarshallJVMSatriani": 0,
+      "Crunch_Red_GateOn_MarshallJVMSatriani": 1,
+      "OD1_Green_GateOn_MarshallJVMSatriani": 1,
+      "OD1_Orange_GateOn_MarshallJVMSatriani": 1,
+      "OD1_Red_GateOn_MarshallJVMSatriani": 1,
+      "OD1_MidShift_MarshallJVMSatriani": 0,
+      "OD2_Green_GateOn_MarshallJVMSatriani": 1,
+      "OD2_Orange_GateOn_MarshallJVMSatriani": 1,
+      "OD2_Red_GateOn_MarshallJVMSatriani": 1,
+      "OD2_MidShift_MarshallJVMSatriani": 1,
+      "Clean_MasterType_MarshallJVMSatriani": 0,
+      "Crunch_MasterType_MarshallJVMSatriani": 0,
+      "OD1_MasterType_MarshallJVMSatriani": 0,
+      "OD2_MasterType_MarshallJVMSatriani": 0
+    },
+    "controls": {
+      "Clean_Gate_MarshallJVMSatriani": 5.0,
+      "Clean_Volume_MarshallJVMSatriani": 7.26563,
+      "Clean_Bass_MarshallJVMSatriani": 5.5,
+      "Clean_Middle_MarshallJVMSatriani": 5.0,
+      "Clean_Treble_MarshallJVMSatriani": 4.45313,
+      "Clean_Gain_MarshallJVMSatriani": 4.29688,
+      "Crunch_Gate_MarshallJVMSatriani": 4.60938,
+      "Crunch_Volume_MarshallJVMSatriani": 6,
+      "Crunch_Bass_MarshallJVMSatriani": 5.78125,
+      "Crunch_Middle_MarshallJVMSatriani": 5.0,
+      "Crunch_Treble_MarshallJVMSatriani": 6,
+      "Crunch_Gain_MarshallJVMSatriani": 4.45313,
+      "OD1_Gate_MarshallJVMSatriani": 5.0,
+      "OD1_Volume_MarshallJVMSatriani": 5.0,
+      "OD1_Bass_MarshallJVMSatriani": 5.0,
+      "OD1_Middle_MarshallJVMSatriani": 5.0,
+      "OD1_Treble_MarshallJVMSatriani": 5.0,
+      "OD1_Gain_MarshallJVMSatriani": 5.0,
+      "OD2_Gate_MarshallJVMSatriani": 1.60938,
+      "OD2_Volume_MarshallJVMSatriani": 3.51562,
+      "OD2_Bass_MarshallJVMSatriani": 5.0,
+      "OD2_Middle_MarshallJVMSatriani": 7.26562,
+      "OD2_Treble_MarshallJVMSatriani": 7.10937,
+      "OD2_Gain_MarshallJVMSatriani": 8.59375,
+      "Master1_Volume_MarshallJVMSatriani": 1.1,
+      "Master1_Reso_MarshallJVMSatriani": 5.5,
+      "Master1_Presence_MarshallJVMSatriani": 4.5,
+      "Master2_Volume_MarshallJVMSatriani": 5.0,
+      "Master2_Reso_MarshallJVMSatriani": 5.0,
+      "Master2_Presence_MarshallJVMSatriani": 5.0
+    }
+  },
+  "od-1": {
+    "choices": {},
+    "controls": {
+      "Drive": 3.2,
+      "Level": 5.5
+    }
+  },
+  "satch-60": {
+    "choices": {
+      "cab.profile": 16
+    },
+    "controls": {}
+  },
+  "satch-green": {
+    "choices": {
+      "cab.profile": 1
+    },
+    "controls": {}
+  },
+  "sj50": {
+    "choices": {
+      "Channel_Peavey5150Satriani": 1,
+      "Ch1_Bright_Peavey5150Satriani": 1,
+      "Ch1_Crunch_Peavey5150Satriani": 0
+    },
+    "controls": {
+      "Ch1_PreGain_Peavey5150Satriani": 9.0,
+      "Ch1_Low_Peavey5150Satriani": 5.85,
+      "Ch1_Mid_Peavey5150Satriani": 5.9,
+      "Ch1_High_Peavey5150Satriani": 6.6,
+      "Ch1_PostGain_Peavey5150Satriani": 8.1,
+      "Ch2_PreGain_Peavey5150Satriani": 4.4,
+      "Ch2_Low_Peavey5150Satriani": 5.7,
+      "Ch2_Mid_Peavey5150Satriani": 5,
+      "Ch2_High_Peavey5150Satriani": 5.7,
+      "Ch2_PostGain_Peavey5150Satriani": 3.7,
+      "Resonance_Peavey5150Satriani": 5.5,
+      "Presence_Peavey5150Satriani": 5.5
+    }
+  },
+  "tube-driver": {
+    "choices": {},
+    "controls": {
+      "Drive": 4.7,
+      "Level": 7.5,
+      "EqLo": 5.0,
+      "EqHi": 5.5
+    }
+  },
+  "ultimate-octave": {
+    "choices": {
+      "Fat": 1,
+      "OctaveUp": 1
+    },
+    "controls": {
+      "Dist": 4,
+      "Level": 1.5,
+      "Tone": 4
+    }
+  },
+  "v3m": {
+    "choices": {
+      "Channel_CarvinV3M": 1,
+      "BoostActive_CarvinV3M": 1,
+      "Power_CarvinV3M": 1,
+      "LedButton_CarvinV3M": 1,
+      "LedColor_CarvinV3M": 0,
+      "MultiSwitch1_CarvinV3M": 1,
+      "MultiSwitch2_CarvinV3M": 2,
+      "MultiSwitch3_CarvinV3M": 0,
+      "EqX1_CarvinV3M": 0,
+      "EqX2_CarvinV3M": 1,
+      "EqX3_CarvinV3M": 1
+    },
+    "controls": {
+      "Master_CarvinV3M": 7.5,
+      "Reverb_CarvinV3M": 3.82812,
+      "Boost_CarvinV3M": 6.09375,
+      "Gain1_CarvinV3M": 7.42188,
+      "Bass1_CarvinV3M": 2.5,
+      "Mid1_CarvinV3M": 5.78125,
+      "Treble1_CarvinV3M": 7.89063,
+      "Presence1_CarvinV3M": 7.65625,
+      "Volume1_CarvinV3M": 6.40625,
+      "Gain2_CarvinV3M": 2.89062,
+      "Bass2_CarvinV3M": 6.17188,
+      "Mid2_CarvinV3M": 7.73437,
+      "Treble2_CarvinV3M": 4.6875,
+      "Presence2_CarvinV3M": 6.32812,
+      "Volume2_CarvinV3M": 8.59375,
+      "Gain3_CarvinV3M": 6.79688,
+      "Bass3_CarvinV3M": 5.54688,
+      "Mid3_CarvinV3M": 7.34375,
+      "Treble3_CarvinV3M": 8.125,
+      "Presence3_CarvinV3M": 6.64062,
+      "Volume3_CarvinV3M": 3.28125
+    }
+  },
+  "v3m-212": {
+    "choices": {
+      "cab.profile": 4
+    },
+    "controls": {}
+  }
+}

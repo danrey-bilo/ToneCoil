@@ -1,0 +1,95 @@
+[ToneCoil](../README.md) / **Player’s guide** &nbsp; · &nbsp; [На русском](ru/guide.md)
+
+# Playing through ToneCoil
+
+[Get connected](#get-connected) · [Pick a sound](#pick-a-sound) · [Save a preset](#save-a-preset) · [Record in a DAW](#record-in-a-daw) · [No sound?](#no-sound)
+
+You can play through the standalone app or put ToneCoil on a recording track as a VST3 effect. Both include the same 21 devices and 38 presets. Start with the app if you just want to play.
+
+## Install ToneCoil
+
+Open [Releases](https://github.com/danrey-bilo/ToneCoil/releases) and choose one file under **Assets**. Each download includes the app, VST3 and all factory sounds.
+
+| Platform | File | How to start |
+| --- | --- | --- |
+| Windows x64 | **Setup.exe** | Run the installer and choose the app, the plug-in or both. |
+| Windows x64, portable | **Portable.zip** | Extract the whole ZIP. Open **ToneCoil.exe**. For recording, copy the complete **ToneCoil.vst3** folder to a plug-in folder your recording software scans. |
+| macOS 13 or later, Apple Silicon | **.pkg** | Open the package and follow the installer. Launch ToneCoil from Applications. This package also installs an Audio Unit for Logic Pro. |
+| Ubuntu 24.04 x64 | **.deb** | Open the package in the software installer. Launch ToneCoil from the applications menu. |
+
+**Source code** is for building the program. Windows needs the WebView2 Runtime. The portable version uses the same local presets and preferences as the installed app on your computer. Keep just one copy of the plug-in in your recording program’s scan folders.
+
+## Get connected
+
+1. Turn the headphone volume down. Plug your guitar into an instrument input on your interface. If the input has an **Inst** or **Hi-Z** switch, turn it on for a guitar plugged straight in. Connect the headphones to the same interface.
+2. Open **Settings → Audio device**. On macOS, use **CoreAudio**. On Linux, select an available driver for your interface. On Windows, choose one of the following.
+   - **ASIO** uses one interface for both recording and playback. Select it under **Device**. If the list is empty, check that the manufacturer’s 64-bit ASIO driver is installed, then reopen ToneCoil.
+   - **Windows Audio** lets you choose an **Input** and **Output** separately. Choose the interface your guitar and headphones are plugged into.
+3. Under **Guitar input · mono**, choose the socket you used. Under **Output · mono or stereo**, select the channels feeding your headphones. Start with the first pair if you’re unsure.
+4. Click **Test output** with the volume low. If you hear the test, return to **Signal chain**. Click **Unmute input** if shown. **Mute input** means the input is already on.
+5. Play a few hard notes. Watch **Input** at the bottom. If **CLIP** lights up, lower the input gain on the interface, click **CLIP** to clear the light and play again.
+
+Open **Tuner** to tune one string at a time. Choose **Silent tuning** to keep the guitar out of the speakers while tuning. Press **Esc** to return to the board.
+
+## Pick a sound
+
+The first session opens with **Golden Hour**. Later sessions bring back your last board, even an empty one. Click the preset name to open the list, or use the arrows beside it to step through sounds.
+
+![Golden Hour in the standalone app, with the input and output meters along the bottom.](images/golden-hour.png)
+
+| Try this preset | What to listen for | Collection | Presets |
+| --- | --- | --- | ---: |
+| **Golden Hour** | Warm chords and blues leads | Sunset Drive | 4 |
+| **Aurora Shimmer** | A long reverb tail after each note | Iron Horizon | 19 |
+| **Jazz Tone** | A clear, rounded clean tone | Velvet Room | 3 |
+| **Thunder Riff** | Tight, heavy rhythm guitar | Crimson Flight | 12 |
+
+For a cleaner sound in Crimson Flight, try **Prism Clean**.
+
+## Save a preset
+
+1. Click the amp and drag a knob up or down. Double-click the knob to return it to its starting value.
+2. Open **Library** to add a pedal, an amp or a cabinet. A combo already includes a cabinet. Drag a device into the chain to choose its position. On a stereo cable, drop it in the middle for both channels or on **L** or **R** for one side.
+3. Starting from a factory sound, click **Save**, enter a name and choose **Save copy**. To find it again, click the preset name and choose **All banks → My presets**.
+
+To start over with one device, open it and click the sliders icon **Module settings → Restore factory settings**. The device stays in place with the same connections and bypass state. Use **Undo** to get your edits back.
+
+**Keyboard shortcuts on the board** &nbsp; `Ctrl+O` opens presets, `Ctrl+S` saves and `Ctrl+Shift+S` saves a copy. Use `Ctrl+Z` to undo an edit.
+
+## Record in a DAW
+
+Add **ToneCoil** as a VST3 effect on an audio track. Select the driver and guitar input in your recording program, then enable input monitoring on the track. Check the input mute button in ToneCoil before recording or exporting. Muting the plug-in input also affects the export.
+
+A new instance starts with input at **0 dB** and output at **−12 dB** to leave room for loud presets. This also applies to an empty board. Bypassing the plug-in in your recording program restores the original level, which may sound louder. Saved sessions recall their own levels. Click a level readout to reset that side.
+
+If you install a VST3 bundle manually, keep the entire `.vst3` folder together. Earlier versions share the same plug-in ID. Keep one copy in the folders your recording program scans, then rescan.
+
+## No sound?
+
+Strum a chord and look at the two meters at the bottom of the window.
+
+| What you see or hear | What to check |
+| --- | --- |
+| **Input** stays still | Click **Unmute input** if shown. Check the guitar volume, cable and selected input socket. In a DAW, check track monitoring. |
+| **Input** moves, **Output** stays still | Leave the tuner, check the volume on the amp and load **Golden Hour** to try a known setup. Save your changes first. |
+| Both meters move, but you hear nothing | Check the headphone socket, its volume and the output channels. Try **Test output** in the standalone app. |
+| You hear two guitars | If your interface mixes the dry guitar into your headphones, turn down its direct monitoring while listening through ToneCoil. |
+| The sound crackles or arrives late | Try a buffer of 256 samples if it crackles. Try 128 if it feels late. Use the closest available setting and listen after each change. |
+
+For a closer look, open **Settings → Advanced → Check sound**.
+
+## Local files and updates
+
+Open **Settings → Library → Import NAM / WAV…** to add a NAM model or a WAV cabinet impulse response. ToneCoil stores imports and personal presets locally in the `ToneCoil Offline` data folder. Back up this folder before moving to another computer.
+
+The **GitHub** button opens the project. When a newer stable build is available, **Download** opens the release in your browser. You choose when to install it.
+
+The editor checks the public release tag when it opens and remembers a successful check for a day. It compares versions on your computer. The request contains no audio, presets, credentials or installed version. For fully offline use, turn off **Settings → Interface → Check GitHub for updates**.
+
+## Sharing your music
+
+You can release, stream and sell your music. The app and factory library are free for [personal use](../LICENSE). For other uses, including resale, redistribution or use in another product, email [Balochi Daniel](mailto:tonecoilofficial@gmail.com). [Donations](https://donatello.to/tonecoil) are optional. Every sound is included.
+
+---
+
+[Quick start](../README.md) · [Build and test ToneCoil](development.md) · [Collections](collections.md) · [Credits and third-party terms](../THIRD_PARTY.md)

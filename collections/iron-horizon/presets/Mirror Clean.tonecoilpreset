@@ -1,0 +1,32 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="88d927a0-e399-4a1d-ac68-0699eee85f02" version="1.0.0" revision="41e59a03e9b1d71e14eca0ac576272c7f7c1a1f71c5cea313bb4b8a0ac2c0e10">
+    <Choice key="Channel_GermanGain" index="0" />
+    <Choice key="OpenFocused_GermanGain" index="0" />
+    <Choice key="LoHiGain_GermanGain" index="0" />
+    <Choice key="Bright_GermanGain" index="1" />
+    <Choice key="Bottom_GermanGain" index="1" />
+    <Choice key="LoLeadBottom_GermanGain" index="0" />
+    <Choice key="HiLeadBottom_GermanGain" index="0" />
+    <Control key="Ch1Gain_GermanGain" value="4.0625" />
+    <Control key="Ch1Bass_GermanGain" value="5.46875" />
+    <Control key="Ch1Middle_GermanGain" value="6.25" />
+    <Control key="Ch1TrebleClean_GermanGain" value="4.60938" />
+    <Control key="Ch1TrebleCrunch_GermanGain" value="6.01562" />
+    <Control key="Ch1CleanVolume_GermanGain" value="5.3125" />
+    <Control key="Ch1CrunchVolume_GermanGain" value="4.76562" />
+    <Control key="Ch2Gain_GermanGain" value="7.89062" />
+    <Control key="Ch2Bass_GermanGain" value="6.32812" />
+    <Control key="Ch2MidOpen_GermanGain" value="3.59375" />
+    <Control key="Ch2MidFocused_GermanGain" value="4.0625" />
+    <Control key="Ch2Treble_GermanGain" value="8.51562" />
+    <Control key="Ch2LoLedVolume_GermanGain" value="4.53125" />
+    <Control key="Ch2HiLedVolume_GermanGain" value="5.07812" />
+    <Control key="Presence_GermanGain" value="3.125" />
+    <Control key="DepthPunch_GermanGain" value="6.48438" />
+    <Control key="Master_GermanGain" value="4.84375" />
+  </Effect>
+  <Effect id="b323d6f4-b013-5075-a95f-c2e501348ced" version="1.0.0" revision="7b18463c7a2c747b35cd5c36867f9c0d887c5f9322b7ff8427d9999ac81ddb88">
+    <Choice key="cab.profile" index="3" />
+  </Effect>
+</ToneCoil>

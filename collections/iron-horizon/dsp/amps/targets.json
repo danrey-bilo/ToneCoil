@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "hiamp",
+    "id": "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d",
+    "model": "Hiwatt103Module",
+    "header": "hiwatt103_module.h"
+  },
+  {
+    "slug": "jca100h",
+    "id": "913db945-c3a9-4e96-ad17-9c8d1053d913",
+    "model": "Jca100Module",
+    "header": "jca100_module.h"
+  },
+  {
+    "slug": "powerball",
+    "id": "88d927a0-e399-4a1d-ac68-0699eee85f02",
+    "model": "PowerballModule",
+    "header": "powerball_module.h"
+  },
+  {
+    "slug": "vh4",
+    "pairedAt96k": true,
+    "id": "185e9cde-535b-42ab-abd1-4fbdb52d4808",
+    "model": "Vhandcraft4Module",
+    "header": "vhandcraft4_module.h"
+  }
+]

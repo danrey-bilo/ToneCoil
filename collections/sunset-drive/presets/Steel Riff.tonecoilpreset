@@ -1,0 +1,33 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="1910832b-2b47-46ff-b14c-46ec168e50e6" version="1.1.2" revision="417a7e804b69d13b32f9c9babb9bdfda72f679278db5a9dc8dd87bb9bb209d70">
+    <Control key="Gain" value="6.5625" />
+    <Control key="Bass" value="3.75" />
+    <Control key="Frequency" value="0" />
+    <Control key="Mid" value="4.6875" />
+    <Control key="Treble" value="0.0" />
+    <Control key="Volume" value="7.26563" />
+  </Effect>
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="4af9d89a-c06b-4c8f-b137-af72bc58fded" version="1.1.5" revision="ae84992ef062211a79ba9a3844142b76846a590185d42ca8df3b6224111f058d">
+    <Choice key="Bright_MesaMKIIILead" index="0" />
+    <Choice key="TrebleShift_MesaMKIIILead" index="0" />
+    <Choice key="BassShift_MesaMKIIILead" index="0" />
+    <Choice key="Rhythm2_MesaMKIIILead" index="0" />
+    <Choice key="Deep_MesaMKIIILead" index="0" />
+    <Choice key="Eq_MesaMKIIILead" index="1" />
+    <Control key="Drive_MesaMKIIILead" value="3.8125" />
+    <Control key="Volume_MesaMKIIILead" value="8.80469" />
+    <Control key="Treble_MesaMKIIILead" value="4.67734" />
+    <Control key="Bass_MesaMKIIILead" value="5.33125" />
+    <Control key="Middle_MesaMKIIILead" value="3.4539" />
+    <Control key="Master_MesaMKIIILead" value="4.16406" />
+    <Control key="Presence_MesaMKIIILead" value="7.1875" />
+    <Control key="Reverb_MesaMKIIILead" value="1" />
+    <Control key="Band80Hz_MesaMKIIILead" value="4.77273" />
+    <Control key="Band240Hz_MesaMKIIILead" value="3.86364" />
+    <Control key="Band750Hz_MesaMKIIILead" value="3.18182" />
+    <Control key="Band2200Hz_MesaMKIIILead" value="5.0" />
+    <Control key="Band6600Hz_MesaMKIIILead" value="5.45455" />
+    <Choice key="cab.profile" index="4" />
+  </Effect>
+</ToneCoil>

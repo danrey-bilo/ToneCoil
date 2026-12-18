@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Crimson Lead",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Ember Clean",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Prism Clean",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Punchy Rhythm",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Ragged Fuzz",
+    "chain": [
+      "ultimate-octave",
+      "split",
+      "jvm410hjs",
+      "satch-60"
+    ]
+  },
+  {
+    "name": "Scooped Rhythm",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Skyline Lead",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Stacked Drive",
+    "chain": [
+      "od-1",
+      "tube-driver",
+      "split",
+      "sj50",
+      "satch-60"
+    ]
+  },
+  {
+    "name": "Studio Clean",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Thick Crunch",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  },
+  {
+    "name": "Thunder Riff",
+    "chain": [
+      "ds-1",
+      "split",
+      "sj50",
+      "satch-green"
+    ]
+  },
+  {
+    "name": "Warm Crunch",
+    "chain": [
+      "split",
+      "v3m",
+      "v3m-212"
+    ]
+  }
+]

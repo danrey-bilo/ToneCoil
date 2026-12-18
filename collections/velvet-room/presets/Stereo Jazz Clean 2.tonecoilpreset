@@ -1,0 +1,17 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae"/>
+  <Effect id="0e5b27bd-927f-42ba-976a-7ac7a368c20b" version="1.0.2" revision="c337284b12bf2e9c1e297c7b041602bdc8bd0af1b1048b965cff08ee23e7c657">
+    <Choice key="Bright_Roland120" index="1"/>
+    <Choice key="VibChr_Roland120" index="2"/>
+    <Choice key="load.model" index="0"/>
+    <Control key="Bass_Roland120" value="5"/>
+    <Control key="Depth_Roland120" value="5"/>
+    <Control key="Distortion_Roland120" value="0"/>
+    <Control key="Mid_Roland120" value="5"/>
+    <Control key="Reverb_Roland120" value="1.79688"/>
+    <Control key="Speed_Roland120" value="5"/>
+    <Control key="Treble_Roland120" value="7.96875"/>
+    <Control key="Volume_Roland120" value="4.14063"/>
+    <Choice key="cab.profile" index="6"/>
+  </Effect>
+</ToneCoil>

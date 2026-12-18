@@ -1,0 +1,155 @@
+[
+  {
+    "name": "Arc Flash Lead",
+    "chain": [
+      "split",
+      "powerball",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Aurora Shimmer",
+    "chain": [
+      "split",
+      "vh4",
+      "mesa-cab",
+      "shimmer"
+    ]
+  },
+  {
+    "name": "Blue Steel Crunch",
+    "chain": [
+      "split",
+      "powerball",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Bright Steel",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Clear Skies",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Deep Scoop",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Drop Hammer",
+    "chain": [
+      "split",
+      "powerball",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Frayed Edge",
+    "chain": [
+      "split",
+      "powerball",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Hollow Chime",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Meltdown",
+    "chain": [
+      "split",
+      "powerball",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Mid Punch",
+    "chain": [
+      "split",
+      "powerball",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Mirror Clean",
+    "chain": [
+      "split",
+      "powerball",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Open Fury",
+    "chain": [
+      "split",
+      "powerball",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Power Bloom",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Pure Glass",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Razor Chug",
+    "chain": [
+      "split",
+      "powerball",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Rust Belt Crunch",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ]
+  },
+  {
+    "name": "Silver Clean",
+    "chain": [
+      "split",
+      "powerball",
+      "hiwatt-cab"
+    ]
+  },
+  {
+    "name": "Wide Open",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab"
+    ]
+  }
+]

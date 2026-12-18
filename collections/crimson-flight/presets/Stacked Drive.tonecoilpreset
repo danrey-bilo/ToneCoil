@@ -1,0 +1,33 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="fc48618d-3dc3-4d3a-9183-fa3362bd277d" version="1.0.0" revision="1568224a4813d36fcbb8c17c4c5785d946b33cbd4a59a000e23065c6db02a349">
+    <Control key="Drive" value="1.64063" />
+    <Control key="Level" value="6.0" />
+  </Effect>
+  <Effect id="be3bb897-6e7d-4d9a-ba58-8a034919dc3b" version="1.0.0" revision="62f269fd1fd6d385ea22384a73fafec63861f84372a27ab7ab2b0dd2c2e60b96">
+    <Control key="Drive" value="6.0" />
+    <Control key="Level" value="7.0" />
+    <Control key="EqLo" value="5.0" />
+    <Control key="EqHi" value="7.85938" />
+  </Effect>
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="1e170e52-9ff7-40ff-995f-fab2cdef7cf5" version="1.0.0" revision="885576c3b227d3da3936daca0ee19165335b983309d7d33fc7c11480c211bae4">
+    <Choice key="Channel_Peavey5150Satriani" index="0" />
+    <Choice key="Ch1_Bright_Peavey5150Satriani" index="0" />
+    <Choice key="Ch1_Crunch_Peavey5150Satriani" index="1" />
+    <Control key="Ch1_PreGain_Peavey5150Satriani" value="5.64063" />
+    <Control key="Ch1_Low_Peavey5150Satriani" value="6.39687" />
+    <Control key="Ch1_Mid_Peavey5150Satriani" value="5.04063" />
+    <Control key="Ch1_High_Peavey5150Satriani" value="4.02187" />
+    <Control key="Ch1_PostGain_Peavey5150Satriani" value="6.38126" />
+    <Control key="Ch2_PreGain_Peavey5150Satriani" value="2.03125" />
+    <Control key="Ch2_Low_Peavey5150Satriani" value="8.20313" />
+    <Control key="Ch2_Mid_Peavey5150Satriani" value="5.82813" />
+    <Control key="Ch2_High_Peavey5150Satriani" value="1.45625" />
+    <Control key="Ch2_PostGain_Peavey5150Satriani" value="5.15625" />
+    <Control key="Resonance_Peavey5150Satriani" value="6.64063" />
+    <Control key="Presence_Peavey5150Satriani" value="8.59375" />
+  </Effect>
+  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.0" revision="4f19792944864a56c1645ed39115a27c92c8cc6e226ede1e54e9af6541e79200">
+    <Choice key="cab.profile" index="16" />
+  </Effect>
+</ToneCoil>

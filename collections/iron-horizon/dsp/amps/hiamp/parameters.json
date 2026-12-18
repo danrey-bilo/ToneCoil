@@ -1,0 +1,90 @@
+{
+  "NormalVolume_HiAmp": {
+    "index": 0,
+    "default": 6.328125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Normal Volume"
+  },
+  "BrightVolume_HiAmp": {
+    "index": 1,
+    "default": 6.953125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bright Volume"
+  },
+  "Bass_HiAmp": {
+    "index": 2,
+    "default": 4.296875,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Bass"
+  },
+  "Middle_HiAmp": {
+    "index": 3,
+    "default": 5.585937023162842,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Middle"
+  },
+  "Treble_HiAmp": {
+    "index": 4,
+    "default": 4.578125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Treble"
+  },
+  "Presence_HiAmp": {
+    "index": 5,
+    "default": 2.53125,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Presence"
+  },
+  "Master_HiAmp": {
+    "index": 6,
+    "default": 3.5,
+    "type": "float",
+    "range": [
+      0,
+      10
+    ],
+    "label": "Master"
+  },
+  "Bright_HiAmp": {
+    "index": 7,
+    "default": 0,
+    "type": "choice",
+    "range": [
+      0,
+      1
+    ],
+    "label": "Input",
+    "choices": [
+      "Normal",
+      "Bright"
+    ],
+    "native_choices": [
+      "0",
+      "1"
+    ]
+  }
+}
