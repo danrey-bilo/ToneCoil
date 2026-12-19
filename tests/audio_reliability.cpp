@@ -260,6 +260,14 @@ void checkHostTrimsAndControls(const juce::File& root)
         const auto* parameter = dynamic_cast<juce::AudioParameterFloat*>(parameters[i]);
         check(parameter && parameter->paramID == ids[i] && parameter->getVersionHint() == 1
             && parameters[i]->isAutomatable(), "Unstable trim automation contract");
+        for (int step = -600; step <= 120; ++step) {
+            const float db = static_cast<float>(step) / 10.f;
+            parameters[i]->setValue(parameter->convertTo0to1(db));
+            check(editor.trimDb(i) == db, "A panel trim did not survive host conversion");
+        }
+        constexpr float betweenTicks = -3.125f;
+        parameters[i]->setValue(parameter->convertTo0to1(betweenTicks));
+        check(std::abs(editor.trimDb(i) - betweenTicks) < 1.e-5f, "Host trim automation was quantised");
         parameters[i]->setValue(parameter->convertTo0to1(-6.f));
         const auto audio = block(editor, 4096, .25f);
         check(std::abs(editor.trimDb(i)+6.f) < 1.e-5f && std::abs(editor.trimDb(1-i)) < 1.e-5f

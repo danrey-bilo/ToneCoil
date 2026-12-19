@@ -5,6 +5,23 @@
 
 namespace tonecoil
 {
+namespace
+{
+float normaliseTrim(float low, float high, float db)
+{
+    return (db - low) / (high - low);
+}
+
+float restoreTrim(float low, float high, float position)
+{
+    const float db = low + (high - low) * position;
+    // A fused multiply-add can leave a small gain error even at unity.
+    // Recover a panel setting only when it maps to this exact host position.
+    const float tick = std::round(db * 10.f) / 10.f;
+    return normaliseTrim(low, high, tick) == position ? tick : db;
+}
+}
+
 float PluginProcessor::initialOutputDb() const noexcept
 {
     // Keep offline measurement at unity. New standalone and DAW instances need headroom for driven rigs.
@@ -15,7 +32,7 @@ void PluginProcessor::registerParameters()
 {
     const auto add = [this](Parameter& parameter, juce::String id, juce::String name, float initial) {
         parameter.value = new juce::AudioParameterFloat(juce::ParameterID{id, 1}, name,
-            juce::NormalisableRange<float>(minTrimDb, maxTrimDb), initial);
+            juce::NormalisableRange<float>(minTrimDb, maxTrimDb, restoreTrim, normaliseTrim), initial);
         addParameter(parameter.value);
     };
     add(trims[0], "inputTrim", "Input Trim (dB)", 0.f);
