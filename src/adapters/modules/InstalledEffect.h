@@ -1,6 +1,8 @@
 #pragma once
+#include "core/audio/LocalLevels.h"
 #include "usecases/audio/SlotDescriptors.h"
 #include <juce_graphics/juce_graphics.h>
+#include <array>
 
 namespace tonecoil
 {
@@ -29,6 +31,13 @@ struct ModuleMetadata
     }
 };
 
+struct ImpulsePreview
+{
+    int channels = 0;
+    double seconds = 0.;
+    std::array<unsigned char, 48> peaks{};
+};
+
 struct InstalledEffect
 {
     enum class Type { impulse, neural, program };
@@ -38,5 +47,9 @@ struct InstalledEffect
     Type type = Type::program;
     ModuleMetadata metadata;
     juce::String revision;
+    std::uint64_t importedAt = 0;
+    juce::String namFormat;
+    localAudio::LocalLevels levels;
+    std::shared_ptr<const ImpulsePreview> impulse;
 };
 }

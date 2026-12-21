@@ -1,10 +1,68 @@
 #include "ModuleInstance.h"
 #include "PortableProgram.h"
-#include "core/audio/LocalAudioId.h"
+#include "usecases/audio/LocalSlot.h"
+#include <algorithm>
+#include <cmath>
 #include <exception>
 
 namespace tonecoil::engineDetail
 {
+namespace
+{
+// Match after rendering so a capture's drive never depends on its import measurement.
+class LocalOutput final : public LocalRender {
+public:
+    LocalOutput(std::unique_ptr<LocalRender> source, double rate, double matchDb, double trimDb)
+        : model(std::move(source)), match(linear(matchDb)),
+          rampFrames(std::max(1, static_cast<int>(rate * .005))),
+          gain(match * linear(trimDb)), target(gain) {}
+
+    void describe(SlotOptions& settings) const override
+    {
+        model->describe(settings);
+        settings.controls.push_back({localAudio::outputKey, "Output", "dB",
+            localAudio::minOutputDb, localAudio::maxOutputDb, .1, 0., true});
+    }
+
+    void apply(size_t, double db) noexcept override
+    {
+        const auto next = match * linear(db);
+        if (next == target) return;
+        target = next;
+        remaining = rampFrames;
+        step = (target - gain) / rampFrames;
+    }
+
+    void process(float* const* audio, int count, int frames) override
+    {
+        model->process(audio, count, frames);
+        const auto ramp = std::min(frames, remaining);
+        for (int i = 0; i < ramp; ++i) {
+            gain = --remaining ? gain + step : target;
+            for (int c = 0; c < count; ++c) audio[c][i] *= gain;
+        }
+        if (gain == 1.f) return;
+        for (int c = 0; c < count; ++c) {
+            auto* samples = audio[c];
+            for (int i = ramp; i < frames; ++i) samples[i] *= gain;
+        }
+    }
+
+    int latency() const noexcept override { return model->latency(); }
+    double tail() const noexcept override { return model->tail(); }
+    bool healthy() const noexcept override { return model->healthy(); }
+    void finishPreparation() noexcept override { model->finishPreparation(); }
+    std::uint64_t estimatedBytes() const noexcept override { return sizeof(*this) + model->estimatedBytes(); }
+private:
+    static float linear(double db) { return static_cast<float>(std::pow(10., db / 20.)); }
+    std::unique_ptr<LocalRender> model;
+    const float match;
+    const int rampFrames;
+    int remaining = 0;
+    float gain, target, step = 0.f;
+};
+}
+
 bool ModuleInstance::load(const EffectModule& module, const tonecoil_audio_config_v1* config, std::string& error)
 {
     branchSide = module.branchSide;
@@ -14,6 +72,11 @@ bool ModuleInstance::load(const EffectModule& module, const tonecoil_audio_confi
     dryTarget.store(module.hostBypassed, std::memory_order_relaxed);
     dryMix = module.hostBypassed ? 1.f : 0.f;
     if (module.localFactory || module.program) {
+        if (module.localFactory && localAudio::isId(module.effectId)
+            && !localAudio::validSlot(localAudio::hasNamPrefix(module.effectId), module.values, module.controls)) {
+            error = "Invalid local audio settings";
+            return false;
+        }
         if (config && !loadLocal(module, *config, error)) return false;
     } else if (converter::isBuiltIn(module.effectId)) {
         return loadConverter(module, config, error);
@@ -37,11 +100,24 @@ bool ModuleInstance::loadLocal(const EffectModule& module, const tonecoil_audio_
             portableRender = renderer.get();
             localRender = std::move(renderer);
         } else {
-            // Only content-addressed, single-input NAM slots on a mono segment qualify.
-            // renderChannels already duplicates the result for a second output.
-            monoNam = channelProcessing == ChannelProcessing::mono && localAudio::isId(module.effectId)
-                && localAudio::hasNamPrefix(module.effectId);
-            localRender = module.localFactory(config.sample_rate, config.max_frames, monoNam ? 1 : config.channel_count);
+            // A NAM on one lane only needs the selected input. Full stereo
+            // still needs independent model history for each channel.
+            const bool local = localAudio::isId(module.effectId);
+            monoNam = (channelProcessing == ChannelProcessing::mono || hasDryLane())
+                && local && localAudio::hasNamPrefix(module.effectId);
+            localRender = module.localFactory(config.sample_rate, config.max_frames,
+                monoNam ? 1 : config.channel_count, module.values);
+            if (localRender && local) {
+                const auto level = [&](const char* key) {
+                    const auto it = module.controls.find(key);
+                    return it == module.controls.end() ? 0. : it->second;
+                };
+                const auto mode = module.values.find(localAudio::modeKey);
+                const bool lite = mode != module.values.end() && mode->second == localAudio::liteMode;
+                const double matchDb = level(lite ? localAudio::liteMatchKey : localAudio::matchKey);
+                localRender = std::make_unique<LocalOutput>(std::move(localRender), config.sample_rate,
+                    matchDb, level(localAudio::outputKey));
+            }
         }
         if (!localRender) {
             error = "Could not prepare local audio";

@@ -291,6 +291,9 @@ private:
     AudioFormat format;
     std::atomic<std::uint64_t> graphRequest { 0 }, appliedRequest { 0 };
     AudioImports pendingImports;
+    // Library worker only. Remember repeated imports across scans without touching files or presets.
+    std::uint64_t importSequence = 0;
+    std::map<juce::String, std::uint64_t> importBatches;
     bool needsScan = false, needsGraph = false, refreshOnly = false, discoverCatalog = false;
     bool exportTimedOut = false;
     std::atomic<bool> interruptDiscovery{false};

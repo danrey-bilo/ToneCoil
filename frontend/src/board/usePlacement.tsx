@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { send, type Cable, type Effect, type Model, type Slot, type Translate } from '../api';
 import { Icon } from '../shared/Icon';
 import { DeviceImage } from '../modules/DeviceImage';
+import { AudioTile } from '../modules/AudioPedal';
+import { audioPedal } from '../modules/localAudio';
 import { cableId } from './routing';
 import { canRelocate, deviceTarget, insertion, relocate, type DropVersion } from './dropTarget';
 import type { useBoardView } from './useBoardView';
@@ -228,13 +230,15 @@ export function usePlacement({ model, close, layout, camera, tr, highlight, conf
     if (source) start(event, source, source.lane, false, source);
   };
   const handlers = { move, finish, dragged: () => dragged.current };
+  const pedal = audioPedal(active?.module);
   const overlay = active && createPortal(<>
     {active.source && <div ref={trash} data-action="trash" className="drop-trash" data-over={removing} role="status">
       <Icon name="trash"/>{tr(removing ? 'board.releaseRemove' : 'board.dropRemove')}
     </div>}
-    <div className="module-ghost" ref={ghost} data-photo={!!active.module.tile} data-removing={removing} aria-hidden="true">
+    <div className="module-ghost" ref={ghost} data-photo={!!pedal || !!active.module.tile} data-removing={removing} aria-hidden="true">
       {active.module.conversion ? <ChannelFork conversion={active.module.conversion}/> : <>
-        {active.module.iconUrl && <DeviceImage src={active.module.iconUrl} thumbnail={active.module.thumbnail}/>}
+        {pedal ? <AudioTile kind={pedal} device={active.module}/> :
+          active.module.iconUrl && <DeviceImage src={active.module.iconUrl} thumbnail={active.module.thumbnail}/>}
         <strong>{tileLabel(active.module)}</strong>
       </>}
     </div>

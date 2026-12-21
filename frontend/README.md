@@ -2,7 +2,7 @@
 
 The standalone app and plug-ins share one editor. JUCE owns the session, library, audio graph and devices. React displays snapshots and sends typed requests through the [local bridge](src/api/index.ts).
 
-**Signal chain** opens the board. Click the preset name to browse factory and personal presets. Click **Library** to search the built-in devices and your imported NAM models or WAV impulse responses. **Tuner** works with the live input. **Settings** contains audio, language, zoom, local imports and advanced sound checks.
+**Signal chain** opens the board. Click the preset name to browse factory and personal presets. Open **Library**, choose a category, then browse or search the devices in it. Use **Categories** to return to the overview. **Tuner** works with the live input. **Settings** contains audio, language, zoom, local imports and advanced sound checks.
 
 ## Run and verify
 
@@ -37,7 +37,7 @@ The preset title opens the preset browser. The editor uses preset generation and
 
 ## Working with modules
 
-1. [ModuleBrowser](src/modules/ModuleBrowser.tsx) filters the host's available modules by family and searches their names, original and translated families, collections and descriptions. Unknown families keep their publisher text. The host supplies placement permissions. A snapshot can omit an unchanged `library` field. `applySnapshot` retains only that list and accepts a fresh array on any change.
+1. [ModuleBrowser](src/modules/ModuleBrowser.tsx) starts with category counts. [Family mappings](src/modules/families.ts) group pedals and effects while preserving publisher names for unknown families. Search works inside the selected category. NAM and IR remain available when empty. A completed import opens its category with the new files first. Cancelling leaves the search intact. The file selector on an [audio pedal](src/modules/AudioPedal.tsx) opens only compatible files. The host supplies waveform peaks, duration and channel count for IRs. The volume control edits `output_db` relative to the measured level. A snapshot can omit an unchanged `library` field. `applySnapshot` retains only that list and accepts a fresh array on any change.
 2. [Chain](src/board/Chain.tsx) selects by slot instance and preset generation. A click opens the centered device panel or the generic inspector. A drop selects a module and leaves the board visible. Click the backdrop to close the panel. Only a newer `slotParameters` update for the selected instance can override the fields in a full snapshot.
 3. [EquipmentPanel](src/modules/EquipmentPanel.tsx) reads the panel layout and binds artwork anchors to prepared parameter keys. [ModuleParameters](src/modules/ModuleParameters.tsx) supplies the inspector for devices without equipment artwork. A combo exposes only the amplifier and cabinet views. Missing artwork in a declared view shows a localized error. Retry the image or use **Module settings** for direct controls. A panel can expose choices, stepped or continuous controls and compatible banks of faders.
 4. [ModuleRecovery](src/modules/ModuleRecovery.tsx) groups missing instances by opaque module ID. The host's `localAudio` flag determines whether to offer the original file import. For a missing built-in device, open the slot to replace it or turn on bypass.

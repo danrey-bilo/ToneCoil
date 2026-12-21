@@ -2,7 +2,7 @@
 #include "PresetCatalog.h"
 #include "infrastructure/packages/ReleaseFormat.h"
 #include "core/audio/ChannelConverter.h"
-#include "core/audio/LocalAudioId.h"
+#include "usecases/audio/LocalSlot.h"
 #include "core/audio/ParameterLimits.h"
 #include "core/text/DecimalText.h"
 #include "usecases/session/SignalFlow.h"
@@ -135,8 +135,15 @@ juce::Result readSession(const juce::XmlElement* session, SessionChain& result, 
                 slot.values.size() >= limits::choices || !slot.values.emplace(key.toStdString(), value.getIntValue()).second)
                 return juce::Result::fail("native.preset.invalidChoice");
         }
-        if (local && (version < 8 || !slot.values.empty() || !slot.controls.empty()))
-            return juce::Result::fail("preset.invalidLocalSlot");
+        if (local) {
+            const bool nam = localAudio::hasNamPrefix(id.toRawUTF8());
+            if (version < 8 || !localAudio::validSlot(nam, slot.values, slot.controls))
+                return juce::Result::fail("preset.invalidLocalSlot");
+            std::erase_if(slot.values, [](const auto& entry) { return entry.second == localAudio::fullMode; });
+            std::erase_if(slot.controls, [](const auto& entry) {
+                return entry.first == localAudio::outputKey && entry.second == 0.;
+            });
+        }
         if (builtIn) {
             if (version < 7 || !validConverterChoices(id.toRawUTF8(), slot.values))
                 return juce::Result::fail("native.preset.invalidConverter");

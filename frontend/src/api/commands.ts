@@ -56,7 +56,7 @@ type CommandPayloads = {
   useInstalled: Version & { instance: string; revision: string };
   retryGraph: Version;
   trimGesture: { side: Side; value: boolean };
-  audio: undefined;
+  audio: { format: 'nam' | 'wav' } | undefined;
   audioFolder: undefined;
   refresh: undefined;
   add: OnPreset & { presetEdits?: string; value: string; before: string; lane: number };
@@ -79,4 +79,5 @@ type CommandPayloads = {
 
 export type CommandName = keyof CommandPayloads;
 export type CommandArguments<Action extends CommandName> =
-  [CommandPayloads[Action]] extends [undefined] ? [] : [payload: CommandPayloads[Action]];
+  [CommandPayloads[Action]] extends [undefined] ? [] :
+  undefined extends CommandPayloads[Action] ? [payload?: CommandPayloads[Action]] : [payload: CommandPayloads[Action]];

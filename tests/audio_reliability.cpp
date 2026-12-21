@@ -47,6 +47,15 @@ juce::AudioBuffer<float> block(PluginProcessor& processor, int frames, float inp
     return audio;
 }
 
+juce::String importFixture(PluginProcessor& processor, const juce::File& file)
+{
+    processor.importLocalAudio(file);
+    block(processor, 32);
+    for (const auto& effect : inspect(processor).library)
+        if (effect.name.contains(file.getFileNameWithoutExtension())) return effect.id;
+    throw std::runtime_error("Cannot import test audio");
+}
+
 juce::String install(PluginProcessor& processor, const juce::File& file, int rate, int offset)
 {
     {
@@ -61,11 +70,7 @@ juce::String install(PluginProcessor& processor, const juce::File& file, int rat
         out->writeShort(16384); out->writeShort(0);
         out->flush();
     }
-    processor.importLocalAudio(file);
-    block(processor, 32);
-    for (const auto& effect : inspect(processor).library)
-        if (effect.name.contains(file.getFileNameWithoutExtension())) return effect.id;
-    throw std::runtime_error("Cannot import impulse");
+    return importFixture(processor, file);
 }
 
 int peakAt(const juce::AudioBuffer<float>& audio, int side)
@@ -75,9 +80,18 @@ int peakAt(const juce::AudioBuffer<float>& audio, int side)
         [](float a, float b) { return std::abs(a) < std::abs(b); }) - start);
 }
 
-void checkDelays(PluginProcessor& processor, const juce::String& ir)
+void checkDelays(PluginProcessor& processor, const juce::String& ir, const juce::String& nam)
 {
     check(processor.appendToChain(ir) != 0, "Missing converted IR");
+    const auto direct = block(processor, 1024, 1.f, true);
+    check(processor.getLatencySamples() == 0 && inspect(processor).latencySamples == 0
+        && peakAt(direct, 0) == 0 && peakAt(direct, 1) == 0 && direct.getSample(0, 0) > .5f,
+        "Foreign-rate IR delayed the host");
+
+    // A foreign-rate NAM still runs at its native rate. Exercise host and
+    // branch delay compensation with this genuine source of render latency.
+    processor.newPreset();
+    check(processor.appendToChain(nam) != 0, "Missing converted NAM");
     const auto wet = block(processor, 1024, 1.f, true);
     const auto latency = processor.getLatencySamples();
     check(latency > 23 && peakAt(wet, 0) == latency && peakAt(wet, 1) == latency, "Missing host delay");
@@ -94,7 +108,7 @@ void checkDelays(PluginProcessor& processor, const juce::String& ir)
                 check(processor.appendToChain(converter::splitId, before, side) != 0, "Cannot nest split");
                 before = inspect(processor).chain[i+2].instance;
             }
-            check(processor.appendToChain(ir, before) != 0, "Cannot add IR to branch");
+            check(processor.appendToChain(nam, before) != 0, "Cannot add NAM to branch");
             recall(processor, save(processor));
             const auto response = block(processor, 1024, 1.f, true);
             const int unaffected = side == SlotChannels::left ? 1 : 0;
@@ -131,13 +145,34 @@ void checkHistory(PluginProcessor& processor, const juce::String& ir)
     }
 }
 
+// A matched half-gain impulse would be indistinguishable from a wire. Recall
+// pre-matching projects here to keep distinct levels on each side of the fade.
+juce::MemoryBlock legacyImpulseState(PluginProcessor& processor)
+{
+    auto bytes = save(processor);
+    auto session = juce::AudioProcessor::getXmlFromBinary(bytes.getData(), static_cast<int>(bytes.getSize()));
+    check(session != nullptr, "Missing session");
+    int removed = 0;
+    for (auto* slot : session->getChildIterator()) {
+        auto* level = slot->getChildByAttribute("key", "match_db");
+        if (level && level->hasTagName("Control")) {
+            slot->removeChildElement(level, true);
+            ++removed;
+        }
+    }
+    check(removed == static_cast<int>(inspect(processor).chain.size()), "Missing impulse measurements");
+    juce::AudioProcessor::copyXmlToBinary(*session, bytes);
+    return bytes;
+}
+
 void checkSwitches(PluginProcessor& processor, const juce::String& ir)
 {
     processor.newPreset();
     check(processor.appendToChain(ir) != 0, "Cannot open first scene");
-    const auto single = save(processor);
+    const auto single = legacyImpulseState(processor);
     check(processor.appendToChain(ir) != 0, "Cannot open second scene");
-    const auto pair = save(processor);
+    const auto pair = legacyImpulseState(processor);
+    recall(processor, pair);
     block(processor, 64, .25f);
     processor.setNonRealtime(false);
     for (int i = 0; i < 100; ++i) {
@@ -157,9 +192,9 @@ void checkInterruptedFades(PluginProcessor& processor, const juce::String& ir)
 {
     processor.newPreset();
     check(processor.appendToChain(ir) != 0, "Cannot prepare first fade target");
-    const auto single = save(processor);
+    const auto single = legacyImpulseState(processor);
     check(processor.appendToChain(ir) != 0, "Cannot prepare second fade target");
-    const auto pair = save(processor);
+    const auto pair = legacyImpulseState(processor);
     recall(processor, single);
     block(processor, 256, .25f);
     processor.setNonRealtime(false);
@@ -354,7 +389,11 @@ void checkAudioReliability()
     const auto converted = install(processor, root.getChildFile("Converted.wav"), 44100, 0);
     const auto direct = install(processor, root.getChildFile("Direct.wav"), 48000, 0);
     const auto echo = install(processor, root.getChildFile("Echo.wav"), 48000, 4096);
-    checkDelays(processor, converted);
+    const auto model = root.getChildFile("Latency.nam");
+    check(model.replaceWithText(R"({"version":"0.5.4","architecture":"LSTM","sample_rate":44100,
+        "config":{"input_size":1,"hidden_size":1,"num_layers":1},
+        "weights":[0,0,0.5,0,0.5,0,0,0,10,-10,0,10,0,0,1,0]})"), "Cannot write latency fixture");
+    checkDelays(processor, converted, importFixture(processor, model));
     checkHistory(processor, echo);
     checkSwitches(processor, direct);
     checkInterruptedFades(processor, direct);

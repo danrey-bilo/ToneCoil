@@ -39,7 +39,8 @@ public:
                 if (isConverter) processConverter(channels,count,frames);
                 else if (feed != ChannelFeed::module) routeChannels(this, channels, static_cast<uint32_t>(frames));
                 else if (domain) domain->process_native(portableRender, channels, static_cast<uint32_t>(frames));
-                else localRender->process(channels, monoNam ? 1 : count, frames);
+                else if (monoNam) localRender->process(channels + (count == 1 ? 0 : wetLane()), 1, frames);
+                else localRender->process(channels, count, frames);
             });
             return renderHealthy();
         });
@@ -157,7 +158,7 @@ private:
         }
         const int wet = wetLane();
         const int other = 1 - wet;
-        std::copy_n(audio[wet], frames, audio[other]);
+        if (!monoNam) std::copy_n(audio[wet], frames, audio[other]);
         render();
         const auto* otherSignal = hasDryLane() ? dry + other * frames : audio[wet];
         std::copy_n(otherSignal, frames, audio[other]);

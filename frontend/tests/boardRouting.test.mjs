@@ -21,6 +21,60 @@ const { tileFaces } = await load('../src/board/tiles.ts');
 const { nearestCable, insertion, relocate, deletion, deviceTarget } = await load('../src/board/dropTarget.ts');
 const { boardLimits, constrain, initialView, magnify, reveal, zoomSetting } = await load('../src/board/viewport.ts');
 
+test('NAM and IR keep their 2:3 footprint, accessible size and caption space at all zoom levels', () => {
+  for (const format of ['nam', 'ir']) {
+    const pedal = { id: 'local-' + format + '-' + 'a'.repeat(64), instance: '1' };
+    const cables = [cable('in', '1'), cable('1', 'out')];
+    const layout = arrange([pedal], cables, indexCables(cables), 116);
+    const box = layout.boxes.get('1');
+    const { width, height, y } = box;
+    assert.deepEqual({ width, height }, { width: 70, height: 105 });
+    assert.equal(layout.height, defaultTileSize);
+    assert.deepEqual(deviceSize(pedal, 116), { width, height });
+    assert.ok(layout.bottom >= y + height + 46);
+    for (const zoom of [.9, 1, 1.8]) {
+      assert.ok(width * zoom >= 44 && height * zoom >= 44);
+      const size = { width: 700, height: 326 };
+      const view = constrain(reveal({ x: 0, y: 500, zoom }, size, box), boardLimits(layout, size, zoom));
+      assert.ok(view.y + (y + height + 46) * zoom <= size.height);
+      const short = { ...size, height: height * zoom + 48 };
+      const top = reveal({ x: 0, y: 500, zoom }, short, box).y + y * zoom;
+      assert.ok(top >= 0 && top + height * zoom <= short.height);
+    }
+  }
+  assert.deepEqual(deviceSize({ id: 'vendor-ir', family: 'Impulse' }, 116), { width: 116, height: 116 });
+});
+
+test('NAM and IR previews keep stereo, L and R targets and leave space for a two-line caption', () => {
+  const cables = [
+    { ...cable('in', 's'), lane: 0 },
+    { ...cable('s', 'out'), lane: 1 },
+    { ...cable('s', 'out', 1, 1), lane: 2 }
+  ];
+  const layout = arrange([{ instance: 's', conversion: 'split' }], cables, indexCables(cables), defaultTileSize);
+  const [pair] = layout.pairs.values();
+  const x = (pair.left + pair.right) / 2;
+  for (const format of ['nam', 'ir']) {
+    const pedal = { id: 'local-' + format + '-test' };
+    const stereo = deviceTarget(layout, x, pair.trackY, pedal);
+    assert.equal(stereo.both, true);
+    const both = makeRoom(layout, cableId(stereo.cable), pedal, true);
+    assert.equal(both.y, pair.trackY);
+    assert.deepEqual(both.size, { width: 70, height: 105 });
+    for (const key of pair.wires) {
+      const line = layout.routes.get(key);
+      const target = deviceTarget(layout, x, line.trackY, pedal);
+      assert.equal(target.cable, line.cable);
+      assert.equal(target.both, false);
+      const preview = makeRoom(layout, key, pedal);
+      const other = layout.routes.get(pair.wires.find(id => id !== key));
+      assert.deepEqual(preview.size, both.size);
+      assert.ok(Math.abs(preview.y - other.trackY) - preview.size.height / 2 > 46);
+      assert.deepEqual(deviceTarget(layout, x, line.trackY, pedal), target);
+    }
+  }
+});
+
 test('stored pedalboard zoom uses bounded ten-percent steps and a safe default', () => {
   for (const raw of [0, -1, NaN, Infinity]) assert.equal(zoomSetting(raw), 1);
   assert.equal(zoomSetting(.5), .9);

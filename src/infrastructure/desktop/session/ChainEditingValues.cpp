@@ -1,5 +1,7 @@
 #include "infrastructure/desktop/PluginProcessor.h"
 #include "core/audio/ChannelConverter.h"
+#include "core/audio/LocalOutput.h"
+#include "core/audio/NamMode.h"
 #include "usecases/session/SignalFlow.h"
 #include <algorithm>
 #include <cmath>
@@ -52,6 +54,10 @@ std::uint64_t PluginProcessor::replaceEffect(std::uint64_t instance, const juce:
         replacement = ++lastSlotInstance;
         next->instance = replacement;
         next->bypassed = slot->bypassed;
+        // A replacement of the same kind inherits the trim and keeps its own calibration.
+        if (localAudio::canKeepTrim(slot->id.toRawUTF8(), id.toRawUTF8()))
+            if (const auto output = slot->controls.find(localAudio::outputKey); output != slot->controls.end())
+                next->controls[localAudio::outputKey] = output->second;
         next->channels = slot->channels;
         next->wiring = std::move(slot->wiring);
         next->boardPosition = slot->boardPosition;
@@ -78,6 +84,8 @@ void PluginProcessor::setSlotChoice(int index, const juce::String& expectedId, c
         if (!item) item = initialValue(state.chain[index], key, &ModuleDefaults::choices);
         const auto opt = std::find_if(slot->choices.begin(), slot->choices.end(), [&](const ChoiceSpec& s) { return s.id == key; });
         if (opt == slot->choices.end() || (item && *item >= opt->items->size())) return;
+        if (key == localAudio::modeKey && item == localAudio::fullMode && localAudio::isNam(expectedId.toRawUTF8()))
+            item.reset();
         auto& values = state.chain[index].values;
         const auto previous = values.find(key);
         if (item ? previous != values.end() && previous->second == *item : previous == values.end()) return;
@@ -146,6 +154,7 @@ void PluginProcessor::setSlotControls(int index, const juce::String& expectedId,
         changes.reserve(edits.size());
         auto& current = state.chain[index];
         const bool builtIn = converter::isBuiltIn(id);
+        const bool local = localAudio::isId(id);
         for (const auto& edit : edits) {
             const auto param = std::find_if(slot->controls.begin(), slot->controls.end(), [&](const auto& c) {
                 return c.id == edit.key;
@@ -155,7 +164,7 @@ void PluginProcessor::setSlotControls(int index, const juce::String& expectedId,
             if (param == slot->controls.end()
                 || (value && (!std::isfinite(*value) || *value < param->minimum || *value > param->maximum)))
                 return;
-            if (builtIn && value && std::abs(*value) <= 1e-12) value.reset();
+            if ((builtIn || local) && value && std::abs(*value) <= 1e-12) value.reset();
             const auto previous = current.controls.find(edit.key);
             if (value ? previous != current.controls.end() && previous->second == *value : previous == current.controls.end())
                 continue;
@@ -175,9 +184,11 @@ void PluginProcessor::setSlotControls(int index, const juce::String& expectedId,
         bool rebuild = false;
         for (const auto& edit : changes) {
             // Keep the newest targets while a replacement graph is being prepared.
-            if (edit.value && edit.live && format.rate > 0 && waiting)
-                pendingLive[current.instance][edit.key] = *edit.value;
-            else if (!edit.value || !canQueue || !currentGraph->queueControl(index + 1, edit.key, *edit.value))
+            // Reset the local output with the same ramp used when dragging its knob.
+            const auto target = local && !edit.value ? std::optional<double>{0.} : edit.value;
+            if (target && edit.live && format.rate > 0 && waiting)
+                pendingLive[current.instance][edit.key] = *target;
+            else if (!target || !canQueue || !currentGraph->queueControl(index + 1, edit.key, *target))
                 rebuild = true;
         }
         if (rebuild) requestGraphLocked();

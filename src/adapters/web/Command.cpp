@@ -101,7 +101,6 @@ bool validPayload(Command action, const var& message)
         case Command::ready:
         case Command::retryCatalog:
         case Command::refresh:
-        case Command::audio:
         case Command::audioFolder:
             return true;
         case Command::newPreset:
@@ -175,9 +174,10 @@ bool validPayload(Command action, const var& message)
                 && numeric(value[0]) && numeric(value[1]);
         case Command::endControlPreview:
             return pair();
+        case Command::audio:
         case Command::openProject:
         case Command::wiring:
-            return false; // Decoded into a fixed destination or patch edit by parseCommand.
+            return false; // Decoded directly by parseCommand.
     }
     return false;
 }
@@ -269,6 +269,14 @@ std::optional<CommandMessage> parseCommand(const var& message)
     const auto action = readCommandName(message["action"]);
     if (!action || (message.hasProperty("generation") && !decimalId(message["generation"]))
         || (message.hasProperty("presetEdits") && !decimalId(message["presetEdits"]))) return {};
+    if (*action == Command::audio) {
+        if (!message.hasProperty("format")) return CommandMessage{*action, {}};
+        const auto format = message["format"];
+        if (!format.isString()) return {};
+        if (format == "nam") return CommandMessage{*action, {}, nullptr, {"host.chooseNam", "*.nam"}};
+        if (format == "wav") return CommandMessage{*action, {}, nullptr, {"host.chooseIr", "*.wav"}};
+        return {};
+    }
     if (*action == Command::openProject) {
         // Only native constants can reach the system browser.
         const auto value = message["value"];

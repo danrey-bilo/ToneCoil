@@ -47,9 +47,11 @@ export function magnify(view: Viewport, size: Size, requested: number): Viewport
 // Move only the distance needed to show the selected block and its adjacent jacks.
 export function reveal(view: Viewport, size: Size, box: Box): Viewport {
   const { zoom } = view;
+  // Keep the entire button visible before making room for the label on a short screen.
+  const caption = clamp(size.height - 2 * inset - box.height * zoom, 0, (box.caption ?? 0) * zoom);
   return {
     zoom,
     x: clamp(view.x, inset - box.x * zoom, size.width - inset - (box.x + box.width) * zoom),
-    y: clamp(view.y, inset - box.y * zoom, size.height - inset - (box.y + box.height) * zoom)
+    y: clamp(view.y, inset - box.y * zoom, size.height - inset - (box.y + box.height) * zoom - caption)
   };
 }

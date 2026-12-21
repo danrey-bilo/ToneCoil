@@ -10,13 +10,20 @@ void PluginProcessor::scanLibrary(const AudioImports& imports, bool discovery)
         if (stopping) return;
         const auto report = localAssets.importSelection(files, &stopping);
         if (stopping) return;
-        results.push_back({"status.audioFilesImported", {}, {{"count", report.imported}, {"total", report.total}}});
+        if (!report.importedIds.isEmpty()) {
+            ++importSequence;
+            for (const auto& id : report.importedIds) importBatches[id] = importSequence;
+        }
+        results.push_back({"status.audioFilesImported", {}, {{"count", report.importedIds.size()}, {"total", report.total}}});
         for (const auto& error : report.errors) results.push_back({error});
     }
     const auto* cancel = discovery ? &interruptDiscovery : &stopping;
     auto installed = packages.list(cancel);
     if (stopping) return;
     auto assets = localAssets.list(cancel);
+    for (auto& asset : assets)
+        if (const auto batch = importBatches.find(asset.id); batch != importBatches.end())
+            asset.importedAt = batch->second;
     installed.insert(installed.end(), assets.begin(), assets.end());
     std::lock_guard lock(control);
     if (discovery && interruptDiscovery.load()) {

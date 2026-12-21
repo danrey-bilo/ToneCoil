@@ -1,7 +1,7 @@
 import { needsModuleRelease, type Effect, type Slot } from '../api/model';
 import type { CableIndex } from './routing';
 
-export type SlotFace = Pick<Slot, 'instance' | 'name' | 'family' | 'kind' | 'conversion' | 'width' | 'lane' |
+export type SlotFace = Pick<Slot, 'id' | 'namMode' | 'pedalOutputDb' | 'irPreview' | 'instance' | 'name' | 'family' | 'kind' | 'conversion' | 'width' | 'lane' |
   'bypassed' | 'missing' | 'accent' | 'tile' | 'thumbnail'> & {
     releaseMissing: boolean;
     art?: string; label: string; ordinal?: number; position: number;
@@ -24,13 +24,16 @@ export function tileFaces(chain: readonly Slot[], cables?: CableIndex): SlotFace
     return label;
   });
   const seen = new Map<string, number>();
-  return chain.map(({ instance, name, family, kind, conversion, width, lane, bypassed, missing, iconUrl, accent, tile, thumbnail, revisionIssue }, index) => {
+  return chain.map(({ id, namMode, irPreview, instance, name, family, kind, conversion, width, lane, bypassed, missing, iconUrl, accent, tile, thumbnail, revisionIssue }, index) => {
     const label = labels[index];
     const ordinal = (seen.get(name) ?? 0) + 1;
     seen.set(name, ordinal);
     // A stored side assignment is dormant while the preceding split is absent.
     const activeLane = cables?.incoming.get(instance)?.[0]?.lane === 0 ? 0 : lane;
-    return { instance, name, family, kind, conversion, width, lane: activeLane, bypassed, missing, art: iconUrl, accent, tile, thumbnail,
+    const slot = chain[index];
+    const trim = slot.localAudio && slot.fields?.find(field => field.key === 'output_db');
+    return { id, namMode, irPreview, instance, name, family, kind, conversion, width, lane: activeLane, bypassed, missing, art: iconUrl, accent, tile, thumbnail,
+      pedalOutputDb: trim ? trim.value : slot.pedalOutputDb,
       releaseMissing: needsModuleRelease(revisionIssue),
       position: index + 1,
       label: names.get(label)!.size > 1 ? name : label, ordinal: counts.get(name)! > 1 ? ordinal : undefined };

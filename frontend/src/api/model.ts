@@ -56,6 +56,11 @@ type ModulePanel = {
 };
 export type Tile = { width: number; height: number };
 export type Effect = {
+  importedAt?: number;
+  irPreview?: number[];
+  irChannels?: number;
+  irSeconds?: number;
+  namFormat?: 'A2' | 'Full/Lite' | 'WaveNet' | 'LSTM';
   tile?: Tile;
   converter?: boolean;
   conversion?: 'split' | 'sum';
@@ -81,6 +86,8 @@ export type Effect = {
 export type Cable = { from: string; outlet: number; to: string; inlet: number; lane?: number };
 export type PickerMode = 'add' | 'insert' | 'replace' | (PortTarget & { label: string });
 export type Slot = Effect & {
+  namMode?: 'a2' | 'lite';
+  pedalOutputDb?: number;
   version?: string;
   hasFactoryDefaults?: boolean;
   playing?: boolean;

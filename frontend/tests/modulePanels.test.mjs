@@ -13,7 +13,8 @@ const bundle = await build({
       export { parameterGroups } from './modules/ModuleParameters';
       export { snapControl } from './modules/controlValue';
       export { translator } from './i18n';
-      export { filterModules, ModuleBrowser } from './modules/ModuleBrowser';
+      export { filterModules, ModuleBrowser, LibraryShelf, recentImport } from './modules/ModuleBrowser';
+      export { AudioPanel, AudioTile } from './modules/AudioPedal';
       export { EquipmentPanel, equipmentFor } from './modules/EquipmentPanel';
       export { tileFaces } from './board/tiles';
       export { ModuleInspector } from './modules/ModuleInspector';
@@ -40,13 +41,140 @@ const bundle = await build({
 });
 const source = Buffer.from(bundle.outputFiles[0].contents).toString('base64');
 const {
-  applySnapshot, empty, EquipmentPanel, parameterGroups, ModuleInspector, ModuleBrowser, filterModules, translator,
+  applySnapshot, empty, EquipmentPanel, parameterGroups, ModuleInspector, ModuleBrowser, LibraryShelf, filterModules, translator,
   AudioSettings, Levels, healthMessages, parseTags, matchesPreset, applyParameters, PresetDialogs,
-  Settings, SignalHealth, showDawBackupHint, equipmentFor, tileFaces, snapControl
+  Settings, SignalHealth, showDawBackupHint, equipmentFor, tileFaces, snapControl, AudioPanel, AudioTile, recentImport
 } = await import('data:text/javascript;base64,' + source);
 const tr = translator('en');
 const mode = { kind: 'choice', key: 'shape.v2', name: 'Shape', items: ['One', 'Two', 'Three', 'Four'], value: 3 };
 const slot = { id: 'vendor.shape', instance: '7', name: 'Shaper', family: 'Custom', fields: [mode] };
+
+test('NAM has one output dial, a model selector and power in both languages', () => {
+  const field = { kind: 'control', key: 'output_db', min: -60, max: 12, unit: 'dB', step: .1, value: -7.5 };
+  const nam = { ...slot, name: 'NAM · Lead <A>', canBypass: true, bypassed: false, fields: [field] };
+  for (const language of ['en', 'ru']) {
+    const translate = translator(language);
+    const panel = renderToStaticMarkup(createElement(AudioPanel, { kind: 'nam', slot: nam, generation: '1', tr: translate }));
+    assert.equal(panel.match(/role="slider"/g)?.length, 1);
+    assert.match(panel, /data-parameter="output_db"/);
+    assert.match(panel, /aria-valuenow="-7.5"/);
+    assert.match(panel, /aria-pressed="false"/);
+    assert.doesNotMatch(panel, /role="switch"/);
+    assert.match(panel, /<span>Lead &lt;A&gt;<\/span>/);
+    assert.ok(panel.includes(translate('nam.volume')));
+    const choice = { kind: 'choice', key: 'nam_mode', items: ['A2', 'A2 Lite'], value: 1 };
+    const dual = renderToStaticMarkup(createElement(AudioPanel, {
+      kind: 'nam', slot: { ...nam, fields: [choice, field], bypassed: true }, generation: '1', tr: translate
+    }));
+    assert.match(dual, /role="switch" aria-label="A2 Lite" aria-checked="true"/);
+    assert.match(dual, /aria-pressed="true"/);
+  }
+});
+
+test('IR pedal uses its WAV waveform, localized live output level, picker and bypass', () => {
+  const field = { kind: 'control', key: 'output_db', min: -60, max: 12, unit: 'dB', step: .1, value: -7.5 };
+  const ir = { ...slot, id: 'local-ir-test', family: 'Impulse', name: 'IR · Hall <B>', canBypass: true,
+    bypassed: false, fields: [field], irChannels: 2, irSeconds: 45.25, irPreview: [1, .5, 0] };
+  for (const language of ['en', 'ru']) {
+    const tr = translator(language);
+    const props = { kind: 'ir', generation: '1', tr, changeModel() {} };
+    const panel = renderToStaticMarkup(createElement(AudioPanel, { ...props, slot: ir }));
+    assert.match(panel, /class="ir-panel /);
+    assert.match(panel, /class="ir-preview"/);
+    assert.match(panel, /d="M10 5v86M110 26v44M210 48v0"/);
+    assert.match(panel, /class="ir-model /);
+    assert.match(panel, /<span>Hall &lt;B&gt;<\/span>/);
+    assert.ok(panel.includes(tr('board.stereo')));
+    assert.ok(panel.includes(language === 'ru' ? '45,25 s' : '45.25 s'));
+    assert.equal(panel.match(/role="slider"/g)?.length, 1);
+    assert.match(panel, /data-parameter="output_db"/);
+    assert.match(panel, /aria-valuemin="-60" aria-valuemax="12" aria-valuenow="-7.5"/);
+    assert.ok(panel.includes(language === 'ru' ? 'value="-7,5"' : 'value="-7.5"'));
+    assert.match(panel, /class="ir-power /);
+    assert.match(panel, /aria-pressed="false"/);
+    assert.doesNotMatch(panel, /role="switch"|nam-network/);
+    const bypassed = renderToStaticMarkup(createElement(AudioPanel, { ...props, slot: { ...ir, bypassed: true } }));
+    assert.match(bypassed, /data-off="true"/);
+    assert.match(bypassed, /aria-pressed="true"/);
+  }
+  const [face] = tileFaces([ir]);
+  assert.deepEqual(face.irPreview, ir.irPreview);
+  const tile = renderToStaticMarkup(createElement(AudioTile, { kind: 'ir', device: face, className: 'patch-product' }));
+  assert.match(tile, /class="ir-tile audio-tile patch-product"/);
+  assert.match(tile, /d="M10 5v86M110 26v44M210 48v0"/);
+  assert.doesNotMatch(tile, /<button|<input/);
+});
+
+test('board pedal shows its saved output position when the editor closes', () => {
+  const ir = { ...slot, id: 'local-ir-test', localAudio: true, pedalOutputDb: -60, fields: [] };
+  const [closed] = tileFaces([ir]);
+  const [editing] = tileFaces([{ ...ir, fields: [{ kind: 'control', key: 'output_db', value: 12 }] }]);
+  const draw = device => renderToStaticMarkup(createElement(AudioTile, { kind: 'ir', device }));
+  assert.match(draw(closed), /--angle:-135deg/);
+  assert.match(draw(editing), /--angle:135deg/);
+  assert.match(draw({ name: 'IR' }), /--angle:90deg/);
+});
+
+function renderShelf(model, family, props = {}) {
+  return renderToStaticMarkup(createElement(LibraryShelf, {
+    model, family, mode: 'add', tr, batch: 0, back() {}, ...props
+  }));
+}
+
+test('model picker only offers NAM, while normal replacement also accepts IR and other devices', () => {
+  const capture = { id: 'local-nam-' + 'e'.repeat(64), instance: '9', family: 'Neural', name: 'NAM · Solo', importedAt: 2, namFormat: 'A2' };
+  const impulse = { id: 'local-ir-' + 'c'.repeat(64), family: 'Impulse', name: 'IR · Cabinet', importedAt: 1 };
+  const model = { ...empty, pickerOpen: true, libraryReady: true, selected: '9', chain: [capture],
+    library: [impulse, capture, slot] };
+  assert.equal(recentImport(model.library), 2);
+  assert.equal(recentImport([]), 0);
+  const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'replace', tr, audioPicker: { kind: 'nam', choose() {} } }));
+  assert.match(html, /class="nam-tile/);
+  assert.ok(html.includes('data-module="' + capture.id + '"'));
+  assert.ok(!html.includes('data-module="' + impulse.id + '"'));
+  assert.ok(html.includes(tr('nam.active')));
+  assert.ok(html.includes('A2 / A2 Lite'));
+  assert.deepEqual(filterModules(model.library, { query: 'lite', family: '' }, tr), [capture]);
+  assert.ok(!html.includes(tr('library.importIr')));
+  const all = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'replace', tr }));
+  assert.match(all, /data-family="Impulse"/);
+  assert.match(all, /data-family="Neural"/);
+  assert.match(all, /data-family="Custom"/);
+  assert.doesNotMatch(all, /data-module=/);
+  assert.doesNotMatch(html, /library-back|data-family=/);
+  assert.match(html, /type="search"/);
+  assert.ok(renderShelf(model, 'Impulse', { mode: 'replace' }).includes('data-module="' + impulse.id + '"'));
+});
+
+test('IR pedal picker shows local waveform thumbnails, active format and WAV import in both languages', () => {
+  const impulse = { id: 'local-ir-first', instance: '2', family: 'Impulse', name: 'IR · Plate', canReplace: true,
+    irPreview: [1, .5, 0], irChannels: 2, irSeconds: .25 };
+  const model = { ...empty, pickerOpen: true, libraryReady: true, selected: '2', chain: [impulse], library: [
+    impulse, { ...impulse, id: 'local-ir-second', name: 'IR · Spring', irPreview: [0, 0, 0] },
+    { ...impulse, id: 'external-fx', name: 'Third-party' },
+    { id: 'local-nam-one', family: 'Neural', name: 'NAM · Lead' }, slot
+  ] };
+  for (const language of ['en', 'ru']) {
+    const tr = translator(language);
+    const html = renderToStaticMarkup(createElement(ModuleBrowser, {
+      model, mode: 'replace', tr, audioPicker: { kind: 'ir', choose() {} }
+    }));
+    assert.match(html, /class="module-dialog ir-picker /);
+    assert.ok(html.includes(tr('ir.chooseModel')));
+    assert.ok(html.includes(tr('ir.active')));
+    assert.match(html, /data-module="local-ir-first" aria-current="true" disabled=""/);
+    assert.match(html, /data-module="local-ir-second"/);
+    assert.match(html, />Spring<\/b>/);
+    assert.match(html, /class="library-group devices impulses"/);
+    assert.match(html, /type="search"/);
+    assert.equal(html.match(/class="ir-preview"/g)?.length, 2);
+    assert.equal(html.match(/stroke-width="2\.5" d="M10 5v86M110 26v44M210 48v0"/g)?.length, 1);
+    assert.ok(html.includes(tr('ir.active') + ' · ' + tr('board.stereo') + (language === 'ru' ? ' · 0,25 s' : ' · 0.25 s')));
+    assert.doesNotMatch(html, /audio-tile|ir-chassis|module-initial|M10 48v0/);
+    assert.match(html, /data-import="wav"/);
+    assert.doesNotMatch(html, /data-import="nam"|data-family=|library-back|external-fx|local-nam-|vendor.shape/);
+  }
+});
 
 function inspector(module) {
   const model = { language: 'en', chain: [module], generation: '1' };
@@ -147,7 +275,18 @@ test('the library offers local audio import even when the device list is empty',
     const model = { ...empty, pickerOpen: true, libraryReady: true };
     const view = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'add', tr: translate }));
     assert.ok(view.includes(translate('library.getStarted')));
-    assert.ok(view.includes(translate('library.importNamWav')));
+    assert.ok(view.includes(translate('library.importNam')));
+    assert.ok(view.includes(translate('library.importIr')));
+    assert.equal(view.match(/class="library-count">0</g)?.length, 2);
+    assert.ok(view.includes(translate('family.neural')));
+    assert.ok(view.includes(translate('library.impulses')));
+    assert.doesNotMatch(view, /data-module=|type="search"/);
+    for (const [family, hint] of [['Neural', 'library.emptyNam'], ['Impulse', 'library.emptyIr']]) {
+      const shelf = renderShelf(model, family, { tr: translate });
+      assert.ok(shelf.includes(translate(hint)));
+      assert.ok(shelf.includes(translate('library.categories')));
+      assert.doesNotMatch(shelf, /data-module=/);
+    }
   }
 });
 
@@ -358,23 +497,101 @@ test('the picker searches collection names and filters families without changing
   assert.deepEqual(filterModules(library, { query: 'TOUR', family: 'Amps' }, tr), [amp]);
   const model = { ...empty, pickerOpen: true, libraryReady: true, hasModules: true,
     library, chain: [slot], selected: slot.instance };
-  for (const mode of ['add', 'insert', 'replace']) {
+  for (const mode of ['add', 'insert', 'replace', { to: 'out', inlet: 1, label: 'Insert here' }]) {
     const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, tr }));
-    assert.doesNotMatch(html, /value="Routing"|class="library-group routing"/);
-    for (const item of library) assert.ok(html.includes('data-module="' + item.id + '"'));
-    assert.ok(html.includes(amp.collection));
+    assert.doesNotMatch(html, /data-family="Routing"|data-module=|type="search"/);
+    for (const item of library) {
+      assert.ok(html.includes('data-family="' + item.family + '"'));
+      const shelf = renderShelf(model, item.family, { mode });
+      assert.match(shelf, /class="library-back"/);
+      assert.match(shelf, /type="search"/);
+      assert.equal(shelf.match(/data-module=/g)?.length, 1);
+      assert.ok(shelf.includes('data-module="' + item.id + '"'));
+      if (item.collection) assert.ok(shelf.includes(item.collection));
+    }
   }
   assert.deepEqual(library, [amp, cab, slot]);
 });
 
-test('stereo insertion leaves channel choice to the cable and keeps the module type filter', () => {
+test('the category page groups effects, keeps publisher families and localizes labels and counts', () => {
+  const library = [
+    { ...slot, id: 'verb', family: 'Reverb', name: 'Spring' },
+    { ...slot, id: 'drive', family: 'Overdrive', name: 'Lead Drive' },
+    { ...slot, id: 'amp', family: 'Amp', name: 'Lead Amp' },
+    { ...slot, id: 'cab', family: 'Cab', name: 'Studio' },
+    { ...slot, id: 'wire', family: 'Routing', name: 'Wire' },
+    { ...slot, id: 'unknown', family: 'constructor', name: 'Third-party' }
+  ];
+  const model = { ...empty, pickerOpen: true, libraryReady: true, library };
+  for (const language of ['en', 'ru']) {
+    const tr = translator(language);
+    const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'add', tr, placement: {} }));
+    assert.deepEqual([...html.matchAll(/data-family="([^"]+)"/g)].map(match => match[1]),
+      ['Amp', 'Cab', 'Effect', 'Neural', 'Impulse', 'Routing', 'constructor']);
+    for (const name of ['family.amp', 'family.cabinet', 'library.pedals', 'family.neural', 'library.impulses', 'family.routing'])
+      assert.ok(html.includes(tr(name)));
+    assert.equal(html.match(/class="category-art"/g)?.length, 7);
+    assert.match(html, /class="library-count">2</);
+    assert.doesNotMatch(html, /data-module|data-library-id|type="search"|<select/);
+    const shelf = renderShelf(model, 'Effect', { tr });
+    assert.equal(shelf.match(/data-module=/g)?.length, 2);
+    assert.ok(shelf.includes(tr('family.reverb')));
+    assert.ok(shelf.includes(tr('family.overdrive')));
+    assert.deepEqual(filterModules(library, { query: tr('family.reverb'), family: 'Effect' }, tr), [library[0]]);
+    assert.deepEqual(filterModules(library, { query: 'Lead', family: 'Effect' }, tr), [library[1]]);
+  }
+});
+
+test('NAM and IR batches refresh separately and new files are shown first within their category', () => {
+  const library = [
+    { id: 'local-ir-1', family: 'Impulse', name: 'Original', importedAt: 1 },
+    { id: 'local-nam-1', family: 'Neural', name: 'Capture', importedAt: 5 },
+    { id: 'local-ir-2', family: 'Impulse', name: 'New', importedAt: 3 }
+  ];
+  assert.equal(recentImport(library, 'Impulse'), 3);
+  assert.equal(recentImport(library, 'Neural'), 5);
+  const html = renderShelf({ ...empty, library }, 'Impulse', { batch: 3 });
+  assert.doesNotMatch(html, /local-nam-/);
+  assert.deepEqual([...html.matchAll(/data-module="([^"]+)"/g)].map(match => match[1]), ['local-ir-2', 'local-ir-1']);
+  assert.ok(html.includes(tr('library.newImport')));
+});
+
+test('the IR library uses draggable waveform thumbnails with duration, channels and the full name', () => {
+  const name = 'IR · Falling_echo_recording_with_a_long_file_name';
+  const impulse = { id: 'local-ir-1', family: 'Impulse', name, irChannels: 2, irSeconds: .2,
+    irPreview: Array.from({ length: 48 }, (_, index) => index === 0 ? 1 : 0) };
+  const model = { ...empty, library: [impulse] };
+  const html = renderShelf(model, 'Impulse', { placement: { active: false } });
+  assert.match(html, /class="library-group devices impulses"/);
+  assert.match(html, /class="drag-grip"/);
+  assert.match(html, /class="ir-preview"/);
+  assert.doesNotMatch(html, /audio-tile|ir-chassis|module-initial/);
+  assert.match(html, /d="M10 5v86M14 48v0/);
+  assert.ok(html.includes('title="' + name + '"'));
+  assert.ok(html.includes('>Falling_echo_recording_with_a_long_file_name</b>'));
+  assert.match(html, /<small>Stereo · 0\.20 s<\/small>/);
+  assert.match(html, /aria-label="[^"]*Stereo · 0\.20 s"/);
+  assert.match(html, /data-library-id="local-ir-1"/);
+  const ru = renderShelf(model, 'Impulse', { tr: translator('ru') });
+  assert.match(ru, /Стерео · 0,20 s/);
+});
+
+test('IR cards only show a baseline when peaks are missing, malformed or silent', () => {
+  for (const irPreview of [undefined, [], [0, 0, 0], [NaN, Infinity, -1]]) {
+    const impulse = { id: 'local-ir-1', family: 'Impulse', name: 'IR · Silent', irPreview, irChannels: 1, irSeconds: .023 };
+    const html = renderShelf({ ...empty, library: [impulse] }, 'Impulse');
+    assert.match(html, /class="ir-preview"[^>]*><svg[^>]*><path d="M0 48H220"[^>]*><\/path><\/svg>/);
+    assert.match(html, /Mono · 23 ms/);
+    assert.doesNotMatch(html, /audio-tile|module-initial|NaN/);
+  }
+});
+
+test('stereo insertion leaves channel choice to the cable', () => {
   const effect = { ...slot, canAppend: true, canInsert: true, canAppendSide: true, canInsertSide: true };
   const model = { ...empty, pickerOpen: true, hasModules: true, library: [effect], chain: [slot], selected: slot.instance };
   for (const mode of ['add', 'insert']) {
-    const html = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, tr }));
-    assert.equal(html.match(/<select\b/g)?.length, 1);
-    assert.ok(html.includes(tr('library.moduleType')));
-    assert.doesNotMatch(html, />[LR]<\/option>|disabled=""/);
+    const html = renderShelf(model, 'Custom', { mode });
+    assert.doesNotMatch(html, /<select|>[LR]<\/option>|disabled=""/);
     assert.match(html, /data-module="vendor.shape"/);
   }
 });
@@ -384,7 +601,7 @@ test('routing cards show the two directions with a fork and one name per card', 
     id: conversion, family: 'Routing', converter: true, conversion, canAppend: true,
     name: tr(index ? 'board.sumName' : 'board.splitName')
   }));
-  const view = renderToStaticMarkup(createElement(ModuleBrowser, { model: { ...empty, library }, mode: 'add', tr }));
+  const view = renderShelf({ ...empty, library }, 'Routing');
   assert.equal(view.match(/class="channel-fork"/g)?.length, 2);
   assert.doesNotMatch(view, /1 → 2|2 → 1/);
   for (const effect of library) assert.equal(view.split(effect.name).length - 1, 1);
@@ -393,13 +610,14 @@ test('routing cards show the two directions with a fork and one name per card', 
 test('only the add dialog offers dragging, even for a module that cannot be appended', () => {
   const effect = { ...slot, iconUrl: 'tile.png', photoUrl: 'photo.png', canAppend: false, canReplace: false };
   const model = { ...empty, pickerOpen: true, library: [effect] };
-  const render = (mode, placement) => renderToStaticMarkup(createElement(ModuleBrowser, { model, mode, placement, tr }));
+  const render = (mode, placement) => renderShelf(model, 'Custom', { mode, placement });
   const add = render('add', { active: false });
   assert.match(add, /data-library-id="vendor.shape"/);
   assert.match(add, /src="tile.png"/);
   assert.match(add, /Cannot append/);
   assert.doesNotMatch(add, /disabled=""/);
-  assert.match(render('add', { active: true }), /class="module-dialog placing"/);
+  const dragging = renderToStaticMarkup(createElement(ModuleBrowser, { model, mode: 'add', placement: { active: true }, tr }));
+  assert.match(dragging, /class="module-dialog placing"/);
   const replace = render('replace');
   assert.match(replace, /src="photo.png"/);
   assert.match(replace, /disabled=""/);

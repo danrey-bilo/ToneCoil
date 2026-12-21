@@ -11,27 +11,16 @@ namespace tonecoil
 {
 namespace
 {
-struct Asset {
-    LocalRenderFactory factory;
-    std::shared_ptr<const portable::Program> program;
-    std::string revision;
-    std::shared_ptr<const InstalledEffect> presentation;
-};
-
-Asset resolveAsset(const ChainSlot& slot, localAudio::Store& local, PackageLibrary& packages,
-                   const std::atomic<bool>& stopping)
+PublishedAudio resolveAsset(const ChainSlot& slot, localAudio::Store& local, PackageLibrary& packages,
+                            const std::atomic<bool>& stopping)
 {
     const auto& id = slot.id;
-    if (localAudio::isId(id.toRawUTF8())) return {.factory = local.resolve(id, &stopping)};
+    if (localAudio::isId(id.toRawUTF8()))
+        return {.bytes = local.resolveBytes(id, &stopping), .neural = localAudio::hasNamPrefix(id.toRawUTF8())};
 
     auto published = packages.resolvePublishedAudio(id, &stopping, slot.revision);
     if (published.revision.isNotEmpty() && slot.version.isNotEmpty() && published.version != slot.version) return {};
-    Asset asset{.program = std::move(published.program), .revision = published.revision.toStdString(),
-                .presentation = std::move(published.presentation)};
-    if (published.bytes) {
-        asset.factory = localAudio::factory(std::move(published.bytes), published.neural);
-    }
-    return asset;
+    return published;
 }
 }
 
@@ -41,7 +30,8 @@ bool PluginProcessor::RenderGraph::queueControl(int number,const std::string& ke
     if (!engine.setLiveControl(number,key,value)) return false;
     for (auto& module : modules)
         if (module.slotNumber == number) {
-            if (converter::isBuiltIn(module.effectId) && value==0.) module.controls.erase(key);
+            if (value == 0. && (converter::isBuiltIn(module.effectId) || localAudio::isId(module.effectId)))
+                module.controls.erase(key);
             else module.controls[key]=value;
             break;
         }
@@ -60,7 +50,7 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
     std::vector<EffectModule> modules;
     PreparedPresentations presentations;
     modules.reserve(slots.size());
-    std::map<std::tuple<juce::String, juce::String, juce::String>, Asset> assets;
+    std::map<std::tuple<juce::String, juce::String, juce::String>, PublishedAudio> assets;
     juce::StringArray missing;
     std::vector<std::shared_ptr<std::vector<float>>> branchBuffers;
     bool stereo = spec.inputs == 2;
@@ -101,16 +91,17 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
         auto [it, first] = assets.try_emplace(std::make_tuple(id, slot.revision, slot.version));
         if (first) it->second = resolveAsset(slot, localAssets, packages, stopping);
         const auto& asset = it->second;
-        if (!asset.program && !asset.factory) {
+        if (!asset.program && !asset.bytes) {
             missing.addIfNotAlreadyThere(id);
             continue;
         }
         if (asset.presentation) presentations.emplace(number, asset.presentation);
         const auto feed = explicitRouting && slot.feed != ChannelFeed::module ? ChannelFeed::through : slot.feed;
+        const auto lane = placement(slot);
         EffectModule effect{.effectId = effectId, .slotNumber = number, .values = slot.values,
             .controls = slot.controls, .hostBypassed = slot.bypassed, .feed = feed,
-            .localFactory = asset.factory, .channelProcessing = placement(slot),
-            .assetRevision = asset.revision, .program = asset.program};
+            .localFactory = localAudio::factory(asset.bytes, asset.neural, lane), .channelProcessing = lane,
+            .assetRevision = asset.revision.toStdString(), .program = asset.program};
         modules.push_back(std::move(effect));
     }
     if (!missing.isEmpty())
@@ -138,6 +129,8 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
     graph->explicitRouting = explicitRouting;
     graph->tickScale = 100.0 * spec.rate / static_cast<double>(juce::Time::getHighResolutionTicksPerSecond());
     graph->modules = modules;
+    // The comparison above only reads slot metadata.
+    for (auto& module : graph->modules) module.localFactory = {};
     graph->presentations = std::move(presentations);
     std::string error;
     graph->stereoOnMono=spec.channels==1 && std::any_of(modules.begin(),modules.end(),[](const auto& m){ return converter::isBuiltIn(m.effectId); });
@@ -150,7 +143,7 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
         warnings.push_back({"status.graphDisabled", {}, {{"reason", juce::String::fromUTF8(error.c_str())}}});
         return {};
     }
-    graph->report = graph->engine.loadAvailableSlots(std::move(modules), error, &budget);
+    graph->report = graph->engine.loadAvailableSlots(std::move(modules), error, &budget, AudioEngine::Selection::discard);
     if (!error.empty()) {
         graph->omittedSlots = true;
         warnings.push_back({"status.graphIncompatibleSlots", {}, {{"reason", juce::String::fromUTF8(error.c_str())}}});

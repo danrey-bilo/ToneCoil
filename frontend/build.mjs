@@ -21,6 +21,7 @@ const sourceBoundary = {
 const options = {
   entryPoints: ['src/main.tsx'],
   bundle: true,
+  loader: { '.webp': 'dataurl' },
   plugins: [sourceBoundary],
   outfile: 'dist/app.js',
   target: 'es2020',

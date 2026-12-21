@@ -1,8 +1,9 @@
 import type { Cable, Effect, Slot } from '../api';
+import { audioPedal, pedalSize } from '../modules/localAudio';
 import { cableId, letter, inputCount, outputCount, type CableIndex } from './routing';
 
 export const pathColors = ['#e8b665', '#7ec8b4', '#91baf4', '#d2a3d8'];
-export type Box = { x: number; y: number; width: number; height: number };
+export type Box = { x: number; y: number; width: number; height: number; caption?: number };
 export type Route = {
   cable: Cable;
   left: number;
@@ -24,6 +25,7 @@ const maxBend = 37;
 // Only a complete presentation replaces the host's square placeholder.
 export function deviceSize(effect: Effect, fallback: number) {
   if (effect.conversion) return { width: 88, height: 96 };
+  if (audioPedal(effect)) return pedalSize;
   const tile = effect.tile;
   if (effect.iconUrl && tile && [tile.width, tile.height].every(n => Number.isInteger(n) && n >= 48 && n <= 384))
     return tile;
@@ -133,7 +135,10 @@ export function arrange(chain: readonly Slot[], cables: readonly Cable[], index:
     const stereoOut = id === 'out' && channelMap && ports.get(id)?.inputs === 2 && !monoMonitor;
     const size = sizes.get(id) ?? (stereoOut ? { width: 146, height: 2 * (stereoOffset + terminalRadius) }
       : { width: Math.max(70, width - 16), height: 54 });
-    boxes.set(id, { x: centres[column] - size.width / 2, y: row * stepY - size.height / 2, ...size });
+    // Narrow pedals need both lines of the external caption (10px gap, two 18px lines).
+    const slot = slots.get(id);
+    const caption = audioPedal(slot) ? 46 : slot?.iconUrl && slot.tile ? 28 : 0;
+    boxes.set(id, { x: centres[column] - size.width / 2, y: row * stepY - size.height / 2, ...size, caption });
   }
   // Extend only the drawing under the sockets and transparent margins of device photos.
   const inset = (id: string, box: Box) => {
@@ -192,7 +197,7 @@ export function arrange(chain: readonly Slot[], cables: readonly Cable[], index:
   // Photographic tiles place their caption outside the image's clickable rectangle.
   const bottom = Math.max((rowCount - 1) * stepY + height / 2, ...chain.map(slot => {
     const box = boxes.get(slot.instance)!;
-    return box.y + box.height + (slot.iconUrl && slot.tile ? 28 : 0);
+    return box.y + box.height + (box.caption ?? 0);
   }));
   return { boxes, ports, channelMap, routes, pairs, rowCount, stepX, stepY, height, bottom, spacing, width };
 }
@@ -218,7 +223,7 @@ export function makeRoom(layout: BoardLayout, wire: string, effect?: Effect, bot
   }
   // Keep the other cable visible beside a large single-lane photo during a drag.
   let y = pair?.trackY ?? target.trackY;
-  if (!pair && effect?.tile && target.cable.lane && layout.pairs.size) {
+  if (!pair && (effect?.tile || audioPedal(effect)) && target.cable.lane && layout.pairs.size) {
     const side = target.cable.lane === 1 ? -1 : 1;
     // Reserve room for the name below L and the fixed-size R badge above its photo.
     const clearance = size.height / 2 + 24;

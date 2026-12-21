@@ -49,7 +49,7 @@ For a cleaner sound in Crimson Flight, try **Prism Clean**.
 ## Save a preset
 
 1. Click the amp and drag a knob up or down. Double-click the knob to return it to its starting value.
-2. Open **Library** to add a pedal, an amp or a cabinet. A combo already includes a cabinet. Drag a device into the chain to choose its position. On a stereo cable, drop it in the middle for both channels or on **L** or **R** for one side.
+2. Open **Library** and choose a category. Click a device to add it or drag it to a cable. On a stereo cable, drop it in the middle for both channels or on **L** or **R** for one side. A combo already includes a cabinet.
 3. Starting from a factory sound, click **Save**, enter a name and choose **Save copy**. To find it again, click the preset name and choose **All banks → My presets**.
 
 To start over with one device, open it and click the sliders icon **Module settings → Restore factory settings**. The device stays in place with the same connections and bypass state. Use **Undo** to get your edits back.
@@ -80,7 +80,23 @@ For a closer look, open **Settings → Advanced → Check sound**.
 
 ## Local files and updates
 
-Open **Settings → Library → Import NAM / WAV…** to add a NAM model or a WAV cabinet impulse response. ToneCoil stores imports and personal presets locally in the `ToneCoil Offline` data folder. Back up this folder before moving to another computer.
+Choose **NAM models** or **Impulse responses (IR)** in **Library**. Use **Import NAM…** for `.nam` files and **Import IR (.wav)…** for impulses. You can select multiple files or import a folder in **Settings → Library**. New files appear first. Click one to add it, or drag it onto a cable.
+
+During import, ToneCoil plays a short test signal internally, measures the input and output, then sets a starting level for each sound. It measures A2 and A2 Lite separately and includes the full decay of an impulse. The adjustment stays fixed as you play. Your guitar and the notes you play can still make some sounds louder than others.
+
+On either pedal, turn **Volume** or type a value below the knob. Double-click the knob to return to the measured level. Use the footswitch to hear the signal with and without the pedal.
+
+The teal **IR** pedal shows the waveform, channel count and duration. Click the file name to switch impulses. ToneCoil accepts mono, stereo and four-channel WAV files at 8–192 kHz. There is no fixed time limit. Very long files can exhaust the processing memory available to the chain.
+
+ToneCoil prepares the impulse at your audio device or project sample rate before you play. Silence and delayed reflections in the recording stay intact. For a cabinet impulse, try placing the IR directly after the amp. If the preset already has a cabinet, bypass it first to hear the new cabinet on its own.
+
+Open the NAM pedal and click the model name at the top to change sounds. You can import another file from the same window. The switch beside **Volume** appears when the file contains more than one network. On an A2 capture, flip it up for **A2** or down for **A2 Lite** to use less processing power. Single-network files have no switch.
+
+Drag **Volume** up or down, or click the number to type a value in dB. Double-click the knob to return to 0 dB. Click the metal **Bypass** footswitch to hear the signal without this model. The light is on when the pedal is active.
+
+Switching files on a pedal keeps your volume adjustment and bypass setting. Each new NAM starts in full mode. Presets save these settings and the measurement. Existing projects keep their original levels. To measure a file imported in an earlier build, import it again and add a new instance. Use this build or newer to open presets with measured levels.
+
+ToneCoil stores imports and personal presets locally in the `ToneCoil Offline` data folder. Back up this folder before moving to another computer.
 
 The **GitHub** button opens the project. When a newer stable build is available, **Download** opens the release in your browser. You choose when to install it.
 

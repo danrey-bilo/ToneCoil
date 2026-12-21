@@ -23,11 +23,18 @@ enum class SlotCommand
     #undef TONECOIL_WEB_COMMAND
 };
 
+struct AudioFileFilter
+{
+    const char* title = "host.chooseAudio";
+    const char* wildcard = "*.nam;*.wav";
+};
+
 struct CommandMessage
 {
     Command action;
     std::optional<patch::Edit> wiring;
     const char* projectUrl = nullptr;
+    AudioFileFilter audio;
 };
 
 // Validates the browser message before the editor applies it to the session.

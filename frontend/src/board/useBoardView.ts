@@ -60,6 +60,9 @@ export function useBoardView(layout: ReturnType<typeof arrange>, selected: strin
   }, [change, view]);
   function onFocus(event: React.FocusEvent<HTMLDivElement>) {
     if (!event.target.matches('button:focus-visible')) return;
+    const node = event.target.closest<HTMLElement>('[data-instance]');
+    const box = layout.boxes.get(node?.dataset.instance ?? '');
+    if (box) return change(reveal(view, size, box));
     const rect = event.target.getBoundingClientRect();
     const board = event.currentTarget.getBoundingClientRect();
     change(reveal(view, size, {

@@ -1,5 +1,6 @@
 #include "infrastructure/desktop/PluginProcessor.h"
 #include "core/audio/ChannelConverter.h"
+#include "usecases/audio/LocalSlot.h"
 #include "usecases/session/SignalFlow.h"
 #include "usecases/presets/PresetFormat.h"
 #include <algorithm>
@@ -12,6 +13,14 @@ std::optional<ChainSlot> PluginProcessor::newEffectSlot(const juce::String& id) 
     const auto effect = std::ranges::find(state.library, id, &InstalledEffect::id);
     if (effect == state.library.end()) return {};
     ChainSlot slot{.id = id};
+    if (localAudio::isId(id.toRawUTF8())) {
+        // Snapshot the import measurement only on insertion. Existing presets keep their own levels.
+        const auto& levels = effect->levels;
+        slot.controls.emplace(localAudio::matchKey, levels.fullDb);
+        if (levels.dual) slot.controls.emplace(localAudio::liteMatchKey, levels.liteDb);
+        if (!localAudio::validSlot(localAudio::hasNamPrefix(id.toRawUTF8()), slot.values, slot.controls)) return {};
+        return slot;
+    }
     if (const auto* defaults = PackageLibrary::defaultsFor(id, effect->revision)) {
         slot.values = defaults->choices;
         slot.controls = defaults->controls;

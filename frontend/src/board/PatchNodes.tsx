@@ -7,6 +7,8 @@ import { ChannelFork } from './ChannelFork';
 import { endpointName, laneName, letter } from './routing';
 import { familyName } from '../modules/families';
 import { DeviceImage } from '../modules/DeviceImage';
+import { AudioTile } from '../modules/AudioPedal';
+import { audioPedal } from '../modules/localAudio';
 import type { DropPreview, usePlacement } from './usePlacement';
 import { tileLabel, type SlotFace } from './tiles';
 
@@ -52,11 +54,12 @@ export const PatchUnit = memo(function PatchUnit({ id, data }: NodeProps<Unit>) 
   const refreshHandles = useUpdateNodeInternals();
   useEffect(() => refreshHandles(id), [id, ins, outs, output]);
   const art = slot?.art;
+  const pedal = audioPedal(slot);
   const color = router ? '#8bbfae' : slot?.accent ?? '#c1ab85';
   return (
     <div className={'patch-unit' + (slot ? ' tc-pedal' : ' patch-terminal') + (router ? ' patch-router' : '')}
       style={{ '--unit-color': color, transform: 'translateX(' + (preview?.offsets.get(id) ?? 0) + 'px)' } as CSSProperties}
-      data-photo={!!art && !!slot?.tile && !router} data-moving={placement.source === id}
+      data-photo={!!pedal || (!!art && !!slot?.tile && !router)} data-pedal={pedal} data-moving={placement.source === id}
       data-converter={data.channels && slot?.conversion ? slot.conversion : undefined}
       data-selected={active} data-off={inactive || slot?.bypassed || slot?.missing}
       data-disconnected={!input && !data.connected} data-instance={id} data-kind={router ?? (terminal ? id : 'effect')}>
@@ -103,7 +106,8 @@ export const PatchUnit = memo(function PatchUnit({ id, data }: NodeProps<Unit>) 
             {!inactive && <span className={'router-ports ' + router} aria-hidden="true">{Array.from({ length: slot.width ?? 2 }, (_, port) =>
               <i key={port} style={{ top: (port + 1) * 100 / ((slot.width ?? 2) + 1) + '%', color: pathColors[port] }}>{portName(port)}</i>)}</span>}
           </> : <>
-            {art ? <DeviceImage className="patch-product" src={art} thumbnail={slot.thumbnail}/> :
+            {pedal ? <AudioTile className="patch-product" kind={pedal} device={slot}/> :
+              art ? <DeviceImage className="patch-product" src={art} thumbnail={slot.thumbnail}/> :
               <span className="patch-family">{familyName(slot.family, tr)}</span>}
             {slot.lane !== 0 && <span className="patch-side" style={{ color: pathColors[slot.lane - 1] }}>{laneName(slot.lane)}</span>}
             <strong>{slot.label}</strong>
@@ -133,6 +137,7 @@ export const PatchWire = memo(function PatchWire(props: EdgeProps<Wire>) {
   const { route } = data;
   const { branch, cable, sourceY, targetY, turn, trackY } = route;
   const preview = gap?.wire === props.id ? gap.module : null;
+  const pedal = audioPedal(preview);
   const left = route.left + (gap?.offsets.get(cable.from) ?? 0);
   const right = route.right + (gap?.offsets.get(cable.to) ?? 0);
   const inserting = gap?.wires.includes(props.id);
@@ -162,12 +167,13 @@ export const PatchWire = memo(function PatchWire(props: EdgeProps<Wire>) {
         style={{ stroke: color, strokeWidth: inserting ? 4 : data.highlight ? 3.8 : 2.6,
           opacity: !inserting && data.highlight === false ? .38 : 1 }} />
       {preview && gap && <EdgeLabelRenderer>
-        <div className="wire-preview" aria-hidden="true" data-photo={!!preview.iconUrl && !!preview.tile}
-          data-converter={preview.conversion}
+        <div className="wire-preview" aria-hidden="true" data-photo={!!pedal || (!!preview.iconUrl && !!preview.tile)}
+          data-converter={preview.conversion} data-pedal={pedal}
           style={{ ...gap.size, '--wire': color,
             transform: 'translate(-50%, -50%) translate(' + gap.middle + 'px, ' + gap.y + 'px)' } as CSSProperties}>
           {preview.conversion ? <ChannelFork conversion={preview.conversion}/> : <>
-            {preview.iconUrl && <DeviceImage className="patch-product" src={preview.iconUrl} thumbnail={preview.thumbnail}/>}
+            {pedal ? <AudioTile className="patch-product" kind={pedal} device={preview}/> :
+              preview.iconUrl && <DeviceImage className="patch-product" src={preview.iconUrl} thumbnail={preview.thumbnail}/>}
             <strong>{tileLabel(preview)}</strong>
           </>}
         </div>

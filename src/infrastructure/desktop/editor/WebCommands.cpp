@@ -53,7 +53,7 @@ void WebEditor::loadPreset(const File& file, PresetVersion expected, bool allowM
     refreshModel = true;
 }
 
-void WebEditor::chooseFile(Command action)
+void WebEditor::chooseFile(Command action, web::AudioFileFilter audio)
 {
     if (action == Command::exportPreset) {
         const auto label = i18n::translate("preset.exportCompatible", language->code());
@@ -72,18 +72,26 @@ void WebEditor::chooseFile(Command action)
     }
     const bool preset = action == Command::openFile;
     const bool folder = action == Command::audioFolder;
-    const auto filter = preset ? presetFormat::wildcard : folder ? "*" : "*.nam;*.wav";
-    chooser = std::make_unique<FileChooser>(i18n::translate(preset ? "host.choosePreset" : "host.chooseAudio", language->code()),
+    const auto filter = preset ? presetFormat::wildcard : folder ? "*" : audio.wildcard;
+    chooser = std::make_unique<FileChooser>(i18n::translate(preset ? "host.choosePreset" : audio.title, language->code()),
         preset ? processor.presetDirectory() : File{}, filter, true, false, this);
     const auto expected = state.presetVersion();
     chooser->launchAsync(FileBrowserComponent::openMode | (folder ? FileBrowserComponent::canSelectDirectories :
         preset ? FileBrowserComponent::canSelectFiles : FileBrowserComponent::canSelectFiles | FileBrowserComponent::canSelectMultipleItems),
-        [safe = Component::SafePointer<WebEditor>(this), expected, preset](const FileChooser& dialog) {
+        [safe = Component::SafePointer<WebEditor>(this), expected, preset, folder, audio](const FileChooser& dialog) {
             if (!safe || dialog.getResult() == File{}) return;
             if (preset) {
                 safe->readState();
                 safe->loadPreset(dialog.getResult(), expected, true);
-            } else safe->processor.importLocalAudio(dialog.getResults());
+                return;
+            }
+            auto files = dialog.getResults();
+            if (!folder) {
+                // Native dialogs may let a typed file name bypass the visible filter.
+                const WildcardFileFilter allowed(audio.wildcard, {}, {});
+                files.removeIf([&](const File& file) { return !allowed.isFileSuitable(file); });
+            }
+            safe->processor.importLocalAudio(std::move(files));
         });
 }
 
@@ -352,7 +360,7 @@ void WebEditor::command(const var& msg)
         case Command::openFile:
         case Command::audio:
         case Command::audioFolder:
-            chooseFile(action);
+            chooseFile(action, decoded->audio);
             break;
         case Command::refresh:
             processor.refreshLibrary();
@@ -401,7 +409,11 @@ void WebEditor::command(const var& msg)
     refreshModel = true;
     // Let the next gesture see the committed revision without waiting for a meter tick.
     // Continuous controls already send a compact slotParameters event.
-    if (action == Command::undo || action == Command::redo || action == Command::compare
+    // A choice from an open library is followed by picker=false. Publish
+    // once on close instead of sending the whole open shelf twice.
+    const bool changedBoard = action == Command::add || action == Command::replace || action == Command::move;
+    if (action == Command::picker || action == Command::inspect || (changedBoard && !pickerOpen)
+        || action == Command::undo || action == Command::redo || action == Command::compare
         || action == Command::useInstalled || action == Command::resetModule
         || action == Command::remove || action == Command::wiring || action == Command::bypass)
         publish(false);

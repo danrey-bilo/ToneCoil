@@ -38,7 +38,8 @@ public:
 private:
     std::uint64_t used = 0;
 };
-using LocalRenderFactory = std::function<std::unique_ptr<LocalRender>(double, int, int)>;
+// Instances may select different networks from one shared file snapshot.
+using LocalRenderFactory = std::function<std::unique_ptr<LocalRender>(double, int, int, const ChoiceValues&)>;
 
 struct EffectModule {
     std::string effectId;
@@ -82,9 +83,11 @@ public:
     // Validate immediately on a control thread, even before prepare.
     // Empty selects dry. Failure keeps the previous list.
     bool setChain(std::vector<EffectModule> modules, std::string& error);
-    // On a prepared engine, omit and report rejected slots off the audio thread.
+    // A fixed graph is rebuilt from the library on each format change. It
+    // doesn't need to keep file snapshots alive for a second prepare().
+    enum class Selection { retain, discard };
     ChainReport loadAvailableSlots(std::vector<EffectModule> modules, std::string& omissions,
-                                   GraphBudget* graphBudget = nullptr);
+                                   GraphBudget* graphBudget = nullptr, Selection selection = Selection::retain);
     bool setSlotBypassed(int slotNumber, bool bypassed);
     bool setLiveControl(int slotNumber, const std::string& key, double value);
 

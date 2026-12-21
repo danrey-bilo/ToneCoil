@@ -184,20 +184,23 @@ void checkChannelWorkspace() {
     const auto library = localEffects();
     require(library.size() == 1, "Expected one imported impulse");
     const auto ir = library.front().id;
+    // At DC the two taps sum to .75, followed by the measured output correction.
+    const auto wet = .75f * Decibels::decibelsToGain(static_cast<float>(library.front().levels.fullDb));
+    require(wet > .99f && wet < 1.01f, "The imported IR did not receive its default level");
     const auto shared = processor.appendToChain(ir, 0, SlotChannels::right);
     require(shared != 0, "Cannot insert a single-side IR");
-    listen(2, .4f, .2f, .4f, .15f);
+    listen(2, .4f, .2f, .4f, .2f * wet);
     require(processor.setSlotChannels(0, shared, SlotChannels::both) && processor.splitSlotChannels(shared),
             "Cannot split shared IR");
     require(state().chain.size() == 2 && state().chain.back().instance != shared, "L/R slot identity lost");
-    listen(2, .4f, .2f, .3f, .15f);
+    listen(2, .4f, .2f, .4f * wet, .2f * wet);
     processor.removeFromChain(1, ir, state().chain.back().instance);
     require(processor.setSlotChannels(0, shared, SlotChannels::both) && state().chain.size() == 1
                 && state().chain.front().instance == shared, "Rejoining channels lost the shared slot");
     const auto other = root.getChildFile("Other IR.wav");
     writeTestImpulse(other, 44100);
     processor.importLocalAudio(other);
-    listen(2, .4f, .2f, .3f, .15f);
+    listen(2, .4f, .2f, .4f * wet, .2f * wet);
     const auto installed = localEffects();
     require(installed.size() == 2, "Second impulse unavailable");
     const auto otherId = installed.front().id == ir ? installed.back().id : installed.front().id;
@@ -219,16 +222,19 @@ void checkChannelWorkspace() {
             "Nest branch");
     require(processor.appendToChain(ir, state().chain[2].instance, SlotChannels::right) != 0,
             "Insert into nested branch");
-    listen(2, .4f, .2f, .4f, .1875f);
+    const float nestedRight = .15f + .05f * wet;
+    listen(2, .4f, .2f, .4f, nestedRight);
     const auto nested = root.getChildFile("Nested.tonecoilpreset");
     require(processor.savePreset(nested).wasOk() && processor.loadPreset(nested).wasOk(),
             "Nested routing could not be reopened");
-    listen(2, .4f, .2f, .4f, .1875f);
+    listen(2, .4f, .2f, .4f, nestedRight);
     require(processor.appendToChain(converter::splitId, 0, SlotChannels::left) &&
                 processor.appendToChain(ir, state().chain.back().instance, SlotChannels::left),
             "Create another branch");
-    listen(2, .4f, .2f, .35f, .1875f);
+    const float parallelLeft = .2f * (1.f + wet);
+    listen(2, .4f, .2f, parallelLeft, nestedRight);
     require(processor.appendToChain(converter::sumId) && processor.appendToChain(converter::splitId),
             "Convert after nested branches");
-    listen(2, .4f, .2f, .26875f, .26875f);
+    const float merged = .5f * (parallelLeft + nestedRight);
+    listen(2, .4f, .2f, merged, merged);
 }

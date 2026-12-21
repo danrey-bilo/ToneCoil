@@ -1,11 +1,16 @@
 #include "core/audio/ChannelConverter.h"
+#include "core/audio/LocalLevels.h"
+#include "core/audio/NamMode.h"
+#include "core/audio/LocalOutput.h"
 #include "infrastructure/audio/PortableCompiler.h"
 #define WASM_API_EXTERN
 #include <wasmtime.h>
 #include <array>
+#include <cmath>
 #include <fstream>
 #include <future>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string_view>
 #include <vector>
@@ -138,7 +143,7 @@ void checkResourceLimits() {
         }
     };
     const EffectModule costly{.effectId = "fixture",
-        .localFactory = [](double, int, int) { return std::make_unique<CostlyRender>(); }};
+        .localFactory = [](double, int, int, const ChoiceValues&) { return std::make_unique<CostlyRender>(); }};
     AudioEngine engine;
     std::string error;
     if (!engine.prepare(48000, 8, 2, error) || !engine.setChain({costly}, error)) throw std::runtime_error(error);
@@ -163,6 +168,138 @@ void checkResourceLimits() {
     auto first = a.get();
     if (!first || b.get() != first || c.get() == first)
         throw std::runtime_error("Concurrent portable releases did not share by revision");
+}
+
+void checkLocalLevels() {
+    using namespace localAudio;
+    struct Square : LocalRender {
+        void process(float* const* audio, int channels, int count) override {
+            for (int c = 0; c < channels; ++c)
+                for (int i = 0; i < count; ++i) audio[c][i] *= audio[c][i];
+        }
+    };
+    const auto factory = [](double, int, int, const ChoiceValues&) { return std::make_unique<Square>(); };
+    const std::string hash(64, 'a');
+    EffectModule nam{.effectId = namPrefix + hash, .localFactory = factory};
+    EffectModule ir{.effectId = irPrefix + hash, .localFactory = factory};
+    const std::string nextHash(64, 'b');
+    if (!canKeepTrim(ir.effectId, irPrefix + nextHash) || !canKeepTrim(nam.effectId, namPrefix + nextHash)
+        || canKeepTrim(ir.effectId, nam.effectId) || canKeepTrim(nam.effectId, ir.effectId)
+        || canKeepTrim(ir.effectId, "factory"))
+        throw std::runtime_error("Incorrect local trim transfer");
+    AudioEngine engine;
+    std::string error;
+    const auto reject = [&](EffectModule module, const char* key, double db) {
+        module.controls[key] = db;
+        if (engine.setChain({module}, error) || error.empty())
+            throw std::runtime_error("Invalid local level accepted");
+    };
+    reject(ir, liteMatchKey, 0.);
+    reject(ir, outputKey, minOutputDb - .01);
+    reject(ir, outputKey, maxOutputDb + .01);
+    reject(ir, outputKey, std::numeric_limits<double>::quiet_NaN());
+    reject(nam, matchKey, std::numeric_limits<double>::quiet_NaN());
+    reject(nam, liteMatchKey, std::numeric_limits<double>::infinity());
+    if (!engine.prepare(48000, 256, 2, error)) throw std::runtime_error(error);
+    reject(nam, liteMatchKey, minMatchDb - .01);
+    reject(ir, matchKey, maxMatchDb + .01);
+    const auto load = [&](const EffectModule& module, bool trim) {
+        const auto report = engine.loadAvailableSlots({module}, error);
+        if (!error.empty() || report.options.size() != 1) throw std::runtime_error(error);
+        const auto& controls = report.options.front().controls;
+        if (controls.size() != (trim ? 1u : 0u)
+            || (trim && (controls.front().id != outputKey || !controls.front().live
+                || controls.front().minimum != -60. || controls.front().maximum != 12.
+                || controls.front().value != 0. || controls.front().step != .1))
+            || engine.setLiveControl(1, matchKey, 1.) || engine.setLiveControl(1, liteMatchKey, 1.))
+            throw std::runtime_error("Unexpected local level control");
+    };
+    const auto play = [&](float gain, float start = -1.f) {
+        std::array<float, 256> left, right;
+        left.fill(.5f);
+        right.fill(-.25f);
+        float* planes[]{left.data(), right.data()};
+        if (engine.process(planes, 2, 256) || std::abs(left.back() - .25f * gain) > 1.e-6f
+            || std::abs(right.back() - .0625f * gain) > 1.e-6f)
+            throw std::runtime_error("Wrong local post-render gain");
+        // At 48 kHz, the 5 ms ramp is halfway through on the 120th sample.
+        if (start >= 0.f && std::abs(left[119] - .125f * (start + gain)) > 1.e-5f)
+            throw std::runtime_error("Local output did not ramp");
+    };
+    load(nam, true);
+    play(1.f);
+    load(ir, true);
+    play(1.f);
+    const double twice = 20. * std::log10(2.);
+    nam.controls = {{matchKey, -twice}, {liteMatchKey, twice}, {outputKey, -twice}};
+    load(nam, true);
+    play(.25f);
+    if (!engine.setLiveControl(1, outputKey, 0.)) throw std::runtime_error("NAM trim unavailable");
+    play(.5f, .25f);
+    nam.values[modeKey] = liteMode;
+    load(nam, true);
+    play(1.f);
+    ir.controls = {{matchKey, twice}, {outputKey, -twice}};
+    load(ir, true);
+    play(1.f);
+    if (!engine.setLiveControl(1, outputKey, -2. * twice)) throw std::runtime_error("IR trim unavailable");
+    play(.5f, 1.f);
+    if (!engine.setLiveControl(1, outputKey, 0.)) throw std::runtime_error("IR reset unavailable");
+    play(2.f, .5f);
+    ir.effectId = "factory";
+    load(ir, false);
+    play(1.f);
+
+    // A prepared graph can keep playing after releasing the imported file.
+    auto file = std::make_shared<int>();
+    std::weak_ptr<int> snapshot = file;
+    EffectModule fixed{.effectId = irPrefix + hash, .localFactory =
+        [file](double, int, int, const ChoiceValues&) { return std::make_unique<Square>(); }};
+    file.reset();
+    engine.loadAvailableSlots({fixed}, error, nullptr, AudioEngine::Selection::discard);
+    fixed.localFactory = {};
+    if (!error.empty() || !snapshot.expired()) throw std::runtime_error("Graph retained the source file");
+    play(1.f);
+}
+
+void checkNamRouting() {
+    struct Invert final : LocalRender {
+        int preparedChannels = 0;
+        int renderedChannels = 0;
+        void process(float* const* audio, int channels, int count) override {
+            renderedChannels = channels;
+            for (int c = 0; c < channels; ++c)
+                for (int i = 0; i < count; ++i) audio[c][i] = -audio[c][i];
+        }
+    };
+    using Route = ChannelProcessing;
+    for (auto route : {Route::mono, Route::left, Route::right, Route::full}) {
+        AudioEngine engine;
+        std::string error;
+        Invert* render = nullptr;
+        const EffectModule module{.effectId = localAudio::namPrefix + std::string(64, 'c'),
+            .localFactory = [&](double, int, int channels, const ChoiceValues&) {
+                auto result = std::make_unique<Invert>();
+                render = result.get();
+                render->preparedChannels = channels;
+                return result;
+            }, .channelProcessing = route};
+        if (!engine.prepare(48000, 64, 2, error) || !engine.setChain({module}, error))
+            throw std::runtime_error(error);
+        std::array<float, 64> left, right;
+        left.fill(.25f);
+        right.fill(.5f);
+        float* audio[]{left.data(), right.data()};
+        const int expected = route == Route::full ? 2 : 1;
+        if (engine.process(audio, 2, 64) || !render || render->preparedChannels != expected
+            || render->renderedChannels != expected)
+            throw std::runtime_error("Incorrect number of NAM channels");
+        for (size_t i = 0; i < left.size(); ++i)
+            if (left[i] != (route == Route::right ? .25f : -.25f)
+                || right[i] != (route == Route::mono ? -.25f : route == Route::left ? .5f : -.5f))
+                throw std::runtime_error("NAM changed the wrong channel on route " + std::to_string(int(route))
+                    + " L=" + std::to_string(left[i]) + " R=" + std::to_string(right[i]));
+    }
 }
 
 void checkInvalidSettings() {
@@ -198,6 +335,8 @@ int main(int argc, char** argv) {
         if (argc != 1) return 1;
         checkDomain();
         checkResourceLimits();
+        checkLocalLevels();
+        checkNamRouting();
         checkInvalidSettings();
     }
     catch (const std::exception& e) { std::cerr << e.what() << '\n'; return 1; }

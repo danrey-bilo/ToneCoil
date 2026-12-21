@@ -1,6 +1,8 @@
 #include "WebEditor.h"
 #include "core/audio/ChannelConverter.h"
 #include "core/audio/LocalAudioId.h"
+#include "core/audio/LocalOutput.h"
+#include "core/audio/NamMode.h"
 #include "adapters/modules/ModuleLabels.h"
 #include "adapters/web/BridgeValues.h"
 #include "adapters/web/SignalMap.h"
@@ -25,6 +27,18 @@ void WebEditor::inspect(std::uint64_t instance)
 
 namespace
 {
+void setImpulsePreview(juce::DynamicObject& row, const InstalledEffect* effect)
+{
+    if (!effect || !effect->impulse) return;
+    const auto& ir = *effect->impulse;
+    juce::Array<juce::var> peaks;
+    peaks.ensureStorageAllocated(static_cast<int>(ir.peaks.size()));
+    for (const auto value : ir.peaks) peaks.add(value / 255.);
+    row.setProperty("irPreview", peaks);
+    row.setProperty("irChannels", ir.channels);
+    row.setProperty("irSeconds", ir.seconds);
+}
+
 struct SlotRelease
 {
     const RevisionIssue* issue;
@@ -263,6 +277,11 @@ Array<var> WebEditor::librarySnapshot(SnapshotAssets& assets, bool patched) cons
         const bool append = hasSpace && (patched || signal::canInsertAt(routing, count, id));
         const bool insert = hasSelection && hasSpace && (patched || signal::canInsertAt(routing, selectedRow, id));
         auto& row = *module.getDynamicObject();
+        if (effect && effect->importedAt)
+            row.setProperty("importedAt", static_cast<int64>(effect->importedAt));
+        if (effect && effect->namFormat.isNotEmpty())
+            row.setProperty("namFormat", effect->namFormat);
+        setImpulsePreview(row, effect);
         row.setProperty("canAppend", append);
         row.setProperty("canInsert", insert);
         row.setProperty("canAppendSide", sideAllowed(id, appendStereo, append));
@@ -348,6 +367,23 @@ void WebEditor::addBoardSnapshot(DynamicObject& snapshot, SnapshotAssets& assets
         }
         auto& rowData = *row.getDynamicObject();
         rowData.setProperty("version", slot.version);
+        setImpulsePreview(rowData, catalogEntry);
+        if (!missing && localAudio::isId(slot.id.toRawUTF8())) {
+            if (const auto output = slot.controls.find(localAudio::outputKey); output != slot.controls.end())
+                rowData.setProperty("pedalOutputDb", output->second);
+        }
+        if (!missing && localAudio::hasNamPrefix(slot.id.toRawUTF8())) {
+            const auto options = std::ranges::find(state.options, i + 1, &SlotOptions::number);
+            if (options != state.options.end() && options->effectId == slot.id.toStdString()) {
+                const auto mode = std::ranges::find(options->choices, localAudio::modeKey, &ChoiceSpec::id);
+                if (mode != options->choices.end() && mode->items && mode->items->size() == 2
+                    && mode->items->front() == localAudio::a2Label) {
+                    const auto value = slot.values.find(localAudio::modeKey);
+                    const bool lite = value != slot.values.end() && value->second == localAudio::liteMode;
+                    rowData.setProperty("namMode", lite ? "lite" : "a2");
+                }
+            }
+        }
         rowData.setProperty("playing", std::ranges::find(state.playingInstances, slot.instance) != state.playingInstances.end());
         if (issue) {
             rowData.setProperty("revisionIssue", object({{"legacy", issue->legacy}, {"retained", issue->retained},

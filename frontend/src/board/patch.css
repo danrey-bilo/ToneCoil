@@ -435,6 +435,7 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
+.patch-viewport [data-pedal] strong { max-width: calc(100% + 60px); }
 .patch-viewport [data-photo=true][data-selected=true] strong { color: #ffc07d; }
 .patch-viewport [data-photo=true][data-selected=true] .patch-face {
   outline: 2px solid #ffb567;

@@ -12,7 +12,7 @@ namespace juce { class AudioDeviceManager; }
 
 namespace tonecoil
 {
-namespace web { enum class Command; enum class SlotCommand; }
+namespace web { enum class Command; enum class SlotCommand; struct AudioFileFilter; }
 
 class WebEditor final : public juce::AudioProcessorEditor, private juce::MultiTimer
 {
@@ -51,7 +51,7 @@ private:
     void inspect(std::uint64_t);
     bool readState();
 
-    void chooseFile(web::Command);
+    void chooseFile(web::Command, web::AudioFileFilter);
     void loadPreset(const juce::File&, PresetVersion expected, bool allowMissing = false);
     void savePreset(const juce::var&);
     void reportPresetConflict(const juce::String& action, const juce::var& value, PresetVersion expected);

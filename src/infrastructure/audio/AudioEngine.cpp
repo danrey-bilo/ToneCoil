@@ -221,7 +221,8 @@ bool AudioEngine::setChain(std::vector<EffectModule> modules, std::string& error
     return true;
 }
 
-ChainReport AudioEngine::loadAvailableSlots(std::vector<EffectModule> modules, std::string& omissions, GraphBudget* graphBudget) {
+ChainReport AudioEngine::loadAvailableSlots(std::vector<EffectModule> modules, std::string& omissions,
+                                            GraphBudget* graphBudget, Selection selection) {
     const std::lock_guard lock(impl->control);
     omissions.clear();
     std::unique_ptr<Chain> chain;
@@ -233,7 +234,8 @@ ChainReport AudioEngine::loadAvailableSlots(std::vector<EffectModule> modules, s
     }
     auto report = chain ? std::move(chain->report) : ChainReport{};
     impl->publish(std::move(chain));
-    impl->selection = std::move(modules);
+    if (selection == Selection::retain) impl->selection = std::move(modules);
+    else impl->selection.clear();
     return report;
 }
 

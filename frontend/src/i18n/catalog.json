@@ -362,8 +362,8 @@
       "ru": "Модуляция"
     },
     "family.neural": {
-      "en": "Neural models",
-      "ru": "Нейромодели"
+      "en": "NAM models",
+      "ru": "Модели NAM"
     },
     "family.overdrive": {
       "en": "Overdrive",
@@ -425,17 +425,89 @@
       "en": "Add a module",
       "ru": "Добавить модуль"
     },
-    "library.allTypes": {
-      "en": "All types",
-      "ru": "Все типы"
+    "library.categories": {
+      "en": "Categories",
+      "ru": "Категории"
+    },
+    "library.chooseCategory": {
+      "en": "Choose a category",
+      "ru": "Выберите категорию"
     },
     "library.clearFilters": {
       "en": "Clear filters",
       "ru": "Сбросить фильтры"
     },
+    "library.clearSearch": {
+      "en": "Clear search",
+      "ru": "Очистить поиск"
+    },
+    "library.pedals": {
+      "en": "Pedals and effects",
+      "ru": "Педали и эффекты"
+    },
+    "library.impulses": {
+      "en": "Impulse responses (IR)",
+      "ru": "Импульсы (IR)"
+    },
+    "library.emptyNam": {
+      "en": "Import a .nam file to add your first model.",
+      "ru": "Загрузите файл .nam, чтобы добавить первую модель."
+    },
+    "library.emptyIr": {
+      "en": "Import a .wav file to add your first impulse response.",
+      "ru": "Загрузите файл .wav, чтобы добавить первый импульс."
+    },
     "library.importNamWav": {
       "en": "Import NAM / WAV…",
       "ru": "Импорт NAM / WAV…"
+    },
+    "library.importNam": {
+      "en": "Import NAM…",
+      "ru": "Загрузить NAM…"
+    },
+    "library.importIr": {
+      "en": "Import IR (.wav)…",
+      "ru": "Загрузить импульс (.wav)…"
+    },
+    "library.newImport": {
+      "en": "Just imported",
+      "ru": "Только что загружено"
+    },
+    "ir.changeModel": {
+      "en": "Change impulse response, currently {name}",
+      "ru": "Сменить импульс, сейчас {name}"
+    },
+    "ir.chooseModel": {
+      "en": "Choose an impulse response",
+      "ru": "Выберите импульс"
+    },
+    "ir.active": {
+      "en": "Current impulse",
+      "ru": "Текущий импульс"
+    },
+    "nam.changeModel": {
+      "en": "Change NAM model, currently {name}",
+      "ru": "Сменить модель NAM, сейчас {name}"
+    },
+    "nam.chooseModel": {
+      "en": "Choose a NAM model",
+      "ru": "Выберите модель NAM"
+    },
+    "nam.active": {
+      "en": "Current model",
+      "ru": "Текущая модель"
+    },
+    "nam.volume": {
+      "en": "Volume",
+      "ru": "Громкость"
+    },
+    "nam.full": {
+      "en": "Full",
+      "ru": "Полная"
+    },
+    "nam.switch": {
+      "en": "Switch to {name}",
+      "ru": "Переключить на {name}"
     },
     "library.insertTarget": {
       "en": "Before {name}",
@@ -444,10 +516,6 @@
     "library.loadingLibrary": {
       "en": "Loading library…",
       "ru": "Загрузка библиотеки…"
-    },
-    "library.moduleType": {
-      "en": "Module type",
-      "ru": "Тип модуля"
     },
     "library.noMatchingModules": {
       "en": "No matching modules",
@@ -461,9 +529,9 @@
       "en": "In place of {name}",
       "ru": "Вместо {name}"
     },
-    "library.searchByNameOrType": {
-      "en": "Search by name or type",
-      "ru": "Поиск по названию или типу"
+    "library.searchCategory": {
+      "en": "Search this category",
+      "ru": "Поиск в категории"
     },
     "library.searchModules": {
       "en": "Search modules",
@@ -954,12 +1022,12 @@
       "ru": "Интерфейс"
     },
     "status.processing": {
-      "en": "Processing…",
-      "ru": "Обработка…"
+      "en": "Importing files and matching levels…",
+      "ru": "Загружаем файлы и выравниваем громкость…"
     },
     "status.audioFilesImported": {
-      "en": "Files imported: {count}/{total}",
-      "ru": "Импортировано файлов: {count}/{total}"
+      "en": "Imported and level matched {count} of {total} files.",
+      "ru": "Загружено с выравниванием громкости — {count} из {total}."
     },
     "status.importCancelled": {
       "en": "Import cancelled.",
@@ -1121,6 +1189,14 @@
       "en": "Choose NAM / WAV files",
       "ru": "Выберите файлы NAM / WAV"
     },
+    "host.chooseNam": {
+      "en": "Choose NAM models (.nam)",
+      "ru": "Выберите модели NAM (.nam)"
+    },
+    "host.chooseIr": {
+      "en": "Choose cabinet impulses (.wav)",
+      "ru": "Выберите импульсы кабинетов (.wav)"
+    },
     "host.invalidFileName": {
       "en": "Enter a valid file name.",
       "ru": "Введите допустимое имя файла."
@@ -1150,12 +1226,20 @@
       "ru": "Поддерживаемые архитектуры NAM: WaveNet, LSTM и SlimmableContainer"
     },
     "native.audio.invalidWavFormat": {
-      "en": "Select a 1, 2 or 4 channel WAV impulse of up to 10 seconds, 8-192 kHz",
-      "ru": "Выберите WAV-импульс с 1, 2 или 4 каналами до 10 секунд при 8–192 кГц"
+      "en": "Choose a 1, 2 or 4 channel WAV impulse at 8–192 kHz.",
+      "ru": "Выберите импульс WAV с 1, 2 или 4 каналами и частотой 8–192 кГц."
     },
     "native.audio.invalidFileSize": {
-      "en": "Local audio file must be between 1 byte and 16 MiB",
-      "ru": "Размер локального аудиофайла должен составлять от 1 байта до 16 МиБ"
+      "en": "Choose a nonempty NAM file up to 16 MiB.",
+      "ru": "Выберите непустой файл NAM размером до 16 МиБ."
+    },
+    "native.audio.impulseMemory": {
+      "en": "This impulse needs more memory than the audio engine can allocate.",
+      "ru": "Для этого импульса недостаточно памяти в звуковом движке."
+    },
+    "native.audio.silentOutput": {
+      "en": "Couldn’t measure the volume. The file produced silence or an invalid signal.",
+      "ru": "Громкость измерить не удалось. На выходе тишина или некорректный сигнал."
     },
     "native.preset.nameTaken": {
       "en": "A preset with that name already exists.",

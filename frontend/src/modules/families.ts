@@ -29,3 +29,28 @@ export function familyName(family: string, tr: Translate) {
   const id = Object.prototype.hasOwnProperty.call(families, family) ? families[family] : undefined;
   return id ? tr(id) : family;
 }
+
+const categoryOrder = ['Amp', 'Cab', 'Effect', 'Neural', 'Impulse', 'Routing'];
+
+// Keep the original family for the device label and search inside a category.
+export function libraryCategory(family: string) {
+  if (!family) return 'Effect';
+  if (family === 'Split' || family === 'Mix') return 'Routing';
+  if (categoryOrder.includes(family) || !Object.prototype.hasOwnProperty.call(families, family)) return family;
+  return 'Effect';
+}
+
+export function categoryName(category: string, tr: Translate) {
+  if (category === 'Effect') return tr('library.pedals');
+  if (category === 'Impulse') return tr('library.impulses');
+  return familyName(category, tr);
+}
+
+export function categoryCounts(items: readonly { family: string }[]) {
+  const counts = new Map(categoryOrder.map(name => [name, 0]));
+  for (const item of items) {
+    const category = libraryCategory(item.family);
+    counts.set(category, (counts.get(category) ?? 0) + 1);
+  }
+  return [...counts].filter(([name, count]) => count > 0 || name === 'Neural' || name === 'Impulse');
+}

@@ -1,0 +1,300 @@
+.audio-panel, .audio-tile {
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  --light: #ffc684;
+  --angle: 90deg;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+  user-select: none;
+  flex: none;
+}
+.ir-panel, .ir-tile { --light: #99f5ed; }
+.audio-panel {
+  width: min(394px, 72vw, calc((89dvh - 65px) * 2 / 3));
+  filter: drop-shadow(0 16px 21px #000b);
+}
+.audio-panel[data-magnified=true] { width: min(84vw, calc((94dvh - 55px) * 2 / 3)); }
+.audio-tile { height: 100%; pointer-events: none; }
+.library-art .audio-tile { height: 98%; filter: drop-shadow(0 6px 6px #0009); }
+.module-ghost .audio-tile { height: 105px; }
+
+/* All hardware positions refer to the untrimmed 1024 × 1536 faceplate. */
+.audio-chassis {
+  display: block;
+  position: relative;
+  height: 100%;
+  color: #fff7e2;
+  --paint: none;
+}
+.nam-chassis { --paint: hue-rotate(198deg) saturate(.88) brightness(1.09); }
+.audio-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./stompbox.webp') center / 100% 100% no-repeat;
+  filter: var(--paint);
+}
+.audio-brand, .audio-bypass, .audio-output, .nam-switch {
+  line-height: 1;
+  text-shadow: 0 .28cqw .27cqw #0009;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: .36cqw;
+  text-transform: uppercase;
+}
+.audio-brand {
+  position: absolute;
+  inset: 4.7% 12% auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.1cqw;
+  font: 800 4.35cqw/1 Arial, sans-serif;
+  letter-spacing: .61cqw;
+}
+.audio-brand em {
+  font: italic 900 11.6cqw/1 Arial, sans-serif;
+  letter-spacing: -.5cqw;
+  padding-right: 4cqw;
+  border-right: .4cqw solid currentColor;
+}
+.audio-glass {
+  position: absolute;
+  left: 10.95%; top: 18.5%;
+  width: 77.8%; height: 20.45%;
+  display: block;
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  color: var(--light);
+}
+.audio-panel button.audio-model, .audio-tile .audio-model {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 43%; width: 100%;
+  min-height: 0;
+  padding: 0 2cqw;
+  background: none;
+  color: #fff5e3;
+  border: none;
+  border-radius: 0;
+  font: 600 4.45cqw/1.12 'Segoe UI', sans-serif;
+  text-shadow: 0 0 .76cqw #f7af5f55;
+}
+.ir-panel button.audio-model, .ir-tile .audio-model { color: #e0fffa; text-shadow: 0 0 .78cqw #35ecde50; }
+.audio-model span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.audio-panel button.audio-model:hover { color: white; background: #ffffff10; }
+.audio-panel button.audio-model:focus-visible { outline-offset: -1cqw; }
+.audio-model svg { flex: none; width: 4.3cqw; height: auto; color: var(--light); }
+.audio-glass img.nam-network {
+  position: absolute;
+  left: 3%; top: 43%; height: 54%; width: 94%;
+  object-fit: fill;
+  filter: brightness(1.18) drop-shadow(0 0 .5cqw #81fff636);
+}
+.ir-chassis .ir-preview {
+  position: absolute;
+  inset: 43% 2.5% 19%;
+  height: auto;
+  color: var(--light);
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.ir-chassis .ir-preview svg { filter: drop-shadow(0 0 .58cqw #53ffe896); }
+.ir-format {
+  position: absolute;
+  inset: auto 0 0;
+  height: 20%;
+  display: grid;
+  place-items: center;
+  font: 600 3.44cqw/1 Consolas, monospace;
+  letter-spacing: .1cqw;
+}
+.audio-tile .audio-model { font-size: 7.8cqw; }
+.audio-tile .audio-model span { display: block; white-space: nowrap; text-overflow: ellipsis; }
+.audio-tile .ir-preview { bottom: 3%; }
+[data-off=true] .audio-glass :is(.nam-network, .ir-preview) { opacity: .27; }
+
+/* Keep the target comfortably larger than the 228 px cap. Only its index
+   rotates, so the studio reflection stays aligned with the enclosure. */
+.audio-dial {
+  position: absolute;
+  width: 34%; aspect-ratio: 1;
+  left: 50%; top: 54.95%;
+  transform: translate(-50%, -50%);
+}
+.audio-dial::before, .audio-dial::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(from -135.8deg, #fff7e2 0 1.6deg, transparent 1.7deg 15deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 98% 100%, 50% 52%, 2% 100%, 0 100%);
+  mask: radial-gradient(transparent 63%, black 64%);
+}
+.audio-dial::after {
+  background: repeating-conic-gradient(from -136.1deg, #fff7e2 0 2.2deg, transparent 2.3deg 45deg);
+  mask: radial-gradient(transparent 57%, black 58%);
+}
+.audio-dial .parameter-dial, .audio-panel .audio-dial .parameter-dial:hover {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%; min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.audio-panel .audio-dial .parameter-dial:focus-visible { outline-offset: .4cqw; }
+.audio-dial .parameter-dial::before, .audio-dial .parameter-dial i::before { content: none; }
+.audio-dial .parameter-dial i {
+  inset: 17.2%;
+  box-shadow: none;
+  background: none;
+  transform: rotate(var(--angle));
+}
+.audio-dial .parameter-dial i::after {
+  inset: 1% auto auto 47.15%;
+  width: 5.7%; height: 36%;
+  transform: none;
+  border-radius: .45cqw;
+  background: linear-gradient(#fffde6 0 34%, #171716 36%);
+  box-shadow: .14cqw 0 .24cqw #fffa, -.13cqw 0 .17cqw #000a;
+}
+.audio-readout, .audio-loading {
+  position: absolute;
+  inset: 66.1% 6% auto;
+  height: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  font-size: 3.75cqw;
+}
+.audio-panel .tc-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 27cqw;
+  gap: .55cqw;
+  border-radius: 1.25cqw;
+  box-shadow: inset 0 .5cqw 1cqw #000, 0 .35cqw .28cqw #fffa, 0 -.28cqw .28cqw #0008;
+  background: #101113;
+  color: var(--light);
+  font: 600 4.38cqw/1 Consolas, monospace;
+}
+.audio-panel .tc-value input {
+  text-align: center;
+  padding: 0;
+  min-height: 0;
+  max-width: 20cqw;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: none;
+  border-radius: .4cqw;
+}
+.audio-panel .tc-value input:hover { background: #ffffff17; cursor: text; }
+.audio-panel .tc-value span { color: inherit; font-size: 3.65cqw; }
+
+.nam-switch {
+  position: absolute;
+  left: 68.5%; width: 21%; top: 45.7%; height: 18.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #e9d8bd;
+  font-size: 3.55cqw;
+  letter-spacing: .08cqw;
+}
+.nam-switch[data-lite=false] > span:first-child,
+.nam-switch[data-lite=true] > span:last-child { color: white; text-shadow: 0 0 1.55cqw #ffb655; }
+.nam-switch .nam-lever, .nam-switch button.nam-lever:hover {
+  position: absolute;
+  inset: 13% 0;
+  touch-action: none;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  min-height: 0;
+  padding: 0;
+}
+/* Three registered photographs share one pivot. Snap through the centre
+   frame so the lever foreshortens without turning the washer upside down. */
+.nam-mount {
+  position: absolute;
+  width: 87%; aspect-ratio: 1;
+  left: 6.5%; top: 50%;
+  transform: translateY(-52%);
+  pointer-events: none;
+  background: url('./toggle.webp') left center / 300% 100% no-repeat;
+  filter: drop-shadow(.32cqw .69cqw .52cqw #100700a6);
+}
+.nam-switch[data-lite=true] .nam-mount { background-position-x: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  button.nam-lever .nam-mount { transition: background-position-x 84ms steps(3, jump-none); }
+}
+.audio-lamp {
+  position: absolute;
+  left: 23.55%; top: 78.9%;
+  width: 6.55%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 33%,#fff, #ffae83 20%, #ff3121 50%, #be0a00ba 78%);
+  box-shadow: 0 0 1.45cqw .38cqw #ff462e, 0 0 5cqw 2cqw #ff2512a1;
+}
+[data-off=true] .audio-lamp { visibility: hidden; }
+.audio-panel button.audio-power, .audio-panel button.audio-power:hover {
+  position: absolute;
+  left: 37.2%; top: 73.65%;
+  width: 24%; aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+}
+.audio-panel button.audio-power:hover { background: radial-gradient(#fff3, transparent 70%); }
+.audio-panel button.audio-power:active { background: radial-gradient(#0005, transparent 70%); }
+.audio-bypass {
+  position: absolute;
+  top: 90.75%; left: 49.3%;
+  transform: translateX(-50%);
+  font-size: 4.3cqw;
+}
+
+.module-dialog.audio-picker { width: min(570px, 93vw); }
+.audio-picker .library-panel { height: min(64vh, 500px); }
+.audio-picker .library-panel .browser-filters,
+.audio-picker .devices .library-cards { grid-template-columns: minmax(0, 1fr); }
+.audio-picker .devices .library-item:has(.audio-tile) {
+  grid-template-columns: 14% minmax(0, 1fr);
+  grid-template-rows: auto;
+  padding: 9px 16px;
+  gap: 18px;
+}
+.audio-picker .devices .library-art { height: 76px; }
+.audio-picker .devices .library-name { align-self: center; padding: 0; }
+.audio-picker .library-item[aria-current] { opacity: 1; background: #203436; border-color: #427769; }
+.audio-picker .library-item[aria-current] small { color: var(--signal); }
+.audio-picker .library-panel .dialog-foot { justify-content: flex-end; }
+@media (max-height: 570px) {
+  .audio-picker .library-panel { height: calc(100dvh - 40px); }
+}

@@ -6,6 +6,7 @@ import { arrange, makeRoom, defaultTileSize } from './boardLayout';
 import { Icon } from '../shared/Icon';
 import { usePlacement, type DropPreview } from './usePlacement';
 import { ModuleBrowser } from '../modules/ModuleBrowser';
+import { audioPedal } from '../modules/localAudio';
 import { useBoardView } from './useBoardView';
 import { cableId, indexCables, laneName, traceCables } from './routing';
 import { tileFaces } from './tiles';
@@ -27,7 +28,7 @@ export function PatchBoard({ model, openPicker, openControls, tr, children, save
   const [menu, setMenu] = useState<(CableMenu & { generation: string; presetEdits: string }) | null>(null);
   const [hovered, setHovered] = useState('');
   const wiring = useMemo(() => model.cables.map(c => cableId(c) + '/' + (c.lane ?? '')).join(','), [model.cables]);
-  const geometry = useMemo(() => model.chain.map(s => [s.instance, s.kind, s.conversion, s.width, s.tile?.width, s.tile?.height, !!s.iconUrl].join('/')).join(','), [model.chain]);
+  const geometry = useMemo(() => model.chain.map(s => [s.instance, s.kind, s.conversion, s.width, s.tile?.width, s.tile?.height, !!s.iconUrl, audioPedal(s)].join('/')).join(','), [model.chain]);
   const index = useMemo(() => indexCables(model.cables), [wiring]);
   const layout = useMemo(() => arrange(model.chain, model.cables, index, defaultTileSize, model.monoMonitor), [geometry, index, model.monoMonitor]);
   // Animate previews and cancellations in the current layout only. A committed insertion already moves the nodes.
