@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CancellableInput.h"
+#include <algorithm>
 #include <array>
 #include <cstdio>
 #include <filesystem>
@@ -131,7 +132,7 @@ inline bool writeNew (const juce::File& destination, juce::InputStream& input, j
     std::array<char, 65536> buffer;
     while (size > 0 && !stopRequested(cancelled))
     {
-        const auto count = input.read (buffer.data(), static_cast<int> (juce::jmin<juce::int64> (size, buffer.size())));
+        const auto count = input.read (buffer.data(), static_cast<int> (std::min<juce::int64> (size, buffer.size())));
         if (count <= 0 || std::fwrite (buffer.data(), 1, static_cast<size_t> (count), file) != static_cast<size_t> (count))
             break;
         size -= count;
