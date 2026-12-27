@@ -13,7 +13,11 @@ void InterfaceLanguage::useSettingsFile(juce::File preference)
 {
     file = std::move(preference);
     const auto stored = file.loadFileAsString().trim();
+   #if defined(TONECOIL_STUDIO_PREVIEW)
+    current = i18n::knownLanguage(stored) ? stored : juce::String("ru");
+   #else
     current = i18n::knownLanguage(stored) ? stored : i18n::defaultLanguage();
+   #endif
 }
 
 void InterfaceLanguage::select(const juce::String& language)

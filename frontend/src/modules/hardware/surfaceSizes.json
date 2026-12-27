@@ -1,0 +1,290 @@
+{
+  "stock/jvm-shell": [
+    2304,
+    1012
+  ],
+  "stock/pv-depth": [
+    2220,
+    450
+  ],
+  "stock/v3-panel": [
+    2000,
+    398
+  ],
+  "stock/v3-cover": [
+    2000,
+    495
+  ],
+  "stock/octave-case": [
+    1632,
+    918
+  ],
+  "stock/jz-shell": [
+    1600,
+    1186
+  ],
+  "stock/jz-face-metal": [
+    2220,
+    252
+  ],
+  "stock/jz-face-shade": [
+    2220,
+    252
+  ],
+  "stock/jz-face-ink": [
+    2220,
+    252
+  ],
+  "stock/compact-rubber": [
+    896,
+    602
+  ],
+  "stock/s60-board": [
+    992,
+    992
+  ],
+  "stock/sg-board": [
+    992,
+    992
+  ],
+  "stock/s60-cloth": [
+    1033,
+    1003
+  ],
+  "stock/sg-cloth": [
+    1070,
+    1050
+  ],
+  "stock/ds-1-base": [
+    702,
+    1323
+  ],
+  "stock/ds-1-seat": [
+    500,
+    600
+  ],
+  "stock/ds-1-leaf": [
+    720,
+    872
+  ],
+  "stock/ds-1-glint": [
+    720,
+    872
+  ],
+  "stock/od-1-base": [
+    702,
+    1323
+  ],
+  "stock/od-1-seat": [
+    500,
+    600
+  ],
+  "stock/od-1-leaf": [
+    720,
+    872
+  ],
+  "stock/od-1-glint": [
+    720,
+    872
+  ],
+  "stock/metal-zone-base": [
+    702,
+    1323
+  ],
+  "stock/metal-zone-seat": [
+    500,
+    600
+  ],
+  "stock/metal-zone-leaf": [
+    720,
+    872
+  ],
+  "stock/metal-zone-glint": [
+    720,
+    872
+  ],
+  "stock/driver-enamel": [
+    720,
+    1240
+  ],
+  "stock/hi-frame": [
+    2400,
+    921
+  ],
+  "stock/hi-vinyl": [
+    2274,
+    756
+  ],
+  "stock/hi-cord": [
+    2304,
+    920
+  ],
+  "stock/se-board": [
+    1314,
+    1302,
+    876,
+    868
+  ],
+  "stock/se-shell": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/se-shade": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/se-cord": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/jc-vinyl": [
+    2238,
+    488
+  ],
+  "stock/jc-shade": [
+    2235,
+    729
+  ],
+  "stock/jc-frame": [
+    2400,
+    867
+  ],
+  "stock/recto-board": [
+    1308,
+    1314,
+    872,
+    876
+  ],
+  "stock/recto-shell": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/recto-shade": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/recto-cord": [
+    1500,
+    1500,
+    1000,
+    1000
+  ],
+  "stock/pb-shade": [
+    2190,
+    696
+  ],
+  "stock/pb-valves": [
+    2190,
+    333
+  ],
+  "stock/pb-heaters": [
+    2190,
+    333
+  ],
+  "stock/pb-metal": [
+    2190,
+    363
+  ],
+  "stock/vh-tubes": [
+    2190,
+    426
+  ],
+  "stock/vh-return": [
+    2190,
+    426
+  ],
+  "stock/vh-metal": [
+    2190,
+    402
+  ],
+  "stock/pb-frame": [
+    2400,
+    852
+  ],
+  "stock/shimmer-case": [
+    1082,
+    1453
+  ],
+  "stock/vh-shade": [
+    2190,
+    828
+  ],
+  "stock/vh-frame": [
+    2400,
+    1013
+  ],
+  "parts/ceramic12": [
+    576,
+    576
+  ],
+  "parts/ceramic12-se": [
+    576,
+    576
+  ],
+  "parts/ceramic12-ne": [
+    576,
+    576
+  ],
+  "parts/ceramic12-sw": [
+    576,
+    576
+  ],
+  "parts/green12-nw": [
+    576,
+    576
+  ],
+  "parts/green12-se": [
+    576,
+    576
+  ],
+  "parts/green12-ne": [
+    576,
+    576
+  ],
+  "parts/green12-sw": [
+    576,
+    576
+  ],
+  "parts/fane12-nw": [
+    576,
+    576
+  ],
+  "parts/fane12-se": [
+    576,
+    576
+  ],
+  "parts/fane12-ne": [
+    576,
+    576
+  ],
+  "parts/fane12-sw": [
+    576,
+    576
+  ],
+  "parts/mesa-v30-nw": [
+    576,
+    576
+  ],
+  "parts/mesa-v30-se": [
+    576,
+    576
+  ],
+  "parts/mesa-v30-ne": [
+    576,
+    576
+  ],
+  "parts/mesa-v30-sw": [
+    576,
+    576
+  ]
+}

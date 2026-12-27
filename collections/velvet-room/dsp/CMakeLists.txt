@@ -30,6 +30,7 @@ target_include_directories(velvet_inflate PUBLIC "${zlib}")
 target_compile_definitions(velvet_inflate PUBLIC Z_PREFIX)
 
 add_library(velvet_wasi INTERFACE)
+target_include_directories(velvet_wasi INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/../../../include")
 target_include_directories(velvet_wasi INTERFACE src src/amp src/dsp)
 target_compile_options(velvet_wasi INTERFACE
     "$<$<COMPILE_LANGUAGE:CXX>:-fwasm-exceptions;-mllvm;-wasm-use-legacy-eh=false;-ffp-contract=off;-fno-fast-math;-msimd128>")

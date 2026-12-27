@@ -1,0 +1,1205 @@
+{
+  "id": "5558e374-6d37-4674-a05e-2e005830d24e",
+  "name": "Carvin V3M",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Master_CarvinV3M",
+      "name": "Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.5
+    },
+    {
+      "key": "Reverb_CarvinV3M",
+      "name": "Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 3.82812
+    },
+    {
+      "key": "Boost_CarvinV3M",
+      "name": "Boost",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.09375
+    },
+    {
+      "key": "Gain1_CarvinV3M",
+      "name": "Канал 3 · Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.42188
+    },
+    {
+      "key": "Bass1_CarvinV3M",
+      "name": "Канал 3 · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 2.5
+    },
+    {
+      "key": "Mid1_CarvinV3M",
+      "name": "Канал 3 · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.78125
+    },
+    {
+      "key": "Treble1_CarvinV3M",
+      "name": "Канал 3 · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.89063
+    },
+    {
+      "key": "Presence1_CarvinV3M",
+      "name": "Канал 3 · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.65625
+    },
+    {
+      "key": "Volume1_CarvinV3M",
+      "name": "Канал 3 · Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.40625
+    },
+    {
+      "key": "Gain2_CarvinV3M",
+      "name": "Канал 2 · Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 2.89062
+    },
+    {
+      "key": "Bass2_CarvinV3M",
+      "name": "Канал 2 · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.17188
+    },
+    {
+      "key": "Mid2_CarvinV3M",
+      "name": "Канал 2 · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.73437
+    },
+    {
+      "key": "Treble2_CarvinV3M",
+      "name": "Канал 2 · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.6875
+    },
+    {
+      "key": "Presence2_CarvinV3M",
+      "name": "Канал 2 · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.32812
+    },
+    {
+      "key": "Volume2_CarvinV3M",
+      "name": "Канал 2 · Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 8.59375
+    },
+    {
+      "key": "Gain3_CarvinV3M",
+      "name": "Канал 1 · Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.79688
+    },
+    {
+      "key": "Bass3_CarvinV3M",
+      "name": "Канал 1 · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.54688
+    },
+    {
+      "key": "Mid3_CarvinV3M",
+      "name": "Канал 1 · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.34375
+    },
+    {
+      "key": "Treble3_CarvinV3M",
+      "name": "Канал 1 · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 8.125
+    },
+    {
+      "key": "Presence3_CarvinV3M",
+      "name": "Канал 1 · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.64062
+    },
+    {
+      "key": "Volume3_CarvinV3M",
+      "name": "Канал 1 · Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 3.28125
+    },
+    {
+      "key": "Channel_CarvinV3M",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "1",
+        "2",
+        "3"
+      ],
+      "value": 1
+    },
+    {
+      "key": "BoostActive_CarvinV3M",
+      "name": "Boost On",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Power_CarvinV3M",
+      "name": "Power",
+      "kind": "choice",
+      "items": [
+        "7 W",
+        "22 W",
+        "50 W"
+      ],
+      "value": 1
+    },
+    {
+      "key": "LedButton_CarvinV3M",
+      "name": "Panel LEDs",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "LedColor_CarvinV3M",
+      "name": "LED Color",
+      "kind": "choice",
+      "items": [
+        "Blue",
+        "Red"
+      ],
+      "value": 0
+    },
+    {
+      "key": "MultiSwitch1_CarvinV3M",
+      "name": "Канал 1 · Режим",
+      "kind": "choice",
+      "items": [
+        "Intense",
+        "Normal",
+        "Thick"
+      ],
+      "value": 1
+    },
+    {
+      "key": "MultiSwitch2_CarvinV3M",
+      "name": "Канал 2 · Режим",
+      "kind": "choice",
+      "items": [
+        "Intense",
+        "Normal",
+        "Thick"
+      ],
+      "value": 2
+    },
+    {
+      "key": "MultiSwitch3_CarvinV3M",
+      "name": "Канал 3 · Режим",
+      "kind": "choice",
+      "items": [
+        "Bright",
+        "Normal",
+        "Soak"
+      ],
+      "value": 0
+    },
+    {
+      "key": "EqX1_CarvinV3M",
+      "name": "Канал 1 · EQX",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "EqX2_CarvinV3M",
+      "name": "Канал 2 · EQX",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "EqX3_CarvinV3M",
+      "name": "Канал 3 · EQX",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#df865a",
+    "sections": [
+      {
+        "title": {
+          "en": "Channel 1",
+          "ru": "Канал 1"
+        },
+        "controls": [
+          "MultiSwitch1_CarvinV3M",
+          "EqX1_CarvinV3M",
+          "Presence3_CarvinV3M",
+          "Volume3_CarvinV3M",
+          "Gain3_CarvinV3M",
+          "Bass3_CarvinV3M",
+          "Mid3_CarvinV3M",
+          "Treble3_CarvinV3M"
+        ]
+      },
+      {
+        "title": {
+          "en": "Channel 2",
+          "ru": "Канал 2"
+        },
+        "controls": [
+          "MultiSwitch2_CarvinV3M",
+          "EqX2_CarvinV3M",
+          "Presence2_CarvinV3M",
+          "Volume2_CarvinV3M",
+          "Gain2_CarvinV3M",
+          "Bass2_CarvinV3M",
+          "Mid2_CarvinV3M",
+          "Treble2_CarvinV3M"
+        ]
+      },
+      {
+        "title": {
+          "en": "Channel 3",
+          "ru": "Канал 3"
+        },
+        "controls": [
+          "MultiSwitch3_CarvinV3M",
+          "EqX3_CarvinV3M",
+          "Presence1_CarvinV3M",
+          "Volume1_CarvinV3M",
+          "Gain1_CarvinV3M",
+          "Bass1_CarvinV3M",
+          "Mid1_CarvinV3M",
+          "Treble1_CarvinV3M"
+        ]
+      },
+      {
+        "title": {
+          "en": "Master & rear panel",
+          "ru": "Громкость и задняя панель"
+        },
+        "controls": [
+          "Master_CarvinV3M",
+          "Reverb_CarvinV3M",
+          "Boost_CarvinV3M",
+          "Channel_CarvinV3M",
+          "BoostActive_CarvinV3M",
+          "Power_CarvinV3M",
+          "LedButton_CarvinV3M",
+          "LedColor_CarvinV3M"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Master_CarvinV3M": [
+          116,
+          340
+        ],
+        "Reverb_CarvinV3M": [
+          116,
+          425
+        ],
+        "Presence1_CarvinV3M": [
+          194,
+          340
+        ],
+        "Volume1_CarvinV3M": [
+          273,
+          340
+        ],
+        "Gain1_CarvinV3M": [
+          352,
+          340
+        ],
+        "Bass1_CarvinV3M": [
+          194,
+          425
+        ],
+        "Mid1_CarvinV3M": [
+          273,
+          425
+        ],
+        "Treble1_CarvinV3M": [
+          352,
+          425
+        ],
+        "MultiSwitch3_CarvinV3M": [
+          313,
+          319
+        ],
+        "EqX3_CarvinV3M": [
+          234,
+          402
+        ],
+        "Presence2_CarvinV3M": [
+          432,
+          340
+        ],
+        "Volume2_CarvinV3M": [
+          511,
+          340
+        ],
+        "Gain2_CarvinV3M": [
+          589,
+          340
+        ],
+        "Bass2_CarvinV3M": [
+          432,
+          425
+        ],
+        "Mid2_CarvinV3M": [
+          511,
+          425
+        ],
+        "Treble2_CarvinV3M": [
+          589,
+          425
+        ],
+        "MultiSwitch2_CarvinV3M": [
+          550,
+          319
+        ],
+        "EqX2_CarvinV3M": [
+          471,
+          402
+        ],
+        "Presence3_CarvinV3M": [
+          669,
+          340
+        ],
+        "Volume3_CarvinV3M": [
+          748,
+          340
+        ],
+        "Gain3_CarvinV3M": [
+          827,
+          340
+        ],
+        "Bass3_CarvinV3M": [
+          669,
+          425
+        ],
+        "Mid3_CarvinV3M": [
+          748,
+          425
+        ],
+        "Treble3_CarvinV3M": [
+          827,
+          425
+        ],
+        "MultiSwitch1_CarvinV3M": [
+          788,
+          319
+        ],
+        "EqX1_CarvinV3M": [
+          709,
+          402
+        ],
+        "Channel_CarvinV3M": [
+          947,
+          319
+        ],
+        "LedButton_CarvinV3M": [
+          176,
+          867
+        ],
+        "LedColor_CarvinV3M": [
+          253,
+          867
+        ],
+        "Power_CarvinV3M": [
+          368,
+          876
+        ],
+        "Boost_CarvinV3M": [
+          551,
+          879
+        ],
+        "BoostActive_CarvinV3M": [
+          660,
+          867
+        ]
+      },
+      "power": [
+        47,
+        340
+      ],
+      "sprites": {
+        "photoControls": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "powerOff": [
+          1,
+          1,
+          63,
+          79
+        ],
+        "powerOn": [
+          65,
+          1,
+          63,
+          79
+        ],
+        "lamp.BoostActive_CarvinV3M.1": [
+          116,
+          267,
+          63,
+          65
+        ],
+        "lit.BoostActive_CarvinV3M.1": [
+          129,
+          1,
+          63,
+          65
+        ],
+        "dial.Master_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Master_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Reverb_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Reverb_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "lamp.Channel_CarvinV3M.2": [
+          347,
+          267,
+          63,
+          65
+        ],
+        "lit.Channel_CarvinV3M.2": [
+          264,
+          1,
+          63,
+          65
+        ],
+        "dial.Presence1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Presence1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Volume1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Volume1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Gain1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Gain1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Bass1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Bass1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Mid1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Mid1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Treble1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Treble1_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "lever.0.MultiSwitch3_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "lever.1.MultiSwitch3_CarvinV3M": [
+          379,
+          1,
+          50,
+          58
+        ],
+        "lever.2.MultiSwitch3_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.0.EqX3_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.1.EqX3_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "lamp.Channel_CarvinV3M.1": [
+          584,
+          267,
+          63,
+          65
+        ],
+        "lit.Channel_CarvinV3M.1": [
+          481,
+          1,
+          63,
+          65
+        ],
+        "dial.Presence2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Presence2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Volume2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Volume2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Gain2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Gain2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Bass2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Bass2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Mid2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Mid2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Treble2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Treble2_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "lever.0.MultiSwitch2_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "lever.1.MultiSwitch2_CarvinV3M": [
+          379,
+          1,
+          50,
+          58
+        ],
+        "lever.2.MultiSwitch2_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.0.EqX2_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.1.EqX2_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "lamp.Channel_CarvinV3M.0": [
+          822,
+          267,
+          63,
+          65
+        ],
+        "lit.Channel_CarvinV3M.0": [
+          545,
+          1,
+          63,
+          65
+        ],
+        "dial.Presence3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Presence3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Volume3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Volume3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Gain3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Gain3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Bass3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Bass3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Mid3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Mid3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial.Treble3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "dial280.Treble3_CarvinV3M": [
+          193,
+          1,
+          70,
+          73
+        ],
+        "lever.0.MultiSwitch1_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "lever.1.MultiSwitch1_CarvinV3M": [
+          379,
+          1,
+          50,
+          58
+        ],
+        "lever.2.MultiSwitch1_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.0.EqX1_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.1.EqX1_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "override.Channel_CarvinV3M": [
+          871,
+          290,
+          50,
+          58
+        ],
+        "lever.0.Channel_CarvinV3M": [
+          430,
+          1,
+          50,
+          58
+        ],
+        "lever.1.Channel_CarvinV3M": [
+          328,
+          1,
+          50,
+          58
+        ],
+        "off.LedButton_CarvinV3M": [
+          609,
+          1,
+          63,
+          65
+        ],
+        "on.LedButton_CarvinV3M": [
+          673,
+          1,
+          63,
+          65
+        ],
+        "off.LedColor_CarvinV3M": [
+          673,
+          1,
+          63,
+          65
+        ],
+        "on.LedColor_CarvinV3M": [
+          609,
+          1,
+          63,
+          65
+        ],
+        "reverse.Power_CarvinV3M": [
+          342,
+          817,
+          53,
+          118
+        ],
+        "lever.0.Power_CarvinV3M": [
+          737,
+          1,
+          53,
+          118
+        ],
+        "lever.1.Power_CarvinV3M": [
+          791,
+          1,
+          53,
+          118
+        ],
+        "lever.2.Power_CarvinV3M": [
+          845,
+          1,
+          53,
+          118
+        ],
+        "dial.Boost_CarvinV3M": [
+          899,
+          1,
+          99,
+          104
+        ],
+        "dial280.Boost_CarvinV3M": [
+          899,
+          1,
+          99,
+          104
+        ],
+        "off.BoostActive_CarvinV3M": [
+          609,
+          1,
+          63,
+          65
+        ],
+        "on.BoostActive_CarvinV3M": [
+          673,
+          1,
+          63,
+          65
+        ],
+        "lamp.LedButton_CarvinV3M.1.LedColor_CarvinV3M.0": [
+          42,
+          95,
+          918,
+          145
+        ],
+        "lit.LedButton_CarvinV3M.1.LedColor_CarvinV3M.0": [
+          0,
+          123,
+          918,
+          145
+        ],
+        "lamp.LedButton_CarvinV3M.1.LedColor_CarvinV3M.1": [
+          42,
+          95,
+          918,
+          145
+        ],
+        "lit.LedButton_CarvinV3M.1.LedColor_CarvinV3M.1": [
+          0,
+          270,
+          918,
+          145
+        ],
+        "lamp.LedColor_CarvinV3M.0.LedButton_CarvinV3M.1": [
+          42,
+          595,
+          918,
+          145
+        ],
+        "lit.LedColor_CarvinV3M.0.LedButton_CarvinV3M.1": [
+          0,
+          417,
+          918,
+          145
+        ],
+        "lamp.LedColor_CarvinV3M.1.LedButton_CarvinV3M.1": [
+          42,
+          595,
+          918,
+          145
+        ],
+        "lit.LedColor_CarvinV3M.1.LedButton_CarvinV3M.1": [
+          0,
+          564,
+          918,
+          145
+        ]
+      },
+      "flip": {
+        "back": [
+          16,
+          386,
+          63,
+          79
+        ],
+        "front": [
+          16,
+          886,
+          63,
+          79
+        ]
+      }
+    },
+    "labels": {
+      "MultiSwitch1_CarvinV3M": {
+        "en": "CH 1 · Mode",
+        "ru": "Канал 1 · Режим"
+      },
+      "EqX1_CarvinV3M": {
+        "en": "CH 1 · EQX",
+        "ru": "Канал 1 · EQX"
+      },
+      "Presence3_CarvinV3M": {
+        "en": "CH 1 · Presence",
+        "ru": "Канал 1 · Presence"
+      },
+      "Volume3_CarvinV3M": {
+        "en": "CH 1 · Volume",
+        "ru": "Канал 1 · Volume"
+      },
+      "Gain3_CarvinV3M": {
+        "en": "CH 1 · Drive",
+        "ru": "Канал 1 · Drive"
+      },
+      "Bass3_CarvinV3M": {
+        "en": "CH 1 · Bass",
+        "ru": "Канал 1 · Bass"
+      },
+      "Mid3_CarvinV3M": {
+        "en": "CH 1 · Mid",
+        "ru": "Канал 1 · Mid"
+      },
+      "Treble3_CarvinV3M": {
+        "en": "CH 1 · Treble",
+        "ru": "Канал 1 · Treble"
+      },
+      "MultiSwitch2_CarvinV3M": {
+        "en": "CH 2 · Mode",
+        "ru": "Канал 2 · Режим"
+      },
+      "EqX2_CarvinV3M": {
+        "en": "CH 2 · EQX",
+        "ru": "Канал 2 · EQX"
+      },
+      "Presence2_CarvinV3M": {
+        "en": "CH 2 · Presence",
+        "ru": "Канал 2 · Presence"
+      },
+      "Volume2_CarvinV3M": {
+        "en": "CH 2 · Volume",
+        "ru": "Канал 2 · Volume"
+      },
+      "Gain2_CarvinV3M": {
+        "en": "CH 2 · Drive",
+        "ru": "Канал 2 · Drive"
+      },
+      "Bass2_CarvinV3M": {
+        "en": "CH 2 · Bass",
+        "ru": "Канал 2 · Bass"
+      },
+      "Mid2_CarvinV3M": {
+        "en": "CH 2 · Mid",
+        "ru": "Канал 2 · Mid"
+      },
+      "Treble2_CarvinV3M": {
+        "en": "CH 2 · Treble",
+        "ru": "Канал 2 · Treble"
+      },
+      "MultiSwitch3_CarvinV3M": {
+        "en": "CH 3 · Mode",
+        "ru": "Канал 3 · Режим"
+      },
+      "EqX3_CarvinV3M": {
+        "en": "CH 3 · EQX",
+        "ru": "Канал 3 · EQX"
+      },
+      "Presence1_CarvinV3M": {
+        "en": "CH 3 · Presence",
+        "ru": "Канал 3 · Presence"
+      },
+      "Volume1_CarvinV3M": {
+        "en": "CH 3 · Volume",
+        "ru": "Канал 3 · Volume"
+      },
+      "Gain1_CarvinV3M": {
+        "en": "CH 3 · Drive",
+        "ru": "Канал 3 · Drive"
+      },
+      "Bass1_CarvinV3M": {
+        "en": "CH 3 · Bass",
+        "ru": "Канал 3 · Bass"
+      },
+      "Mid1_CarvinV3M": {
+        "en": "CH 3 · Mid",
+        "ru": "Канал 3 · Mid"
+      },
+      "Treble1_CarvinV3M": {
+        "en": "CH 3 · Treble",
+        "ru": "Канал 3 · Treble"
+      }
+    },
+    "tile": {
+      "width": 240,
+      "height": 115
+    }
+  },
+  "tile": {
+    "width": 240,
+    "height": 115
+  },
+  "accent": "#df865a",
+  "instance": "10"
+}

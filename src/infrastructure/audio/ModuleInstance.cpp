@@ -96,7 +96,7 @@ bool ModuleInstance::loadLocal(const EffectModule& module, const tonecoil_audio_
     try {
         if (module.program) {
             auto renderer = module.program->create(config.sample_rate, config.max_frames,
-                config.channel_count, module.values, module.controls);
+                config.channel_count, module.values, module.controls, module.clock);
             portableRender = renderer.get();
             localRender = std::move(renderer);
         } else {
@@ -129,6 +129,8 @@ bool ModuleInstance::loadLocal(const EffectModule& module, const tonecoil_audio_
             portableId = module.effectId;
         }
         latencySamples = localRender->latency();
+        canSleep = !domain && localRender->canSuspend();
+        sleeping = canSleep && module.hostBypassed;
         if (!domain) bypass.prepare(config.channel_count, latencySamples);
         tailSeconds = localRender->tail();
         SlotOptions settings;

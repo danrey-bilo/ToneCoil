@@ -10,6 +10,11 @@ public:
     void processLoad(float* signal, uint32_t count) {
         if (matched) load.process(bus, signal, count);
     }
+    void clearHistory() {
+        if (matched) load.clearHistory(bus);
+        speaker.clearHistory();
+    }
+    bool loadActive() const { return matched; }
     cabinet::Effect speaker;
 
 private:

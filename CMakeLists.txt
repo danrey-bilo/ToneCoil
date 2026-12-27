@@ -6,7 +6,14 @@ if(APPLE OR CMAKE_HOST_APPLE)
     endif()
 endif()
 
-project(ToneCoil VERSION 0.9.4 LANGUAGES C CXX)
+project(ToneCoil VERSION 0.9.5 LANGUAGES C CXX)
+
+# On Russian Windows the MSVC probe can read the UTF-8 /showIncludes
+# prefix as OEM 866. Ninja would then miss all header dependencies.
+if(MSVC AND CMAKE_GENERATOR MATCHES "Ninja" AND CMAKE_CL_SHOWINCLUDES_PREFIX MATCHES "^╨Я╤А╨╕╨╝")
+    set(CMAKE_CL_SHOWINCLUDES_PREFIX "Примечание: включение файла: ")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -67,6 +74,7 @@ if(WIN32 AND NOT JUCE_WEBVIEW2_PACKAGE_LOCATION)
     FetchContent_MakeAvailable(tonecoil_webview2)
     set(JUCE_WEBVIEW2_PACKAGE_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/webview2-sdk")
 endif()
+option(TONECOIL_STUDIO_PREVIEW "Use isolated Studio standalone settings and startup preset" OFF)
 include(frontend/Web.cmake)
 
 juce_add_plugin(ToneCoil
@@ -145,6 +153,15 @@ target_link_libraries(ToneCoil PRIVATE
 target_sources(ToneCoil_Standalone PRIVATE src/infrastructure/desktop/StandaloneApp.cpp)
 target_include_directories(ToneCoil_Standalone PRIVATE src include)
 target_compile_definitions(ToneCoil_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
+
+if(TONECOIL_STUDIO_PREVIEW)
+    target_compile_definitions(ToneCoil PUBLIC TONECOIL_STUDIO_PREVIEW=1)
+    if(TONECOIL_STUDIO_MIC_LIBRARY)
+        set_target_properties(ToneCoil_Standalone PROPERTIES OUTPUT_NAME "ToneCoil-Studio-Optimized")
+    else()
+        set_target_properties(ToneCoil_Standalone PROPERTIES OUTPUT_NAME "ToneCoil-Studio-Test")
+    endif()
+endif()
 
 if(WIN32)
     target_link_libraries(ToneCoil PRIVATE runtimeobject)

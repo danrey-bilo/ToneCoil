@@ -1,0 +1,168 @@
+{
+  "id": "1189979a-db5d-4dc1-9228-7bd974d8a8c5",
+  "name": "ToneCoil T-RackS Digital Delay",
+  "family": "Delay",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Mode",
+      "name": "Mode",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "value": 4
+    },
+    {
+      "key": "DelayTime",
+      "name": "Delay",
+      "kind": "control",
+      "unit": "ms",
+      "min": 1,
+      "max": 2000,
+      "step": 1,
+      "value": 500
+    },
+    {
+      "key": "Feedback",
+      "name": "Feedback",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.001,
+      "value": 46.875
+    },
+    {
+      "key": "Filter",
+      "name": "Filter",
+      "kind": "control",
+      "unit": "Hz",
+      "min": 20,
+      "max": 20000,
+      "step": 0.001,
+      "value": 1830.0584716796875
+    },
+    {
+      "key": "Mix",
+      "name": "Mix",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.001,
+      "value": 20.625
+    },
+    {
+      "key": "OutLevel",
+      "name": "Output",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 1
+    },
+    {
+      "key": "BPMSync",
+      "name": "BPM Sync",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1
+    },
+    {
+      "key": "BPMMeter",
+      "name": "Division",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 17,
+      "step": 1,
+      "value": 9
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.0",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#b4c5d5",
+    "equipment": {
+      "anchors": {
+        "DelayTime": [
+          436,
+          307
+        ],
+        "Feedback": [
+          163,
+          593
+        ],
+        "Filter": [
+          385,
+          593
+        ],
+        "Mix": [
+          608,
+          593
+        ],
+        "Mode": [
+          193,
+          307
+        ],
+        "OutLevel": [
+          830,
+          593
+        ]
+      },
+      "kind": "amp",
+      "power": [
+        777,
+        858
+      ]
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Mode",
+          "DelayTime",
+          "Feedback",
+          "Filter",
+          "Mix",
+          "OutLevel"
+        ],
+        "title": {
+          "en": "Controls",
+          "ru": "Управление"
+        }
+      },
+      {
+        "controls": [
+          "BPMSync",
+          "BPMMeter"
+        ],
+        "title": {
+          "en": "Sync",
+          "ru": "Синхронизация"
+        }
+      }
+    ],
+    "tile": {
+      "height": 126,
+      "width": 176
+    }
+  },
+  "tile": {
+    "height": 126,
+    "width": 176
+  },
+  "accent": "#b4c5d5",
+  "instance": "25"
+}

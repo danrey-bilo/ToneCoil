@@ -1,0 +1,262 @@
+{
+  "id": "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d",
+  "name": "Hiwatt DR103 Custom 100",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "NormalVolume_HiAmp",
+      "name": "Normal Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.23438
+    },
+    {
+      "key": "BrightVolume_HiAmp",
+      "name": "Bright Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5
+    },
+    {
+      "key": "Bass_HiAmp",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.23438
+    },
+    {
+      "key": "Middle_HiAmp",
+      "name": "Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.97656
+    },
+    {
+      "key": "Treble_HiAmp",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.84375
+    },
+    {
+      "key": "Presence_HiAmp",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.9375
+    },
+    {
+      "key": "Master_HiAmp",
+      "name": "Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.5
+    },
+    {
+      "key": "Bright_HiAmp",
+      "name": "Input",
+      "kind": "choice",
+      "items": [
+        "Normal",
+        "Bright"
+      ],
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Iron Horizon",
+  "panel": {
+    "schema": 1,
+    "accent": "#dcc9a3",
+    "tile": {
+      "width": 248,
+      "height": 104
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "NormalVolume_HiAmp",
+          "BrightVolume_HiAmp",
+          "Bass_HiAmp",
+          "Treble_HiAmp",
+          "Middle_HiAmp",
+          "Presence_HiAmp",
+          "Master_HiAmp",
+          "Bright_HiAmp"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "NormalVolume_HiAmp": [
+          275,
+          758
+        ],
+        "BrightVolume_HiAmp": [
+          342,
+          758
+        ],
+        "Bass_HiAmp": [
+          409,
+          758
+        ],
+        "Treble_HiAmp": [
+          477,
+          758
+        ],
+        "Middle_HiAmp": [
+          544,
+          758
+        ],
+        "Presence_HiAmp": [
+          614,
+          758
+        ],
+        "Master_HiAmp": [
+          682,
+          758
+        ],
+        "Bright_HiAmp": [
+          787,
+          742
+        ]
+      },
+      "power": [
+        832,
+        742
+      ],
+      "sprites": {
+        "dial.NormalVolume_HiAmp": [
+          3,
+          6,
+          57,
+          136
+        ],
+        "dial.BrightVolume_HiAmp": [
+          63,
+          6,
+          57,
+          136
+        ],
+        "dial.Bass_HiAmp": [
+          124,
+          6,
+          57,
+          136
+        ],
+        "dial.Treble_HiAmp": [
+          185,
+          6,
+          57,
+          136
+        ],
+        "dial.Middle_HiAmp": [
+          246,
+          6,
+          57,
+          136
+        ],
+        "dial.Presence_HiAmp": [
+          306,
+          6,
+          57,
+          136
+        ],
+        "dial.Master_HiAmp": [
+          367,
+          6,
+          57,
+          136
+        ],
+        "on.Bright_HiAmp": [
+          428,
+          6,
+          36,
+          101
+        ],
+        "off.Bright_HiAmp": [
+          468,
+          6,
+          36,
+          101
+        ],
+        "powerOn": [
+          508,
+          6,
+          36,
+          101
+        ],
+        "pilotOn": [
+          548,
+          6,
+          36,
+          87
+        ],
+        "powerOff": [
+          589,
+          6,
+          36,
+          101
+        ],
+        "pilotOff": [
+          629,
+          6,
+          36,
+          87
+        ]
+      },
+      "indicators": [
+        [
+          740,
+          742
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 248,
+    "height": 104
+  },
+  "accent": "#dcc9a3",
+  "instance": "11"
+}

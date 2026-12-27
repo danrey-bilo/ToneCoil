@@ -1,0 +1,98 @@
+{
+  "width": 1600,
+  "height": 667,
+  "sheetHeight": 576,
+  "controls": {
+    "Pilot": {
+      "point": [
+        1169,
+        506
+      ],
+      "size": 112
+    },
+    "NormalVolume": {
+      "point": [
+        448,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": -4.6,
+      "arc": 270,
+      "datum": 0
+    },
+    "BrightVolume": {
+      "point": [
+        550.8906,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": -3.0799999999999996,
+      "arc": 270,
+      "datum": 0
+    },
+    "Bass": {
+      "point": [
+        653.7969,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": -1.5599999999999996,
+      "arc": 270,
+      "datum": 0
+    },
+    "Treble": {
+      "point": [
+        756.6875,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": -0.03999999999999915,
+      "arc": 270,
+      "datum": 0
+    },
+    "Middle": {
+      "point": [
+        859.5938,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": 1.4800000000000004,
+      "arc": 270,
+      "datum": 0
+    },
+    "Presence": {
+      "point": [
+        962.5,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": 3,
+      "arc": 270,
+      "datum": 0
+    },
+    "Master": {
+      "point": [
+        1065.3906,
+        506
+      ],
+      "size": 129.875,
+      "lightOffset": 4.520000000000001,
+      "arc": 270,
+      "datum": 0
+    },
+    "Bright": {
+      "point": [
+        1244,
+        506
+      ],
+      "size": 82
+    },
+    "Power": {
+      "point": [
+        1323,
+        506
+      ],
+      "size": 82
+    }
+  }
+}

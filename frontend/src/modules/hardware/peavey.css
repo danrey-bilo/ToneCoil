@@ -1,0 +1,141 @@
+/* The press area includes the corresponding faceplate label. Only the cap
+   sinks into the cutout. The brushed panel remains stationary. */
+.hp-body[data-hardware-id='sj50'] .hp-face {
+  font-family: TCPanel, sans-serif;
+}
+.hp-body[data-hardware-id='sj50'] .hp-dial[data-dial='rail'] .hp-part {
+  inset: -20.39%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-push-shell[data-face='pv-key'] {
+  width: 40.5%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 6%;
+  bottom: auto;
+  right: auto;
+  background: linear-gradient(154deg, #070609 0 42%, #655f57 88%, #242022);
+  box-shadow:
+    inset 0 0.7cqw 0.89cqw #080609,
+    0.6cqw 1.45cqw 0.68cqw #fff6;
+}
+.hp-body[data-hardware-id='sj50'] .hp-push-shell[data-face='pv-key'] .hp-push-lip {
+  border-radius: 6%;
+  inset: 4%;
+  background: #151312;
+}
+.hp-body[data-hardware-id='sj50'] .hp-button-travel {
+  inset: -37.5%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-toggle {
+  border-radius: 4%;
+  background: linear-gradient(136deg, #39363a, #151419 46%, #171619 82%, #141211);
+  box-shadow:
+    inset 1.4cqw 1.15cqw 1.68cqw #fff3,
+    inset -1.6cqw -1.9cqw 3cqw #0009,
+    0.4cqw 1.5cqw 1.5cqw #231613c9,
+    2.4cqw 3cqw 5cqw #0006;
+}
+.hp-body[data-hardware-id='sj50'] .hp-toggle::before {
+  inset: 5% 7%;
+  border-radius: 3%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-toggle .hp-keycap {
+  inset: -10% -32%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-lens[data-mount='slot'] {
+  background: linear-gradient(168deg, #151316 59%, #0b090f 71%, #463c37 88%, #1b181b);
+  border-radius: 8% / 10%;
+  box-shadow:
+    inset 0.035em 0.035em 0.06em #0d0a0c,
+    0 0.042em 0.055em #f4dbc254,
+    0.05em 0.079em 0.067em #1c101399;
+}
+.hp-body[data-hardware-id='sj50'] .hp-lens[data-mount='slot'] .hp-glass {
+  inset: 16% 12%;
+  border-radius: 13%;
+  background: linear-gradient(0deg, #0b0608, #230407 31%, #6e0d0b 76%, #160403);
+  box-shadow: inset 0 0.102em 0.16em #080709ca;
+}
+.hp-body[data-hardware-id='sj50'] .hp-lens[data-color='green'] .hp-glass {
+  background: linear-gradient(0deg, #051817, #124331 36%, #124c3a 75%, #05211b);
+}
+.hp-body[data-hardware-id='sj50'] .hp-lens[data-mount='slot'] [data-layer='reflection'] {
+  background:
+    linear-gradient(175deg, transparent 11%, #fff5 16%, #c9e6ff5e 20%, transparent 34%),
+    radial-gradient(ellipse at 68% 61%, transparent 46%, #06020477 86%, #090608b5);
+}
+.hp-body[data-hardware-id='sj50'] .hp-lens[data-mount='slot'] [data-layer='filament'] {
+  background: radial-gradient(
+    ellipse at 47% 54%,
+    #fff 2%,
+    rgb(var(--core)) 10%,
+    rgb(var(--gem)) 47%,
+    rgb(var(--tint)) 83%
+  );
+}
+.hp-body[data-hardware-id='sj50'] .pv-heaters {
+  opacity: 1;
+  transition: opacity 0.32s ease-out;
+}
+.hp-body[data-hardware-id='sj50'][data-on='false'] .pv-heaters {
+  opacity: 0;
+  transition-duration: 0.39s;
+}
+
+/* A wider hit box makes the two adjacent latches accessible independently.
+   Normal and latched states use exactly the same receiver on the panel. */
+.hp-body[data-hardware-id='sj50'] .hp-control.hp-push::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.hp-body[data-hardware-id='sj50'] .hp-control[data-parameter^='Ch1_Bright']::after {
+  top: -36%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-control[data-parameter^='Ch1_Crunch']::after {
+  bottom: -36%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-control[data-parameter^='Channel_']::after {
+  top: -16%;
+}
+.hp-body[data-hardware-id='sj50'] .hp-push-shell[data-face='pv-key'] .hp-push-lip {
+  box-shadow: inset 0.9cqw 2cqw 2cqw #080609;
+}
+.hp-body[data-hardware-id='sj50'] .hp-face [data-layer='print'] {
+  opacity: 0.916;
+}
+.hp-body[data-hardware-id='sj50'] .hp-face [data-scale='fixed'] {
+  opacity: 0.96;
+}
+
+/* Frame the mechanism itself during keyboard navigation. The larger hit
+   areas also include the painted lettering and must not draw over it. */
+.hp-body[data-hardware-id='sj50'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='sj50'] .hp-dial-hit:focus-visible:not(.held, [data-gripped='true'])::before {
+  content: '';
+  position: absolute;
+  inset: 14.5%;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: max(1px, 2.7cqw) solid #ffbd77;
+  box-shadow:
+    inset 0 0 0 1.25cqw #4c2b15,
+    0 0 0 1.25cqw #54341b;
+}
+.hp-body[data-hardware-id='sj50'] .hp-push:focus-visible:not([data-gripped='true']) .hp-push-shell::after,
+.hp-body[data-hardware-id='sj50'] .hp-rocker:focus-visible:not([data-gripped='true']) .hp-toggle::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  inset: -1.6cqw;
+  border-radius: inherit;
+  border: max(1px, 4cqw) solid #ffbd77;
+  box-shadow: 0 0 0 2cqw #4c2b15;
+}

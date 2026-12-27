@@ -48,6 +48,9 @@ void WebEditor::loadPreset(const File& file, PresetVersion expected, bool allowM
     }
     if (result.wasOk()) {
         readState();
+        // A successful open returns to the chain. Do not send all rows of
+        // the picker again together with the new board.
+        catalogRequested = false;
         browser.emitEventIfBrowserIsVisible("opened", file.getFileName());
     }
     refreshModel = true;
@@ -83,6 +86,7 @@ void WebEditor::chooseFile(Command action, web::AudioFileFilter audio)
             if (preset) {
                 safe->readState();
                 safe->loadPreset(dialog.getResult(), expected, true);
+                safe->publish(false);
                 return;
             }
             auto files = dialog.getResults();
@@ -153,6 +157,8 @@ bool WebEditor::editSlot(SlotCommand action, const var& msg)
     const auto key = msg["key"].toString().toStdString();
     const auto value = msg["value"];
     const auto version = state.presetVersion();
+    // Returning true requests the regular full refresh. A successful control
+    // echo already carries the committed fields and the new undo version.
     switch (action) {
         case SlotCommand::inspect:
             inspect(instance);
@@ -186,12 +192,10 @@ bool WebEditor::editSlot(SlotCommand action, const var& msg)
             break;
         case SlotCommand::control:
             processor.setSlotControl(row, it->id, key, value.isVoid() ? std::nullopt : std::optional<double>(static_cast<double>(value)), instance);
-            publishSlotParameters(instance, version);
-            break;
+            return !publishSlotParameters(instance, version);
         case SlotCommand::choice:
             processor.setSlotChoice(row, it->id, key, value.isVoid() ? std::nullopt : std::optional<uint32_t>(static_cast<int>(value)), instance);
-            publishSlotParameters(instance, version);
-            break;
+            return !publishSlotParameters(instance, version);
         case SlotCommand::controlPair:
         case SlotCommand::previewControlPair: {
             const auto secondKey = msg["secondKey"].toString().toStdString();
@@ -209,8 +213,7 @@ bool WebEditor::editSlot(SlotCommand action, const var& msg)
             }
             processor.setSlotControls(row, it->id, edits, instance);
             if (sameTarget) endControlPreview();
-            publishSlotParameters(instance, version);
-            break;
+            return !publishSlotParameters(instance, version);
         }
     }
     return true;
@@ -264,6 +267,9 @@ void WebEditor::command(const var& msg)
             processor.enableMeters(true);
             publish(true);
             return;
+        case Command::boardPainted:
+            boardPainted = true;
+            return;
         case Command::openProject:
             URL(String(decoded->projectUrl)).launchInDefaultBrowser();
             return;
@@ -273,7 +279,8 @@ void WebEditor::command(const var& msg)
             catalogRequested = page == "presets";
             if (!catalogRequested && noticeId == "preset.deleted") noticeId.clear();
             if (catalogRequested && !catalogScan.valid()) catalogDirty = true;
-            devices = page == "settings" && deviceManager ? deviceSettings(*deviceManager) : var{};
+            settingsRequested = page == "settings";
+            devices = settingsRequested && deviceManager ? deviceSettings(*deviceManager) : var{};
             break;
         }
         case Command::picker:
@@ -301,7 +308,9 @@ void WebEditor::command(const var& msg)
                 pendingPresetStep = PresetStep{0, expected};
             pendingPresetStep->delta += value.toString() == "-1" ? -1 : 1;
             if (catalogFailed) catalogDirty = true;
-            break;
+            // Keep rapid steps in one transaction without waiting for the meter timer.
+            if (!isTimerRunning(navigationTimer)) startTimer(navigationTimer, stepWindowMs);
+            return;
         case Command::retryCatalog:
             catalogDirty = true;
             break;
@@ -380,6 +389,12 @@ void WebEditor::command(const var& msg)
         case Command::trim:
             processor.setTrimDb(static_cast<int>(msg["side"]), static_cast<float>(value));
             break;
+        case Command::tempo:
+            processor.setTempoBpm(static_cast<double>(value));
+            break;
+        case Command::tapTempo:
+            processor.tapTempo(juce::Time::getMillisecondCounterHiRes());
+            break;
         case Command::mute:
             processor.setInputMuted(static_cast<bool>(value));
             if (onInputMuteChange) onInputMuteChange(processor.isInputMuted());
@@ -413,6 +428,8 @@ void WebEditor::command(const var& msg)
     // once on close instead of sending the whole open shelf twice.
     const bool changedBoard = action == Command::add || action == Command::replace || action == Command::move;
     if (action == Command::picker || action == Command::inspect || (changedBoard && !pickerOpen)
+        || action == Command::load || action == Command::newPreset || action == Command::reloadPreset
+        || action == Command::language || (action == Command::page && (catalogRequested || settingsRequested))
         || action == Command::undo || action == Command::redo || action == Command::compare
         || action == Command::useInstalled || action == Command::resetModule
         || action == Command::remove || action == Command::wiring || action == Command::bypass)

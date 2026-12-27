@@ -1,57 +1,45 @@
-"""Rebuild each factory processor and compare it with its packaged WebAssembly."""
-
+"""Verify rebuilt processors against audited hashes and the selected package library."""
 import argparse
-import os
+import hashlib
+import json
 from pathlib import Path
-import subprocess
-import sys
 import tempfile
 import zipfile
 
-from check_catalog import COLLECTIONS, read_index
+from check_catalog import COLLECTIONS
+from studio_dsp import build, devices, options
 
 
-def build(source, output, sdk):
-    project = source / "dsp"
-    if (project / "build.py").is_file():
-        subprocess.run([
-            sys.executable, "-B", project / "build.py", "--sdk", sdk, "--output", output
-        ], check=True)
-        return
-    toolchain = sdk / "share/cmake/wasi-sdk-p1.cmake"
-    subprocess.run([
-        "cmake", "-S", project, "-B", output, "-G", "Ninja",
-        "-DCMAKE_BUILD_TYPE=Release", f"-DCMAKE_TOOLCHAIN_FILE={toolchain}"
-    ], check=True)
-    subprocess.run(["cmake", "--build", output, "--parallel", "3"], check=True)
-
-
-def verify(collection, output):
-    modules = collection / "modules"
-    entries = read_index(modules)
-    for entry in entries:
-        slug = entry["slug"]
-        with zipfile.ZipFile(modules / f"{slug}.tcm") as archive:
-            packaged = archive.read("payload/module.wasm")
-        if (output / f"{slug}.wasm").read_bytes() != packaged:
-            raise ValueError(f"{collection.name}/{slug} differs from its packaged processor")
-    print(f"{collection.name} matched all {len(entries)} processors.", flush=True)
+def verify(wasm, library=COLLECTIONS):
+    known = json.loads(Path(__file__).with_name("studio_processors.json").read_bytes())
+    catalog = devices()
+    expected = {slug for names in catalog.values() for slug in names}
+    if expected != known.keys():
+        raise ValueError(f"Unreviewed processor list {expected ^ known.keys()}")
+    for bank, names in catalog.items():
+        for slug in names:
+            data = (wasm / f"{slug}.wasm").read_bytes()
+            if hashlib.sha256(data).hexdigest() != known[slug]:
+                raise ValueError(f"Different processor bytes for {bank}/{slug}")
+            with zipfile.ZipFile(library / bank / "modules" / f"{slug}.tcm") as archive:
+                if archive.read("payload/module.wasm") != data:
+                    raise ValueError(f"Packaged processor differs for {bank}/{slug}")
+        print(f"{bank} matched all {len(names)} processors.", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sdk", type=Path, default=os.environ.get("WASI_SDK_PATH"))
+    options(parser)
+    parser.add_argument("--wasm", type=Path, help="Verify an existing wasm/ directory instead of rebuilding")
+    parser.add_argument("--library", type=Path, default=COLLECTIONS, help="Package library (default: collections/)")
     args = parser.parse_args()
-    if not args.sdk or not (args.sdk / "share/cmake/wasi-sdk-p1.cmake").is_file():
-        parser.error("Provide WASI SDK 34 via --sdk or WASI_SDK_PATH")
-    collections = sorted(path for path in COLLECTIONS.iterdir() if path.is_dir())
-    if not collections:
-        parser.error("No factory collections found")
+    if args.wasm:
+        verify(args.wasm, args.library)
+        return
     with tempfile.TemporaryDirectory(prefix="tonecoil-dsp-") as directory:
-        for collection in collections:
-            output = Path(directory) / collection.name
-            build(collection, output, args.sdk.resolve())
-            verify(collection, output)
+        output = Path(directory)
+        build(output, args.sdk, args.jobs, args.ninja)
+        verify(output / "wasm", args.library)
 
 
 if __name__ == "__main__":

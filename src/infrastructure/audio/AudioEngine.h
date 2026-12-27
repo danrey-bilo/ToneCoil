@@ -1,6 +1,7 @@
 #pragma once
 
 #include "usecases/audio/SlotDescriptors.h"
+#include "core/audio/EngineTempo.h"
 #include <functional>
 #include <span>
 
@@ -18,6 +19,9 @@ public:
     virtual bool healthy() const noexcept { return true; }
     virtual std::uint64_t estimatedBytes() const noexcept { return 0; }
     virtual void finishPreparation() noexcept {}
+    // Opt in only when history can be discarded without allocating in the callback.
+    virtual bool canSuspend() const noexcept { return false; }
+    virtual void suspend() noexcept {}
 };
 
 // The budget includes host buffers and DSP storage across all patch stages.
@@ -54,6 +58,7 @@ struct EffectModule {
     std::shared_ptr<std::vector<float>> branchBuffer;
     std::string assetRevision;
     std::shared_ptr<const portable::Program> program;
+    const EngineTempo* clock = nullptr;
 };
 
 struct ChainReport {

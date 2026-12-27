@@ -1,0 +1,138 @@
+{
+  "id": "7ccf016f-e540-4e46-a124-8f19ce5ab2b1",
+  "name": "ToneCoil Flanger",
+  "family": "Modulation",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Rate",
+      "name": "Rate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 1.71875
+    },
+    {
+      "key": "Depth",
+      "name": "Depth",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.875
+    },
+    {
+      "key": "Feedback",
+      "name": "Feedback",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.5625
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.15625
+    },
+    {
+      "key": "BPMSync",
+      "name": "BPM Sync",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0
+    },
+    {
+      "key": "BPMMeter",
+      "name": "Division",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 13,
+      "step": 1,
+      "value": 3
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.0",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#a58acc",
+    "equipment": {
+      "anchors": {
+        "Depth": [
+          689,
+          209
+        ],
+        "Feedback": [
+          312,
+          471
+        ],
+        "Level": [
+          689,
+          471
+        ],
+        "Rate": [
+          312,
+          209
+        ]
+      },
+      "kind": "amp",
+      "power": [
+        500,
+        857
+      ]
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Rate",
+          "Depth",
+          "Feedback",
+          "Level"
+        ],
+        "title": {
+          "en": "Controls",
+          "ru": "Управление"
+        }
+      },
+      {
+        "controls": [
+          "BPMSync",
+          "BPMMeter"
+        ],
+        "title": {
+          "en": "Sync",
+          "ru": "Синхронизация"
+        }
+      }
+    ],
+    "tile": {
+      "height": 144,
+      "width": 96
+    }
+  },
+  "tile": {
+    "height": 144,
+    "width": 96
+  },
+  "accent": "#a58acc",
+  "instance": "27"
+}

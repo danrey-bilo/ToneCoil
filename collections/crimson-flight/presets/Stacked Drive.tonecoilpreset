@@ -1,16 +1,16 @@
 <ToneCoil schema="13" routing="explicit">
-  <Effect id="fc48618d-3dc3-4d3a-9183-fa3362bd277d" version="1.0.0" revision="1568224a4813d36fcbb8c17c4c5785d946b33cbd4a59a000e23065c6db02a349">
+  <Effect id="fc48618d-3dc3-4d3a-9183-fa3362bd277d" version="1.0.3" revision="892219363f6c363b373ebcf5277a400f7beb829d8fedac122ff77855de6d1d67">
     <Control key="Drive" value="1.64063" />
     <Control key="Level" value="6.0" />
   </Effect>
-  <Effect id="be3bb897-6e7d-4d9a-ba58-8a034919dc3b" version="1.0.0" revision="62f269fd1fd6d385ea22384a73fafec63861f84372a27ab7ab2b0dd2c2e60b96">
+  <Effect id="be3bb897-6e7d-4d9a-ba58-8a034919dc3b" version="1.0.3" revision="b9fb3525023bc3c41d149df0397753eb73f9039a99fc9b269139fb6566e45b4a">
     <Control key="Drive" value="6.0" />
     <Control key="Level" value="7.0" />
     <Control key="EqLo" value="5.0" />
     <Control key="EqHi" value="7.85938" />
   </Effect>
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="1e170e52-9ff7-40ff-995f-fab2cdef7cf5" version="1.0.0" revision="885576c3b227d3da3936daca0ee19165335b983309d7d33fc7c11480c211bae4">
+  <Effect id="1e170e52-9ff7-40ff-995f-fab2cdef7cf5" version="1.0.3" revision="57c721901a2318440c492651600de08fe622f4067f4244da911f40f67b065a50">
     <Choice key="Channel_Peavey5150Satriani" index="0" />
     <Choice key="Ch1_Bright_Peavey5150Satriani" index="0" />
     <Choice key="Ch1_Crunch_Peavey5150Satriani" index="1" />
@@ -27,7 +27,7 @@
     <Control key="Resonance_Peavey5150Satriani" value="6.64063" />
     <Control key="Presence_Peavey5150Satriani" value="8.59375" />
   </Effect>
-  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.0" revision="4f19792944864a56c1645ed39115a27c92c8cc6e226ede1e54e9af6541e79200">
+  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.3" revision="a2c98f2b1361ec67b2465d8f7fb1cd6c4821492a0401b31d4547b1ee7320e6f9">
     <Choice key="cab.profile" index="16" />
   </Effect>
 </ToneCoil>

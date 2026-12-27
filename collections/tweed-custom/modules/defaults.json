@@ -1,0 +1,120 @@
+{
+  "champ": {
+    "choices": {
+      "cab.profile": 0
+    },
+    "controls": {
+      "Volume_Fender57CustomChamp": 5,
+      "Input_Fender57CustomChamp": 0
+    }
+  },
+  "chorus": {
+    "choices": {},
+    "controls": {
+      "Rate": 2.94438,
+      "Depth": 4.84375,
+      "Level": 5.15625,
+      "BPMSync": 0,
+      "BPMMeter": 3
+    }
+  },
+  "delay": {
+    "choices": {},
+    "controls": {
+      "Delay": 500,
+      "Feedback": 40.625,
+      "Level": 1.71875,
+      "BPMSync": 1,
+      "BPMMeter": 6
+    }
+  },
+  "deluxe": {
+    "choices": {
+      "cab.profile": 0
+    },
+    "controls": {
+      "Input_Fender57CustomDeluxe": 0,
+      "Bridge_Fender57CustomDeluxe": 0,
+      "Tone_Fender57CustomDeluxe": 10.899999618530273,
+      "InstVol_Fender57CustomDeluxe": 2,
+      "MicVol_Fender57CustomDeluxe": 2,
+      "jack": 1
+    }
+  },
+  "digital": {
+    "choices": {},
+    "controls": {
+      "Mode": 4,
+      "DelayTime": 500,
+      "Feedback": 46.875,
+      "Filter": 1830.0584716796875,
+      "Mix": 20.625,
+      "OutLevel": 1,
+      "BPMSync": 1,
+      "BPMMeter": 9
+    }
+  },
+  "eq": {
+    "choices": {},
+    "controls": {
+      "Band100": 0,
+      "Band200": 0,
+      "Band400": 0,
+      "Band800": 0,
+      "Band1600": 0,
+      "Band3200": 0,
+      "Band6400": 0,
+      "Level": 0,
+      "HighQuality": 1
+    }
+  },
+  "flanger": {
+    "choices": {},
+    "controls": {
+      "Rate": 1.71875,
+      "Depth": 4.875,
+      "Feedback": 6.5625,
+      "Level": 5.15625,
+      "BPMSync": 0,
+      "BPMMeter": 3
+    }
+  },
+  "pro": {
+    "choices": {
+      "cab.profile": 0
+    },
+    "controls": {
+      "Input_FenderCustomPro": 1,
+      "Bridge_FenderCustomPro": 0,
+      "Presence_FenderCustomPro": 11,
+      "Bass_FenderCustomPro": 7.499999523162842,
+      "Treble_FenderCustomPro": 10.5,
+      "VolInst_FenderCustomPro": 2.4600000381469727,
+      "VolMic_FenderCustomPro": 4.5,
+      "jack": 1
+    }
+  },
+  "tremolo": {
+    "choices": {},
+    "controls": {
+      "Rate": 5.747913360595703,
+      "Depth": 7.890625,
+      "BPMSync": 1,
+      "BPMMeter": 6
+    }
+  },
+  "twin": {
+    "choices": {
+      "cab.profile": 0
+    },
+    "controls": {
+      "Input_FenderCustomTwin": 0,
+      "Presence_FenderCustomTwin": 2,
+      "Bass_FenderCustomTwin": 8,
+      "Treble_FenderCustomTwin": 6.5,
+      "VolBright_FenderCustomTwin": 5,
+      "VolNormal_FenderCustomTwin": 5,
+      "jack": 1
+    }
+  }
+}

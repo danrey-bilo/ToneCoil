@@ -1,0 +1,331 @@
+{
+  "id": "913db945-c3a9-4e96-ad17-9c8d1053d913",
+  "name": "Jet City JCA100H",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "PreNormal_JCA100",
+      "name": "Normal preamp",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 4.5
+    },
+    {
+      "key": "PreOverdrive_JCA100",
+      "name": "Overdrive preamp",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 5
+    },
+    {
+      "key": "Bass_JCA100",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 4.57812
+    },
+    {
+      "key": "Middle_JCA100",
+      "name": "Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 4.50781
+    },
+    {
+      "key": "Treble_JCA100",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 4.36719
+    },
+    {
+      "key": "MasterNormal_JCA100",
+      "name": "Normal master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 3.2
+    },
+    {
+      "key": "MasterOverdrive_JCA100",
+      "name": "Overdrive master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 3.8
+    },
+    {
+      "key": "Presence_JCA100",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 9,
+      "step": 0,
+      "value": 3.29688
+    },
+    {
+      "key": "OverdriveNormal_JCA100",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Normal",
+        "Overdrive"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Iron Horizon",
+  "panel": {
+    "schema": 1,
+    "accent": "#85acff",
+    "tile": {
+      "width": 250,
+      "height": 100
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "PreNormal_JCA100",
+          "PreOverdrive_JCA100",
+          "Bass_JCA100",
+          "Middle_JCA100",
+          "Treble_JCA100",
+          "MasterNormal_JCA100",
+          "MasterOverdrive_JCA100",
+          "Presence_JCA100",
+          "OverdriveNormal_JCA100"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "PreNormal_JCA100": [
+          235,
+          773
+        ],
+        "PreOverdrive_JCA100": [
+          307,
+          773
+        ],
+        "Bass_JCA100": [
+          380,
+          773
+        ],
+        "Middle_JCA100": [
+          453,
+          773
+        ],
+        "Treble_JCA100": [
+          524,
+          773
+        ],
+        "MasterNormal_JCA100": [
+          597,
+          773
+        ],
+        "MasterOverdrive_JCA100": [
+          668,
+          773
+        ],
+        "Presence_JCA100": [
+          740,
+          773
+        ],
+        "OverdriveNormal_JCA100": [
+          802,
+          764
+        ]
+      },
+      "power": [
+        851,
+        764
+      ],
+      "sprites": {
+        "dial.PreNormal_JCA100": [
+          3,
+          6,
+          48,
+          121
+        ],
+        "dial292.PreNormal_JCA100": [
+          3,
+          6,
+          48,
+          121
+        ],
+        "dial.PreOverdrive_JCA100": [
+          55,
+          6,
+          48,
+          121
+        ],
+        "dial292.PreOverdrive_JCA100": [
+          55,
+          6,
+          48,
+          121
+        ],
+        "dial.Bass_JCA100": [
+          107,
+          6,
+          48,
+          121
+        ],
+        "dial292.Bass_JCA100": [
+          107,
+          6,
+          48,
+          121
+        ],
+        "dial.Middle_JCA100": [
+          160,
+          6,
+          48,
+          121
+        ],
+        "dial292.Middle_JCA100": [
+          160,
+          6,
+          48,
+          121
+        ],
+        "dial.Treble_JCA100": [
+          212,
+          6,
+          48,
+          121
+        ],
+        "dial292.Treble_JCA100": [
+          212,
+          6,
+          48,
+          121
+        ],
+        "dial.MasterNormal_JCA100": [
+          265,
+          6,
+          48,
+          121
+        ],
+        "dial292.MasterNormal_JCA100": [
+          265,
+          6,
+          48,
+          121
+        ],
+        "dial.MasterOverdrive_JCA100": [
+          317,
+          6,
+          48,
+          121
+        ],
+        "dial292.MasterOverdrive_JCA100": [
+          317,
+          6,
+          48,
+          121
+        ],
+        "dial.Presence_JCA100": [
+          370,
+          6,
+          48,
+          121
+        ],
+        "dial292.Presence_JCA100": [
+          370,
+          6,
+          48,
+          121
+        ],
+        "on.OverdriveNormal_JCA100": [
+          422,
+          6,
+          39,
+          119
+        ],
+        "off.OverdriveNormal_JCA100": [
+          465,
+          6,
+          39,
+          119
+        ],
+        "powerOn": [
+          509,
+          6,
+          39,
+          119
+        ],
+        "pilotOn": [
+          552,
+          6,
+          43,
+          108
+        ],
+        "powerOff": [
+          600,
+          6,
+          39,
+          119
+        ],
+        "pilotOff": [
+          643,
+          6,
+          43,
+          108
+        ]
+      },
+      "indicators": [
+        [
+          904,
+          767
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 250,
+    "height": 100
+  },
+  "accent": "#85acff",
+  "instance": "13"
+}

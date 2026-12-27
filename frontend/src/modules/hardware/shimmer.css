@@ -1,0 +1,46 @@
+/* One continuous dark teal casting. The two short plungers have their
+   own positions, contact rings and independent return motion. */
+[data-hardware-id='shimmer'] .hp-foot .hp-part {
+  inset: -29%;
+}
+[data-hardware-id='shimmer'] .hp-face [data-layer='print'] text:not([class]) {
+  font-family: 'Arial Narrow', 'Liberation Sans Narrow', Arial, sans-serif;
+  letter-spacing: 0.07px;
+}
+.hp-face .sh-name,
+.hp-face .sh-brand {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  font-weight: 700;
+}
+.hp-face .sh-name {
+  letter-spacing: 2.9px;
+}
+[data-hardware-id='shimmer'] .hp-lens[data-mount='diode'] {
+  container-type: inline-size;
+  background: var(--shimmer-ring) center / 100% 100% no-repeat;
+  box-shadow: 0 0.085em 0.18em #000d;
+  --led-y:100%;
+}
+[data-hardware-id='shimmer'] .hp-lens[data-color='green'] {
+  --led-y:0%;
+  --gem:40 246 159;
+}
+[data-hardware-id='shimmer'] .hp-lens[data-color='violet'] {
+  --led-y:50%;
+}
+[data-hardware-id='shimmer'] .hp-lens .hp-bloom {
+  inset: -58%;
+  background: radial-gradient(closest-side,rgb(var(--gem) / .45),rgb(var(--gem)/.109) 52%,transparent 99%);
+}
+[data-hardware-id='shimmer'] .hp-lens .hp-glass {
+  inset: 10.4% 11.6% 12.8%;
+  overflow: hidden;
+  background: var(--shimmer-led) left var(--led-y) / 300% 300% no-repeat;
+  box-shadow: 1cqw 2cqw 3cqw #000e;
+}
+[data-hardware-id='shimmer'] .hp-glass [data-layer='filament'] {
+  background: var(--shimmer-led) center var(--led-y) / 300% 300% no-repeat;
+}
+[data-hardware-id='shimmer'] .hp-glass [data-layer='reflection'] {
+  background: var(--shimmer-led) right var(--led-y) / 300% 300% no-repeat;
+}

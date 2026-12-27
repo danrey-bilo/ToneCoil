@@ -1,0 +1,1471 @@
+{
+  "id": "57c43635-a976-46e0-a5c1-ef843bbba616",
+  "name": "Marshall JVM410HJS",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Clean_Gate_MarshallJVMSatriani",
+      "name": "Clean Gate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Clean_Volume_MarshallJVMSatriani",
+      "name": "Clean Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.26563
+    },
+    {
+      "key": "Clean_Bass_MarshallJVMSatriani",
+      "name": "Clean Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    },
+    {
+      "key": "Clean_Middle_MarshallJVMSatriani",
+      "name": "Clean Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Clean_Treble_MarshallJVMSatriani",
+      "name": "Clean Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.45313
+    },
+    {
+      "key": "Clean_Gain_MarshallJVMSatriani",
+      "name": "Clean Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.29688
+    },
+    {
+      "key": "Crunch_Gate_MarshallJVMSatriani",
+      "name": "Crunch Gate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.60938
+    },
+    {
+      "key": "Crunch_Volume_MarshallJVMSatriani",
+      "name": "Crunch Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6
+    },
+    {
+      "key": "Crunch_Bass_MarshallJVMSatriani",
+      "name": "Crunch Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.78125
+    },
+    {
+      "key": "Crunch_Middle_MarshallJVMSatriani",
+      "name": "Crunch Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Crunch_Treble_MarshallJVMSatriani",
+      "name": "Crunch Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6
+    },
+    {
+      "key": "Crunch_Gain_MarshallJVMSatriani",
+      "name": "Crunch Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.45313
+    },
+    {
+      "key": "OD1_Gate_MarshallJVMSatriani",
+      "name": "OD1 Gate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD1_Volume_MarshallJVMSatriani",
+      "name": "OD1 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD1_Bass_MarshallJVMSatriani",
+      "name": "OD1 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD1_Middle_MarshallJVMSatriani",
+      "name": "OD1 Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD1_Treble_MarshallJVMSatriani",
+      "name": "OD1 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD1_Gain_MarshallJVMSatriani",
+      "name": "OD1 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD2_Gate_MarshallJVMSatriani",
+      "name": "OD2 Gate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 1.60938
+    },
+    {
+      "key": "OD2_Volume_MarshallJVMSatriani",
+      "name": "OD2 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 3.51562
+    },
+    {
+      "key": "OD2_Bass_MarshallJVMSatriani",
+      "name": "OD2 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "OD2_Middle_MarshallJVMSatriani",
+      "name": "OD2 Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.26562
+    },
+    {
+      "key": "OD2_Treble_MarshallJVMSatriani",
+      "name": "OD2 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.10937
+    },
+    {
+      "key": "OD2_Gain_MarshallJVMSatriani",
+      "name": "OD2 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 8.59375
+    },
+    {
+      "key": "Master1_Volume_MarshallJVMSatriani",
+      "name": "Master1 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 1.1
+    },
+    {
+      "key": "Master1_Reso_MarshallJVMSatriani",
+      "name": "Master1 Reso",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    },
+    {
+      "key": "Master1_Presence_MarshallJVMSatriani",
+      "name": "Master1 Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.5
+    },
+    {
+      "key": "Master2_Volume_MarshallJVMSatriani",
+      "name": "Master2 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Master2_Reso_MarshallJVMSatriani",
+      "name": "Master2 Reso",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Master2_Presence_MarshallJVMSatriani",
+      "name": "Master2 Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Mode_MarshallJVMSatriani",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Clean",
+        "Crunch",
+        "OD1",
+        "OD2"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Clean_Mode_MarshallJVMSatriani",
+      "name": "Clean Mode",
+      "kind": "choice",
+      "items": [
+        "Green",
+        "Orange",
+        "Red"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Crunch_Mode_MarshallJVMSatriani",
+      "name": "Crunch Mode",
+      "kind": "choice",
+      "items": [
+        "Green",
+        "Orange",
+        "Red"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD1_Mode_MarshallJVMSatriani",
+      "name": "OD1 Mode",
+      "kind": "choice",
+      "items": [
+        "Green",
+        "Orange",
+        "Red"
+      ],
+      "value": 0
+    },
+    {
+      "key": "OD2_Mode_MarshallJVMSatriani",
+      "name": "OD2 Mode",
+      "kind": "choice",
+      "items": [
+        "Green",
+        "Orange",
+        "Red"
+      ],
+      "value": 2
+    },
+    {
+      "key": "Clean_Green_GateOn_MarshallJVMSatriani",
+      "name": "Clean Green GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Clean_Orange_GateOn_MarshallJVMSatriani",
+      "name": "Clean Orange GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Clean_Red_GateOn_MarshallJVMSatriani",
+      "name": "Clean Red GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Crunch_Green_GateOn_MarshallJVMSatriani",
+      "name": "Crunch Green GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Crunch_Orange_GateOn_MarshallJVMSatriani",
+      "name": "Crunch Orange GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Crunch_Red_GateOn_MarshallJVMSatriani",
+      "name": "Crunch Red GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD1_Green_GateOn_MarshallJVMSatriani",
+      "name": "OD1 Green GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD1_Orange_GateOn_MarshallJVMSatriani",
+      "name": "OD1 Orange GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD1_Red_GateOn_MarshallJVMSatriani",
+      "name": "OD1 Red GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD1_MidShift_MarshallJVMSatriani",
+      "name": "OD1 MidShift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "OD2_Green_GateOn_MarshallJVMSatriani",
+      "name": "OD2 Green GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD2_Orange_GateOn_MarshallJVMSatriani",
+      "name": "OD2 Orange GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD2_Red_GateOn_MarshallJVMSatriani",
+      "name": "OD2 Red GateOn",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OD2_MidShift_MarshallJVMSatriani",
+      "name": "OD2 MidShift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Clean_MasterType_MarshallJVMSatriani",
+      "name": "Clean MasterType",
+      "kind": "choice",
+      "items": [
+        "Master1",
+        "Master2"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Crunch_MasterType_MarshallJVMSatriani",
+      "name": "Crunch MasterType",
+      "kind": "choice",
+      "items": [
+        "Master1",
+        "Master2"
+      ],
+      "value": 0
+    },
+    {
+      "key": "OD1_MasterType_MarshallJVMSatriani",
+      "name": "OD1 MasterType",
+      "kind": "choice",
+      "items": [
+        "Master1",
+        "Master2"
+      ],
+      "value": 0
+    },
+    {
+      "key": "OD2_MasterType_MarshallJVMSatriani",
+      "name": "OD2 MasterType",
+      "kind": "choice",
+      "items": [
+        "Master1",
+        "Master2"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#df865a",
+    "sections": [
+      {
+        "title": {
+          "en": "Clean",
+          "ru": "Clean"
+        },
+        "controls": [
+          "Clean_Gate_MarshallJVMSatriani",
+          "Clean_Volume_MarshallJVMSatriani",
+          "Clean_Bass_MarshallJVMSatriani",
+          "Clean_Middle_MarshallJVMSatriani",
+          "Clean_Treble_MarshallJVMSatriani",
+          "Clean_Gain_MarshallJVMSatriani",
+          "Clean_Mode_MarshallJVMSatriani",
+          "Clean_Green_GateOn_MarshallJVMSatriani",
+          "Clean_Orange_GateOn_MarshallJVMSatriani",
+          "Clean_Red_GateOn_MarshallJVMSatriani",
+          "Clean_MasterType_MarshallJVMSatriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "Crunch",
+          "ru": "Crunch"
+        },
+        "controls": [
+          "Crunch_Gate_MarshallJVMSatriani",
+          "Crunch_Volume_MarshallJVMSatriani",
+          "Crunch_Bass_MarshallJVMSatriani",
+          "Crunch_Middle_MarshallJVMSatriani",
+          "Crunch_Treble_MarshallJVMSatriani",
+          "Crunch_Gain_MarshallJVMSatriani",
+          "Crunch_Mode_MarshallJVMSatriani",
+          "Crunch_Green_GateOn_MarshallJVMSatriani",
+          "Crunch_Orange_GateOn_MarshallJVMSatriani",
+          "Crunch_Red_GateOn_MarshallJVMSatriani",
+          "Crunch_MasterType_MarshallJVMSatriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "OD1",
+          "ru": "OD1"
+        },
+        "controls": [
+          "OD1_Gate_MarshallJVMSatriani",
+          "OD1_Volume_MarshallJVMSatriani",
+          "OD1_Bass_MarshallJVMSatriani",
+          "OD1_Middle_MarshallJVMSatriani",
+          "OD1_Treble_MarshallJVMSatriani",
+          "OD1_Gain_MarshallJVMSatriani",
+          "OD1_Mode_MarshallJVMSatriani",
+          "OD1_Green_GateOn_MarshallJVMSatriani",
+          "OD1_Orange_GateOn_MarshallJVMSatriani",
+          "OD1_Red_GateOn_MarshallJVMSatriani",
+          "OD1_MidShift_MarshallJVMSatriani",
+          "OD1_MasterType_MarshallJVMSatriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "OD2",
+          "ru": "OD2"
+        },
+        "controls": [
+          "OD2_Gate_MarshallJVMSatriani",
+          "OD2_Volume_MarshallJVMSatriani",
+          "OD2_Bass_MarshallJVMSatriani",
+          "OD2_Middle_MarshallJVMSatriani",
+          "OD2_Treble_MarshallJVMSatriani",
+          "OD2_Gain_MarshallJVMSatriani",
+          "OD2_Mode_MarshallJVMSatriani",
+          "OD2_Green_GateOn_MarshallJVMSatriani",
+          "OD2_Orange_GateOn_MarshallJVMSatriani",
+          "OD2_Red_GateOn_MarshallJVMSatriani",
+          "OD2_MidShift_MarshallJVMSatriani",
+          "OD2_MasterType_MarshallJVMSatriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "Master & channel",
+          "ru": "Громкость и канал"
+        },
+        "controls": [
+          "Master1_Volume_MarshallJVMSatriani",
+          "Master1_Reso_MarshallJVMSatriani",
+          "Master1_Presence_MarshallJVMSatriani",
+          "Master2_Volume_MarshallJVMSatriani",
+          "Master2_Reso_MarshallJVMSatriani",
+          "Master2_Presence_MarshallJVMSatriani",
+          "Mode_MarshallJVMSatriani"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Master2_Volume_MarshallJVMSatriani": [
+          246,
+          636
+        ],
+        "Master1_Reso_MarshallJVMSatriani": [
+          246,
+          786
+        ],
+        "Master1_Volume_MarshallJVMSatriani": [
+          287,
+          636
+        ],
+        "Master1_Presence_MarshallJVMSatriani": [
+          287,
+          786
+        ],
+        "OD1_Gate_MarshallJVMSatriani": [
+          333,
+          636
+        ],
+        "OD2_Gate_MarshallJVMSatriani": [
+          333,
+          786
+        ],
+        "Clean_Gate_MarshallJVMSatriani": [
+          374,
+          636
+        ],
+        "Crunch_Gate_MarshallJVMSatriani": [
+          374,
+          786
+        ],
+        "OD1_Volume_MarshallJVMSatriani": [
+          426,
+          636
+        ],
+        "OD1_Bass_MarshallJVMSatriani": [
+          466,
+          636
+        ],
+        "OD1_Middle_MarshallJVMSatriani": [
+          506,
+          636
+        ],
+        "OD1_Treble_MarshallJVMSatriani": [
+          546,
+          636
+        ],
+        "OD1_Gain_MarshallJVMSatriani": [
+          586,
+          636
+        ],
+        "OD2_Volume_MarshallJVMSatriani": [
+          426,
+          786
+        ],
+        "OD2_Bass_MarshallJVMSatriani": [
+          466,
+          786
+        ],
+        "OD2_Middle_MarshallJVMSatriani": [
+          506,
+          786
+        ],
+        "OD2_Treble_MarshallJVMSatriani": [
+          546,
+          786
+        ],
+        "OD2_Gain_MarshallJVMSatriani": [
+          586,
+          786
+        ],
+        "Clean_Volume_MarshallJVMSatriani": [
+          669,
+          636
+        ],
+        "Clean_Bass_MarshallJVMSatriani": [
+          709,
+          636
+        ],
+        "Clean_Middle_MarshallJVMSatriani": [
+          749,
+          636
+        ],
+        "Clean_Treble_MarshallJVMSatriani": [
+          789,
+          636
+        ],
+        "Clean_Gain_MarshallJVMSatriani": [
+          829,
+          636
+        ],
+        "Crunch_Volume_MarshallJVMSatriani": [
+          669,
+          786
+        ],
+        "Crunch_Bass_MarshallJVMSatriani": [
+          709,
+          786
+        ],
+        "Crunch_Middle_MarshallJVMSatriani": [
+          749,
+          786
+        ],
+        "Crunch_Treble_MarshallJVMSatriani": [
+          789,
+          786
+        ],
+        "Crunch_Gain_MarshallJVMSatriani": [
+          829,
+          786
+        ],
+        "Clean_MasterType_MarshallJVMSatriani": [
+          267,
+          715
+        ],
+        "Clean_Green_GateOn_MarshallJVMSatriani": [
+          354,
+          715
+        ],
+        "OD1_MidShift_MarshallJVMSatriani": [
+          526,
+          715
+        ],
+        "Mode_MarshallJVMSatriani": [
+          866,
+          636
+        ]
+      },
+      "power": [
+        86,
+        712
+      ],
+      "sprites": {
+        "photoControls": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "dial.Master2_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Master2_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Master1_Reso_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Master1_Reso_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Master1_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Master1_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Master1_Presence_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Master1_Presence_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Gate_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD1_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD1_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.OD2_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.OD2_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Clean_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Clean_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Volume_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Bass_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Middle_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Treble_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial.Crunch_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "dial300.Crunch_Gain_MarshallJVMSatriani": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "off.Clean_MasterType_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "on.Clean_MasterType_MarshallJVMSatriani": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "dark.Clean_MasterType_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "off.Clean_Green_GateOn_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "on.Clean_Green_GateOn_MarshallJVMSatriani": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "dark.Clean_Green_GateOn_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "off.OD1_MidShift_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "on.OD1_MidShift_MarshallJVMSatriani": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "dark.OD1_MidShift_MarshallJVMSatriani": [
+          42,
+          1,
+          48,
+          91
+        ],
+        "option.2.Mode_MarshallJVMSatriani": [
+          598,
+          591,
+          48,
+          91
+        ],
+        "active.2.Mode_MarshallJVMSatriani": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "option.3.Mode_MarshallJVMSatriani": [
+          598,
+          741,
+          48,
+          91
+        ],
+        "active.3.Mode_MarshallJVMSatriani": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "option.0.Mode_MarshallJVMSatriani": [
+          842,
+          591,
+          48,
+          91
+        ],
+        "active.0.Mode_MarshallJVMSatriani": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "option.1.Mode_MarshallJVMSatriani": [
+          842,
+          741,
+          48,
+          91
+        ],
+        "active.1.Mode_MarshallJVMSatriani": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "powerOff": [
+          189,
+          1,
+          84,
+          223
+        ],
+        "powerOn": [
+          274,
+          1,
+          84,
+          223
+        ],
+        "enable.32.52.2.3": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.0.6.0": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "bind.7.8.52.0.6.1": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.0.6.1": [
+          359,
+          1,
+          48,
+          91
+        ],
+        "bind.7.9.52.0.6.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.0.6.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.48.51.52.0.10.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.47.50.52.0.10.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.10.21.52.1": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.7.18.52.1.17.0": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.1.17.0": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "bind.7.19.52.1.17.1": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.1.17.1": [
+          359,
+          1,
+          48,
+          91
+        ],
+        "bind.7.20.52.1.17.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.1.17.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.48.51.52.1.21.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.47.50.52.1.21.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.10.33.52.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.7.29.52.2.28.0": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.2.28.0": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "bind.7.30.52.2.28.1": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.2.28.1": [
+          359,
+          1,
+          48,
+          91
+        ],
+        "bind.7.31.52.2.28.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.2.28.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.48.51.52.2.33.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.47.50.52.2.33.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.10.45.52.3": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.32.44.52.3": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.7.41.52.3.40.0": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.3.40.0": [
+          140,
+          1,
+          48,
+          91
+        ],
+        "bind.7.42.52.3.40.1": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.3.40.1": [
+          359,
+          1,
+          48,
+          91
+        ],
+        "bind.7.43.52.3.40.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "cycle.52.3.40.2": [
+          91,
+          1,
+          48,
+          91
+        ],
+        "bind.48.51.52.3.45.1": [
+          1,
+          1,
+          40,
+          91
+        ],
+        "bind.47.50.52.3.45.1": [
+          1,
+          1,
+          40,
+          91
+        ]
+      }
+    },
+    "tile": {
+      "width": 262,
+      "height": 115
+    }
+  },
+  "tile": {
+    "width": 262,
+    "height": 115
+  },
+  "accent": "#df865a",
+  "instance": "2"
+}

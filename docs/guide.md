@@ -4,7 +4,11 @@
 
 [Get connected](#get-connected) · [Pick a sound](#pick-a-sound) · [Save a preset](#save-a-preset) · [Record in a DAW](#record-in-a-daw) · [No sound?](#no-sound)
 
-You can play through the standalone app or put ToneCoil on a recording track as a VST3 effect. Both include the same 21 devices and 38 presets. Start with the app if you just want to play.
+ToneCoil 0.9.5 includes 31 devices and 53 presets across five collections. Play through the standalone app or put ToneCoil on a recording track as a VST3 effect.
+
+Choose the interface language in **Settings → Interface → Language**. The options are **English**, **Русский**, [Українська](uk/guide.md), [Deutsch](de/guide.md) or [Français](fr/guide.md).
+
+[Tempo and controls](#tempo-and-device-controls) · [Microphone mixer](#microphone-mixer)
 
 ## Install ToneCoil
 
@@ -33,9 +37,9 @@ Open **Tuner** to tune one string at a time. Choose **Silent tuning** to keep th
 
 ## Pick a sound
 
-The first session opens with **Golden Hour**. Later sessions bring back your last board, even an empty one. Click the preset name to open the list, or use the arrows beside it to step through sounds.
+On first launch the standalone app opens **Golden Hour** with the input muted and the output at −12 dB. Later sessions bring back your last board, even an empty one. Click the preset name to open the list, or use the arrows beside it to step through sounds.
 
-![Golden Hour in the standalone app, with the input and output meters along the bottom.](images/golden-hour.png)
+![Golden Hour in the standalone app, with the input and output meters along the bottom.](images/studio-en-golden.png)
 
 | Try this preset | What to listen for | Collection | Presets |
 | --- | --- | --- | ---: |
@@ -43,8 +47,34 @@ The first session opens with **Golden Hour**. Later sessions bring back your las
 | **Aurora Shimmer** | A long reverb tail after each note | Iron Horizon | 19 |
 | **Jazz Tone** | A clear, rounded clean tone | Velvet Room | 3 |
 | **Thunder Riff** | Tight, heavy rhythm guitar | Crimson Flight | 12 |
+| **A Deluxe Clean 2** | A combo with EQ and delay | Tweed Custom | 15 |
 
 For a cleaner sound in Crimson Flight, try **Prism Clean**.
+
+## Tempo and device controls
+
+Set **BPM** in the top bar or press **TAP** twice or more in time with the music. The engine starts at 120 BPM and accepts 20 to 400 BPM. A synchronized delay or modulation pedal uses that tempo. Choose its note division on the pedal. Disabling sync restores its own time or rate. In the standalone app, the tempo belongs to the session. Opening a different preset keeps the current BPM.
+
+Turn a knob by dragging vertically. Hold **Shift** for smaller steps. To follow the dial in a circle, hold **Ctrl** or **⌘** before grabbing its rim. Use the amp power switch, the pedal tread or the footswitch to bypass a module. A standalone cabinet has a power button on its toolbar. A combo has one slot for both views, with the same power state.
+
+## Microphone mixer
+
+Open a cabinet or select **Microphones** on a combo. Choose A and B on the grille or from the selectors above the faders. Drag the capsule to move the microphone. Double-click the microphone to return it to its recorded position.
+
+The readout shows the saved microphone gain before stereo panning. A fresh factory preset inherits the gain in its capture. Moving the fader replaces that gain. For example, entering −6 dB for a mic recorded at −12 dB raises that channel by 6 dB. The output meter can still differ because the two microphones, room sound and downstream effects all contribute to the output.
+
+| Action | Result |
+| --- | --- |
+| Double-click a fader | Restore the gain in the active profile |
+| Focus the fader and press **0** | Set unity gain |
+| Arrow keys, **Shift** + arrow, **Page Up** / **Page Down** | Move by 1, 0.1 or 3 dB |
+| **Home** or **End** | Silence that mic or set +6 dB |
+| Click the readout | Type a number with a comma or decimal point. **Enter** applies it and **Esc** cancels |
+| Choose **Off** | Disconnect that microphone. The other microphone and room retain their settings |
+
+Use **Thunder Riff** to compare the two channels. Save a copy before experimenting. A fader set to −∞ keeps the microphone selected. An off channel has a disabled fader.
+
+![Thunder Riff starts with microphone A at 0 dB and microphone B at −∞.](images/studio-en-mixer.png)
 
 ## Save a preset
 
@@ -96,11 +126,14 @@ Drag **Volume** up or down, or click the number to type a value in dB. Double-cl
 
 Switching files on a pedal keeps your volume adjustment and bypass setting. Each new NAM starts in full mode. Presets save these settings and the measurement. Existing projects keep their original levels. To measure a file imported in an earlier build, import it again and add a new instance. Use this build or newer to open presets with measured levels.
 
-ToneCoil stores imports and personal presets locally in the `ToneCoil Offline` data folder. Back up this folder before moving to another computer.
+Before moving to another Windows computer, close ToneCoil and back up both folders.
+
+- `%LOCALAPPDATA%/ToneCoil Offline` contains the library data and the language choice. Look in `Presets/User` for your own `.tcpr` files.
+- `%APPDATA%/ToneCoil Offline` contains the standalone session and audio settings. Check the audio ports after moving to a different computer.
 
 The **GitHub** button opens the project. When a newer stable build is available, **Download** opens the release in your browser. You choose when to install it.
 
-The editor checks the public release tag when it opens and remembers a successful check for a day. It compares versions on your computer. The request contains no audio, presets, credentials or installed version. For fully offline use, turn off **Settings → Interface → Check GitHub for updates**.
+When enabled, the editor checks the public release tag when it opens and remembers a successful check for a day. It compares versions on your computer. The request contains no audio, presets, credentials or installed version. For fully offline use, turn off **Settings → Interface → Check GitHub for updates**.
 
 ## Sharing your music
 

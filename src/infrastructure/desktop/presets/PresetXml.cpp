@@ -1,6 +1,7 @@
 #include "PresetXml.h"
 #include "PresetCatalog.h"
 #include "infrastructure/packages/ReleaseFormat.h"
+#include "infrastructure/packages/StudioCompatibility.h"
 #include "core/audio/ChannelConverter.h"
 #include "usecases/audio/LocalSlot.h"
 #include "core/audio/ParameterLimits.h"
@@ -88,6 +89,7 @@ juce::Result readSession(const juce::XmlElement* session, SessionChain& result, 
             slot.revision = entry->getStringAttribute("revision");
             if (!releaseFormat::parseVersion(slot.version) || !releaseFormat::isDigest(slot.revision))
                 return juce::Result::fail("native.preset.invalidEffect");
+            restoreStudioRevision(id, slot.version, slot.revision);
         }
         slot.bypassed = bypass;
         if (wired && (!patch::readInteger(entry->getStringAttribute("node"), 1, presetFormat::maxSlots, slot.wiring.key)

@@ -1,0 +1,123 @@
+{
+  "id": "bc6a9f33-ac11-41f8-973d-0327d4f3e018",
+  "name": "ToneCoil Chorus",
+  "family": "Chorus",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Rate",
+      "name": "Rate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 2.94438
+    },
+    {
+      "key": "Depth",
+      "name": "Depth",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.84375
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.15625
+    },
+    {
+      "key": "BPMSync",
+      "name": "BPM Sync",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0
+    },
+    {
+      "key": "BPMMeter",
+      "name": "Division",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 13,
+      "step": 1,
+      "value": 3
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.0",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#72c9c4",
+    "equipment": {
+      "anchors": {
+        "Depth": [
+          689,
+          209
+        ],
+        "Level": [
+          312,
+          471
+        ],
+        "Rate": [
+          312,
+          209
+        ]
+      },
+      "kind": "amp",
+      "power": [
+        500,
+        857
+      ]
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Rate",
+          "Depth",
+          "Level"
+        ],
+        "title": {
+          "en": "Controls",
+          "ru": "Управление"
+        }
+      },
+      {
+        "controls": [
+          "BPMSync",
+          "BPMMeter"
+        ],
+        "title": {
+          "en": "Sync",
+          "ru": "Синхронизация"
+        }
+      }
+    ],
+    "tile": {
+      "height": 144,
+      "width": 96
+    }
+  },
+  "tile": {
+    "height": 144,
+    "width": 96
+  },
+  "accent": "#72c9c4",
+  "instance": "22"
+}

@@ -1,0 +1,14 @@
+{
+  "format": "tonecoil-finish/1",
+  "id": "crown",
+  "finish": {
+    "shadow": 0.99,
+    "index": 1,
+    "highlight": 1.08,
+    "tint": [
+      1,
+      1,
+      1
+    ]
+  }
+}

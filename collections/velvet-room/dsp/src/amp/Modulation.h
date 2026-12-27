@@ -26,6 +26,13 @@ public:
     void setDepth(double value) { targetAmount = value * 0.1; }
     double tail() const { return mode == Mode::off ? 0.0 : 0.020; }
 
+    void clearHistory() {
+        for (auto& line : history) line.fill(0.f);
+        write = 0;
+        hz = targetHz;
+        amount = targetAmount;
+    }
+
     void process(float* stereo, unsigned frames) {
         if (mode == Mode::off) return;
         const bool chorus = mode == Mode::chorus;

@@ -4,6 +4,7 @@ import { Range } from '../shared/Range';
 import { ChoiceControl } from './ChoiceControl';
 import { ExactValue, numericText } from './ExactValue';
 import { Rotary } from './Rotary';
+import { unitText as displayUnit } from './unitText';
 import { useFieldEdit } from './useFieldEdit';
 import './controls.css';
 
@@ -33,7 +34,7 @@ export function FaderBank({
   slot, fields, name, tr, generation
 }: { slot: Slot; fields: ControlField[]; name: string; tr: Translate; generation: string }) {
   const { min, max, unit } = fields[0];
-  const unitText = unit === 'dB' ? tr('unit.decibels') : unit;
+  const unitText = displayUnit(unit, tr);
   const ticks = Array.from({ length: 5 }, (_, i) => ({
     top: `${i * 25}%`,
     value: Number((max - i * (max - min) / 4).toPrecision(6))
@@ -76,7 +77,7 @@ export function Parameter({ slot, field: source, tr, generation }: {
   const percent = control?.min === 0 && control.max === 1 && !control.unit && control.step > 0 && control.step < 1;
   const display = control && (percent
     ? { ...control, max: 100, step: control.step * 100, value: control.value * 100, unit: '%' }
-    : control);
+    : { ...control, unit: displayUnit(control.unit, tr) });
   const displayText = (value: number) => display
     ? numericText(percent ? value * 100 : value, tr)
     : '';

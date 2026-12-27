@@ -21,12 +21,7 @@ void Combo::prepare(double rate, std::span<const uint32_t> selection, std::span<
             throw std::runtime_error("Invalid speaker load");
         load.load(coefficients);
         matched = load.active(bus);
-        if (matched && warmUp) {
-            for (uint32_t i = 0; i < warm; i += blockFrames) {
-                StereoBlock silent{};
-                load.process(bus, silent.data(), std::min(blockFrames, warm - i));
-            }
-        }
+        if (matched && warmUp) load.primeSilence(bus,warm);
     }
 }
 }

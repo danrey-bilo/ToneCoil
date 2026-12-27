@@ -1,0 +1,161 @@
+[
+  {
+    "name": "A Deluxe Clean 1",
+    "chain": [
+      "split",
+      "deluxe",
+      "digital"
+    ]
+  },
+  {
+    "name": "A Deluxe Clean 2",
+    "chain": [
+      "split",
+      "eq",
+      "merge",
+      "split",
+      "deluxe",
+      "digital"
+    ]
+  },
+  {
+    "name": "A Space Travel",
+    "chain": [
+      "split",
+      "flanger",
+      "merge",
+      "split",
+      "pro",
+      "digital"
+    ]
+  },
+  {
+    "name": "Bridge Of RnR",
+    "chain": [
+      "split",
+      "eq",
+      "merge",
+      "split",
+      "deluxe"
+    ]
+  },
+  {
+    "name": "Clean Bright 1",
+    "chain": [
+      "split",
+      "twin",
+      "digital"
+    ]
+  },
+  {
+    "name": "Double Voice",
+    "chain": [
+      "split",
+      "flanger",
+      "merge",
+      "split",
+      "pro"
+    ]
+  },
+  {
+    "name": "Ethereal Space 2",
+    "chain": [
+      "split",
+      "delay",
+      "chorus",
+      "merge",
+      "split",
+      "champ",
+      "digital"
+    ]
+  },
+  {
+    "name": "Pulsing",
+    "chain": [
+      "split",
+      "tremolo",
+      "merge",
+      "split",
+      "pro",
+      "digital"
+    ]
+  },
+  {
+    "name": "Sat Sound 2",
+    "chain": [
+      "split",
+      "eq",
+      "merge",
+      "split",
+      "champ"
+    ]
+  },
+  {
+    "name": "Shoegazy 1",
+    "chain": [
+      "split",
+      "delay",
+      "chorus",
+      "merge",
+      "split",
+      "deluxe",
+      "digital"
+    ]
+  },
+  {
+    "name": "Small And Clean 2",
+    "chain": [
+      "split",
+      "eq",
+      "merge",
+      "split",
+      "champ"
+    ]
+  },
+  {
+    "name": "Strange Echoes",
+    "chain": [
+      "split",
+      "delay",
+      "merge",
+      "split",
+      "pro",
+      "digital",
+      "digital"
+    ]
+  },
+  {
+    "name": "Trembling 1",
+    "chain": [
+      "split",
+      "tremolo",
+      "merge",
+      "split",
+      "champ",
+      "digital"
+    ]
+  },
+  {
+    "name": "Tremolo Like A Pro",
+    "chain": [
+      "split",
+      "tremolo",
+      "merge",
+      "split",
+      "pro",
+      "digital",
+      "digital"
+    ]
+  },
+  {
+    "name": "Twin Pong",
+    "chain": [
+      "split",
+      "chorus",
+      "merge",
+      "split",
+      "twin",
+      "digital"
+    ]
+  }
+]

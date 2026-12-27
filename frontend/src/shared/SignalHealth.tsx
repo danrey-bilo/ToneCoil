@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { editor, needsModuleRelease, send, type Model, type Live, type Page, type Translate } from '../api';
+import { editor, needsModuleRelease, send, type Model, type Page, type Translate } from '../api';
+import type { Status } from '../api/liveFeed';
 import { formatDiagnostic, type Diagnostic, type MessageId } from '../i18n';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
@@ -7,7 +8,7 @@ import { ProjectSummary } from './ProjectSummary';
 import './signal-health.css';
 
 // A referenced file can require its own digest even when the visible controls are unchanged.
-export function showDawBackupHint(model: Model, live?: Live) {
+export function showDawBackupHint(model: Model, live?: Status) {
   return model.standalone === false && !!(model.presetFile || live?.muted || model.chain.some(slot => slot.version));
 }
 
@@ -39,7 +40,7 @@ function brief(message: Diagnostic | null): MessageId | undefined {
   }
 }
 
-function audioProblem(model: Model, live?: Live): MessageId | undefined {
+function audioProblem(model: Model, live?: Status): MessageId | undefined {
   if (live?.fault) return 'health.checkModule';
   if (model.outputReady === false) return 'audio.noActiveOutput';
   const missing = model.chain.filter(slot => slot.missing || needsModuleRelease(slot.revisionIssue));
@@ -72,7 +73,7 @@ function useOperationFeedback(model: Model) {
   return feedback;
 }
 
-export function healthMessages(model: Model, live: Live | undefined, tr: Translate) {
+export function healthMessages(model: Model, live: Status | undefined, tr: Translate) {
   const missing = model.chain.filter(slot => slot.missing).length;
   const warnings = [
     live?.fault ? tr('status.bypassing', { slot: live.fault }) : '',
@@ -102,7 +103,7 @@ function useRecent(messages: string[], language: string) {
 }
 
 export function SignalHealth({ live, model, tr, go, openSlot, open, setOpen }: {
-  live?: Live; model: Model; tr: Translate; go(page: Page): void;
+  live?: Status; model: Model; tr: Translate; go(page: Page): void;
   openSlot(instance: string): void;
   open: boolean; setOpen(value: boolean): void;
 }) {
@@ -134,7 +135,7 @@ export function SignalHealth({ live, model, tr, go, openSlot, open, setOpen }: {
         <div><dt>{tr('health.latency')}</dt>
           <dd>{model.latencySamples === undefined ? '—' : tr('health.samples', { count: model.latencySamples })}</dd></div>
         <div><dt>{tr('health.memory')}</dt>
-          <dd>{model.graphBytes === undefined ? '—' : (model.graphBytes / 1048576).toFixed(1) + ' MiB'}</dd></div>
+          <dd>{model.graphBytes === undefined ? '—' : (model.graphBytes / 1048576).toFixed(1).replace('.', tr('preference.decimalSeparator')) + ' MiB'}</dd></div>
       </dl>
       {messages.length > 0 && <ul className="signal-notices" aria-live="polite">
         {messages.map(text => <li key={text}>{text}</li>)}

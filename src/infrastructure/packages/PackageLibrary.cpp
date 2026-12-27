@@ -1,13 +1,18 @@
 #include "PackageLibrary.h"
 #include "ReleaseArchive.h"
+#include "adapters/localization/Translation.h"
 #include "ReleaseFormat.h"
+#include "StudioCompatibility.h"
 #include "core/audio/ChannelConverter.h"
 #include "infrastructure/audio/PortableCompiler.h"
+#include "infrastructure/storage/ApplicationProfile.h"
 #include "infrastructure/storage/CancellableInput.h"
 #include "usecases/session/Patch.h"
 #include <juce_cryptography/juce_cryptography.h>
 #include <algorithm>
 #include <array>
+#include <list>
+#include <map>
 #include <mutex>
 #include <span>
 
@@ -24,13 +29,26 @@ namespace
 struct ModuleEntry
 {
     size_t offset, size;
-    const char *id, *revision, *digest, *publicKey, *descriptionEn, *descriptionRu;
+    const char *id, *revision, *digest, *publicKey;
+    size_t programOffset;
+    const char *descriptionEn, *descriptionRu;
+};
+
+struct StudioUpgrade
+{
+    const char *id, *previousVersion, *previousRevision, *version, *revision;
 };
 
 struct PresetEntry
 {
     size_t offset, size;
     const char *name, *collection, *digest;
+};
+
+struct ArtworkEntry
+{
+    size_t offset, size;
+    const char *path, *mime, *digest;
 };
 
 #include "FactoryData.inc"
@@ -51,13 +69,18 @@ const char* factoryData()
    #endif
 }
 
-std::span<const char> verifiedBytes(const auto& item)
+std::span<const char> resourceBytes(const auto& item)
 {
     static const char* data = factoryData();
     if (!data || item.offset > factorySize || item.size > factorySize - item.offset) return {};
-    const auto* start = data + item.offset;
-    if (juce::SHA256(start, item.size).toHexString() != item.digest) return {};
-    return {start, item.size};
+    return {data + item.offset, item.size};
+}
+
+std::span<const char> verifiedBytes(const auto& item)
+{
+    const auto bytes = resourceBytes(item);
+    if (bytes.empty() || juce::SHA256(bytes.data(), bytes.size()).toHexString() != item.digest) return {};
+    return bytes;
 }
 
 const ModuleEntry* findModule(const juce::String& id, const juce::String& revision)
@@ -77,6 +100,40 @@ InstalledEffect describe(const packages::ReleaseArchive& release)
 }
 }
 
+void restoreStudioRevision(const juce::String& id, juce::String& version, juce::String& revision)
+{
+    for (const auto& tested : studioUpgrades) {
+        if (id == tested.id && version == tested.previousVersion && revision == tested.previousRevision) {
+            version = tested.version;
+            revision = tested.revision;
+            return;
+        }
+    }
+}
+
+FactoryArtwork PackageLibrary::artworkFor(const juce::String& path)
+{
+    // The browser receives exact resource matches only. No path reaches the file system.
+    static const auto byPath = [] {
+        std::map<juce::String, size_t> entries;
+        for (size_t i = 0; i < factoryArt.size(); ++i)
+            entries.emplace(juce::String::fromUTF8(factoryArt[i].path), i);
+        return entries;
+    }();
+    const auto found = byPath.find(path);
+    if (found == byPath.end()) return {};
+    // The binary resource is immutable. Reopening a face must not hash it on the UI thread again.
+    struct Cached { std::once_flag once; FactoryArtwork view; };
+    static std::array<Cached, factoryArt.size()> verified;
+    auto& cached = verified[found->second];
+    std::call_once(cached.once, [&] {
+        const auto& entry = factoryArt[found->second];
+        const auto view = verifiedBytes(entry);
+        if (!view.empty()) cached.view = {view.data(), static_cast<int>(view.size()), entry.mime};
+    });
+    return cached.view;
+}
+
 // All instances in one DAW share immutable payloads until the last processor closes.
 struct PackageLibrary::Catalog
 {
@@ -84,8 +141,50 @@ struct PackageLibrary::Catalog
     {
         std::mutex guard;
         std::shared_ptr<const packages::ReleaseArchive> release;
+        bool programVerified = false;
     };
     std::array<Slot, std::size(modules)> slots;
+
+    // Share immutable code across nearby preset switches. Never retain instances,
+    // settings or history. The last library owner releases the entire cache.
+    struct Cached {
+        size_t index;
+        std::shared_ptr<const portable::Program> program;
+    };
+    std::mutex recentGuard;
+    std::list<Cached> recent;
+    size_t imageBytes = 0;
+
+    std::shared_ptr<const portable::Program> lookup(size_t index, bool touch)
+    {
+        const std::lock_guard lock(recentGuard);
+        const auto existing = std::ranges::find(recent, index, &Cached::index);
+        if (existing == recent.end()) return {};
+        if (touch) recent.splice(recent.begin(), recent, existing);
+        return existing->program;
+    }
+
+    void remember(size_t index, const std::shared_ptr<const portable::Program>& program)
+    {
+        constexpr size_t byteLimit = 64 * 1024 * 1024;
+        constexpr size_t entryLimit = 8;
+        const auto size = program->imageBytes();
+        if (!size || size > byteLimit) return;
+        // Releasing native code can be expensive. Destroy evicted entries outside the lock.
+        decltype(recent) evicted;
+        const std::lock_guard lock(recentGuard);
+        const auto existing = std::ranges::find(recent, index, &Cached::index);
+        if (existing != recent.end()) {
+            recent.splice(recent.begin(), recent, existing);
+            return;
+        }
+        recent.push_front({index, program});
+        imageBytes += size;
+        while (imageBytes > byteLimit || recent.size() > entryLimit) {
+            imageBytes -= recent.back().program->imageBytes();
+            evicted.splice(evicted.end(), recent, std::prev(recent.end()));
+        }
+    }
 
     std::shared_ptr<const packages::ReleaseArchive> load(size_t i, const std::atomic<bool>* cancelled)
     {
@@ -95,17 +194,34 @@ struct PackageLibrary::Catalog
         if (slot.release) return slot.release;
 
         const auto& item = modules[i];
-        const auto data = verifiedBytes(item);
+        const auto data = item.programOffset ? resourceBytes(item) : verifiedBytes(item);
         if (data.empty()) return {};
         auto release = std::make_shared<packages::ReleaseArchive>();
-        const juce::MemoryBlock archive(data.data(), data.size());
-        if (!packages::readRelease(archive, item.publicKey, item.id, *release, cancelled)
+        if (!packages::readRelease(data, item.programOffset, item.publicKey, item.id, *release, cancelled)
             || release->revision != item.revision) return {};
+        i18n::addSectionLanguages(release->metadata.panel);
         // The catalog can update copy without changing the saved sound's revision.
         if (*item.descriptionEn) release->metadata.descriptionEn = juce::String::fromUTF8(item.descriptionEn);
         if (*item.descriptionRu) release->metadata.descriptionRu = juce::String::fromUTF8(item.descriptionRu);
         slot.release = std::move(release);
         return slot.release;
+    }
+
+    std::span<const std::uint8_t> verifiedProgram(size_t i, const packages::ReleaseArchive& release)
+    {
+        if (release.embeddedProgram.empty()) {
+            if (!release.audio) return {};
+            return {static_cast<const std::uint8_t*>(release.audio->getData()), release.audio->getSize()};
+        }
+        auto& slot = slots[i];
+        const std::lock_guard lock(slot.guard);
+        const auto program = release.embeddedProgram;
+        if (!slot.programVerified) {
+            if (verifiedBytes(modules[i]).empty()
+                || juce::SHA256(program.data(), program.size()).toHexString() != release.programDigest) return {};
+            slot.programVerified = true;
+        }
+        return program;
     }
 };
 
@@ -133,7 +249,7 @@ juce::File PackageLibrary::defaultRoot()
     const auto data = File::isAbsolutePath(path) ? File(path)
         : File::getSpecialLocation(File::userHomeDirectory).getChildFile(".local/share");
    #endif
-    return data.getChildFile("ToneCoil Offline").getChildFile("Library");
+    return data.getChildFile(applicationProfile()).getChildFile("Library");
 }
 
 bool PackageLibrary::isValidEffectId(const juce::String& id)
@@ -181,12 +297,19 @@ std::vector<InstalledEffect> PackageLibrary::list(const std::atomic<bool>* cance
     return result;
 }
 
+bool PackageLibrary::needsCompilation(const juce::String& id, const juce::String& revision) const
+{
+    const auto* item = findModule(id, revision);
+    return item && item->programOffset && !catalog->lookup(static_cast<size_t>(item - modules), false);
+}
+
 PublishedAudio PackageLibrary::resolvePublishedAudio(const juce::String& id, const std::atomic<bool>* cancelled,
                                                      const juce::String& revision) const
 {
     const auto* item = findModule(id, revision);
     if (!item) return {};
-    auto release = catalog->load(static_cast<size_t>(item - modules), cancelled);
+    const auto index = static_cast<size_t>(item - modules);
+    auto release = catalog->load(index, cancelled);
     if (!release) return {};
 
     PublishedAudio result;
@@ -195,9 +318,13 @@ PublishedAudio PackageLibrary::resolvePublishedAudio(const juce::String& id, con
     result.neural = release->neural;
     if (release->program) {
         try {
-            const auto* data = static_cast<const uint8_t*>(release->audio->getData());
-            result.program = portable::compile({data, release->audio->getSize()}, id.toStdString(),
-                                               release->revision.toStdString());
+            result.program = catalog->lookup(index, true);
+            if (!result.program) {
+                const auto bytes = catalog->verifiedProgram(index, *release);
+                if (bytes.empty() || store::stopRequested(cancelled)) return {};
+                result.program = portable::compile(bytes, id.toStdString(), release->revision.toStdString());
+                catalog->remember(index, result.program);
+            }
         } catch (const std::exception&) {
             // The graph builder reports a missing processor and preserves the previous graph.
             return {};

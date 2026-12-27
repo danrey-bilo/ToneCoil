@@ -5,13 +5,22 @@ import { useFieldEdit } from './useFieldEdit';
 import { EquipmentLever, hasLever } from './EquipmentLever';
 import { equipmentBindings } from './equipmentBindings';
 import { EquipmentSprite, frameSize } from './EquipmentSprite';
-import { CabinetMicrophones } from './CabinetMicrophones';
+import { CabinetMicrophones, type MicPicker } from './CabinetMicrophones';
+import { MicrophoneLevels, hasMicrophoneLevels } from './MicrophoneLevels';
 import { EquipmentViewport } from './EquipmentViewport';
+import { TweedPanel, tweedDevice } from './tweed/TweedPanel';
+import type { Design } from './hardware/design';
+import { drawingFor, instruments } from './hardware/registry';
+import { Instrument } from './hardware/Instrument';
+import { CabinetArt } from './hardware/CabinetArt';
+import { baffleFor } from './hardware/baffles';
 import './equipment.css';
 
 export function equipmentFor(slot: Slot | undefined) {
   if (!slot?.equipmentUrl || slot.missing || slot.parametersFailed || needsModuleRelease(slot.revisionIssue))
     return undefined;
+  // An incompatible factory revision can still expose its parameters in the inspector.
+  if (instruments.has(slot.id) && !drawingFor(slot)) return undefined;
   return slot.panel?.equipment;
 }
 
@@ -149,14 +158,19 @@ function AmpFace({ slot, tr, generation, toggle, design, spriteSheet, rear, flip
 
 type PanelProps = {
   slot: Slot; generation: string; tr: Translate;
+  drawing?: Design;
+  speaker?: boolean;
+  levelsHidden?: boolean;
+  rear?: boolean;
   magnified?: boolean;
   selectors?: Map<string, number>;
 };
 
-function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generation, tr, magnified, selectors }: PanelProps & {
+function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generation, tr, magnified, levelsHidden, selectors, drawing: override }: PanelProps & {
   equipment: EquipmentPart; art?: string; spriteSheet?: string; cropTop?: number;
 }) {
   const [rear, setRear] = useState(false);
+  const [menu, setMenu] = useState<MicPicker>();
   const [failedArt, setFailedArt] = useState<string>();
   const [ratio, setRatio] = useState(equipment.kind === 'amp' ? 4 : 4 / 3);
   if (!art || failedArt === art) return <div className="equipment-retry">
@@ -164,47 +178,72 @@ function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generat
     {art && <button type="button" onClick={() => setFailedArt(undefined)}>{tr('common.retry')}</button>}
   </div>;
   const twoSided = equipment.kind === 'amp' && !!equipment.flip;
+  const baffle = equipment.kind === 'cabinet' ? baffleFor(slot.id) : undefined;
+  if (baffle) cropTop = 0;
+  const aspect = baffle?.ratio ?? ratio;
   const visible = twoSided ? .5 : 1 - cropTop / 1000;
   const top = twoSided ? (rear ? .5 : 0) : cropTop / 1000;
   const toggle = () => send('bypass', { instance: slot.instance, value: !slot.bypassed, generation });
-  return <EquipmentViewport magnified={magnified} name={tr('equipment.pan')} ratio={ratio} rear={rear}>
-    <section className="equipment-body" data-precision={equipment.kind === 'amp' && !!equipment.sprites?.photoControls}
-      data-device={equipment.kind} data-cropped={visible < 1}
+  const body=<section className="equipment-body" data-precision={equipment.kind === 'amp' && !!equipment.sprites?.photoControls}
+      data-device={equipment.kind} data-cropped={visible < 1} data-baffle={baffle?.slug}
       data-side={twoSided ? (rear ? 'rear' : 'front') : undefined}
       data-dialog-entry tabIndex={-1} style={{
-        '--art-ratio': ratio / visible,
+        '--art-ratio': aspect / visible,
         '--equipment-sprites': spriteSheet ? 'url("' + spriteSheet + '")' : undefined
       } as CSSProperties}>
       <div className="equipment-frame" style={{ height: 100 / visible + '%', top: -100 * top / visible + '%' }}>
-        <img src={art} alt={slot.name} draggable={false} onError={() => setFailedArt(art)}
+        {baffle && equipment.kind==='cabinet' ?
+          <CabinetArt face={baffle} art={art} fail={()=>setFailedArt(art)}/> :
+          <img src={art} alt={slot.name} draggable={false} onError={() => setFailedArt(art)}
           onLoad={event => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
             setRatio(naturalWidth / naturalHeight);
-          }}/>
+          }}/>}
         {equipment.kind === 'amp'
           ? <AmpFace selectors={selectors} slot={slot} tr={tr} generation={generation} toggle={toggle} design={equipment} spriteSheet={spriteSheet}
               rear={rear} flip={() => setRear(current => !current)}/>
-          : <CabinetMicrophones slot={slot} design={equipment} generation={generation} tr={tr} spriteSheet={spriteSheet}/>}
+          : <CabinetMicrophones menu={menu} setMenu={setMenu} slot={slot} design={equipment} magnified={magnified} generation={generation} tr={tr} spriteSheet={spriteSheet}/>}
       </div>
-    </section>
-  </EquipmentViewport>;
+    </section>;
+  const combo=slot.panel?.equipment;
+  const drawing=baffle?.mount && (override ?? drawingFor(slot));
+  let viewport;
+  if (baffle && drawing && combo?.kind==='combo' && slot.equipmentUrl) {
+    const [, ,fw,fh]=drawing.pages[0].crop;
+    const height=1/aspect;
+    const total=baffle.mount==='inset'?height:height+fh/fw-.002;
+    viewport=<EquipmentViewport magnified={magnified} name={tr('equipment.pan')} ratio={1/total} rear={false} fitOnResize>
+      <section className="equipment-body hp-combo" data-model={baffle.slug} data-mount={baffle.mount}
+        style={{'--art-ratio':1/total} as CSSProperties}>
+        <div className="hp-stack-top">
+          <Instrument embedded slot={slot} equipment={combo.amp} generation={generation} tr={tr} design={drawing}
+            selectors={selectors}/>
+        </div>
+        <div className="hp-stack-bottom" style={{height:height/total*100+'%'}}>{body}</div>
+      </section>
+    </EquipmentViewport>;
+  } else {
+    viewport=<EquipmentViewport magnified={magnified} name={tr('equipment.pan')} ratio={aspect} rear={rear}
+      fitOnResize={!!baffle}>{body}</EquipmentViewport>;
+  }
+  if (equipment.kind !== 'cabinet' || !hasMicrophoneLevels(slot,equipment)) return viewport;
+  return <div className="mic-stage" data-mixer={!levelsHidden}>
+    {viewport}
+    <MicrophoneLevels slot={slot} design={equipment} generation={generation} tr={tr} hidden={levelsHidden}
+      menu={menu} setMenu={setMenu}/>
+  </div>;
 }
 
 export function EquipmentPanel({ equipment, ...props }: PanelProps & { equipment: EquipmentPresentation }) {
-  const [showCabinet, setShowCabinet] = useState(false);
-  const { slot, tr } = props;
-  if (equipment.kind !== 'combo')
-    return <EquipmentFace {...props} equipment={equipment} art={slot.equipmentUrl} spriteSheet={slot.equipmentSpritesUrl}/>;
-  const viewLabel = showCabinet
-    ? tr('equipment.showAmplifierControls')
-    : tr('equipment.showCabinet');
-  return <div className="equipment-combo" data-view={showCabinet ? 'cabinet' : 'amp'}>
-    {showCabinet
-      ? <EquipmentFace key="cabinet" {...props} equipment={equipment.cabinet} art={slot.cabinetUrl}
-          spriteSheet={slot.cabinetSpritesUrl} cropTop={equipment.cabinetCropTop}/>
-      : <EquipmentFace key="amp" {...props} equipment={equipment.amp} art={slot.equipmentUrl}
-          spriteSheet={slot.equipmentSpritesUrl}/>}
-    <button className="equipment-step" type="button" aria-label={viewLabel} title={viewLabel}
-      onClick={() => setShowCabinet(current => !current)}/>
-  </div>;
+  const { slot } = props;
+  if (equipment.kind==='combo' && props.speaker)
+    return <EquipmentFace key="cabinet" {...props} equipment={equipment.cabinet} art={slot.cabinetUrl}
+      spriteSheet={slot.cabinetSpritesUrl} cropTop={equipment.cabinetCropTop}/>;
+  const tweed = tweedDevice(slot);
+  if (tweed) return <TweedPanel key={tweed.id} {...props} model={tweed}/>;
+  const face=equipment.kind==='combo'?equipment.amp:equipment;
+  const design=props.drawing ?? drawingFor(slot);
+  if (design && face.kind==='amp' && slot.equipmentUrl)
+    return <Instrument key={slot.instance} {...props} equipment={face} design={design}/>;
+  return <EquipmentFace {...props} equipment={face} art={slot.equipmentUrl} spriteSheet={slot.equipmentSpritesUrl}/>;
 }

@@ -1,0 +1,625 @@
+{
+  "id": "d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3",
+  "name": "Satch 60 4×12",
+  "family": "Cab",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "mic.a.x",
+      "name": "Микрофон A · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Микрофон A · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Микрофон B · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Микрофон B · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "cab.profile",
+      "name": "Профиль кабинета",
+      "kind": "choice",
+      "items": [
+        "10221 A · The Mighty Turtle Head",
+        "10240 A · Satch Clean Default",
+        "10241 A · Satch Crunch Default",
+        "10208 A · Borg Sex",
+        "10209 A · Cherry Blossom",
+        "10215 A · Nineteen Eighty Riff",
+        "10212 A · Ice 9 Rhythm",
+        "10212 B · Ice 9 Rhythm",
+        "10218 A · Satch Boogie",
+        "10224 A · Until We Say Goodbye",
+        "10222 A · The Power Cosmic 2000",
+        "10226 A · 40 Years Late",
+        "10231 A · For The Ballads",
+        "10232 A · Hot Colors",
+        "10229 A · Cello",
+        "10230 A · Desert Stone",
+        "10235 A · More Than Crunch",
+        "10238 A · Play Along",
+        "10242 A · Satch OD Default.",
+        "10244 A · Shred With The Alien",
+        "10243 A · Secret Crunch",
+        "10246 A · That Broken Amp",
+        "10251 A · Wah Lead 1",
+        "10250 A · Unexpected Clean",
+        "10252 A · Wah Lead 2",
+        "10253 A · What Else"
+      ],
+      "value": 16
+    },
+    {
+      "key": "mic.a",
+      "name": "Микрофон A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 414 · X -0.3633332 Y 0.5 D 0.00113888 A 0 Sp 0 · 10221A",
+        "Dynamic 57 · X -0.4736842 Y 0.8947368 D 0 A 0 Sp 3 · 10221A",
+        "Condenser 414 · X -0.6947368 Y 0.51578948 D 0 A 0 Sp 2 · 10240A",
+        "Dynamic 57 · X -0.2526316 Y 0.50526316 D 0 A 0 Sp 3 · 10240A",
+        "Condenser 414 · X -0.8 Y 0.49473684 D 0 A 0 Sp 2 · 10241A",
+        "Dynamic 57 · X -0.2789472 Y 0.51578948 D 0 A 0 Sp 3 · 10241A",
+        "Condenser 414 · X -0.50526316 Y 0.5 D 0 A 0 Sp 0 · 10208A",
+        "Dynamic 57 · X -0.4736842 Y 0.8947368 D 0 A 0 Sp 3 · 10208A",
+        "Condenser 414 · X -0.8 Y 0.49473684 D 0 A 0 Sp 2 · 10209A",
+        "Dynamic 57 · X -0.2789472 Y 0.51578948 D 0 A 0 Sp 3 · 10209A",
+        "Dynamic 57 · X -0.5860136 Y 0.49458848 D 0.00991816 A 0 Sp 0 · 10215A",
+        "Condenser 87 · X -0.3086956 Y 0.6391304 D 0 A 0 Sp 1 · 10215A",
+        "Condenser 414 · X -0.50033368 Y 0.50010842 D 0.00662388 A 0 Sp 2 · 10212A",
+        "Condenser 87 · X -0.1086956 Y 0.5 D 0 A 0 Sp 3 · 10212A",
+        "Dynamic 57 · X -0.6039524 Y 0.49999999 D 0.00785481 A 0 Sp 2 · 10212B",
+        "Condenser 87 · X -0.1008528 Y 0.5 D 0.0265533 A 0 Sp 1 · 10212B",
+        "Condenser 414 · X -0.6142856 Y 0.49999999 D 0 A 0 Sp 0 · 10218A",
+        "Dynamic 57 · X -0.48205988 Y 0.7851504 D 0 A 0 Sp 3 · 10218A",
+        "Condenser 414 · X -0.50526316 Y 0.5 D 0 A 0 Sp 0 · 10224A",
+        "Dynamic 57 · X -0.4736842 Y 0.8947368 D 0 A 0 Sp 3 · 10224A",
+        "Condenser 414 · X -0.7998692 Y 0.49999997 D 0.0879177 A 0 Sp 0 · 10222A",
+        "Dynamic 57 · X -0.4258696 Y 0.1113944 D 0 A 0 Sp 3 · 10222A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10226A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10226A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10231A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10231A",
+        "Dynamic 57 · X -0.3681384 Y 0.5 D 0.00429478 A 0 Sp 0 · 10232A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10232A",
+        "Dynamic 421 · X -0.3498616 Y 0.42935 D 0.151832 A 0 Sp 2 · 10229A",
+        "Dynamic 57 · X -0.3216376 Y 0.4887784 D 0.338542 A 0 Sp 1 · 10229A",
+        "Dynamic 57 · X -0.3987068 Y 0.5 D 0.009586 A 0 Sp 0 · 10230A",
+        "Condenser 87 · X -0.1853132 Y 0.5 D 0.20974 A 0 Sp 1 · 10230A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10235A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10235A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10238A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10238A",
+        "Condenser 414 · X -0.7434784 Y 0.5 D 0 A 0 Sp 2 · 10242A",
+        "Dynamic 57 · X -0.4217392 Y 0.50869564 D 0 A 0 Sp 3 · 10242A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10244A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10244A",
+        "Condenser 414 · X -0.4105264 Y 0.46842104 D 0 A 0 Sp 0 · 10243A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10243A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10246A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10246A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10251A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10251A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10250A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10250A",
+        "Dynamic 57 · X -0.5114284 Y 0.5 D 0.028571 A 0 Sp 0 · 10252A",
+        "Condenser 87 · X -0.18 Y 0.5 D 0.014286 A 0 Sp 1 · 10252A",
+        "Condenser 414 · X -0.5 Y 0.5 D 0 A 0 Sp 0 · 10253A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Микрофон B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 414 · X 0.6366668 Y -0.5 D 0.00113888 A 0 Sp 0 · 10221A",
+        "Dynamic 57 · X 0.5263158 Y -0.1052632 D 0 A 0 Sp 3 · 10221A",
+        "Condenser 414 · X 0.3052632 Y -0.48421052 D 0 A 0 Sp 2 · 10240A",
+        "Dynamic 57 · X 0.7473684 Y -0.49473684 D 0 A 0 Sp 3 · 10240A",
+        "Condenser 414 · X 0.2 Y -0.50526316 D 0 A 0 Sp 2 · 10241A",
+        "Dynamic 57 · X 0.7210528 Y -0.48421052 D 0 A 0 Sp 3 · 10241A",
+        "Condenser 414 · X 0.49473684 Y -0.5 D 0 A 0 Sp 0 · 10208A",
+        "Dynamic 57 · X 0.5263158 Y -0.1052632 D 0 A 0 Sp 3 · 10208A",
+        "Condenser 414 · X 0.2 Y -0.50526316 D 0 A 0 Sp 2 · 10209A",
+        "Dynamic 57 · X 0.7210528 Y -0.48421052 D 0 A 0 Sp 3 · 10209A",
+        "Dynamic 57 · X 0.4139864 Y -0.50541152 D 0.00991816 A 0 Sp 0 · 10215A",
+        "Condenser 87 · X 0.6913044 Y -0.3608696 D 0 A 0 Sp 1 · 10215A",
+        "Condenser 414 · X 0.49966632 Y -0.49989158 D 0.00662388 A 0 Sp 2 · 10212A",
+        "Condenser 87 · X 0.8913044 Y -0.5 D 0 A 0 Sp 3 · 10212A",
+        "Dynamic 57 · X 0.3960476 Y -0.50000001 D 0.00785481 A 0 Sp 2 · 10212B",
+        "Condenser 87 · X 0.8991472 Y -0.5 D 0.0265533 A 0 Sp 1 · 10212B",
+        "Condenser 414 · X 0.3857144 Y -0.50000001 D 0 A 0 Sp 0 · 10218A",
+        "Dynamic 57 · X 0.51794012 Y -0.2148496 D 0 A 0 Sp 3 · 10218A",
+        "Condenser 414 · X 0.49473684 Y -0.5 D 0 A 0 Sp 0 · 10224A",
+        "Dynamic 57 · X 0.5263158 Y -0.1052632 D 0 A 0 Sp 3 · 10224A",
+        "Condenser 414 · X 0.2001308 Y -0.50000003 D 0.0879177 A 0 Sp 0 · 10222A",
+        "Dynamic 57 · X 0.5741304 Y -0.8886056 D 0 A 0 Sp 3 · 10222A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10226A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10226A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10231A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10231A",
+        "Dynamic 57 · X 0.6318616 Y -0.5 D 0.00429478 A 0 Sp 0 · 10232A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10232A",
+        "Dynamic 421 · X 0.6501384 Y -0.57065 D 0.151832 A 0 Sp 2 · 10229A",
+        "Dynamic 57 · X 0.6783624 Y -0.5112216 D 0.338542 A 0 Sp 1 · 10229A",
+        "Dynamic 57 · X 0.6012932 Y -0.5 D 0.009586 A 0 Sp 0 · 10230A",
+        "Condenser 87 · X 0.8146868 Y -0.5 D 0.20974 A 0 Sp 1 · 10230A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10235A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10235A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10238A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10238A",
+        "Condenser 414 · X 0.2565216 Y -0.5 D 0 A 0 Sp 2 · 10242A",
+        "Dynamic 57 · X 0.5782608 Y -0.49130436 D 0 A 0 Sp 3 · 10242A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10244A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10244A",
+        "Condenser 414 · X 0.5894736 Y -0.53157896 D 0 A 0 Sp 0 · 10243A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10243A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10246A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10246A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10251A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10251A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10250A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10250A",
+        "Dynamic 57 · X 0.4885716 Y -0.5 D 0.028571 A 0 Sp 0 · 10252A",
+        "Condenser 87 · X 0.82 Y -0.5 D 0.014286 A 0 Sp 1 · 10252A",
+        "Condenser 414 · X 0.5 Y -0.5 D 0 A 0 Sp 0 · 10253A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Комната",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Amp Closet · Condenser 414 · 10221A",
+        "Small Studio · Condenser 414 · 10241A",
+        "Small Studio · Condenser 414 · 10209A",
+        "Amp Closet · Condenser 87 · 10215A",
+        "Mid Studio · Condenser 87 · 10212B",
+        "Amp Closet · Condenser 414 · 10218A",
+        "Small Studio · Condenser 414 · 10224A",
+        "Small Studio · Condenser 414 · 10222A",
+        "Mid Studio · Condenser 87 · 10226A",
+        "Mid Studio · Condenser 87 · 10231A",
+        "Mid Studio · Condenser 87 · 10232A",
+        "Mid Studio · Condenser 87 · 10229A",
+        "Mid Studio · Condenser 87 · 10230A",
+        "Mid Studio · Condenser 87 · 10235A",
+        "Mid Studio · Condenser 87 · 10238A",
+        "Small Studio · Condenser 414 · 10242A",
+        "Mid Studio · Condenser 87 · 10244A",
+        "Mid Studio · Condenser 87 · 10243A",
+        "Mid Studio · Condenser 87 · 10246A",
+        "Mid Studio · Condenser 87 · 10251A",
+        "Mid Studio · Condenser 87 · 10250A",
+        "Mid Studio · Condenser 87 · 10252A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Состояние при запуске",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "sections": [
+      {
+        "title": {
+          "en": "Microphones & room",
+          "ru": "Микрофоны и комната"
+        },
+        "controls": [
+          "cab.profile",
+          "mic.a",
+          "mic.b",
+          "room.capture"
+        ]
+      },
+      {
+        "title": {
+          "en": "Startup",
+          "ru": "Запуск"
+        },
+        "controls": [
+          "capture.start"
+        ]
+      },
+      {
+        "title": {
+          "en": "Capsule position",
+          "ru": "Положение капсюлей"
+        },
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ]
+      }
+    ],
+    "labels": {
+      "cab.profile": {
+        "ru": "Профиль кабинета",
+        "en": "Cabinet profile"
+      },
+      "mic.a": {
+        "ru": "Микрофон A",
+        "en": "Microphone A"
+      },
+      "mic.b": {
+        "ru": "Микрофон B",
+        "en": "Microphone B"
+      },
+      "room.capture": {
+        "ru": "Комната",
+        "en": "Room"
+      },
+      "capture.start": {
+        "ru": "Состояние при запуске"
+      },
+      "mic.a.x": {
+        "ru": "Микрофон A · X",
+        "en": "Microphone A · X"
+      },
+      "mic.a.y": {
+        "ru": "Микрофон A · Y",
+        "en": "Microphone A · Y"
+      },
+      "mic.b.x": {
+        "ru": "Микрофон B · X",
+        "en": "Microphone B · X"
+      },
+      "mic.b.y": {
+        "ru": "Микрофон B · Y",
+        "en": "Microphone B · Y"
+      }
+    },
+    "equipment": {
+      "kind": "cabinet",
+      "profileKey": "cab.profile",
+      "micKeys": [
+        "mic.a",
+        "mic.b"
+      ],
+      "profileMics": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          52,
+          1
+        ]
+      ],
+      "speakerCircles": [
+        [
+          50,
+          50,
+          400,
+          400
+        ],
+        [
+          550,
+          550,
+          400,
+          400
+        ]
+      ],
+      "area": [
+        70,
+        80,
+        860,
+        860
+      ],
+      "sprites": {
+        "condenser-414": [
+          20,
+          20,
+          300,
+          121
+        ],
+        "dynamic-57": [
+          345,
+          20,
+          300,
+          121
+        ],
+        "condenser-87": [
+          670,
+          20,
+          300,
+          121
+        ],
+        "dynamic-421": [
+          20,
+          320,
+          300,
+          121
+        ]
+      },
+      "profileMicDb10": [
+        [
+          -80,
+          -60
+        ],
+        [
+          0,
+          -2010
+        ],
+        [
+          -40,
+          -20
+        ],
+        [
+          -40,
+          -2010
+        ],
+        [
+          -40,
+          -20
+        ],
+        [
+          -190,
+          -70
+        ],
+        [
+          -10,
+          -20
+        ],
+        [
+          -40,
+          -71
+        ],
+        [
+          -40,
+          26
+        ],
+        [
+          -40,
+          -2010
+        ],
+        [
+          -40,
+          -2010
+        ],
+        [
+          0,
+          -50
+        ],
+        [
+          -2000,
+          0
+        ],
+        [
+          -40,
+          -40
+        ],
+        [
+          -10,
+          -10
+        ],
+        [
+          -40,
+          -70
+        ],
+        [
+          -40,
+          -40
+        ],
+        [
+          -40,
+          -70
+        ],
+        [
+          -2000,
+          0
+        ],
+        [
+          -40,
+          -70
+        ],
+        [
+          0,
+          -2010
+        ],
+        [
+          -40,
+          -70
+        ],
+        [
+          -40,
+          -40
+        ],
+        [
+          -40,
+          -40
+        ],
+        [
+          -40,
+          -40
+        ],
+        [
+          0,
+          -2010
+        ]
+      ]
+    },
+    "accent": "#c4977b",
+    "tile": {
+      "width": 156,
+      "height": 156
+    }
+  },
+  "tile": {
+    "width": 156,
+    "height": 156
+  },
+  "accent": "#c4977b",
+  "instance": "4"
+}

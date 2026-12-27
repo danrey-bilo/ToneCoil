@@ -1,0 +1,309 @@
+{
+  "width": 1600,
+  "height": 760,
+  "sheetHeight": 704,
+  "controls": {
+    "Ch1Gain": {
+      "point": [
+        402,
+        483
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch2Gain": {
+      "point": [
+        583,
+        483
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch3Gain": {
+      "point": [
+        764,
+        483
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch4Gain": {
+      "point": [
+        945,
+        483
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch1Volume": {
+      "point": [
+        351,
+        519
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch2Volume": {
+      "point": [
+        532,
+        519
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch3Volume": {
+      "point": [
+        713,
+        519
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch4Volume": {
+      "point": [
+        894,
+        519
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch1Treble": {
+      "point": [
+        300,
+        555
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch2Treble": {
+      "point": [
+        481,
+        555
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch3Treble": {
+      "point": [
+        662,
+        555
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch4Treble": {
+      "point": [
+        843,
+        555
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch1Mid": {
+      "point": [
+        249,
+        591
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch2Mid": {
+      "point": [
+        430,
+        591
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch3Mid": {
+      "point": [
+        611,
+        591
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch4Mid": {
+      "point": [
+        792,
+        591
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch1Bass": {
+      "point": [
+        198,
+        627
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch2Bass": {
+      "point": [
+        379,
+        627
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch3Bass": {
+      "point": [
+        560,
+        627
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch4Bass": {
+      "point": [
+        741,
+        627
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Ch1Bright": {
+      "point": [
+        352,
+        449
+      ],
+      "frame": 2,
+      "size": 48
+    },
+    "Channel1": {
+      "point": [
+        452,
+        450
+      ],
+      "frame": 10,
+      "size": 70
+    },
+    "Ch2Bright": {
+      "point": [
+        533,
+        449
+      ],
+      "frame": 4,
+      "size": 48
+    },
+    "Channel2": {
+      "point": [
+        633,
+        450
+      ],
+      "frame": 12,
+      "size": 70
+    },
+    "Ch3Bright": {
+      "point": [
+        714,
+        449
+      ],
+      "frame": 6,
+      "size": 48
+    },
+    "Channel3": {
+      "point": [
+        814,
+        450
+      ],
+      "frame": 14,
+      "size": 70
+    },
+    "Ch4Bright": {
+      "point": [
+        895,
+        449
+      ],
+      "frame": 8,
+      "size": 48
+    },
+    "Channel4": {
+      "point": [
+        995,
+        450
+      ],
+      "frame": 16,
+      "size": 70
+    },
+    "Volume": {
+      "point": [
+        1252,
+        483
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Presence": {
+      "point": [
+        1146,
+        555
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Deep": {
+      "point": [
+        1040,
+        627
+      ],
+      "size": 86.3125,
+      "lightOffset": 0,
+      "arc": 270,
+      "datum": 0
+    },
+    "Power": {
+      "point": [
+        1410,
+        484
+      ],
+      "frame": 0,
+      "size": 74
+    }
+  }
+}

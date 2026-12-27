@@ -9,6 +9,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstdint>
 #include <deque>
@@ -62,6 +63,9 @@ public:
 // Live audio trims, meters and tuner state shared with the callback.
     static constexpr float minTrimDb = -60.f, maxTrimDb = 12.f;
     float initialOutputDb() const noexcept;
+    double tempoBpm() const noexcept { return tempo.bpm(); }
+    void setTempoBpm(double);
+    void tapTempo(double milliseconds);
     float trimDb(int side) const noexcept;
     void setTrimDb(int side, float db);
     void beginTrimGesture(int side);
@@ -120,6 +124,7 @@ public:
     // Audition on the current render graph. A missing value restores the saved control.
     void previewSlotControls(std::uint64_t instance, std::uint64_t generation, const std::array<ControlEdit, 2>& edits);
 
+    juce::ChangeBroadcaster& preparationUpdates() { return panelUpdates; }
     presetCatalog::Scanner& presetScanner() { return catalogScanner; }
     juce::File presetDirectory() const { return packages.presetDirectory(); }
     bool newPreset(std::optional<PresetVersion> expected = {});
@@ -204,6 +209,7 @@ private:
     SessionChain savedChain;
     juce::String savedDigest;
     bool restoredEdits = false;
+    EngineTempo tempo;
     std::atomic<bool> explicitDeviceRouting{true};
     std::atomic<bool> inputMuted{false};
     void runWorker();
@@ -290,6 +296,8 @@ private:
     std::uint64_t publishedRequest = 0; // protected by control, before host latency notification
     AudioFormat format;
     std::atomic<std::uint64_t> graphRequest { 0 }, appliedRequest { 0 };
+    // Only repeated interactive selections can defer work on an unfinished preset.
+    std::chrono::steady_clock::time_point lastSelection{}, prepareAfter{};
     AudioImports pendingImports;
     // Library worker only. Remember repeated imports across scans without touching files or presets.
     std::uint64_t importSequence = 0;
@@ -297,9 +305,15 @@ private:
     bool needsScan = false, needsGraph = false, refreshOnly = false, discoverCatalog = false;
     bool exportTimedOut = false;
     std::atomic<bool> interruptDiscovery{false};
+    // Written only with control held. A newer request cancels the setup
+    // of the old chain, never rendering or the user's file import.
+    std::atomic<bool> interruptBuild{false};
     std::atomic<bool> stopping{false};
     PackageLibrary packages;
-    presetCatalog::Scanner catalogScanner;
+    // The notifier outlives both workers. Only the editor subscribes, and
+    // audio callbacks never post messages or hold a pointer to the editor.
+    juce::ChangeBroadcaster panelUpdates;
+    presetCatalog::Scanner catalogScanner{[this] { panelUpdates.sendChangeMessage(); }};
     localAudio::Store localAssets;
     std::thread worker;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PluginProcessor)

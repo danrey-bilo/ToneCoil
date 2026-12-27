@@ -1,0 +1,217 @@
+{
+  "id": "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2",
+  "name": "Fulltone Ultimate Octave",
+  "family": "Fuzz",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Dist",
+      "name": "Dist",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 1.5
+    },
+    {
+      "key": "Tone",
+      "name": "Tone",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4
+    },
+    {
+      "key": "Fat",
+      "name": "Fat",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OctaveUp",
+      "name": "OctaveUp",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#ffcf31",
+    "tile": {
+      "width": 129,
+      "height": 144
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Level",
+          "Tone",
+          "Dist",
+          "Fat",
+          "OctaveUp"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Level": [
+          200,
+          204
+        ],
+        "Tone": [
+          500,
+          204
+        ],
+        "Dist": [
+          800,
+          204
+        ],
+        "Fat": [
+          500,
+          345
+        ],
+        "OctaveUp": [
+          798,
+          792
+        ]
+      },
+      "power": [
+        200,
+        792
+      ],
+      "sprites": {
+        "dial.Level": [
+          5,
+          5,
+          247,
+          222
+        ],
+        "dial.Tone": [
+          5,
+          5,
+          247,
+          222
+        ],
+        "dial.Dist": [
+          5,
+          5,
+          247,
+          222
+        ],
+        "pilotOn": [
+          261,
+          5,
+          264,
+          237
+        ],
+        "pilotOff": [
+          533,
+          5,
+          264,
+          237
+        ],
+        "lamp.OctaveUp.1": [
+          663,
+          535,
+          264,
+          237
+        ],
+        "lit.OctaveUp.1": [
+          5,
+          249,
+          264,
+          237
+        ],
+        "on.Fat": [
+          278,
+          249,
+          365,
+          89
+        ],
+        "off.Fat": [
+          5,
+          494,
+          365,
+          89
+        ],
+        "on.OctaveUp": [
+          378,
+          494,
+          225,
+          233
+        ],
+        "off.OctaveUp": [
+          378,
+          494,
+          225,
+          233
+        ],
+        "powerOn": [
+          612,
+          494,
+          198,
+          233
+        ],
+        "powerOff": [
+          612,
+          494,
+          198,
+          233
+        ]
+      },
+      "indicators": [
+        [
+          202,
+          654
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 129,
+    "height": 144
+  },
+  "accent": "#ffcf31",
+  "instance": "8"
+}

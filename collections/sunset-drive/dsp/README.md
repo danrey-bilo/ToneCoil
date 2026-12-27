@@ -11,12 +11,6 @@ cmake --build "$out"
 Get-FileHash -Algorithm SHA256 -Path "$out/*.wasm"
 ```
 
-The build writes the following files to the output directory. Their hashes match the programs in the bundled modules. Rebuilding leaves those packages untouched.
-
-| File | SHA-256 |
-| --- | --- |
-| mark-iii.wasm | `5d4ab71bec016fbd4554ebabe61c6852ffcb085ae6fa12a5b6c7ca34e1fbf003` |
-| metal-zone.wasm | `1f20991bbfbff084816029705910e07f3407080772736dbd2c0f900748608369` |
-| super-sonic.wasm | `c4211390e267658d9903567e4f7a8e5f52c522b6785a84110a95ab18408c7906` |
+The build writes `mark-iii.wasm`, `metal-zone.wasm` and `super-sonic.wasm`. Compare the SHA-256 output with the [reviewed Studio processors](../../../tools/studio_processors.json). For full verification, staging and embedding, see [Studio Optimized](../../../docs/development.md#studio-optimized). Rebuilding leaves the original packages untouched.
 
 The bundled decompressor retains the [zlib license](third_party/zlib/LICENSE) and [JUCE modifications](third_party/zlib/JUCE_CHANGES.txt).

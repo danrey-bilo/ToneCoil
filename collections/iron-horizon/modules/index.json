@@ -4,55 +4,55 @@
     "id": "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d",
     "name": "Hiwatt DR103 Custom 100",
     "category": "amp",
-    "version": "1.0.0",
-    "sha256": "ae5d4fb87fa0b85adec544f1d3b78dcc08364a26a277d34f8a99c2b679576db1"
+    "version": "1.0.3",
+    "sha256": "0db531975ef403d75de23433dae8d167eff42e5aed7cd570fb396c983671ebb3"
   },
   {
     "slug": "hiwatt-cab",
     "id": "b323d6f4-b013-5075-a95f-c2e501348ced",
     "name": "Hiwatt SE4123 4×12",
     "category": "cabinet",
-    "version": "1.0.0",
-    "sha256": "4762db29e31a9abac71001994de515d6ddb0e431017e65c8241e4ea09d6022ce"
+    "version": "1.0.3",
+    "sha256": "318eb8d72effc5d1a7e5c36be04d08f3de809f0df903eae29e82459df34aa44f"
   },
   {
     "slug": "jca100h",
     "id": "913db945-c3a9-4e96-ad17-9c8d1053d913",
     "name": "Jet City JCA100H",
     "category": "amp",
-    "version": "1.0.0",
-    "sha256": "4fdb7d10fec659acbd24d8098a7a58307dd1cbdfec7c2987bf2cb940d9d3dcbb"
+    "version": "1.0.3",
+    "sha256": "053b8aa8f7e57f28d569bc467a4c4b684d3142fa0033ce7ae9957cca88040346"
   },
   {
     "slug": "mesa-cab",
     "id": "b679a441-726c-5dcb-b839-a02b2ccf9b21",
     "name": "Mesa/Boogie 4×12 Rectifier Standard Slant",
     "category": "cabinet",
-    "version": "1.0.0",
-    "sha256": "6f1e0dd66efc14b085bc2a2b1e36eaaf71b858360edd979719c7fda391e9570f"
+    "version": "1.0.3",
+    "sha256": "aa9041c2f1e208f302cc1f33f0929a70aa9138a950ea13d45fbbab189ea4dc7e"
   },
   {
     "slug": "powerball",
     "id": "88d927a0-e399-4a1d-ac68-0699eee85f02",
     "name": "ENGL Powerball E645",
     "category": "amp",
-    "version": "1.0.0",
-    "sha256": "3020611a796eea69c7866d06d5aea1b4fbae69296ed19a8ce8ba7ebc4e0d204f"
+    "version": "1.0.3",
+    "sha256": "ab410721321d09be0be35599449fe0d16638796ed84d009ec2d9cfb58ce44137"
   },
   {
     "slug": "shimmer",
     "id": "1520c0ae-a27f-4b36-a73f-942f9cd3e262",
     "name": "ToneCoil Shimmer Reverb",
     "category": "reverb",
-    "version": "1.0.0",
-    "sha256": "490edc8414bf3399880286168ac3df42b00b2665fa9a8c32a78b21f9e00f6e48"
+    "version": "1.0.3",
+    "sha256": "c0e92a2cfc4e5ee0996d3934bb002c002d34e1f5eef87d9f6c3e8245ce0b5a8c"
   },
   {
     "slug": "vh4",
     "id": "185e9cde-535b-42ab-abd1-4fbdb52d4808",
     "name": "Diezel VH4",
     "category": "amp",
-    "version": "1.0.0",
-    "sha256": "81b4eeba7b05c2e657bed2e26bab3e4baf54e85cb5cf57dbb93879c09ddecc1e"
+    "version": "1.0.3",
+    "sha256": "6c1fc8fbb824f774943d35b7bbefeb8966553a7e1122cdc5dc72e47d17d3e421"
   }
 ]

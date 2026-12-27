@@ -22,10 +22,17 @@ public:
         for (size_t i = 0; i < controlMap.size(); ++i)
             circuit.set(controlMap[i], static_cast<float>(values[i]));
         circuit.prepare(static_cast<float>(format.rate));
+        circuit.raw.shareIdenticalInput();
     }
 
     void apply(uint32_t index, double value) {
         circuit.set(controlMap[index], static_cast<float>(value));
+    }
+
+    void suspend() {
+        circuit.reset();
+        carry = {};
+        hasInput = false;
     }
 
     bool process(float* left, float* right, uint32_t frames) {
@@ -64,3 +71,7 @@ private:
 }
 
 #include "abi/Exports.inc"
+
+extern "C" __attribute__((export_name("tc_suspend"))) void tc_suspend() {
+    slot().effect.suspend();
+}

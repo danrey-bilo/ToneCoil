@@ -1,5 +1,6 @@
 #include "Command.h"
 #include "core/audio/ParameterLimits.h"
+#include "core/audio/EngineTempo.h"
 #include "core/audio/ChannelConverter.h"
 #include <algorithm>
 #include <array>
@@ -99,6 +100,7 @@ bool validPayload(Command action, const var& message)
     };
     switch (action) {
         case Command::ready:
+        case Command::boardPainted:
         case Command::retryCatalog:
         case Command::refresh:
         case Command::audioFolder:
@@ -137,6 +139,10 @@ bool validPayload(Command action, const var& message)
             return integer(message["side"], 0, 1);
         case Command::trim:
             return integer(message["side"], 0, 1) && numeric(value);
+        case Command::tempo:
+            return numeric(value) && EngineTempo::valid(static_cast<double>(value));
+        case Command::tapTempo:
+            return value.isVoid();
         case Command::deletePreset:
             return message.hasProperty("generation") && message.hasProperty("presetEdits")
                 && text(value) && text(message["stamp"]);

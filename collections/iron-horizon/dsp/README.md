@@ -9,9 +9,7 @@ python collections/iron-horizon/dsp/build.py --output build/iron-horizon --verif
 ```
 
 The build produces seven independent WebAssembly files in `build/iron-horizon/`.
-The optional `--verify` flag compares each file byte for byte with
-`payload/module.wasm` in the matching [module](../modules/). The build leaves
-the packages, artwork and presets untouched.
+The optional `--verify` flag checks their SHA-256 digests against the [reviewed Studio processors](../../../tools/studio_processors.json). The original packages, artwork and presets stay untouched. To assemble the app, follow [Studio Optimized](../../../docs/development.md#studio-optimized).
 
 | Source | Output |
 | --- | --- |

@@ -1,0 +1,23 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="7ccf016f-e540-4e46-a124-8f19ce5ab2b1" version="1.1.0" revision="82967c41062d06afaac6a9587efb12a77c616722ea75398e0f85fd4c6a6f34e2">
+    <Control key="BPMSync" value="0" />
+    <Control key="BPMMeter" value="3" />
+    <Control key="Rate" value="10" />
+    <Control key="Depth" value="2.0625" />
+    <Control key="Feedback" value="2.1875" />
+    <Control key="Level" value="5.85938" />
+  </Effect>
+  <Effect id="106c5187-3728-58eb-ba94-d5942024bee0" />
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="6c421302-9602-4ee8-b94a-672aa24cdde4" version="1.1.3" revision="d4b39457d8dc120386168fdc79f5d4e41e4d7594500869b37b3ef8bc633a162c">
+    <Control key="Input_FenderCustomPro" value="0" />
+    <Control key="Bridge_FenderCustomPro" value="0" />
+    <Control key="Presence_FenderCustomPro" value="9.59375" />
+    <Control key="Bass_FenderCustomPro" value="8.64844" />
+    <Control key="Treble_FenderCustomPro" value="5.46875" />
+    <Control key="VolInst_FenderCustomPro" value="9.25" />
+    <Control key="VolMic_FenderCustomPro" value="9.07812" />
+    <Choice key="cab.profile" index="3" />
+  </Effect>
+</ToneCoil>

@@ -1,0 +1,111 @@
+/* Keep channel controls separate from the projected cabinet and its zoom surface. */
+.mic-preview {
+  --rail:68px;
+  --rim:clamp(14px,2.4vw,48px);
+  font-family: 'Segoe UI', sans-serif;
+}
+.mic-preview .mic-stage {
+  --room:calc(100vw - var(--desk) - var(--gap) - var(--rim) * 2);
+}
+.mic-preview .proofbar {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr;
+  gap: 6px;
+  padding: 0 var(--rim);
+}
+.mic-preview .proof-title {
+  display: flex;
+}
+.mic-preview .proof-tools {
+  gap: 9px;
+}
+.mic-preview .proof-tools button {
+  padding: 0 12px;
+}
+.mic-preview .proof-tools button:last-child {
+  padding: 0 10px;
+}
+.mic-preview .proof-stage {
+  padding-inline: var(--rim);
+}
+.mic-preview .proof-stage .equipment-viewport > .equipment-body {
+  width: var(--magnified-width,min(var(--room),calc((var(--space) - 48px) * var(--art-ratio)),1850px));
+}
+.mic-preview .proof-stage .hp-stack-top .equipment-body,
+.mic-preview .proof-stage .hp-stack-bottom .equipment-body {
+  width: 100%;
+}
+.mic-preview .proof-stage .equipment-viewport[data-magnified='true'] {
+  max-width: var(--room);
+  height: var(--space);
+}
+@media (max-width: 960px) {
+  .mic-preview {
+    --rim:12px;
+  }
+}
+@media (max-height: 480px) {
+  .mic-preview {
+    --rail:48px;
+  }
+  .mic-preview .proof-title p {
+    display: none;
+  }
+  .mic-preview .proof-title img {
+    width: 30px;
+    height: 30px;
+  }
+  .mic-preview .proof-title h1 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 740px) {
+  .mic-preview .proof-title h1 {
+    font-size: 16px;
+  }
+  .mic-preview .proof-title p {
+    display: none;
+  }
+  .mic-preview .proof-title img {
+    width: 29px;
+    height: 29px;
+  }
+  .mic-preview .proofbar .proof-tools button {
+    min-height: 32px;
+    padding: 0 7px;
+  }
+  .mic-preview .proof-tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 850px) and (orientation: portrait),
+  (max-width: 557px) and (min-height: 402px),
+  (max-width: 475px) {
+  .mic-preview {
+    --rail:56px;
+  }
+  .mic-preview .mic-stage {
+    --room:calc(100vw - 20px);
+  }
+  .mic-preview .proof-stage {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .mic-preview .mic-stage .equipment-viewport > .equipment-body {
+    width: var(--magnified-width,min(var(--room),calc((var(--space) - var(--desk) - var(--gap) - 24px) * var(--art-ratio))));
+  }
+  .mic-preview .mic-stage .equipment-viewport[data-magnified='true'] {
+    max-height: calc(var(--space) - var(--desk) - var(--gap) - 24px);
+  }
+}
+@media (max-width: 385px) {
+  .mic-preview .proof-title img {
+    display: none;
+  }
+  .mic-preview .proof-title h1 {
+    font-size: 14px;
+  }
+  .mic-preview .proofbar .proof-tools button {
+    padding-inline: 5px;
+  }
+}

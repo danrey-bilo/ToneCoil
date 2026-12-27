@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { EquipmentSprite } from './EquipmentSprite';
 import type { EquipmentRect } from '../api';
 
-export type MicrophoneOption = { value: number; label: string; image?: EquipmentRect; selected: boolean };
+export type MicrophoneOption = { value: number; label: string; image?: EquipmentRect; photo?: string; selected: boolean };
 
 export function MicrophoneChooser({ at, title, options, choose, dismiss, spriteSheet }: {
   at: { x: number; y: number }; title: string; options: MicrophoneOption[];
@@ -49,6 +49,7 @@ export function MicrophoneChooser({ at, title, options, choose, dismiss, spriteS
     {options.map(option => <button key={option.value} type="button" role="menuitemradio"
       aria-checked={option.selected} onClick={() => choose(option.value)}>
       {option.image && <EquipmentSprite frame={option.image}/>}
+      {option.photo && <img alt="" src={option.photo} width="47" height="19" draggable={false}/>}
       {option.label}
       {option.selected && <span className="equipment-mic-menu-check" aria-hidden="true">✓</span>}
     </button>)}

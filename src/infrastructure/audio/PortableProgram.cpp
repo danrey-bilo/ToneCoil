@@ -36,7 +36,8 @@ wasm_engine_t* engine() {
     static Owner<wasm_engine_t, wasm_engine_delete> shared([] {
         auto* cfg = wasm_config_new();
         wasmtime_config_wasm_exceptions_set(cfg, true);
-        wasmtime_config_memory_reservation_set(cfg, 268435456);
+        // Keep the platform's address-space reservation policy. The per-store
+        // linear memory budget and the WASM maximum remain 256 MiB.
         return wasm_engine_new_with_config(cfg);
     }(), wasm_engine_delete);
     if (!shared) throw std::runtime_error("Portable DSP runtime unavailable");
@@ -81,6 +82,11 @@ public:
             {"tc_plane", "i", 'i'}, {"tc_process", "i", 'i'}
         };
         for (const auto& entry : required) function(entry.name, entry.arguments, entry.result);
+        wasmtime_extern_t capability{};
+        if (wasmtime_instance_export_get(ctx,&instance,"tc_tempo",8,&capability))
+            function("tc_tempo","d",0);
+        if (wasmtime_instance_export_get(ctx,&instance,"tc_suspend",10,&capability))
+            function("tc_suspend","",0);
         wasmtime_extern_t visibility{};
         if (wasmtime_instance_export_get(ctx, &instance, "tc_choice_visible", 17, &visibility))
             function("tc_choice_visible", "i", 'i');
@@ -121,8 +127,18 @@ public:
         if (usedChoices != choices.size()) throw std::runtime_error("Unknown portable choice");
     }
 
-    void prepare(double rate, int frames, int channels, const ChoiceValues& saved, const ControlValues& controls) {
+    void prepare(double rate, int frames, int channels, const ChoiceValues& saved,
+                 const ControlValues& controls, const EngineTempo* hostClock) {
         configureChoices(saved);
+        // Optional WASM callback. A clock is shared by the graph and never becomes
+        // a per-instance control, automation value or preset field.
+        wasmtime_extern_t clockEntry{};
+        if (wasmtime_instance_export_get(ctx,&instance,"tc_tempo",8,&clockEntry)) {
+            tempoSetter = function("tc_tempo","d",0);
+            clockSource = hostClock;
+            appliedBpm = hostClock ? hostClock->bpm() : EngineTempo::initial;
+            call(tempoSetter,{number(appliedBpm)});
+        }
         const auto choiceCount = static_cast<int>(settings.choices.size());
         size_t usedControls = 0;
         const auto numControls = count("tc_control_count", limits::controls);
@@ -185,6 +201,11 @@ public:
             seconds < 0 || seconds > engineDetail::maxTailSeconds)
             throw std::runtime_error("Invalid portable latency or tail");
         render = function("tc_process","i",'i');
+        wasmtime_extern_t sleepEntry{};
+        if (wasmtime_instance_export_get(ctx,&instance,"tc_suspend",10,&sleepEntry)) {
+            suspendFunction = function("tc_suspend","",0);
+            suspendable = true;
+        }
         setter = function("tc_apply","id",0);
         const auto plane = function("tc_plane","i",'i');
         for (int ch = 0; ch < channels; ++ch) {
@@ -207,13 +228,23 @@ public:
         }
     }
     void process(float* const* audio, int channels, int frames) noexcept override {
+        syncTempo();
         transfer(audio, channels, frames, offsets, render, true, true);
+    }
+    void syncTempo() noexcept {
+        if (!clockSource) return;
+        const auto bpm = clockSource->forBlock();
+        if (appliedBpm == bpm) return;
+        renderCall(tempoSetter,{number(bpm)});
+        appliedBpm = bpm;
     }
     void apply(size_t i, double value) noexcept override {
         if (i >= visibleIndices.size()) { failed = true; return; }
         renderCall(setter, {integer(visibleIndices[i]), number(value)});
     }
     bool healthy() const noexcept override { return !failed; }
+    bool canSuspend() const noexcept override { return suspendable; }
+    void suspend() noexcept override { if (suspendable) renderCall(suspendFunction,{}); }
     std::uint64_t estimatedBytes() const noexcept override {
         return wasmtime_memory_data_size(ctx, &memory) + callbackScratch.size() * sizeof(float);
     }
@@ -388,7 +419,11 @@ private:
     wasmtime_context_t* ctx{};
     wasmtime_instance_t instance{};
     wasmtime_memory_t memory{};
-    wasmtime_func_t render{}, setter{};
+    wasmtime_func_t render{}, setter{}, tempoSetter{};
+    wasmtime_func_t suspendFunction{};
+    bool suspendable{};
+    const EngineTempo* clockSource{};
+    double appliedBpm = EngineTempo::initial;
     // The v1 bridge exchanges stereo planes at 48 kHz. Each program declares its
     // own protocol ID and frame count, retained for the lifetime of the instance.
     std::string domainId;
@@ -405,6 +440,7 @@ private:
         [](void* p, float* const* audio, uint32_t frames) {
             auto& s = self(p);
             if (frames != s.domain.frames) { s.failed = true; return; }
+            s.syncTempo();
             s.transfer(audio, 2, frames, s.offsets, s.nativeRender, false);
         }};
     std::vector<float> callbackScratch;
@@ -431,14 +467,20 @@ public:
         Instance probe(module.get(),effectId);
         probe.validateExports();
     }
+    size_t imageBytes() const noexcept override {
+        void* first{};
+        void* last{};
+        wasmtime_module_image_range(module.get(), &first, &last);
+        return reinterpret_cast<std::uintptr_t>(last) - reinterpret_cast<std::uintptr_t>(first);
+    }
     void validateNewChoices(const ChoiceValues& choices) const override {
         Instance probe(module.get(), effectId);
         probe.configureChoices(choices);
     }
     std::unique_ptr<Render> create(double rate, int frames, int channels,
-        const ChoiceValues& choices, const ControlValues& controls) const override {
+        const ChoiceValues& choices, const ControlValues& controls, const EngineTempo* clock) const override {
         auto instance = std::make_unique<Instance>(module.get(),effectId);
-        instance->prepare(rate,frames,channels,choices,controls);
+        instance->prepare(rate,frames,channels,choices,controls,clock);
         return instance;
     }
 private:

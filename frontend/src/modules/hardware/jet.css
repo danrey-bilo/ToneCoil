@@ -1,0 +1,75 @@
+.hp-face[data-drawing='jca100h'] .jc-oxide image {
+  filter: brightness(0.46) contrast(1.16);
+}
+.hp-face[data-drawing='jca100h'] [data-layer='fasteners'] image {
+  filter: brightness(1.2);
+}
+.hp-body[data-hardware-id='jca100h'] .hp-shaft .hp-part {
+  width: 140%;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-lever::after {
+  content: '';
+  position: absolute;
+  inset: -25% -10%;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-dial-hit::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-dial-hit:focus-visible:not(.held, [data-pointer-focus])::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  outline: 2cqw solid #ffc67b;
+}
+.hp-body[data-hardware-id='jca100h']
+  .hp-lever:focus-visible:not([data-gripped='true'], [data-pointer-focus])
+  .hp-shaft::before {
+  content: '';
+  display: block;
+  width: 103%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 2.5cqw solid #ffc67b;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-lens[data-mount='pilot'] {
+  --gem:40 68 255;
+  background: transparent;
+  box-shadow: 0 0.24cqw 0.47cqw #000a;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-glass {
+  inset: 0;
+  background: var(--jc-glass) center/100% no-repeat;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-glass [data-layer='reflection'] {
+  background: var(--jc-gloss) center/100% no-repeat;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-glass [data-layer='filament'] {
+  background: var(--jc-light) center/100% no-repeat;
+}
+.hp-body[data-hardware-id='jca100h'] .hp-lens .hp-bloom {
+  inset: -137%;
+}
+/* Light only when the moving lever crosses its physical contact. */
+.hp-body[data-hardware-id='jca100h'] .hp-lamps .hp-lens :is(.hp-bloom, [data-layer='filament']) {
+  transition: none !important;
+}
+.hp-body[data-hardware-id='jca100h']:has(.equipment-power [data-contact='true'])
+  .hp-lamps
+  .hp-lens
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 1;
+}
+.hp-body[data-hardware-id='jca100h']:has(.equipment-power [data-contact='false'])
+  .hp-lamps
+  .hp-lens
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 0;
+}

@@ -1,13 +1,66 @@
-import { useState, type CSSProperties } from 'react';
-import type { Effect, EquipmentPoint, EquipmentRect } from '../api';
+import { memo, useState, type CSSProperties } from 'react';
+import { JetCard } from './hardware/JetCard';
+import { PowerballCard } from './hardware/PowerballCard';
+import { VH4Card } from './hardware/VH4Card';
+import { JazzCard } from './hardware/JazzCard';
+import { HiampCard } from './hardware/HiampCard';
+import { PeaveyCard } from './hardware/PeaveyCard';
+import { V3MCard } from './hardware/V3MCard';
+import { JVMCard } from './hardware/JVMCard';
+import { ShimmerCard } from './hardware/ShimmerCard';
+import { OctaveCard } from './hardware/OctaveCard';
+import type { Effect, EquipmentPoint, EquipmentRect, Slot } from '../api';
 import { EquipmentSprite } from './EquipmentSprite';
+import { cardArt } from './hardware/cardArt';
 
-type Props = { src: string; thumbnail?: Effect['thumbnail']; className?: string };
+type Props = { id: string; src: string; thumbnail?: Effect['thumbnail']; className?: string;
+  boardValues?: Slot['boardValues']; bypassed?: boolean; instance?: Slot['instance'] };
 
 // Keep the full device in the same proportions in the library, board and drag preview.
-export function DeviceImage({ src, thumbnail, className = '' }: Props) {
+export const DeviceImage = memo(function DeviceImage({ id, src, thumbnail, className = '', boardValues, bypassed, instance }: Props) {
+  const [unavailable, setUnavailable] = useState<string>();
+  const art = cardArt(id);
+  // If a board animation fails, keep the static card of the same design.
+  const card = art?.slug;
+  if (card === 'jazz-combo' && boardValues && unavailable !== id) {
+    return <JazzCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'vh4' && boardValues && unavailable !== id) {
+    return <VH4Card className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'powerball' && boardValues && unavailable !== id) {
+    return <PowerballCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'jca100h' && boardValues && unavailable !== id) {
+    return <JetCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'hiamp' && boardValues && unavailable !== id) {
+    return <HiampCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'v3m' && boardValues && unavailable !== id) {
+    return <V3MCard className={className} values={boardValues} active={!bypassed} instance={instance} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'sj50' && boardValues && unavailable !== id) {
+    return <PeaveyCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'jvm410hjs' && boardValues && unavailable !== id) {
+    return <JVMCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'shimmer' && boardValues && unavailable !== id) {
+    return <ShimmerCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'ultimate-octave' && boardValues && unavailable !== id) {
+    return <OctaveCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (art)
+    return <img className={className} data-card={art.slug} src={art.src}
+      alt="" loading={instance ? 'eager' : 'lazy'} decoding="async" draggable={false}/>;
+  return <PackageImage instance={instance} src={src} thumbnail={thumbnail} className={className}/>;
+});
+
+function PackageImage({ src, thumbnail, instance, className = '' }: Omit<Props, 'id'>) {
   const [ratio, setRatio] = useState(4 / 3);
-  if (!thumbnail) return <img className={className} src={src} alt="" draggable={false} loading="lazy"/>;
+  if (!thumbnail) return <img className={className} src={src} alt="" draggable={false} loading={instance ? 'eager' : 'lazy'}/>;
   const { amp, front, sprites, crop } = thumbnail;
   const frames = sprites && amp.sprites ? amp.sprites : {};
   const part = (at: EquipmentPoint, frame?: EquipmentRect, size = 4) => frame && (
@@ -20,13 +73,13 @@ export function DeviceImage({ src, thumbnail, className = '' }: Props) {
     '--device-ratio': ratio, '--equipment-sprites': sprites ? 'url("' + sprites + '")' : undefined
   } as CSSProperties}>
     <span className="device-shell">
-      <img src={src} alt="" draggable={false} loading="lazy" onLoad={event => {
+      <img src={src} alt="" draggable={false} loading={instance ? 'eager' : 'lazy'} onLoad={event => {
         const { naturalWidth, naturalHeight } = event.currentTarget;
         if (naturalHeight) setRatio(naturalWidth / naturalHeight);
       }}/>
       <span className="device-front" style={{ height: crop / 10 + '%' }}>
         <span className="device-panel" style={{ height: amp.flip ? '200%' : '100%' }}>
-          <img src={front} alt="" draggable={false} loading="lazy"/>
+          <img src={front} alt="" draggable={false} loading={instance ? 'eager' : 'lazy'}/>
           {Object.entries(amp.anchors).map(([key, at]) => {
             const rocker = amp.indicators && Math.abs(amp.indicators[1][0] - at[0]) < 15;
             const frame = frames['dial.' + key] ?? frames['on.' + key] ?? (rocker ? frames.bright : frames.knob);

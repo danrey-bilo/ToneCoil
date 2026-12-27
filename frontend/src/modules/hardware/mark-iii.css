@@ -1,0 +1,232 @@
+/* The short head and grille are two crops of one physical case. Keep
+   the 1448-unit rails registered as the viewport changes. */
+.hp-combo[data-model='mark-iii'] .hp-stack-top {
+  width: 100%;
+  left: 0;
+}
+.hp-baffle.hp-mark .hp-speakers {
+  opacity: var(--cone-opacity);
+  filter: brightness(0.79) saturate(0.35);
+}
+.equipment-body[data-baffle='mark-iii'] .hp-baffle .hp-cover {
+  opacity: 1 !important;
+}
+.equipment-body[data-baffle='mark-iii']:has(.hp-rig:is(:focus-visible, [data-dragging='true'])) .hp-speakers {
+  opacity: 0.78;
+  filter: brightness(0.94) saturate(0.28);
+}
+.stage[data-open-face='true'] .hp-baffle.hp-mark .hp-speakers {
+  filter: none;
+}
+.stage[data-open-face='true'] .hp-baffle.hp-mark [data-layer='eyelets'] {
+  display: none !important;
+}
+
+/* Ivory screen ink and a polished blue lens. The centres of the two
+   unmodified jewel exposures in the package are (412,39) and (668,39)
+   on a 1448x720 sheet. Only a 20x22 sample is admitted through the bezel. */
+.hp-body[data-hardware-id='mark-iii'] {
+  --mark-font:Arial,'Liberation Sans',sans-serif;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-face [data-layer='print'] text:not(.hp-slant),
+.hp-body[data-hardware-id='mark-iii'] .hp-skirt {
+  font-family: var(--mark-font);
+  font-weight: 700;
+}
+/* Seven independent latching buttons. The complete 88 by 30 label area
+   is the click target. The key travels inside a stationary 23-unit bezel.
+   Nothing from this mechanism is anchored to the shaft below it. */
+.hp-body[data-hardware-id='mark-iii'] .hp-push {
+  z-index: 5;
+  border-radius: 12% / 28%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 13% 1.4% 23% 32%;
+  border: 1.5px solid #ffc783;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-shell {
+  inset: auto;
+  width: 26.1364%;
+  aspect-ratio: 1;
+  left: 5.7%;
+  top: 50%;
+  translate: 0 -50%;
+  container-type: inline-size;
+  background: conic-gradient(
+    from 13deg,
+    #82766a,
+    #353230 16%,
+    #c9bbae 39%,
+    #e0d7c6 51%,
+    #554b3d 72%,
+    #151413 76%,
+    #b1a99d 94%,
+    #82766a
+  );
+  box-shadow: 1cqw 2cqw 2.5cqw #040302b5;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-lip {
+  inset: 6.5%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-button-travel {
+  inset: -21%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-button-face .hp-lens:only-child {
+  right: 5%;
+  width: 90%;
+  background: #716457;
+  box-shadow: 0 2cqw 1cqw #f7e8d2a3;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-shell .hp-glass {
+  inset: 3%;
+  background: radial-gradient(
+    circle at 42% 34%,
+    #f7f1dfed 1%,
+    #deceadef 23%,
+    #baa990df 58%,
+    #948369f2 73%,
+    #392e21 100%
+  );
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-shell .hp-bloom {
+  inset: -83%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-shell [data-layer='filament'] {
+  background: radial-gradient(circle at 45% 44%, #fff5b7 0%, #ffce60 25%, #ec9226 50%, #a45414 72%, #64300b);
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push-shell [data-layer='reflection'] {
+  background:
+    radial-gradient(ellipse at 29% 19%, #fffe 0%, #fff9 4%, #fff1 23%, transparent 35%),
+    radial-gradient(ellipse at 73% 80%, #fff4, transparent 11%),
+    linear-gradient(133deg, #fff3, transparent 36%);
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-push:hover .hp-push-shell {
+  filter: brightness(1.13);
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-skirt text {
+  fill: #e2d9c6;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] {
+  --gem:40 84 247;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 25deg,
+    #15100c,
+    #625b4f 24%,
+    #f4e3ba 38%,
+    #554b39 50%,
+    #221e1a 72%,
+    #0a0907
+  );
+  border-radius: 50%;
+  box-shadow: 1px 2px 3px #000b;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] .hp-bloom {
+  inset: -103%;
+  background: radial-gradient(closest-side,rgb(var(--gem) / .4),rgb(var(--gem)/.13) 49%,transparent 100%);
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] .hp-glass,
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] [data-layer='filament'] {
+  background-color: #080918;
+  background-image: var(--equipment-sprites);
+  background-repeat: no-repeat;
+  background-size: 7240% 3272.7273%;
+  background-position: 46.07843% 4.01146%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] .hp-glass {
+  border-radius: 50%;
+  inset: 1% 7% 7% 6%;
+  box-shadow: inset 0 1px 2px #05030ba3;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] [data-layer='filament'] {
+  background-position: 28.15126% 4.01146%;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-glass [data-layer='reflection'] {
+  background: linear-gradient(141deg, #fff8eb33, transparent 36%);
+}
+
+.hp-body[data-hardware-id='mark-iii'] .hp-slider-photo {
+  position: absolute;
+  width: 152%;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(.8cqw calc(2.1cqw + var(--hp-throw) * 2.8cqw) 2.6cqw #0807065e);
+}
+
+/* Tighten the keyboard focus box within the physical switch footprint,
+   including after an Escape cancellation and at the smallest scale. */
+.hp-body[data-hardware-id='mark-iii'] .hp-lever:focus-visible {
+  outline-width: 1.5px;
+  outline-offset: -1.5px;
+}
+.hp-body[data-hardware-id='mark-iii'] .hp-lever:is([data-gripped='true'], :active):focus-visible {
+  outline: none;
+}
+
+/* The blue pilot follows the mechanical contact. The two sides of the
+   threshold are explicit so a cancelled drag cannot flash the lamp. */
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic']):has(
+    [data-part='mark-power'][data-contact='true']
+  )
+  .hp-lamps
+  .hp-lens
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 1;
+  transition-duration: 22ms;
+}
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic']):has(
+    [data-part='mark-power'][data-contact='false']
+  )
+  .hp-lamps
+  .hp-lens
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 0;
+  transition-duration: 45ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic'])
+    .hp-lamps
+    .hp-lens
+    :is(.hp-bloom, [data-layer='filament']) {
+    transition: none !important;
+  }
+}
+
+/* Hanging cables are not part of the pan surface. Clip their free length
+   without increasing the scroll height or allocating a screen-sized layer. */
+.hp-body .hp-hanging,
+.hp-hanging > svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hp-hanging > svg {
+  overflow: visible;
+}
+.hp-body .hp-hanging {
+  overflow: clip;
+  overflow-clip-margin: 60dvh;
+}
+.equipment-viewport[data-magnified='true']:has(> [data-hardware-id='mark-iii'][data-side='rear']) {
+  height: calc(94dvh - 56px);
+  display: flex;
+  align-items: safe center;
+}
+.equipment-viewport[data-magnified='true'] > [data-hardware-id='mark-iii'][data-side='rear'] {
+  flex: none;
+  margin-inline: auto;
+}

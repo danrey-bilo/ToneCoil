@@ -1,0 +1,214 @@
+{
+  "id": "1910832b-2b47-46ff-b14c-46ec168e50e6",
+  "name": "BOSS MT-2 Metal Zone",
+  "family": "Distortion",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Gain",
+      "name": "Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.5625
+    },
+    {
+      "key": "Bass",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0,
+      "value": 3.75
+    },
+    {
+      "key": "Frequency",
+      "name": "Frequency",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 0
+    },
+    {
+      "key": "Mid",
+      "name": "Mid",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0,
+      "value": 1.5
+    },
+    {
+      "key": "Treble",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0,
+      "value": 0
+    },
+    {
+      "key": "Volume",
+      "name": "Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.5",
+  "collection": "Sunset Drive",
+  "panel": {
+    "schema": 1,
+    "accent": "#ff8a37",
+    "tile": {
+      "width": 88,
+      "height": 156
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Volume",
+          "Gain",
+          "Bass",
+          "Frequency",
+          "Treble",
+          "Mid"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Volume": [
+          189,
+          157
+        ],
+        "Gain": [
+          806,
+          157
+        ],
+        "Bass": [
+          394,
+          161
+        ],
+        "Frequency": [
+          602,
+          161
+        ],
+        "Treble": [
+          394,
+          152
+        ],
+        "Mid": [
+          602,
+          152
+        ]
+      },
+      "power": [
+        500,
+        751
+      ],
+      "sprites": {
+        "dial.Volume": [
+          11,
+          6,
+          157,
+          89
+        ],
+        "dial.Gain": [
+          11,
+          6,
+          157,
+          89
+        ],
+        "dial.Bass": [
+          185,
+          6,
+          162,
+          91
+        ],
+        "dial.Frequency": [
+          185,
+          6,
+          162,
+          91
+        ],
+        "dial.Mid": [
+          364,
+          6,
+          102,
+          57
+        ],
+        "dial.Treble": [
+          364,
+          6,
+          102,
+          57
+        ],
+        "pilotOn": [
+          483,
+          6,
+          72,
+          41
+        ],
+        "pilotOff": [
+          572,
+          6,
+          72,
+          41
+        ],
+        "powerOn": [
+          11,
+          106,
+          796,
+          315
+        ],
+        "powerOff": [
+          11,
+          106,
+          796,
+          315
+        ]
+      },
+      "indicators": [
+        [
+          500,
+          80
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 88,
+    "height": 156
+  },
+  "accent": "#ff8a37",
+  "instance": "19"
+}

@@ -53,6 +53,33 @@ export function validateCatalog(catalog) {
   }
 }
 
+// Sparse locale columns are useful during development. A shipping dictionary
+// must cover every enabled language, including uncommon errors and devices.
+export function validateCoverage(catalog, devices) {
+  requireValid(isRecord(devices?.labels) && isRecord(devices?.descriptions), 'Missing device tables');
+  const required = Object.keys(catalog.languages);
+  const check = (entries, sourceCodes, table) => {
+    requireValid(Object.keys(entries).length > 0, 'Empty ' + table);
+    for (const [key, row] of Object.entries(entries)) {
+      requireValid(hasText(key) && isRecord(row), 'Invalid row in ' + table);
+      for (const code of required)
+        if (!sourceCodes.includes(code)) requireValid(hasText(row[code]), 'Missing translation ' + table + '.' + key + '.' + code);
+      for (const [code, text] of Object.entries(row)) {
+        const name = table === 'descriptions' && code === 'name';
+        requireValid((name || Object.hasOwn(catalog.languages, code)) && hasText(text), 'Invalid cell ' + table + '.' + key + '.' + code);
+      }
+    }
+  };
+  check(catalog.messages, [], 'messages');
+  // Labels are keyed by the original English text. The signed packages
+  // already supply English and Russian descriptions, with optional overrides.
+  check(devices.labels, ['en'], 'labels');
+  check(devices.descriptions, ['en', 'ru'], 'descriptions');
+  for (const [id, row] of Object.entries(devices.descriptions)) {
+    requireValid(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id) && hasText(row.name), 'Invalid device ' + id);
+  }
+}
+
 export function validateDiagnosticAliases(catalog, aliases) {
   requireValid(isRecord(aliases), 'Expected a diagnostic alias table');
   const nativeIds = Object.keys(catalog.messages).filter(id => id.startsWith('native.'));
@@ -72,6 +99,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const catalog = JSON.parse(readFileSync(new URL('./src/i18n/catalog.json', import.meta.url), 'utf8'));
     validateCatalog(catalog);
+    const devices = JSON.parse(readFileSync(new URL('./src/i18n/devices.json', import.meta.url), 'utf8'));
+    validateCoverage(catalog, devices);
     const aliases = JSON.parse(readFileSync(new URL('./src/i18n/legacy_diagnostics.json', import.meta.url), 'utf8'));
     validateDiagnosticAliases(catalog, aliases);
   } catch (error) {

@@ -1,0 +1,108 @@
+{
+  "width": 1600,
+  "height": 640,
+  "sheetHeight": 576,
+  "controls": {
+    "Pilot": {
+      "point": [
+        1429,
+        498
+      ],
+      "size": 168
+    },
+    "PreNormal": {
+      "point": [
+        338,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": -4.2,
+      "arc": 292,
+      "datum": 0
+    },
+    "PreOverdrive": {
+      "point": [
+        447,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": -2.95,
+      "arc": 292,
+      "datum": 0
+    },
+    "Bass": {
+      "point": [
+        556,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": -1.7000000000000002,
+      "arc": 292,
+      "datum": 0
+    },
+    "Middle": {
+      "point": [
+        665,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": -0.4500000000000002,
+      "arc": 292,
+      "datum": 0
+    },
+    "Treble": {
+      "point": [
+        774,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": 0.7999999999999998,
+      "arc": 292,
+      "datum": 0
+    },
+    "MasterNormal": {
+      "point": [
+        883,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": 2.05,
+      "arc": 292,
+      "datum": 0
+    },
+    "MasterOverdrive": {
+      "point": [
+        992,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": 3.3,
+      "arc": 292,
+      "datum": 0
+    },
+    "Presence": {
+      "point": [
+        1101,
+        498
+      ],
+      "size": 135.188,
+      "lightOffset": 4.55,
+      "arc": 292,
+      "datum": 0
+    },
+    "OverdriveNormal": {
+      "point": [
+        1263,
+        498
+      ],
+      "size": 78
+    },
+    "Power": {
+      "point": [
+        1347,
+        498
+      ],
+      "size": 78
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "8d7ff76e-9273-46b6-95d5-3d7bd667fff2",
+  "name": "BOSS GE-7 Equalizer",
+  "family": "EQ",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Band100",
+      "name": "Band100",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band200",
+      "name": "Band200",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band400",
+      "name": "Band400",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band800",
+      "name": "Band800",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band1600",
+      "name": "Band1600",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band3200",
+      "name": "Band3200",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Band6400",
+      "name": "Band6400",
+      "kind": "control",
+      "unit": "dB",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "dB",
+      "min": -12,
+      "max": 12,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "HighQuality",
+      "name": "High quality",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.0",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#c2bfb7",
+    "equipment": {
+      "anchors": {
+        "Band100": [
+          177,
+          188
+        ],
+        "Band1600": [
+          553,
+          188
+        ],
+        "Band200": [
+          271,
+          188
+        ],
+        "Band3200": [
+          647,
+          188
+        ],
+        "Band400": [
+          365,
+          188
+        ],
+        "Band6400": [
+          741,
+          188
+        ],
+        "Band800": [
+          459,
+          188
+        ],
+        "Level": [
+          858,
+          188
+        ]
+      },
+      "kind": "amp",
+      "power": [
+        500,
+        648
+      ]
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Band100",
+          "Band200",
+          "Band400",
+          "Band800",
+          "Band1600",
+          "Band3200",
+          "Band6400",
+          "Level"
+        ],
+        "layout": "faders",
+        "title": {
+          "en": "Controls",
+          "ru": "Управление"
+        }
+      },
+      {
+        "controls": [
+          "HighQuality"
+        ],
+        "title": {
+          "en": "Options",
+          "ru": "Настройки"
+        }
+      }
+    ],
+    "tile": {
+      "height": 144,
+      "width": 80
+    }
+  },
+  "tile": {
+    "height": 144,
+    "width": 80
+  },
+  "accent": "#c2bfb7",
+  "instance": "26"
+}

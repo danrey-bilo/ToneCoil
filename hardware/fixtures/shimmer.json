@@ -1,0 +1,251 @@
+{
+  "id": "1520c0ae-a27f-4b36-a73f-942f9cd3e262",
+  "name": "ToneCoil Shimmer Reverb",
+  "family": "Reverb",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Mix",
+      "name": "Mix",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "value": 28
+    },
+    {
+      "key": "Decay",
+      "name": "Decay",
+      "kind": "control",
+      "unit": "%",
+      "min": 10,
+      "max": 100,
+      "step": 0.1,
+      "value": 40
+    },
+    {
+      "key": "Size",
+      "name": "Size",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "value": 55.8048
+    },
+    {
+      "key": "Shift",
+      "name": "Shift",
+      "kind": "control",
+      "unit": "st",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "value": 12
+    },
+    {
+      "key": "Modulation",
+      "name": "Modulation",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "value": 0
+    },
+    {
+      "key": "ModRate",
+      "name": "Mod Rate",
+      "kind": "control",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 0.1,
+      "value": 0
+    },
+    {
+      "key": "Mode",
+      "name": "Mode",
+      "kind": "choice",
+      "items": [
+        "Mod1",
+        "Mod2"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Iron Horizon",
+  "panel": {
+    "schema": 1,
+    "accent": "#bba1f9",
+    "tile": {
+      "width": 100,
+      "height": 134
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Decay",
+          "Size",
+          "Shift",
+          "Modulation",
+          "ModRate",
+          "Mix",
+          "Mode"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Decay": [
+          210,
+          241
+        ],
+        "Size": [
+          499,
+          241
+        ],
+        "Shift": [
+          790,
+          241
+        ],
+        "Modulation": [
+          210,
+          473
+        ],
+        "ModRate": [
+          499,
+          473
+        ],
+        "Mix": [
+          790,
+          473
+        ],
+        "Mode": [
+          289,
+          777
+        ]
+      },
+      "power": [
+        707,
+        777
+      ],
+      "sprites": {
+        "dial.Decay": [
+          10,
+          8,
+          179,
+          133
+        ],
+        "dial276.Decay": [
+          10,
+          8,
+          179,
+          133
+        ],
+        "dial.Size": [
+          206,
+          8,
+          179,
+          133
+        ],
+        "dial276.Size": [
+          206,
+          8,
+          179,
+          133
+        ],
+        "dial.Shift": [
+          401,
+          8,
+          179,
+          133
+        ],
+        "dial276.Shift": [
+          401,
+          8,
+          179,
+          133
+        ],
+        "dial.Modulation": [
+          597,
+          8,
+          179,
+          133
+        ],
+        "dial276.Modulation": [
+          597,
+          8,
+          179,
+          133
+        ],
+        "dial.ModRate": [
+          792,
+          8,
+          179,
+          133
+        ],
+        "dial276.ModRate": [
+          792,
+          8,
+          179,
+          133
+        ],
+        "dial.Mix": [
+          10,
+          153,
+          179,
+          133
+        ],
+        "dial276.Mix": [
+          10,
+          153,
+          179,
+          133
+        ],
+        "on.Mode": [
+          206,
+          153,
+          191,
+          197
+        ],
+        "off.Mode": [
+          413,
+          153,
+          191,
+          197
+        ],
+        "powerOn": [
+          621,
+          153,
+          191,
+          197
+        ],
+        "powerOff": [
+          10,
+          362,
+          191,
+          197
+        ]
+      }
+    }
+  },
+  "tile": {
+    "width": 100,
+    "height": 134
+  },
+  "accent": "#bba1f9",
+  "instance": "16"
+}

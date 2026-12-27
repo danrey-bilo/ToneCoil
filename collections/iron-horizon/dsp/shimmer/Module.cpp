@@ -50,6 +50,11 @@ public:
         update();
     }
 
+    void suspend() {
+        effect.reset();
+        phase = 0;
+    }
+
     bool process(float* left, float* right, uint32_t frames) {
         return sunset::processBlocks(left, right, frames, stereo, [this](float* signal, uint32_t count) {
             // Preserve Aqua's 64-sample control clock across variable host blocks.
@@ -84,3 +89,7 @@ private:
 }
 
 #include "abi/Exports.inc"
+
+extern "C" __attribute__((export_name("tc_suspend"))) void tc_suspend() {
+    slot().effect.suspend();
+}

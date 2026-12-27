@@ -19,6 +19,7 @@ public:
     bool controlVisible(uint32_t index) const;
 
     void prepare(double rate, std::span<const uint32_t> selection, std::span<const double> values);
+    void clearHistory();
     void apply(uint32_t index, double value);
     void process(float* interleaved, uint32_t frames);
 

@@ -2,11 +2,11 @@
 
 <p align="center">
   Plug your guitar into your computer and play through amps and pedals.<br>
-  <strong>38 ready-to-play sounds</strong> · Works offline · No account needed
+  <strong>0.9.5 · 31 devices · 53 presets</strong> · Works offline · No account needed
 </p>
 
 <p align="center">
-  <a href="https://github.com/danrey-bilo/ToneCoil/releases"><strong>Free download</strong></a> · Windows · macOS · Linux<br><br>
+  <a href="https://github.com/danrey-bilo/ToneCoil/releases"><strong>Public releases</strong></a> · Windows · macOS · Linux<br><br>
   <a href="https://donatello.to/tonecoil"><img src="docs/images/donate.svg" alt="Donate to ToneCoil on Donatello" width="116" height="36"></a>
 </p>
 
@@ -16,7 +16,13 @@
   <a href="docs/ru/README.md">На русском</a>
 </p>
 
-![Thunder Riff in ToneCoil. The guitar runs through a distortion pedal, a Peavey 5150 amp and a speaker cabinet.](docs/images/thunder-riff.png)
+![Thunder Riff in ToneCoil. The guitar runs through a distortion pedal, a Peavey 5150 amp and a speaker cabinet.](docs/images/studio-en-board.png)
+
+## What’s new in 0.9.5
+
+[Tweed Custom](docs/collections.md) adds four combo amps with built-in cabinets, six effects and 15 presets. The new panels load faster, and the audio engine uses less CPU. Set the tempo once with **BPM** or **TAP**. On a cabinet or combo, adjust each microphone separately.
+
+Choose **Settings → Interface → Language** for English, Russian, Ukrainian, German or French. Quick starts are available in [Ukrainian](docs/uk/guide.md), [German](docs/de/guide.md) and [French](docs/fr/guide.md).
 
 ## Play your first chord
 
@@ -28,7 +34,7 @@
 
 ## Find your sound
 
-ToneCoil starts with **Golden Hour** the first time you open it. Click the preset name to switch sounds. Try **Thunder Riff** for heavy riffs or **Aurora Shimmer** for spacious reverb.
+The standalone app opens **Golden Hour** on first launch. Click the preset name to switch sounds. Try **Thunder Riff** for heavy riffs or **Aurora Shimmer** for spacious reverb.
 
 Click the amp and drag a knob up or down. To keep your changes, click **Save**, name your sound and choose **Save copy**.
 

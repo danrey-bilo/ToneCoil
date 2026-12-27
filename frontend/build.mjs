@@ -20,11 +20,19 @@ const sourceBoundary = {
 };
 const options = {
   entryPoints: ['src/main.tsx'],
+  banner: process.env.TONECOIL_STUDIO_PREVIEW === 'ON'
+    ? { js: 'if(typeof document!=="undefined")document.documentElement.dataset.tweedPreview="true";' } : {},
   bundle: true,
-  loader: { '.webp': 'dataurl' },
+  // Keep the 400 KiB local pedal out of the initial stylesheet. The editor
+  // requests each lossless original only when its matching selector is used.
+  loader: { '.webp': 'file' },
+  assetNames: '[name]',
   plugins: [sourceBoundary],
   outfile: 'dist/app.js',
   target: 'es2020',
+  // Match index.html. Keep the multilingual catalog in UTF-8 instead of
+  // expanding every Cyrillic letter to a six-character escape in both bundles.
+  charset: 'utf8',
   minify: !dev,
   legalComments: 'inline',
   define: { 'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production') }

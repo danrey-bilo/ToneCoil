@@ -1,0 +1,826 @@
+{
+  "id": "88d927a0-e399-4a1d-ac68-0699eee85f02",
+  "name": "ENGL Powerball E645",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Ch1Gain_GermanGain",
+      "name": "Channel 1 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.67188
+    },
+    {
+      "key": "Ch1Bass_GermanGain",
+      "name": "Channel 1 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.375
+    },
+    {
+      "key": "Ch1Middle_GermanGain",
+      "name": "Channel 1 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.09375
+    },
+    {
+      "key": "Ch1TrebleClean_GermanGain",
+      "name": "Clean Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.01562
+    },
+    {
+      "key": "Ch1TrebleCrunch_GermanGain",
+      "name": "Crunch Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.5
+    },
+    {
+      "key": "Ch1CleanVolume_GermanGain",
+      "name": "Clean Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.75
+    },
+    {
+      "key": "Ch1CrunchVolume_GermanGain",
+      "name": "Crunch Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.375
+    },
+    {
+      "key": "Ch2Gain_GermanGain",
+      "name": "Channel 2 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.17188
+    },
+    {
+      "key": "Ch2Bass_GermanGain",
+      "name": "Channel 2 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.79688
+    },
+    {
+      "key": "Ch2MidOpen_GermanGain",
+      "name": "Open Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.59375
+    },
+    {
+      "key": "Ch2MidFocused_GermanGain",
+      "name": "Focused Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.67188
+    },
+    {
+      "key": "Ch2Treble_GermanGain",
+      "name": "Channel 2 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.17188
+    },
+    {
+      "key": "Ch2LoLedVolume_GermanGain",
+      "name": "Low Lead Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.98438
+    },
+    {
+      "key": "Ch2HiLedVolume_GermanGain",
+      "name": "High Lead Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.53125
+    },
+    {
+      "key": "Presence_GermanGain",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 1.32812
+    },
+    {
+      "key": "DepthPunch_GermanGain",
+      "name": "Depth Punch",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 1.95312
+    },
+    {
+      "key": "Master_GermanGain",
+      "name": "Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.1
+    },
+    {
+      "key": "Channel_GermanGain",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Channel 1",
+        "Channel 2"
+      ],
+      "value": 1
+    },
+    {
+      "key": "OpenFocused_GermanGain",
+      "name": "Open / Focused",
+      "kind": "choice",
+      "items": [
+        "Open",
+        "Focused"
+      ],
+      "value": 0
+    },
+    {
+      "key": "LoHiGain_GermanGain",
+      "name": "Low / High Gain",
+      "kind": "choice",
+      "items": [
+        "Low",
+        "High"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Bright_GermanGain",
+      "name": "Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Bottom_GermanGain",
+      "name": "Bottom",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "LoLeadBottom_GermanGain",
+      "name": "Low Lead Bottom",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "HiLeadBottom_GermanGain",
+      "name": "High Lead Bottom",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Iron Horizon",
+  "panel": {
+    "schema": 1,
+    "accent": "#f68d76",
+    "tile": {
+      "width": 258,
+      "height": 98
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Ch1Gain_GermanGain",
+          "Ch1Bass_GermanGain",
+          "Ch1Middle_GermanGain",
+          "Ch1TrebleClean_GermanGain",
+          "Ch1TrebleCrunch_GermanGain",
+          "Ch1CleanVolume_GermanGain",
+          "Ch1CrunchVolume_GermanGain",
+          "Presence_GermanGain",
+          "DepthPunch_GermanGain",
+          "Ch2Gain_GermanGain",
+          "Ch2Bass_GermanGain",
+          "Ch2MidOpen_GermanGain",
+          "Ch2MidFocused_GermanGain",
+          "Ch2Treble_GermanGain",
+          "Ch2LoLedVolume_GermanGain",
+          "Ch2HiLedVolume_GermanGain",
+          "Master_GermanGain",
+          "Channel_GermanGain",
+          "OpenFocused_GermanGain",
+          "LoHiGain_GermanGain",
+          "Bright_GermanGain",
+          "Bottom_GermanGain",
+          "LoLeadBottom_GermanGain",
+          "HiLeadBottom_GermanGain"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Ch1Gain_GermanGain": [
+          166,
+          642
+        ],
+        "Ch1Bass_GermanGain": [
+          259,
+          642
+        ],
+        "Ch1Middle_GermanGain": [
+          334,
+          642
+        ],
+        "Ch1TrebleClean_GermanGain": [
+          408,
+          642
+        ],
+        "Ch1TrebleCrunch_GermanGain": [
+          483,
+          642
+        ],
+        "Ch1CleanVolume_GermanGain": [
+          557,
+          642
+        ],
+        "Ch1CrunchVolume_GermanGain": [
+          631,
+          642
+        ],
+        "Presence_GermanGain": [
+          706,
+          642
+        ],
+        "DepthPunch_GermanGain": [
+          780,
+          642
+        ],
+        "Ch2Gain_GermanGain": [
+          166,
+          814
+        ],
+        "Ch2Bass_GermanGain": [
+          259,
+          814
+        ],
+        "Ch2MidOpen_GermanGain": [
+          334,
+          814
+        ],
+        "Ch2MidFocused_GermanGain": [
+          408,
+          814
+        ],
+        "Ch2Treble_GermanGain": [
+          483,
+          814
+        ],
+        "Ch2LoLedVolume_GermanGain": [
+          557,
+          814
+        ],
+        "Ch2HiLedVolume_GermanGain": [
+          631,
+          814
+        ],
+        "Master_GermanGain": [
+          706,
+          814
+        ],
+        "Channel_GermanGain": [
+          90,
+          588
+        ],
+        "OpenFocused_GermanGain": [
+          67,
+          634
+        ],
+        "LoHiGain_GermanGain": [
+          112,
+          634
+        ],
+        "Bright_GermanGain": [
+          216,
+          621
+        ],
+        "Bottom_GermanGain": [
+          216,
+          657
+        ],
+        "LoLeadBottom_GermanGain": [
+          216,
+          790
+        ],
+        "HiLeadBottom_GermanGain": [
+          216,
+          827
+        ]
+      },
+      "power": [
+        910,
+        730
+      ],
+      "sprites": {
+        "dial.Ch1Gain_GermanGain": [
+          2,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1Gain_GermanGain": [
+          2,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1Bass_GermanGain": [
+          60,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1Bass_GermanGain": [
+          60,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1Middle_GermanGain": [
+          118,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1Middle_GermanGain": [
+          118,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1TrebleClean_GermanGain": [
+          176,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1TrebleClean_GermanGain": [
+          176,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1TrebleCrunch_GermanGain": [
+          233,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1TrebleCrunch_GermanGain": [
+          233,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1CleanVolume_GermanGain": [
+          291,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1CleanVolume_GermanGain": [
+          291,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch1CrunchVolume_GermanGain": [
+          349,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch1CrunchVolume_GermanGain": [
+          349,
+          6,
+          54,
+          143
+        ],
+        "dial.Presence_GermanGain": [
+          407,
+          6,
+          54,
+          143
+        ],
+        "dial292.Presence_GermanGain": [
+          407,
+          6,
+          54,
+          143
+        ],
+        "dial.DepthPunch_GermanGain": [
+          465,
+          6,
+          54,
+          143
+        ],
+        "dial292.DepthPunch_GermanGain": [
+          465,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2Gain_GermanGain": [
+          522,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2Gain_GermanGain": [
+          522,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2Bass_GermanGain": [
+          580,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2Bass_GermanGain": [
+          580,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2MidOpen_GermanGain": [
+          638,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2MidOpen_GermanGain": [
+          638,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2MidFocused_GermanGain": [
+          696,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2MidFocused_GermanGain": [
+          696,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2Treble_GermanGain": [
+          753,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2Treble_GermanGain": [
+          753,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2LoLedVolume_GermanGain": [
+          811,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2LoLedVolume_GermanGain": [
+          811,
+          6,
+          54,
+          143
+        ],
+        "dial.Ch2HiLedVolume_GermanGain": [
+          869,
+          6,
+          54,
+          143
+        ],
+        "dial292.Ch2HiLedVolume_GermanGain": [
+          869,
+          6,
+          54,
+          143
+        ],
+        "dial.Master_GermanGain": [
+          927,
+          6,
+          54,
+          143
+        ],
+        "dial292.Master_GermanGain": [
+          927,
+          6,
+          54,
+          143
+        ],
+        "on.Channel_GermanGain": [
+          984,
+          6,
+          13,
+          34
+        ],
+        "dark.Channel_GermanGain": [
+          2,
+          160,
+          13,
+          34
+        ],
+        "off.Channel_GermanGain": [
+          2,
+          160,
+          13,
+          34
+        ],
+        "on.OpenFocused_GermanGain": [
+          19,
+          160,
+          13,
+          34
+        ],
+        "dark.OpenFocused_GermanGain": [
+          36,
+          160,
+          13,
+          34
+        ],
+        "off.OpenFocused_GermanGain": [
+          36,
+          160,
+          13,
+          34
+        ],
+        "on.LoHiGain_GermanGain": [
+          52,
+          160,
+          13,
+          34
+        ],
+        "dark.LoHiGain_GermanGain": [
+          69,
+          160,
+          13,
+          34
+        ],
+        "off.LoHiGain_GermanGain": [
+          69,
+          160,
+          13,
+          34
+        ],
+        "on.Bright_GermanGain": [
+          86,
+          160,
+          13,
+          34
+        ],
+        "dark.Bright_GermanGain": [
+          102,
+          160,
+          13,
+          34
+        ],
+        "off.Bright_GermanGain": [
+          102,
+          160,
+          13,
+          34
+        ],
+        "on.Bottom_GermanGain": [
+          119,
+          160,
+          13,
+          34
+        ],
+        "dark.Bottom_GermanGain": [
+          136,
+          160,
+          13,
+          34
+        ],
+        "off.Bottom_GermanGain": [
+          136,
+          160,
+          13,
+          34
+        ],
+        "on.LoLeadBottom_GermanGain": [
+          152,
+          160,
+          13,
+          34
+        ],
+        "dark.LoLeadBottom_GermanGain": [
+          169,
+          160,
+          13,
+          34
+        ],
+        "off.LoLeadBottom_GermanGain": [
+          169,
+          160,
+          13,
+          34
+        ],
+        "on.HiLeadBottom_GermanGain": [
+          186,
+          160,
+          13,
+          34
+        ],
+        "dark.HiLeadBottom_GermanGain": [
+          202,
+          160,
+          13,
+          34
+        ],
+        "off.HiLeadBottom_GermanGain": [
+          202,
+          160,
+          13,
+          34
+        ],
+        "lit.Channel_GermanGain.0.LoHiGain_GermanGain.0": [
+          219,
+          160,
+          11,
+          29
+        ],
+        "lit.Channel_GermanGain.0.LoHiGain_GermanGain.1": [
+          233,
+          160,
+          11,
+          29
+        ],
+        "lit.Channel_GermanGain.1.LoHiGain_GermanGain.0": [
+          248,
+          160,
+          11,
+          29
+        ],
+        "lit.Channel_GermanGain.1.LoHiGain_GermanGain.1": [
+          263,
+          160,
+          11,
+          29
+        ],
+        "powerOn": [
+          278,
+          160,
+          41,
+          143
+        ],
+        "pilotOn": [
+          323,
+          160,
+          284,
+          62
+        ],
+        "powerOff": [
+          610,
+          160,
+          41,
+          143
+        ],
+        "pilotOff": [
+          655,
+          160,
+          284,
+          62
+        ],
+        "lamp.Channel_GermanGain.0.LoHiGain_GermanGain.0": [
+          581,
+          566,
+          11,
+          29
+        ],
+        "lamp.Channel_GermanGain.0.LoHiGain_GermanGain.1": [
+          652,
+          566,
+          11,
+          29
+        ],
+        "lamp.Channel_GermanGain.1.LoHiGain_GermanGain.0": [
+          581,
+          742,
+          11,
+          29
+        ],
+        "lamp.Channel_GermanGain.1.LoHiGain_GermanGain.1": [
+          652,
+          742,
+          11,
+          29
+        ]
+      },
+      "indicators": [
+        [
+          508,
+          479
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 258,
+    "height": 98
+  },
+  "accent": "#f68d76",
+  "instance": "15"
+}

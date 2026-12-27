@@ -1,10 +1,10 @@
 """Build the seven Iron Horizon processors with WASI SDK 34."""
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -58,7 +58,7 @@ def amplifier(item, sdk, destination):
                         f'ampBank:\n.incbin "{bank.as_posix()}"\n.size ampBank, {bank.stat().st_size}\n',
                         encoding="utf-8")
     command = [sdk / "bin/wasm32-wasip1-clang++", *WASM_FLAGS, "-Wno-parentheses-equality"]
-    for directory in [output, AMPS, AMPS / slug, SHARED, SHARED / "amp", SHARED / "dsp"]:
+    for directory in [ROOT.parents[2] / "include", output, AMPS, AMPS / slug, SHARED, SHARED / "amp", SHARED / "dsp"]:
         command.extend(["-I", directory])
     command.extend([AMPS / "Amp.cpp", assembly])
     if slug == "vh4":
@@ -68,7 +68,7 @@ def amplifier(item, sdk, destination):
 
 def reverb(sdk, destination):
     subprocess.run([
-        sdk / "bin/clang++", *WASM_FLAGS, "-fno-strict-aliasing", "-I", SHARED,
+        sdk / "bin/clang++", *WASM_FLAGS, "-fno-strict-aliasing", "-I", ROOT.parents[2] / "include", "-I", SHARED,
         ROOT / "shimmer/Module.cpp", "-lunwind", "-o", destination / "shimmer.wasm",
     ], check=True)
 
@@ -86,22 +86,20 @@ def cabinets(sdk, destination):
 
 
 def verify(destination, slugs):
-    changed = []
-    for slug in slugs:
-        with zipfile.ZipFile(ROOT.parent / "modules" / (slug + ".tcm")) as package:
-            expected = package.read("payload/module.wasm")
-        if (destination / (slug + ".wasm")).read_bytes() != expected:
-            changed.append(slug)
+    manifest = ROOT.parents[2] / "tools/studio_processors.json"
+    expected = json.loads(manifest.read_bytes())
+    changed = [slug for slug in slugs if
+               hashlib.sha256((destination / (slug + ".wasm")).read_bytes()).hexdigest() != expected[slug]]
     if changed:
         raise SystemExit("Different WebAssembly bytes for " + ", ".join(changed))
-    print(f"All {len(slugs)} processors match the packaged WebAssembly.")
+    print(f"All {len(slugs)} processors match the Studio reference.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", type=Path, default=os.environ.get("WASI_SDK_PATH"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--verify", action="store_true", help="Compare the output with the bundled modules")
+    parser.add_argument("--verify", action="store_true", help="Check the reviewed Studio WebAssembly hashes")
     args = parser.parse_args()
     if not args.sdk:
         parser.error("Provide --sdk or set WASI_SDK_PATH")

@@ -1,0 +1,15 @@
+{
+  "format": "tonecoil-art/1",
+  "changes": [
+    {
+      "module": "v3m",
+      "page": 0,
+      "group": "controls",
+      "index": 1,
+      "ref": "Master_CarvinV3M/dial/",
+      "set": {
+        "x": 188
+      }
+    }
+  ]
+}

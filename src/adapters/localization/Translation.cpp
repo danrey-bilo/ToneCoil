@@ -32,19 +32,35 @@ struct Replacement
     int length;
 };
 
+var resourceJson(const char* name)
+{
+    int bytes = 0;
+    const auto* json = ToneCoilTranslations::getNamedResource(name,bytes);
+    return json && bytes > 0 ? JSON::parse(String::fromUTF8(json,bytes)) : var{};
+}
+
 struct Catalog
 {
-    const var data = JSON::parse(String::fromUTF8(ToneCoilTranslations::catalog_json,
-                                                 ToneCoilTranslations::catalog_jsonSize));
+    const var data = resourceJson("catalog_json");
     const String defaultCode = data["defaultLanguage"].toString();
     const var& messages = data["messages"];
     std::map<String, std::vector<Replacement>> diagnostics;
     std::map<String, String> originalIds;
+    std::map<String, var> labels, descriptions;
 
     Catalog()
     {
-        const auto aliases = JSON::parse(String::fromUTF8(ToneCoilTranslations::legacy_diagnostics_json,
-                                                           ToneCoilTranslations::legacy_diagnostics_jsonSize));
+        // Use the stable device id for descriptions. Display strings never become
+        // parameter keys, capture identifiers or saved values.
+        const auto devices = resourceJson("devices_json");
+        const auto indexRows = [](const var& table, auto& index) {
+            if (const auto* rows = table.getDynamicObject())
+                for (const auto& row : rows->getProperties()) index.emplace(row.name.toString(), row.value);
+        };
+        indexRows(devices["labels"], labels);
+        indexRows(devices["descriptions"], descriptions);
+
+        const auto aliases = resourceJson("legacy_diagnostics_json");
         const auto* languages = data["languages"].getDynamicObject();
         const auto* rows = aliases.getDynamicObject();
         if (!languages || !rows) return;
@@ -90,6 +106,43 @@ String diagnosticId(const String& message)
 bool knownLanguage(const juce::String& locale) { return catalog().diagnostics.contains(locale); }
 
 juce::String defaultLanguage() { return catalog().defaultCode; }
+
+juce::String deviceLabel(const juce::String& original, const juce::String& locale)
+{
+    // Some original labels are internal identifiers, e.g. Band3200 or EqHi.
+    if (locale.isEmpty()) return original;
+    const auto& labels = catalog().labels;
+    const auto found = labels.find(original);
+    if (found == labels.end()) return original;
+    const auto text = found->second[juce::Identifier(locale)].toString();
+    return text.isNotEmpty() ? text : original;
+}
+
+juce::String deviceDescription(const juce::String& id, const juce::String& locale, const juce::String& fallback)
+{
+    const auto& rows = catalog().descriptions;
+    const auto found = rows.find(id);
+    if (found == rows.end() || locale.isEmpty()) return fallback;
+    const auto text = found->second[juce::Identifier(locale)].toString();
+    return text.isNotEmpty() ? text : fallback;
+}
+
+void addSectionLanguages(juce::var& panel)
+{
+    const auto* sections = panel["sections"].getArray();
+    if (!sections) return;
+    const auto& labels = catalog().labels;
+    for (const auto& section : *sections) {
+        const auto& title = section["title"];
+        auto* target = title.getDynamicObject();
+        if (!target) continue;
+        const auto row = labels.find(title["en"].toString());
+        if (row == labels.end()) continue;
+        if (const auto* values = row->second.getDynamicObject())
+            for (const auto& label : values->getProperties())
+                if (!target->hasProperty(label.name)) target->setProperty(label.name, label.value);
+    }
+}
 
 juce::String translate(const juce::String& id, const juce::String& locale)
 {

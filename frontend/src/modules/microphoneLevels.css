@@ -1,0 +1,664 @@
+/* Keep the cabinet's zoom, cable canvas and drag coordinates in their own viewport. */
+.equipment-dialog .mic-stage {
+  --space:calc(94dvh - 56px - var(--equipment-navigation,0px));
+  --room:calc(96vw - var(--desk) - var(--gap));
+  --cab-height:var(--space);
+}
+.inspector-actions [data-action='mic-levels'][aria-pressed='true'] {
+  color: #ffc489;
+  border-color: #ffb36570;
+}
+.mic-stage {
+  --desk:286px;
+  --gap:clamp(22px,3vw,60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+}
+.mic-stage[data-mixer='false'] {
+  --desk:0px;
+  --gap:0px;
+}
+.equipment-dialog .mic-stage > .equipment-viewport > .equipment-body {
+  width: var(--magnified-width,min(var(--room),calc(var(--cab-height) * var(--art-ratio)),var(--equipment-width)));
+}
+.equipment-dialog .mic-stage > .equipment-viewport[data-magnified='true'] {
+  max-width: var(--room);
+  height: var(--cab-height);
+  max-height: var(--cab-height);
+}
+.equipment-dialog .mic-stage > .equipment-viewport[data-magnified='false'] {
+  flex: none;
+}
+.mic-stage:has([data-strip='A']:is(:hover, :focus-within)) [data-mic='A'] .hp-contact,
+.mic-stage:has([data-strip='B']:is(:hover, :focus-within)) [data-mic='B'] .hp-contact {
+  opacity: 0.9;
+}
+.mic-desk {
+  --panel:clamp(354px,calc(var(--space)*.72),548px);
+  --top:51px;
+  --pick:42px;
+  --read:38px;
+  --base:19px;
+  --trim:35px;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--top) 1fr;
+  flex: 0 0 var(--desk);
+  width: var(--desk);
+  height: min(var(--panel),calc(var(--space) - 34px));
+  border: 1px solid #050608;
+  border-radius: 13px;
+  padding: 0 15px var(--base);
+  user-select: none;
+  isolation: isolate;
+  background:
+    linear-gradient(112deg, #ffffff06, #fff0 33%, #0001 90%),
+    linear-gradient(#383d41, #282d31 26%, #24282c 67%, #1b1e22);
+  box-shadow:
+    0 2px 0 #07080a,
+    0 4px 0 -1px #343637,
+    0 5px 0 #040608,
+    0 8px 10px #0007,
+    0 25px 42px -4px #0009,
+    inset 0 1px 1px #ffffff57,
+    inset 1px 0 1px #ffffff36,
+    inset -1px -1px 1px #ffffff1f;
+}
+.mic-desk[hidden] {
+  display: none;
+}
+.mic-desk:before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 12px;
+  z-index: -1;
+  background: var(--paint) center/158px;
+  mix-blend-mode: overlay;
+  opacity: 0.23;
+  pointer-events: none;
+}
+.mic-desk h2 {
+  font: 700 12px/1 'Segoe UI',sans-serif;
+  text-align: center;
+  letter-spacing: 1.55px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #e7e6df;
+  text-shadow: 0 1px 1px #000b;
+}
+.mic-desk h2:before,
+.mic-desk h2:after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--screw) 0 0 / 200% 200% no-repeat,#131519;
+  box-shadow:
+    0 -1px 1px #060708,
+    0 1px 1px #ffffff57,
+    inset 0 1px 2px #000d;
+  filter: brightness(0.76) saturate(0.55);
+}
+.mic-desk h2:after {
+  background-position: 100% 100%;
+}
+.mic-bank {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  min-height: 0;
+}
+.mic-strip {
+  --channel:#ffd292;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--pick) 1fr var(--read);
+  min-width: 0;
+  min-height: 0;
+}
+.mic-strip[data-strip='B'] {
+  --channel:#a0dbca;
+}
+.mic-strip[data-off='true'] {
+  --channel:#bac1c4;
+}
+.mic-pick,
+.mic-value,
+.mic-strip input.mic-value {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid #0e1012;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+.mic-strip .mic-pick {
+  justify-content: space-between;
+  min-width: 0;
+  padding-inline: 5px;
+  gap: 3px;
+  font: 600 12px/1.05 'Segoe UI',sans-serif;
+  color: #ebe8e3;
+  background: linear-gradient(#3e4449, #303539);
+  text-shadow: 0 1px 1px #000a;
+  box-shadow:
+    inset 0 1px #ffffff27,
+    0 1px 0 #ffffff17,
+    0 2px 3px #0005;
+}
+.mic-pick:hover:not(:disabled),
+.mic-pick[aria-expanded='true'] {
+  border-color: var(--channel);
+  background: linear-gradient(#484e54, #333a40);
+}
+.mic-pick b {
+  color: #222527;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 23px;
+  border-radius: 4px;
+  font: 800 15px/1 'Segoe UI',sans-serif;
+  background: linear-gradient(#ffffff2e,#fff0 55%,#0000001f),var(--channel);
+  text-shadow: 0 1px #fffa;
+  box-shadow:
+    0 1px 2px #0007,
+    inset 0 1px 1px #fff9;
+}
+.mic-pick span {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  flex: auto;
+}
+.mic-pick svg {
+  width: 10px;
+  flex: none;
+  stroke: #c6c8c9;
+  stroke-width: 1.7;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mic-strip .mic-value,
+.mic-strip input.mic-value {
+  display: flex;
+  width: 88%;
+  min-width: 0;
+  justify-self: center;
+  justify-content: center;
+  gap: 6px;
+  font: 600 18px/1 Consolas,monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.4px;
+  text-align: center;
+  color: var(--channel);
+  text-shadow: 0 0 10px color-mix(in srgb,var(--channel) 32%,transparent);
+  background: linear-gradient(170deg, #16191c, #101214 52%, #0b0d0e);
+  border: 1px solid #0b0d0e;
+  box-shadow:
+    inset 0 2px 5px #000d,
+    inset 0 -1px #ffffff09,
+    0 1px #ffffff2a;
+}
+.mic-value small {
+  font: 600 12px/1 'Segoe UI',sans-serif;
+  opacity: 0.83;
+  letter-spacing: 0.1px;
+}
+.mic-strip .mic-value:hover:not(:disabled),
+.mic-strip input.mic-value:focus {
+  border-color: var(--channel);
+  background: #121618;
+}
+.mic-strip .mic-value:disabled {
+  font: 600 14px/1 'Segoe UI',sans-serif;
+  opacity: 0.75;
+}
+.mic-scale {
+  position: absolute;
+  top: calc(var(--pick) + var(--trim));
+  bottom: calc(var(--read) + var(--trim));
+  left: 50%;
+  width: 0;
+  pointer-events: none;
+  color: #c3c6c6;
+  font: 600 12px/1 'Segoe UI',sans-serif;
+  text-shadow: 0 1px 1px #000;
+  font-variant-numeric: tabular-nums;
+}
+.mic-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: -44px;
+  width: 88px;
+  height: 0;
+}
+.mic-mark::before,
+.mic-mark::after,
+.mic-sub::before,
+.mic-sub::after {
+  content: '';
+  height: 1px;
+  background: currentColor;
+  width: 23px;
+  box-shadow: 0 1px #0009;
+}
+.mic-mark[data-db='0'] {
+  color: white;
+  font-size: 13px;
+}
+.mic-mark[data-db='0']::before,
+.mic-mark[data-db='0']::after {
+  height: 2px;
+  width: 31px;
+}
+.mic-sub {
+  position: absolute;
+  height: 0;
+  display: flex;
+  left: -44px;
+  width: 88px;
+  justify-content: space-between;
+  opacity: 0.6;
+}
+.mic-sub::before,
+.mic-sub::after {
+  width: 10px;
+}
+.mic-fader {
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+  width: 76px;
+  justify-self: center;
+  outline-offset: -1px;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.mic-fader[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.mic-fader:focus-visible {
+  outline: 1px solid var(--channel);
+  outline-offset: -4px;
+}
+.mic-path {
+  position: absolute;
+  inset: var(--trim) calc(50% - 5px);
+}
+.mic-slot {
+  position: absolute;
+  inset: -9px 0;
+  border-radius: 5px;
+  background: #070809;
+  box-shadow:
+    inset 1px 1px 3px #000,
+    0 -1px 1px #000c,
+    0 1px 1px #ffffff5e,
+    1px 0 #ffffff23,
+    0 0 0 3px #08090a3b;
+  overflow: hidden;
+}
+.mic-slot i {
+  position: absolute;
+  inset: calc(var(--level) + 2px) 3px 4px;
+  border-radius: 3px;
+  background: var(--channel);
+  opacity: 0.86;
+  box-shadow: 0 0 4px color-mix(in srgb,var(--channel) 55%,transparent);
+}
+.mic-cap {
+  position: absolute;
+  top: var(--level);
+  left: 50%;
+  width: 46px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+  box-shadow:
+    1px 2px 2px #000b,
+    2px 7px 8px #000a,
+    4px 14px 14px #0006;
+}
+.mic-shoe,
+.mic-grip {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+}
+.mic-shoe {
+  background: linear-gradient(90deg, #090a0b, #636363 5%, #282829 11%, #141414 90%, #555 96%, #090a0b);
+  border: 1px solid #070708;
+  box-shadow:
+    inset 0 1px 1px #92928d,
+    inset 0 -2px 2px #000;
+}
+.mic-grip {
+  inset: 1px 2px 3px 2px;
+  border-radius: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      #565653,
+      #eae7e2 2.3%,
+      #ffffff57 5%,
+      transparent 9%,
+      transparent 90%,
+      #0003 95%,
+      #f0eeea 98%,
+      #686966
+    ),
+    linear-gradient(
+      178deg,
+      #e6e5dc,
+      #eeede7 3%,
+      #b5b4b1 7%,
+      #676a6d 18%,
+      #797c7e 22%,
+      #bbbdbe 40%,
+      #cececc 49%,
+      #e0e1dc 62%,
+      #f7f6f0 74%,
+      #c9cac9 81%,
+      #949493 90%,
+      #565959 96%,
+      #3a3b3e
+    );
+  box-shadow:
+    inset 0 1px 1px #fffc,
+    inset 0 -1px 1px #101214a1;
+  isolation: isolate;
+}
+.mic-grip:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brushed) center/200px 42px;
+  opacity: 0.54;
+  mix-blend-mode: soft-light;
+}
+.mic-grip i {
+  position: absolute;
+  inset: calc(50% - 1.5px) -1px auto;
+  height: 5px;
+  background: #161718;
+  box-shadow:
+    0 1px 1px #fff9,
+    0 -1px 1px #0007;
+}
+.mic-grip i:after {
+  content: '';
+  position: absolute;
+  inset: 1.5px 3px;
+  background: var(--channel);
+  box-shadow:
+    inset 1px 0 1px #0005,
+    inset -1px 0 1px #0007;
+}
+.mic-fader:not([aria-disabled='true']):is(:hover, [data-moving]) .mic-grip {
+  filter: brightness(1.09);
+}
+.mic-fader[data-moving] .mic-cap {
+  box-shadow:
+    1px 2px 1px #0009,
+    2px 4px 6px #000a,
+    2px 8px 12px #0005;
+}
+.mic-fader[data-moving] .mic-shoe {
+  box-shadow:
+    inset 0 1px 1px #6d6c6c,
+    inset 0 -1px 2px #000;
+}
+@media (max-width: 960px) {
+  .mic-stage {
+    --gap:15px;
+    --desk:260px;
+  }
+  .mic-desk {
+    padding-inline: 11px;
+  }
+  .mic-desk h2 {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .mic-bank {
+    gap: 10px;
+  }
+  .mic-strip .mic-pick {
+    font: 600 11.5px/1.1 'Segoe UI',sans-serif;
+    padding-inline: 3px;
+    gap: 2px;
+  }
+  .mic-strip .mic-pick b {
+    width: 18px;
+    height: 21px;
+    font-size: 13px;
+  }
+  .mic-strip .mic-pick svg {
+    width: 8px;
+  }
+  .mic-mark,
+  .mic-sub {
+    left: -36px;
+    width: 72px;
+  }
+  .mic-mark::before,
+  .mic-mark::after {
+    width: 18px;
+  }
+  .mic-mark[data-db='0']::before,
+  .mic-mark[data-db='0']::after {
+    width: 24px;
+  }
+  .mic-strip .mic-value {
+    font-size: 16px;
+  }
+}
+@media (max-height: 625px) {
+  .mic-desk {
+    --top:42px;
+    --base:14px;
+    --read:34px;
+    --pick:36px;
+    --trim:32px;
+  }
+  .mic-sub {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .mic-desk {
+    --trim:25px;
+    --pick:32px;
+    --top:34px;
+    --base:10px;
+    --read:30px;
+    --panel:var(--space);
+  }
+  .mic-mark:is([data-db='-9'], [data-db='-18'], [data-db='-60']) {
+    display: none;
+  }
+  .mic-cap {
+    height: 35px;
+    width: 41px;
+  }
+}
+@media (max-height: 399px) {
+  .mic-mark:is([data-db='3'], [data-db='-3']) {
+    display: none;
+  }
+}
+@media (max-height: 364px) {
+  .mic-mark[data-db='-36'] {
+    display: none;
+  }
+  .mic-desk {
+    height: calc(var(--space) - 20px);
+  }
+}
+@media (max-width: 850px) and (orientation: portrait),
+  (max-width: 557px) and (min-height: 402px),
+  (max-width: 475px) {
+  .mic-stage {
+    --desk:156px;
+    --gap:12px;
+    flex-direction: column;
+  }
+  .equipment-dialog .mic-stage {
+    --room:96vw;
+    --cab-height:calc(var(--space) - var(--desk) - var(--gap));
+  }
+  .mic-stage[data-mixer='true'] .equipment-viewport[data-magnified='false'] .hp-lead {
+    clip-path: inset(-25px -25px -24px -25px);
+  }
+  .mic-desk {
+    width: min(650px,var(--room));
+    padding: 0 12px 10px;
+    --top:34px;
+    --trim:21px;
+  }
+  .mic-bank {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+  }
+  .mic-strip {
+    grid-template-columns: 110px 1fr 77px;
+    grid-template-rows: 1fr;
+    align-items: center;
+  }
+  .mic-strip .mic-pick {
+    height: 38px;
+    gap: 3px;
+    font-size: 11.5px;
+    padding-inline: 4px;
+  }
+  .mic-pick b {
+    width: 19px;
+  }
+  .mic-strip .mic-value,
+  .mic-strip input.mic-value {
+    width: 100%;
+    height: 34px;
+    padding: 0 2px;
+    gap: 3px;
+    font-size: 15px;
+  }
+  .mic-value small {
+    font-size: 10px;
+  }
+  .mic-fader {
+    width: 100%;
+    height: 100%;
+    cursor: ew-resize;
+  }
+  .mic-scale {
+    display: none;
+  }
+  .mic-path {
+    inset: calc(50% - 4px) var(--trim);
+  }
+  .mic-path:after {
+    z-index: 2;
+    pointer-events: none;
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 16px);
+    left: 80%;
+    background: #c9c9c8;
+    width: 1px;
+    height: 4px;
+    box-shadow: 0 44px #c9c9c8;
+  }
+  .mic-cap {
+    left: calc(100% - var(--level));
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    height: 32px;
+    width: 37px;
+    box-shadow: 3px 0 4px #0009;
+  }
+  .mic-slot {
+    inset: 0 -6px;
+  }
+  .mic-slot i {
+    inset: 2px var(--level) 2px 3px;
+  }
+}
+@media (max-width: 385px) {
+  .mic-desk {
+    padding-inline: 7px;
+    --trim:18px;
+  }
+  .mic-strip {
+    grid-template-columns: 103px 1fr 69px;
+  }
+  .mic-pick b {
+    width: 17px;
+  }
+  .mic-strip .mic-pick {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+}
+/* Native controls stay above the speaker and the leads reach the window
+   edge on zoom. Small portrait layouts keep the channel strips below. */
+@media (min-width: 851px), (min-width: 558px) and (orientation: landscape) {
+  .equipment-dialog[open]:has(> .mic-stage > .equipment-viewport[data-magnified='true']) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin-block: 0;
+    padding-top: 3dvh;
+  }
+  .equipment-dialog .mic-stage:has(> .equipment-viewport[data-magnified='true']) {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  .equipment-dialog .mic-stage > .equipment-viewport[data-magnified='true'] {
+    height: 100%;
+    max-height: 100%;
+    scrollbar-width: none;
+  }
+}
+@media (max-width: 500px) {
+  .equipment-dialog:has(.mic-stage) .inspector-actions {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .equipment-dialog:has(.mic-stage) .inspector-actions > button {
+    padding-inline: 4px;
+    min-width: 32px;
+  }
+}
+@media (max-width: 405px) {
+  .equipment-dialog:has(.mic-stage) .inspector-actions:has(.tw-faces) {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+  }
+  .equipment-dialog:has(.mic-stage) .tw-faces {
+    grid-column: 1/-1;
+    margin-right: 0;
+  }
+  .equipment-dialog:has(.tw-faces) .mic-stage {
+    --equipment-navigation:77px;
+  }
+}

@@ -2,7 +2,7 @@ import { needsModuleRelease, type Model, type Live, type Translate } from '../ap
 import { moduleLabel } from '../modules/ModuleRecovery';
 
 export function ProjectSummary({ model, live, tr, openSlot }: {
-  model: Model; live?: Live; tr: Translate; openSlot(instance: string): void;
+  model: Model; live?: Pick<Live, 'fault'>; tr: Translate; openSlot(instance: string): void;
 }) {
   if (!model.chain.length) return null;
   return <details open={!!live?.fault || model.chain.some(slot => slot.missing || needsModuleRelease(slot.revisionIssue))}>

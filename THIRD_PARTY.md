@@ -19,6 +19,8 @@ The Windows standalone app includes ASIO support. The build uses the Steinberg A
 
 ## Factory library
 
+The device panels use [Roboto Condensed](collections/tweed-custom/art/controls-license.txt) and [Barlow Condensed](collections/tweed-custom/art/title-license.txt) under the SIL Open Font License 1.1.
+
 The cabinet readers include zlib. Each copy retains its license and notes on changes.
 
 * [Sunset Drive](collections/sunset-drive/dsp/third_party/zlib/LICENSE)

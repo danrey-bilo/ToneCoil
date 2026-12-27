@@ -38,7 +38,7 @@ export type EquipmentPart = { sprites?: Record<string, EquipmentRect> } & (
   }
   | {
     kind: 'cabinet'; area: EquipmentRect; profileKey: string;
-    micKeys: [string, string]; profileMics: [number, number][];
+    micKeys: [string, string]; profileMics: [number, number][]; profileMicDb10?: [number, number][];
     speakerCircles?: [EquipmentRect, EquipmentRect];
   }
 );
@@ -90,6 +90,7 @@ export type Slot = Effect & {
   pedalOutputDb?: number;
   version?: string;
   hasFactoryDefaults?: boolean;
+  boardValues?: Readonly<Record<string, number>>;
   playing?: boolean;
   revisionIssue?: {
     legacy: boolean; retained?: boolean; expectedVersion: string; installedVersion: string;
@@ -173,6 +174,7 @@ export type Model = {
   comparison?: '' | 'A' | 'B';
   clientVersion?: string;
   standalone?: boolean;
+  startingDevices?: boolean;
   outputReady?: boolean;
   audioWarnings?: Diagnostic[];
   audioReady?: boolean;
@@ -209,6 +211,7 @@ export type Live = {
   silentTuning: boolean;
   fault: number;
   trimIn: number;
+  tempo?: number;
   trimOut: number;
   initialOutputDb: number;
 };

@@ -2,7 +2,7 @@ import { needsModuleRelease, type Effect, type Slot } from '../api/model';
 import type { CableIndex } from './routing';
 
 export type SlotFace = Pick<Slot, 'id' | 'namMode' | 'pedalOutputDb' | 'irPreview' | 'instance' | 'name' | 'family' | 'kind' | 'conversion' | 'width' | 'lane' |
-  'bypassed' | 'missing' | 'accent' | 'tile' | 'thumbnail'> & {
+  'bypassed' | 'missing' | 'accent' | 'tile' | 'thumbnail' | 'boardValues'> & {
     releaseMissing: boolean;
     art?: string; label: string; ordinal?: number; position: number;
   };
@@ -33,6 +33,7 @@ export function tileFaces(chain: readonly Slot[], cables?: CableIndex): SlotFace
     const slot = chain[index];
     const trim = slot.localAudio && slot.fields?.find(field => field.key === 'output_db');
     return { id, namMode, irPreview, instance, name, family, kind, conversion, width, lane: activeLane, bypassed, missing, art: iconUrl, accent, tile, thumbnail,
+      boardValues: slot.boardValues,
       pedalOutputDb: trim ? trim.value : slot.pedalOutputDb,
       releaseMissing: needsModuleRelease(revisionIssue),
       position: index + 1,

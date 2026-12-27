@@ -1,5 +1,10 @@
 import { send, type Device, type Translate } from '../api';
 export function AudioSettings({ device, tr }: { device: Device; tr: Translate }) {
+  const portName = (name: string) => {
+    // Only the generic JUCE labels are translated. Preserve driver and ASIO port names.
+    const generic = /^(Input|Output) channel (\d+)$/.exec(name);
+    return generic ? tr(generic[1] === 'Input' ? 'audio.inputChannel' : 'audio.outputChannel', { n: generic[2] }) : name;
+  };
   const outputs = device.outPorts?.filter(port => port.active) ?? [];
   const outputReady = device.outputReady ?? Boolean(device.output && outputs.length);
   const asio = device.type === 'ASIO';
@@ -51,9 +56,9 @@ export function AudioSettings({ device, tr }: { device: Device; tr: Translate })
                 <input type={key === 'inPorts' ? 'radio' : 'checkbox'} name={key} checked={p.active}
                   disabled={key === 'outPorts' && p.active && outputs.length === 1}
                   onChange={() => send('device', { key, value: i })} />
-                {p.name}
+                {portName(p.name)}
                 {key === 'outPorts' && !p.active && outputs.length >= 2 &&
-                  <small>{tr('audio.replaceOutput', { next: p.name, old: outputs[0].name })}</small>}
+                  <small>{tr('audio.replaceOutput', { next: portName(p.name), old: portName(outputs[0].name) })}</small>}
               </label>
             ))}
           </fieldset>

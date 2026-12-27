@@ -1,0 +1,13 @@
+{
+  "name": "tonecoil-hardware-lighting",
+  "private": true,
+  "description": "Offline WebP atlas builder for the ToneCoil catalogue",
+  "version": "1.0.0",
+  "dependencies": {
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "ag-psd": "34.2.9",
+    "playwright-core": "1.66.0"
+  }
+}

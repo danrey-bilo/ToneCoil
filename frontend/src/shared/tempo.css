@@ -1,0 +1,119 @@
+.engine-tempo,
+.engine-tempo label {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+}
+.engine-tempo {
+  height: 36px;
+  padding: 2px 2px 2px 10px;
+  border: 1px solid #46505c;
+  border-radius: 8px;
+  color: #b6c1cc;
+  background: #10151b;
+  box-shadow:
+    inset 0 1px 5px #0005,
+    0 1px #ffffff08;
+}
+.engine-tempo label {
+  cursor: text;
+  gap: 3px;
+}
+.engine-tempo span,
+.engine-tempo button {
+  font:
+    700 11px/1 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+.engine-tempo span {
+  margin-right: 5px;
+}
+.engine-tempo label input {
+  width: 58px;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  font:
+    650 16px/1 'Segoe UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: #ffc088;
+  background: transparent;
+  cursor: text;
+}
+.engine-tempo input:focus {
+  outline: 1px solid #e8a460;
+  background: #232b34;
+}
+.engine-tempo button {
+  height: 30px;
+  min-height: 0;
+  touch-action: manipulation;
+  padding: 3px 12px;
+  border-radius: 5px;
+  background: linear-gradient(#36404a, #28303a);
+  border: 1px solid #ffffff20;
+  color: #ecf1f7;
+  transition: background-color 0.08s;
+}
+.engine-tempo button:hover {
+  border-color: #ffba7d99;
+}
+.engine-tempo button:active {
+  background: var(--amber);
+  color: #23170f;
+}
+@media (max-width: 1090px) {
+  .app .top {
+    gap: 10px;
+  }
+  .app .top nav button {
+    padding-inline: 8px;
+  }
+  .engine-tempo label svg {
+    display: none;
+  }
+  .engine-tempo {
+    padding-left: 3px;
+  }
+}
+@media (min-width: 640px) and (max-width: 945px) {
+  .app .top nav svg {
+    display: block;
+  }
+  .app .top nav button span {
+    display: none;
+  }
+  .app .top nav button {
+    min-width: 46px;
+  }
+}
+@media (max-width: 639.98px) {
+  .app .top {
+    row-gap: 3px;
+    padding-block: 4px;
+  }
+  .app .top nav {
+    justify-content: center;
+  }
+  .app .top nav button {
+    min-height: 38px;
+  }
+  .engine-tempo button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .app .top .project-links {
+    display: none;
+  }
+  .app .top .engine-tempo {
+    margin-right: auto;
+  }
+}

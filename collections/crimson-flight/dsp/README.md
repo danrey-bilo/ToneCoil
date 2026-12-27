@@ -8,6 +8,6 @@ python collections/crimson-flight/dsp/build.py --output build/crimson-flight --j
 
 Each output is build/crimson-flight/{device}.wasm. The three heads use amp parameter tables and binary banks. The V3M also embeds its spring response. Cabinets embed microphone captures and their corresponding load tables. The four pedals compile directly from their circuit definitions.
 
-The script only rebuilds the DSP. To compare a result with its packaged counterpart, extract payload/module.wasm from the matching ../modules/{device}.tcm and compare the files byte for byte.
+This script builds the current Studio processors. For whole-library verification and local packaging, follow [Studio Optimized](../../../docs/development.md#studio-optimized). The original [module packages](../modules/) are the reference for device identities and preset migration.
 
 The cabinet decoder includes [zlib](cabs/zlib/LICENSE) with [documented changes](cabs/zlib/JUCE_CHANGES.txt). Review redistribution rights for the translated FFT kernels, device models and bank data before distribution.

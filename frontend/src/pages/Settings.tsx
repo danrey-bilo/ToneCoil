@@ -1,7 +1,8 @@
 import { minZoom, maxZoom } from '../board/viewport';
 import { languages } from '../i18n';
 import { Compare } from '../board/Compare';
-import { send, type Live, type Model, type Translate } from '../api';
+import { send, type Model, type Translate } from '../api';
+import { useLive, type LiveFeed } from '../api/liveFeed';
 import { Icon } from '../shared/Icon';
 import { AudioSettings } from './AudioSettings';
 import './settings.css';
@@ -29,12 +30,27 @@ function Advanced({ model, tr, saveCopy, onCheckSound }: AdvancedProps) {
   );
 }
 
+function Statistics({ feed, tr }: { feed: LiveFeed; tr: Translate }) {
+  const live = useLive(feed.stats);
+  const decimal = tr('preference.decimalSeparator');
+  return (
+    <dl className="audio-stats">
+      <div><dt>{tr('settings.rate')}</dt>
+        <dd>{live?.rate ? String(live.rate / 1000).replace('.', decimal) + ' ' + tr('unit.kilohertz') : '—'}</dd>
+      </div>
+      <div><dt>{tr('levels.dspLoad')}</dt>
+        <dd>{live && live.dsp >= 0 ? live.dsp.toFixed(1).replace('.', decimal) + '%' : '—'}</dd>
+      </div>
+    </dl>
+  );
+}
+
 export function Settings({
-  zoom, changeZoom, model, language, live, tr, onLanguageChange,
+  zoom, changeZoom, model, language, feed, tr, onLanguageChange,
   saveCopy, onCheckSound, updates, onUpdatesChange
 }: AdvancedProps & {
   zoom: number; changeZoom(value: number): void;
-  language: string; live?: Live;
+  language: string; feed: LiveFeed;
   onLanguageChange(value: string): void;
   updates: boolean; onUpdatesChange(value: boolean): void;
 }) {
@@ -86,14 +102,7 @@ export function Settings({
       </div>
       <section className="panel form">
         <h2><Icon name="audio"/>{tr('audio.audioDevice')}</h2>
-        <dl className="audio-stats">
-          <div><dt>{tr('settings.rate')}</dt>
-            <dd>{live?.rate ? Number((live.rate / 1000).toFixed(3)) + ' kHz' : '—'}</dd>
-          </div>
-          <div><dt>{tr('levels.dspLoad')}</dt>
-            <dd>{live && live.dsp >= 0 ? live.dsp.toFixed(1) + '%' : '—'}</dd>
-          </div>
-        </dl>
+        <Statistics feed={feed} tr={tr} />
         {model.device ? <AudioSettings device={model.device} tr={tr} /> :
           <p className="context">{tr('settings.hostDeviceHint')}</p>}
       </section>

@@ -31,6 +31,8 @@ public:
     Bank(const Bank&) = delete;
     Bank& operator=(const Bank&) = delete;
 
+    static constexpr bool useSharedCapture = true;
+    void readInto(uint32_t index, Bytes& bytes) const;
     Bytes read(uint32_t index) const;
     const char* micLabel(size_t slot, const CaptureChoice& capture) const {
         return micNames[slot][2 + (&capture - mics.data())];

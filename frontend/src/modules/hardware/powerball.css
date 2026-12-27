@@ -1,0 +1,99 @@
+.hp-face[data-drawing='powerball'] .hp-pb-italic {
+  font:
+    italic 11.4px Georgia,
+    serif;
+}
+.hp-face[data-drawing='powerball'] [data-layer='fasteners'] image {
+  filter: brightness(1.23);
+}
+.hp-body[data-hardware-id='powerball'] .hp-lens[data-color='amber'] {
+  --gem:255 222 18;
+  --core:255 251 167;
+  --tint:116 91 5;
+}
+.hp-powerball-glass,
+.hp-powerball-spill {
+  opacity: 0;
+  transition: opacity 235ms ease-out;
+}
+:is(.hp-powerball-glass, .hp-powerball-spill)[data-lit='true'] {
+  opacity: 1;
+  transition: opacity 166ms ease-in;
+}
+.hp-body[data-hardware-id='powerball'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='powerball']
+  .hp-control:focus-visible:not(.held, [data-pointer-focus], [data-gripped='true'])::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  outline: 2px solid #144862;
+}
+.hp-body[data-hardware-id='powerball'] .hp-rocker:focus-visible::before {
+  border-radius: 9%;
+}
+.hp-body[data-hardware-id='powerball'] :is(.hp-dial-hit, .hp-push)::after {
+  content: '';
+  position: absolute;
+  inset: -33%;
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='powerball'] .hp-push-shell[data-state='true'] .hp-button-travel {
+  filter: brightness(0.86);
+}
+.hp-body[data-hardware-id='powerball'] .hp-lightpipe {
+  background: radial-gradient(
+    ellipse at 48% 49%,
+    #fff6b8 1%,
+    #ffdd51ee 8%,
+    #ffb008b0 28%,
+    #ff880055 53%,
+    #ff83130c 79%
+  );
+  box-shadow:
+    0 0 7cqw #f8830087,
+    0 0 18cqw #ff880036,
+    inset 0 0 7cqw #fb6e062d;
+}
+.hp-body[data-hardware-id='powerball'] .pb-imprint {
+  position: absolute;
+  inset: 0;
+}
+.hp-body[data-hardware-id='powerball'] .pb-imprint::before,
+.hp-body[data-hardware-id='powerball'] .pb-imprint::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.75;
+  z-index: 1;
+}
+.hp-body[data-hardware-id='powerball'] .pb-imprint::before {
+  width: 22%;
+  aspect-ratio: 1;
+  border: 2.5cqw solid #623209;
+  top: 11%;
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='powerball'] .pb-imprint::after {
+  width: 3cqw;
+  height: 17%;
+  background: #623209;
+  bottom: 12%;
+}
+.hp-body[data-hardware-id='powerball'] [data-part='power-amber'][data-contact='true'] .hp-lightpipe {
+  opacity: 0.96;
+  transition: opacity 35ms ease-out;
+}
+.hp-body[data-hardware-id='powerball'] [data-part='power-amber'][data-contact='false'] .hp-lightpipe {
+  opacity: 0;
+  transition: opacity 68ms ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-hardware-id='powerball']
+    :is(.hp-lightpipe, .hp-bloom, [data-layer='filament'], .hp-powerball-glass, .hp-powerball-spill) {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,93 @@
+/* Counterbored dark pushbuttons. Only the cap, lens and their shadows
+   travel. Leave the slot anchored in the brushed panel. */
+.equipment-body.hp-body[data-hardware-id='jvm410hjs'] {
+  --equipment-width: 1980px;
+}
+[data-hardware-id='jvm410hjs'] .hp-face [data-layer='print'] {
+  fill: #20170d;
+}
+[data-hardware-id='jvm410hjs'] .hp-push-shell {
+  background: #17110b;
+  border-radius: 6% / 10%;
+  box-shadow:
+    inset 0 1.5cqw 2.5cqw #160e08,
+    0 1.1cqw 1cqw #fff1ba99,
+    1.8cqw 3.9cqw 3.75cqw #27170481,
+    5.3cqw 6.7cqw 9.5cqw #36200c59;
+}
+[data-hardware-id='jvm410hjs'] .hp-push-lip {
+  inset: 3% 2%;
+  border-radius: 5% / 8%;
+  box-shadow: inset -0.3cqw -1.2cqw 0.6cqw #705843;
+}
+[data-hardware-id='jvm410hjs'] .hp-push-shell .hp-button-travel {
+  inset: -133% -47%;
+}
+[data-hardware-id='jvm410hjs'] .hp-push-shell .hp-button-face {
+  inset: 35.95% 22.4%;
+}
+[data-hardware-id='jvm410hjs'] .hp-button-face .hp-lens:only-child {
+  right: 17%;
+  width: 23%;
+  aspect-ratio: 0.953;
+  background: #0c0a08;
+  box-shadow:
+    0 1.5cqw 1.35cqw #ffffff4d,
+    0 -1.3cqw 2cqw #0009;
+}
+[data-hardware-id='jvm410hjs'] .hp-button-face .hp-glass {
+  inset: 7%;
+  background: radial-gradient(ellipse at 42% 67%, #3c3b39 1%, #242325 52%, #090807 93%);
+}
+[data-hardware-id='jvm410hjs'] .hp-button-face .hp-glass [data-layer='reflection'] {
+  background:
+    radial-gradient(ellipse at 31% 25%, #fff 2%, #fff9 9%, transparent 23%),
+    radial-gradient(ellipse at 49% 80%, #ebe8fa42 2%, transparent 30%);
+}
+[data-hardware-id='jvm410hjs'] .hp-button-face .hp-bloom {
+  inset: -169%;
+}
+[data-hardware-id='jvm410hjs'] .hp-toggle {
+  border-radius: 8% / 6%;
+  background: linear-gradient(159deg, #5b5149 0%, #292521 5%, #151413 42%, #23211e 65%, #0b0907 92%);
+  box-shadow:
+    inset 1.5cqw 1.2cqw 1.5cqw #fff4,
+    inset -2cqw -2.35cqw 2.2cqw #000c,
+    1.8cqw 1.6cqw 2cqw #38270eda,
+    4cqw 5cqw 6cqw #48280070;
+}
+[data-hardware-id='jvm410hjs'] .hp-keycap {
+  inset: -11.65% -34.5%;
+}
+[data-hardware-id='jvm410hjs'] .hp-lightpipe {
+  inset: 2% 2.2%;
+  border-radius: 5% / 4%;
+  background:
+    linear-gradient(#ff050253, #ff050226 46%, #ff927d40 70%, #ff09041e 81%, #9f00002a 86%, #67000008),
+    radial-gradient(ellipse at 43% 66%, #ff51518f 0%, #ff1a11b8 36%, #fb0304d1 72%, #7302007d 98%);
+  box-shadow:
+    inset 0 0 6cqw #a70302c9,
+    0 0 6cqw #ff1d0466,
+    0 0 16cqw #ff28032d;
+  mix-blend-mode: normal;
+  transition: opacity 67ms ease-out;
+}
+/* Apply screen outside the transformed lens so the blending backdrop is
+   the moving plastic. Inside .hp-faceprint it would be transparent. */
+[data-hardware-id='jvm410hjs'] [data-part='jvm-power'] .hp-faceprint {
+  mix-blend-mode: screen;
+}
+[data-hardware-id='jvm410hjs'] [data-part='jvm-power'] {
+  isolation: isolate;
+}
+[data-hardware-id='jvm410hjs'] [data-part='jvm-power'][data-contact='true'] .hp-lightpipe {
+  opacity: 0;
+}
+[data-hardware-id='jvm410hjs'] [data-part='jvm-power'][data-contact='false'] .hp-lightpipe {
+  opacity: 0.807;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hardware-id='jvm410hjs'] .hp-toggle .hp-lightpipe {
+    transition: none;
+  }
+}

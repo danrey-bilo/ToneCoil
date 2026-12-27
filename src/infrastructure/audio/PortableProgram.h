@@ -12,8 +12,9 @@ public:
 class Program {
 public:
     virtual ~Program() = default;
+    virtual size_t imageBytes() const noexcept = 0;
     virtual void validateNewChoices(const ChoiceValues&) const = 0;
     virtual std::unique_ptr<Render> create(double rate, int frames, int channels,
-        const ChoiceValues& choices, const ControlValues& controls) const = 0;
+        const ChoiceValues& choices, const ControlValues& controls, const EngineTempo* clock = nullptr) const = 0;
 };
 }

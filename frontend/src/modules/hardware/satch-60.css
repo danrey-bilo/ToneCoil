@@ -1,0 +1,151 @@
+/* The speaker exposure changes only through the cloth. Never fade two
+   layers against one another or show the bright gasket under the board. */
+.equipment-body:is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-baffle
+  .hp-speakers {
+  opacity: 1;
+}
+.equipment-body:is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-baffle
+  .hp-cover {
+  opacity: 0.946;
+}
+.equipment-body:is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  ):has(.hp-rig:focus-visible)
+  .hp-baffle
+  .hp-cover {
+  opacity: 0.751;
+}
+.equipment-body:is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  ):has(.hp-rig[data-dragging='true'])
+  .hp-baffle
+  .hp-cover {
+  opacity: 0.55;
+}
+
+/* The script and the 1960 plate both travel with the grille frame. */
+.proof[data-open='true'] [data-layer='cloth-shadow'],
+.stage[data-open-face='true'] [data-layer='cloth-shadow'],
+.proof[data-open='true'] .hp-recto-signs,
+.stage[data-open-face='true'] .hp-recto-signs,
+.proof[data-open='true'] .hp-se-signs,
+.stage[data-open-face='true'] .hp-se-signs,
+.proof[data-open='true'] .hp-satch-signs,
+.stage[data-open-face='true'] .hp-satch-signs {
+  display: none;
+}
+
+/* Constrain only horizontal overflow. The cable canvas has transparent
+   padding for oblique shadows, and must not extend the zoom pan range. */
+.equipment-viewport[data-magnified='true']
+  > :is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  ) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+/* Keep the inspector in its ordinary top position. The open lower edge
+   of this loudspeaker view must reach the bottom of the native window.
+   Grab, trackpad and keyboard panning still use the native scroll area. */
+.equipment-dialog[open]:has(
+    > .equipment-viewport[data-magnified='true']
+      > :is(
+        [data-baffle='satch-60'],
+        [data-baffle='satch-green'],
+        [data-baffle='hiwatt-cab'],
+        [data-baffle='mesa-cab']
+      )
+  ) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100dvw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-top: 3dvh;
+  box-sizing: border-box;
+  margin-block: 0;
+}
+.equipment-dialog:has(
+    :is(
+      [data-baffle='satch-60'],
+      [data-baffle='satch-green'],
+      [data-baffle='hiwatt-cab'],
+      [data-baffle='mesa-cab']
+    )
+  )
+  > .inspector-actions {
+  flex: none;
+}
+.equipment-dialog
+  > .equipment-viewport[data-magnified='true']:has(
+    > :is(
+      [data-baffle='satch-60'],
+      [data-baffle='satch-green'],
+      [data-baffle='hiwatt-cab'],
+      [data-baffle='mesa-cab']
+    )
+  ) {
+  flex: 1 1 0;
+  min-height: 0;
+  max-width: 100dvw;
+  max-height: none;
+  height: auto;
+  scrollbar-width: none;
+}
+.equipment-dialog
+  .equipment-viewport[data-magnified='true']
+  > :is(
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-lead {
+  overflow-clip-margin: var(--under-cabinet,0px);
+}
+@media (max-width: 380px) {
+  html:has(
+    .equipment-dialog[open]
+      :is(
+        [data-baffle='satch-60'],
+        [data-baffle='satch-green'],
+        [data-baffle='hiwatt-cab'],
+        [data-baffle='mesa-cab']
+      )
+  ) {
+    overflow: hidden;
+  }
+}
+
+/* The visible folded paper is a grip on the same microphone. Do not
+   intercept clicks on transparent pixels on either side of the tag. */
+.equipment-body:is([data-baffle='satch-green'], [data-baffle='hiwatt-cab'], [data-baffle='mesa-cab'])
+  .hp-id-tape[data-folded='true'] {
+  pointer-events: auto;
+  clip-path: inset(43.6% 6.5% 13.6% 6.5%);
+  cursor: inherit;
+  touch-action: none;
+}

@@ -27,6 +27,41 @@ void WebEditor::inspect(std::uint64_t instance)
 
 namespace
 {
+// The editor sends full field descriptions only for its selected slot.
+// A board image needs just the numeric state of this occurrence, including
+// the factory fallbacks used by untouched and sparse presets. Keep the
+// projection on the editor thread, out of the audio graph and live meters.
+void setBoardValues(DynamicObject& row, const ChainSlot& slot, const ModuleDefaults* defaults)
+{
+    if (!defaults) return;
+    const bool jazzCombo = slot.id == "0e5b27bd-927f-42ba-976a-7ac7a368c20b";
+    const bool usesBoardValues = jazzCombo
+                           || slot.id == "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2" // Ultimate Octave
+                           || slot.id == "1520c0ae-a27f-4b36-a73f-942f9cd3e262" // Shimmer Reverb
+                           || slot.id == "57c43635-a976-46e0-a5c1-ef843bbba616" // JVM410HJS
+                           || slot.id == "913db945-c3a9-4e96-ad17-9c8d1053d913" // Jet City JCA100H
+                           || slot.id == "88d927a0-e399-4a1d-ac68-0699eee85f02" // ENGL Powerball E645
+                           || slot.id == "185e9cde-535b-42ab-abd1-4fbdb52d4808" // Diezel VH4
+                           || slot.id == "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d" // Hiwatt DR103
+                           || slot.id == "5558e374-6d37-4674-a05e-2e005830d24e" // Carvin V3M
+                           || slot.id == "1e170e52-9ff7-40ff-995f-fab2cdef7cf5"; // 5150
+    if (!usesBoardValues) return;
+    DynamicObject::Ptr state = new DynamicObject();
+    // The combo shares one slot with its cabinet. Only the ten front
+    // panel fields affect the card. Power follows the slot bypass.
+    for (const auto& [key, fallback] : defaults->controls) {
+        if (jazzCombo && !key.ends_with("_Roland120")) continue;
+        const auto it = slot.controls.find(key);
+        state->setProperty(Identifier(key.c_str()), it == slot.controls.end() ? fallback : it->second);
+    }
+    for (const auto& [key, fallback] : defaults->choices) {
+        if (jazzCombo && !key.ends_with("_Roland120")) continue;
+        const auto it = slot.values.find(key);
+        state->setProperty(Identifier(key.c_str()), static_cast<int>(it == slot.values.end() ? fallback : it->second));
+    }
+    row.setProperty("boardValues", var(state.get()));
+}
+
 void setImpulsePreview(juce::DynamicObject& row, const InstalledEffect* effect)
 {
     if (!effect || !effect->impulse) return;
@@ -166,6 +201,9 @@ void WebEditor::refreshCatalog()
         return;
     }
 
+    // A worker notification or a meter tick can arrive between clicks in
+    // the same frame. Consume this burst only when the navigation timer fires.
+    if (isTimerRunning(navigationTimer)) return;
     const auto step = std::exchange(pendingPresetStep, {});
     if (!step || !step->delta) return;
     if (catalog.files.isEmpty()) {
@@ -190,7 +228,7 @@ struct WebEditor::SnapshotAssets
         String key;
         var properties;
     };
-    bool english;
+    const String& locale;
     const std::map<String, Artwork>& previousArtwork;
     std::uint64_t& serial;
     std::map<String, Artwork> artwork;
@@ -200,7 +238,7 @@ struct WebEditor::SnapshotAssets
     {
         if (const auto current = artwork.find(key); current != artwork.end()) return current->second.url;
         const auto old = previousArtwork.find(key);
-        const auto suffix = std::holds_alternative<Image>(image) ? ".png" : ".webp";
+        const auto suffix = key.endsWith("/icon") || key.endsWith("/photo") ? ".png" : ".webp";
         const auto url = old != previousArtwork.end() && old->second.image == image
             ? old->second.url : String("/art/") + String(++serial) + suffix;
         artwork.emplace(key, Artwork{image, url});
@@ -213,7 +251,7 @@ struct WebEditor::SnapshotAssets
         auto& data = *module.getDynamicObject();
         if (converter::isBuiltIn(id.toRawUTF8())) {
             data.setProperty("name", i18n::translate(id == converter::splitId ? "board.splitName" : "board.sumName",
-                                                     english ? "en" : "ru"));
+                                                     locale));
             data.setProperty("converter", true);
             data.setProperty("conversion", id == converter::splitId ? "split" : "sum");
             data.setProperty("family", "Routing");
@@ -221,15 +259,15 @@ struct WebEditor::SnapshotAssets
         if (effect) {
             const auto& meta = effect->metadata;
             data.setProperty("collection", meta.collection);
-            data.setProperty("description", meta.description(english));
-            if (meta.icon.isValid()) {
+            data.setProperty("description", i18n::deviceDescription(id, locale, meta.description(locale)));
+            if (meta.icon) {
                 data.setProperty("iconUrl", imageUrl(key + "/icon", meta.icon));
                 if (meta.panel["tile"].isObject()) data.setProperty("tile", meta.panel["tile"]);
             }
-            if (meta.photo.isValid()) data.setProperty("photoUrl", imageUrl(key + "/photo", meta.photo));
+            if (meta.photo) data.setProperty("photoUrl", imageUrl(key + "/photo", meta.photo));
             else if (meta.equipment) data.setProperty("photoUrl", imageUrl(key + "/equipment", meta.equipment));
             // Older equipment packs have complete panel art but no separate board icon.
-            if (!meta.icon.isValid() && data.hasProperty("photoUrl")) {
+            if (!meta.icon && data.hasProperty("photoUrl")) {
                 const auto design = meta.panel["equipment"];
                 const bool combo = design["kind"].toString() == "combo" && meta.cabinetArt && meta.equipment;
                 data.setProperty("iconUrl", combo ? var(imageUrl(key + "/cabinet", meta.cabinetArt)) : data.getProperty("photoUrl"));
@@ -298,24 +336,26 @@ var WebEditor::slotFields(const ChainSlot& slot, int row, const var& panel) cons
 {
     const auto options = std::ranges::find(state.options, row + 1, &SlotOptions::number);
     if (options == state.options.end() || options->effectId != slot.id.toStdString()) return {};
-    return web::slotParameters(slot, *options, panel, language->isEnglish());
+    return web::slotParameters(slot, *options, panel, language->code());
 }
 
-void WebEditor::publishSlotParameters(std::uint64_t instance, PresetVersion previous)
+bool WebEditor::publishSlotParameters(std::uint64_t instance, PresetVersion previous)
 {
-    if (instance != selected || !browser.isShowing() || !readState()) return;
-    refreshModel = true;
-    if (instance != selected || state.presetGeneration != previous.generation || state.presetEdits <= previous.edits) return;
+    if (instance != selected || !browser.isShowing() || !readState()) return false;
+    if (instance != selected || state.presetGeneration != previous.generation || state.presetEdits <= previous.edits) return false;
     const auto slot = std::ranges::find(state.chain, instance, &ChainSlot::instance);
-    if (slot == state.chain.end()) return;
+    if (slot == state.chain.end()) return false;
     const int row = static_cast<int>(slot - state.chain.begin());
     const auto* display = slotRelease(state, *slot, row).display;
     const auto fields = slotFields(*slot, row, display ? display->metadata.panel : var{});
-    if (fields.isVoid()) return;
+    if (fields.isVoid()) return false;
     browser.emitEventIfBrowserIsVisible("slotParameters", object({
         {"instance", String(instance)}, {"generation", String(state.presetGeneration)},
         {"dirty", state.presetDirty}, {"canUndo", history.canUndo()}, {"canRedo", history.canRedo()},
         {"presetEdits", String(state.presetEdits)}, {"fields", fields}}));
+    editBurstLast = Time::getMillisecondCounterHiRes();
+    if (editBurstStart == 0.) editBurstStart = editBurstLast;
+    return true;
 }
 
 void WebEditor::addBoardSnapshot(DynamicObject& snapshot, SnapshotAssets& assets, bool patched) const
@@ -340,10 +380,11 @@ void WebEditor::addBoardSnapshot(DynamicObject& snapshot, SnapshotAssets& assets
         const bool stereoHere = !patched && active && signal::stereoBefore(routing, i);
         const bool canRoute = !patched && active && slot.feed == ChannelFeed::module && signal::canPlaceOnLane(slot.id)
             && (slot.channels != SlotChannels::both || stereoHere);
+        const auto* defaults = missing ? nullptr : PackageLibrary::defaultsFor(slot.id, slot.revision);
         auto row = object({{"instance", String(slot.instance)}, {"id", slot.id}, {"name", presentation.properties["name"]},
             {"family", presentation.properties["family"]}, {"bypassed", slot.bypassed},
             {"localAudio", localAudio::isId(slot.id.toRawUTF8())},
-            {"hasFactoryDefaults", !missing && PackageLibrary::defaultsFor(slot.id, slot.revision) != nullptr},
+            {"hasFactoryDefaults", defaults != nullptr},
             {"lane", (int)slot.channels}, {"feed", (int)slot.feed}, {"fields", fields},
             {"parametersReady", parametersReady}, {"parametersFailed", active && state.libraryReady && !missing && !parametersReady && preparationFinished},
             {"missing", missing},
@@ -367,6 +408,7 @@ void WebEditor::addBoardSnapshot(DynamicObject& snapshot, SnapshotAssets& assets
         }
         auto& rowData = *row.getDynamicObject();
         rowData.setProperty("version", slot.version);
+        setBoardValues(rowData, slot, defaults);
         setImpulsePreview(rowData, catalogEntry);
         if (!missing && localAudio::isId(slot.id.toRawUTF8())) {
             if (const auto output = slot.controls.find(localAudio::outputKey); output != slot.controls.end())
@@ -487,18 +529,28 @@ var WebEditor::model()
     data.setProperty("canRedo", history.canRedo());
     data.setProperty("comparison", history.comparison());
     data.setProperty("clientVersion", String::fromUTF8(JucePlugin_VersionString));
-    data.setProperty("standalone", deviceManager != nullptr);
+    data.setProperty("standalone", startingDevices || deviceManager != nullptr);
+    if (startingDevices) data.setProperty("startingDevices", true);
     if (deviceManager) data.setProperty("outputReady", outputReady);
     data.setProperty("audioWarnings", std::move(warnings));
-    data.setProperty("audioReady", state.audioGraphReady);
+    data.setProperty("audioReady", !startingDevices && state.audioGraphReady);
     data.setProperty("latencySamples", state.latencySamples);
     data.setProperty("graphBytes", static_cast<int64>(state.graphBytes));
     data.setProperty("playingPreset", state.playingPreset);
-    SnapshotAssets assets{language->isEnglish(), art, artSerial, {}, {}};
+    SnapshotAssets assets{locale, art, artSerial, {}, {}};
     const bool patched = patch::active(state.chain);
     data.setProperty("library", librarySnapshot(assets, patched));
     addBoardSnapshot(data, assets, patched);
     addPresetSnapshot(data);
+    // The view can still request the previous board's thumbnails while rendering
+    // the next snapshot. Retain the immutable factory assets only.
+    for (const auto& [key, image] : art) {
+        if (assets.artwork.contains(key)) continue;
+        const auto id = key.upToFirstOccurrenceOf("/", false, false);
+        const auto revision = key.fromFirstOccurrenceOf("/", false, false).upToFirstOccurrenceOf("/", false, false);
+        if (revision.length() == 64 && PackageLibrary::defaultsFor(id,revision))
+            assets.artwork.emplace(key,image);
+    }
     art.swap(assets.artwork);
     return snapshot;
 }

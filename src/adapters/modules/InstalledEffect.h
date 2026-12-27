@@ -9,8 +9,8 @@ namespace tonecoil
 struct ModuleMetadata
 {
     juce::String family, collection, descriptionEn, descriptionRu;
-    juce::Image icon;
-    juce::Image photo;
+    // Keep the original encoded thumbnails. The browser decodes them on demand.
+    std::shared_ptr<const juce::MemoryBlock> icon, photo;
     juce::var panel;
     std::shared_ptr<const juce::MemoryBlock> equipment, equipmentSprites, cabinetArt, cabinetSprites;
 
@@ -24,8 +24,9 @@ struct ModuleMetadata
         return values;
     }
 
-    juce::String description(bool english) const
+    juce::String description(const juce::String& locale) const
     {
+        const bool english = locale != "ru";
         const auto& preferred = english ? descriptionEn : descriptionRu;
         return preferred.isNotEmpty() ? preferred : english ? descriptionRu : descriptionEn;
     }

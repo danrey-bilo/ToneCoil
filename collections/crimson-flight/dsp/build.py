@@ -43,7 +43,7 @@ def describe(item):
 
 
 def flags(compiler):
-    return [compiler, "-std=c++20", "-O3", "-fwasm-exceptions", "-mllvm", "-wasm-use-legacy-eh=false",
+    return [compiler, "-I", ROOT.parents[2] / "include", "-std=c++20", "-O3", "-fwasm-exceptions", "-mllvm", "-wasm-use-legacy-eh=false",
             "-ffp-contract=off", "-fno-fast-math", "-msimd128",
             "-mexec-model=reactor", "-Wl,--export-memory,--strip-all,--max-memory=268435456,-z,stack-size=1048576"]
 

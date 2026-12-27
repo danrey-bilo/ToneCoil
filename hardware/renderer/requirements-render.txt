@@ -1,0 +1,2 @@
+# Offline only. CPython 3.13 on x64, matching the Cycles production scene.
+bpy==5.2.6

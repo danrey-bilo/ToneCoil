@@ -80,15 +80,19 @@ svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width:
 #library { padding-block: 40px 48px }
 h2 { font-size: 26px; letter-spacing: -.04em }
 #library p { color: #c4bcb5 }
-ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4%; padding: 26px 0 0; list-style: none }
+ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.5%; padding: 26px 0 0; list-style: none }
 li { padding-top: 16px; border-top: 2px solid var(--copper) }
 li:nth-child(2) { border-color: #7499b9 }
 li:nth-child(3) { border-color: #a68dc8 }
 li:nth-child(4) { border-color: #d76151 }
+li:nth-child(5) { border-color: #78b9a2 }
 h3 { font-size: 20px; letter-spacing: -.035em; margin-bottom: 5px }
 footer { border-top: 1px solid var(--line); padding-block: 28px }
 footer a { color: var(--cream) }
 
+@media (min-width: 901px) and (max-width: 1080px) {
+  ul { grid-template-columns: repeat(3, 1fr); gap: 24px }
+}
 @media (max-width: 900px) {
   ul { grid-template-columns: repeat(2, 1fr); gap: 24px }
   .guitar { left: 81% }

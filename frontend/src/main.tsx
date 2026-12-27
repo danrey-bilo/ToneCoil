@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
-import { editor, send, empty, type Model, type Live } from './api';
+import { editor, send, empty } from './api';
+import { createLiveFeed, useLive } from './api/liveFeed';
 import { resolveLanguage, translator } from './i18n';
 import './app.css';
 import { Chain } from './board/Chain';
@@ -8,6 +9,7 @@ import { Icon } from './shared/Icon';
 import { useBoardZoom } from './shared/useBoardZoom';
 import type { Viewport } from '@xyflow/react';
 import { InputStatus, Levels } from './shared/Levels';
+import { Tempo } from './shared/Tempo';
 import { Presets } from './pages/Presets';
 import { Tuner } from './pages/Tuner';
 import { Settings } from './pages/Settings';
@@ -19,9 +21,10 @@ import { ProjectLinks } from './shared/ProjectLinks';
 import { automaticChecks, saveChecks } from './shared/release';
 
 function App() {
-  const [model, setModel] = useState<Model>(empty),
-    [live, setLive] = useState<Live>(),
+  const [{ model, snapshot }, setView] = useState({ model: empty, snapshot: empty }),
+    [feed] = useState(createLiveFeed),
     [page, setPage] = useState<Page>('chain');
+  const live = useLive(feed.status);
   const [unsupported, setUnsupported] = useState(false);
   const [requestedSlot, setRequestedSlot] = useState<string>();
   const [soundCheck, setSoundCheck] = useState(false);
@@ -45,16 +48,48 @@ function App() {
     settings: tr('nav.settings')
   } satisfies Record<Exclude<Page, 'presets'>, string>;
   useEffect(() => editor.open({
-    model: setModel, live: setLive, opened: () => go('chain'),
+    model: (model, snapshot) => setView({ model, snapshot }),
+    live: feed.publish, opened: () => go('chain'),
     incompatible: () => setUnsupported(true)
-  }), [go]);
+  }), [go, feed]);
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+  const openingCards = model.startingDevices && model.libraryReady
+    ? model.chain.filter(slot => slot.iconUrl && !slot.localAudio).length : undefined;
+  useEffect(() => {
+    if (openingCards === undefined) return;
+    let cancelled = false;
+    // The Windows driver opens synchronously. Finish fetching the board first.
+    // The host has its own deadline if the view is hidden or fails to load.
+    const frame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    async function painted(expected: number) {
+      // React Flow may commit its nodes one frame after the board itself.
+      // An empty board, a local effect and a router need no factory art.
+      for (let attempt = 0; attempt < 12; ++attempt) {
+        await frame();
+        if (cancelled) return;
+        const cards = Array.from(document.querySelectorAll<HTMLImageElement>('.patch-face img'));
+        if (cards.length < expected) continue;
+        await Promise.allSettled(cards.map(card => card.decode()));
+        await frame();
+        break;
+      }
+      if (!cancelled) {
+        performance.mark('tonecoil-board-painted');
+        send('boardPainted');
+      }
+    }
+    void painted(openingCards);
+    return () => { cancelled = true; };
+  }, [openingCards]);
   useEditorShortcuts(page, go, beginSave, model);
   const changeLanguage = (value: string) => {
     if (editor.available) send('language', { value });
-    else setModel(current => ({ ...current, language: value }));
+    else setView(current => {
+      const model = { ...current.model, language: value };
+      return { model, snapshot: model };
+    });
   };
   const title = model.preset || tr('preset.newPreset');
   const presetBar = useMemo(() => (
@@ -109,11 +144,12 @@ function App() {
       <header className="top">
         <nav>
           {(Object.keys(names) as (keyof typeof names)[]).map((p) => (
-            <button key={p} data-page={p} aria-current={page === p ? 'page' : undefined} onClick={() => go(p)}>
+            <button key={p} data-page={p} title={names[p]} aria-label={names[p]} aria-current={page === p ? 'page' : undefined} onClick={() => go(p)}>
               <Icon name={p} /><span>{names[p]}</span>
             </button>
           ))}
         </nav>
+        <Tempo bpm={live?.tempo ?? 120} tr={tr}/>
         <ProjectLinks tr={tr} installed={model.clientVersion} enabled={updates}/>
         <InputStatus live={live} tr={tr} standalone={model.standalone} />
       </header>
@@ -121,7 +157,7 @@ function App() {
         {page === 'presets' && presetBar}
         {page === 'chain' && (
           <Chain tr={tr} presetBar={presetBar} camera={camera} boardZoom={zoom}
-            model={model}
+            model={model} snapshot={snapshot}
             requestedSlot={requestedSlot} selectionHandled={selectionHandled}
           />
         )}
@@ -133,7 +169,7 @@ function App() {
           <Tuner muted={live?.muted ?? false} silent={live?.silentTuning ?? false} tr={tr} />
         )}
         {page === 'settings' && (
-          <Settings zoom={zoom} changeZoom={changeZoom} model={model} language={language} live={live} tr={tr}
+          <Settings zoom={zoom} changeZoom={changeZoom} model={model} language={language} feed={feed} tr={tr}
             saveCopy={saveCopy} onCheckSound={() => setSoundCheck(true)}
             updates={updates} onUpdatesChange={value => { saveChecks(value); setUpdates(value); }}
             onLanguageChange={changeLanguage} />
@@ -141,7 +177,7 @@ function App() {
       </main>
       <SignalHealth live={live} model={model} tr={tr} go={go} openSlot={setRequestedSlot}
         open={soundCheck} setOpen={setSoundCheck} />
-      <Levels live={live} tr={tr} />
+      <Levels feed={feed} tr={tr} />
       <PresetDialogs dialogs={presetDialogs} model={model} tr={tr} />
     </div>
   );

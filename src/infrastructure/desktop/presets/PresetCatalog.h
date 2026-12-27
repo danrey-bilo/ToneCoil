@@ -4,6 +4,8 @@
 #include <condition_variable>
 #include <deque>
 #include <future>
+#include <functional>
+#include <utility>
 #include <map>
 #include <mutex>
 #include <thread>
@@ -32,6 +34,8 @@ Index available(const juce::File& root, const juce::StringArray& modules, const 
 class Scanner
 {
 public:
+    Scanner() = default;
+    explicit Scanner(std::function<void()> notify) : onComplete(std::move(notify)) {}
     ~Scanner();
     // The returned result can be discarded while the processor still owns the job.
     std::future<Index> scan(juce::File root, juce::StringArray modules, juce::File selected, std::shared_ptr<std::atomic<bool>> cancelled);
@@ -44,6 +48,7 @@ private:
         std::shared_ptr<std::atomic<bool>> cancelled;
         std::packaged_task<Index()> job;
     };
+    const std::function<void()> onComplete;
     std::mutex guard;
     std::condition_variable changed;
     std::deque<Scan> jobs;

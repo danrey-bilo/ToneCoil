@@ -125,6 +125,7 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildPatch(
     }
     std::int64_t delaySamples = 0;
     for (size_t i = 1; i < plan.stages.size(); ++i) {
+        if (interruptBuild.load(std::memory_order_relaxed)) return {};
         auto& stage = *plan.stages[i];
         const auto& first = slots[stage.rows.front()];
         budget.samples(2ull * spec.block);

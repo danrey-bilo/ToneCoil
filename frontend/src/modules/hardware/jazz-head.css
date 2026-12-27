@@ -1,0 +1,103 @@
+.hp-face[data-drawing='jazz-combo'] .hp-jz-title {
+  font-family: TCStamp, 'Arial Narrow', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+.hp-face[data-drawing='jazz-combo'] .hp-jz-label {
+  font-family: TCPanel, sans-serif;
+  font-weight: 700;
+}
+.hp-face[data-drawing='jazz-combo'] [data-layer='fasteners'] image {
+  filter: brightness(1.48);
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-shaft .hp-part {
+  width: 145%;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='jazz-combo']
+  .hp-control:not(.equipment-power):focus-visible:not(
+    .held,
+    [data-pointer-focus],
+    [data-gripped='true']
+  )::before {
+  content: '';
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  outline: 2px solid #ffc783;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-control.hp-rocker:focus-visible::before {
+  border-radius: 9%;
+  inset: -14%;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-dial-hit::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-lever::after {
+  content: '';
+  position: absolute;
+  inset: -19% -39%;
+}
+.hp-body[data-hardware-id='jazz-combo'] button.hp-rocker::after {
+  content: '';
+  position: absolute;
+  inset: -54% -67%;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-keycap .hp-part {
+  filter: brightness(1.19);
+}
+.hp-body[data-hardware-id='jazz-combo']
+  .hp-lever:focus-visible:not([data-gripped='true'], [data-pointer-focus])
+  .hp-shaft::before {
+  content: '';
+  position: absolute;
+  inset: 1% -4%;
+  border-radius: 50%;
+  outline: 2px solid #ffc783;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-lens[data-mount='pilot'] {
+  --gem:255 12 26;
+  --tint:124 8 14;
+  --core:255 222 196;
+  background: conic-gradient(
+    from 7deg,
+    #f8ebd9,
+    #453f3f 8%,
+    #ddd 13%,
+    #353534,
+    #cbc4b7 40%,
+    #faf9f7 42%,
+    #443e3d 57%,
+    #aea499 73%,
+    #fdfaf7 82%,
+    #352f2d 93%,
+    #f8ebd9
+  );
+  box-shadow:
+    0 0.25cqw 0.38cqw #0008,
+    0 0 0 0.11cqw #090707;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-lamps .hp-glass {
+  inset: 17%;
+  box-shadow:
+    0 0 0 0.11cqw #080609,
+    inset 0 0.09cqw 0.2cqw #0009;
+}
+.hp-body[data-hardware-id='jazz-combo'] .hp-lamps :is(.hp-bloom, [data-layer='filament']) {
+  transition: none !important;
+}
+.hp-body[data-hardware-id='jazz-combo']:has(.equipment-power [data-contact='true'])
+  .hp-lamps
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 1;
+}
+.hp-body[data-hardware-id='jazz-combo']:has(.equipment-power [data-contact='false'])
+  .hp-lamps
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 0;
+}

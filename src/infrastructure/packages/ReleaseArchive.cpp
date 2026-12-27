@@ -124,9 +124,17 @@ bool isEquipmentPart(const juce::var& value, const std::set<String>& keys)
     const auto validKey = [&](const juce::var& item) { return item.isString() && keys.contains(item.toString()); };
     const auto* mics = value["micKeys"].getArray();
     const auto* profiles = value["profileMics"].getArray();
+    const bool hasLevels = equipment->hasProperty("profileMicDb10");
+    if (hasLevels) {
+        const auto* levels = value["profileMicDb10"].getArray();
+        if (!profiles || !levels || levels->size() != profiles->size()
+            || !std::ranges::all_of(*levels, [](const juce::var& row) {
+                return boundedIntegers(row, 2, -2010, 60);
+            })) return false;
+    }
     const bool hasCircles = equipment->hasProperty("speakerCircles");
     const auto* circles = value["speakerCircles"].getArray();
-    return kind == "cabinet" && equipment->getProperties().size() == 5 + hasSprites + hasCircles
+    return kind == "cabinet" && equipment->getProperties().size() == 5 + hasSprites + hasCircles + hasLevels
         && isEquipmentRect(value["area"])
         && (!hasCircles || (circles && circles->size() == 2 && std::ranges::all_of(*circles, isEquipmentRect)))
         && validKey(value["profileKey"]) && mics && mics->size() == 2
@@ -343,25 +351,26 @@ bool isEquipmentImage(const juce::MemoryBlock& data)
     return image;
 }
 
-juce::Image decodePng(const juce::MemoryBlock& data, juce::uint32 maxDimension)
+// Only embedded thumbnails reach this path. The packing step checks the complete
+// PNG stream. The manifest digest, member digest and dimensions bind the bytes
+// to that exact resource. Leave bitmap creation to the browser on first use.
+bool validThumbnail(const juce::MemoryBlock& data, juce::uint32 maxDimension)
 {
     const auto* bytes = static_cast<const char*>(data.getData());
     if (data.getSize() < 33 || std::memcmp(bytes, "\x89PNG\r\n\x1a\n\0\0\0\rIHDR", 16) != 0)
-        return {};
+        return false;
     const auto width = juce::ByteOrder::bigEndianInt(bytes + 16);
     const auto height = juce::ByteOrder::bigEndianInt(bytes + 20);
-    if (width < 1 || width > maxDimension || height < 1 || height > maxDimension) return {};
-    juce::MemoryInputStream input(data, false);
-    return juce::PNGImageFormat{}.decodeImage(input);
+    return width >= 1 && width <= maxDimension && height >= 1 && height <= maxDimension;
 }
 }
 
-bool readRelease(const juce::MemoryBlock& archive, const String& publicKey, const String& effectId, ReleaseArchive& release,
+bool readRelease(std::span<const char> archive, size_t programOffset, const String& publicKey, const String& effectId, ReleaseArchive& release,
                  const std::atomic<bool>* cancelled)
 {
     release = {};
     if (store::stopRequested(cancelled)) return false;
-    juce::MemoryInputStream input(archive, false);
+    juce::MemoryInputStream input(archive.data(), archive.size(), false);
     const auto size = input.getTotalLength();
     std::array<char, 22> end{};
     if (size < 22 || size > maximumReleaseBytes || !input.setPosition(size - 22)
@@ -437,21 +446,28 @@ bool readRelease(const juce::MemoryBlock& archive, const String& publicKey, cons
         if (!isPresentation && (release.program ? name != release.entry : !name.endsWith(release.neural ? ".nam" : ".wav"))) return false;
         const auto limit = isIcon ? maximumIconBytes : isPhoto ? maximumPhotoBytes : isPanel ? maximumPanelBytes
                          : artwork ? maximumEquipmentBytes : (release.program ? 64 : 16) * 1024 * 1024;
+        if (release.program && programOffset && name == release.entry) {
+            // Validate the signed declaration during discovery. The library verifies the
+            // archive and this exact byte range before allowing it to be compiled.
+            const auto found = names.find(name);
+            if (found == names.end() || length < 1 || length > limit
+                || zip.getEntry(found->second)->uncompressedSize != length
+                || programOffset > archive.size() || size_t(length) > archive.size() - programOffset)
+                return false;
+            release.embeddedProgram = {reinterpret_cast<const uint8_t*>(archive.data() + programOffset), size_t(length)};
+            release.programDigest = digest;
+            continue;
+        }
         juce::MemoryBlock data;
         if (!read(name, data, limit)
             || static_cast<juce::int64>(data.getSize()) != length || juce::SHA256(data).toHexString() != digest)
             return false;
-        if (isIcon) {
-            release.metadata.icon = decodePng(data, 256);
-            if (!release.metadata.icon.isValid()) return false;
-        } else if (isPhoto) {
-            release.metadata.photo = decodePng(data, 1600);
-            if (!release.metadata.photo.isValid()) return false;
-        } else if (artwork) {
-            if (!isEquipmentImage(data)) return false;
-            auto image = std::make_shared<juce::MemoryBlock>();
-            image->swapWith(data);
-            *artwork = std::move(image);
+        if (isIcon || isPhoto || artwork) {
+            if (isIcon || isPhoto) {
+                if (!validThumbnail(data, isIcon ? 256 : 1600)) return false;
+                artwork = isIcon ? &release.metadata.icon : &release.metadata.photo;
+            } else if (!isEquipmentImage(data)) return false;
+            *artwork = std::make_shared<const juce::MemoryBlock>(std::move(data));
         } else if (isPanel) {
             if (!readPanel(data, release.metadata.panel)) return false;
             if (const auto* defaults = release.metadata.panel["newSlotChoices"].getDynamicObject();
@@ -463,8 +479,9 @@ bool readRelease(const juce::MemoryBlock& archive, const String& publicKey, cons
     const auto& equipment = release.metadata.panel["equipment"];
     const bool combo = equipment["kind"] == juce::var("combo");
     const auto& front = combo ? equipment["amp"] : equipment;
-    return !store::stopRequested(cancelled) && release.audio && (presentation.icon.isEmpty() || release.metadata.icon.isValid())
-        && (presentation.photo.isEmpty() || release.metadata.photo.isValid())
+    return !store::stopRequested(cancelled) && (release.audio || !release.embeddedProgram.empty())
+        && (presentation.icon.isEmpty() || release.metadata.icon != nullptr)
+        && (presentation.photo.isEmpty() || release.metadata.photo != nullptr)
         && (presentation.panel.isEmpty() || release.metadata.panel.isObject())
         && (presentation.equipment.isNotEmpty() == (release.metadata.equipment != nullptr))
         && (release.metadata.panel.hasProperty("equipment") == (release.metadata.equipment != nullptr))

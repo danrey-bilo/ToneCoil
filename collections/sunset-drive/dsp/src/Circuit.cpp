@@ -49,6 +49,7 @@ public:
         for (size_t i = 0; i < controlMap.size(); ++i)
             circuit.set(controlMap[i], static_cast<float>(values[i]));
         circuit.prepare(static_cast<float>(format.rate));
+        circuit.raw.shareIdenticalInput();
 #ifdef SUNSET_COMBO
         combo.prepare(format.rate, selection.subspan(choiceMap.size()), values.subspan(controlMap.size()));
 #endif
@@ -60,6 +61,13 @@ public:
 #ifdef SUNSET_COMBO
         else
             combo.speaker.apply(index - controlMap.size(), value);
+#endif
+    }
+
+    void suspend() {
+        circuit.reset();
+#ifdef SUNSET_COMBO
+        combo.clearHistory();
 #endif
     }
 
@@ -91,3 +99,7 @@ private:
 }
 
 #include "abi/Exports.inc"
+
+extern "C" __attribute__((export_name("tc_suspend"))) void tc_suspend() {
+    slot().effect.suspend();
+}

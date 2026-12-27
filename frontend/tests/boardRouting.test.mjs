@@ -16,7 +16,7 @@ async function load(path) {
 }
 
 const { cableId, connectionAllowed, indexCables, traceCables } = await load('../src/board/routing.ts');
-const { arrange, deviceSize, makeRoom, defaultTileSize } = await load('../src/board/boardLayout.ts');
+const { arrange, cardInset, cardStopsDash, contactDash, deviceSize, makeRoom, defaultTileSize } = await load('../src/board/boardLayout.ts');
 const { tileFaces } = await load('../src/board/tiles.ts');
 const { nearestCable, insertion, relocate, deletion, deviceTarget } = await load('../src/board/dropTarget.ts');
 const { boardLimits, constrain, initialView, magnify, reveal, zoomSetting } = await load('../src/board/viewport.ts');
@@ -270,6 +270,57 @@ test('a patched drop preserves both ports and never falls back to append', () =>
   });
   for (const changed of [{ generation: '9' }, { presetEdits: '14' }, { library: [] }, { cables: [cable('2', '4', 0, 2)] }])
     assert.equal(insertion({ ...patch, ...changed }, 'vendor', version, link), null);
+});
+
+test('Mark III card joins both lines on the board and in drag preview without moving the slot', () => {
+  const tile = { width: 214, height: 160 };
+  const amp = { id: '4af9d89a-c06b-4c8f-b137-af72bc58fded', instance: 'a', iconUrl: 'mark.webp', tile };
+  const links = [cable('in', 'a'), cable('a', 'out')];
+  const layout = arrange([amp], links, indexCables(links), 88);
+  assert.deepEqual(deviceSize(amp, 88), tile);
+  const gap = makeRoom(layout, cableId(links[0]), amp);
+  const overlap = cardInset(amp, gap.size);
+  assert.ok(overlap >= 33 && overlap < 40);
+  assert.equal(layout.routes.get(cableId(links[0])).targetInset, overlap);
+  assert.equal(layout.routes.get(cableId(links[1])).sourceInset, overlap);
+  assert.equal(cardInset({ ...amp, id: 'other' }, tile), tile.width / 16);
+  assert.equal(cardInset({ ...amp, id: 'constructor' }, tile), tile.width / 16);
+  assert.equal(cardInset({ ...amp, iconUrl: undefined }, tile), 0);
+  assert.equal(cardInset({ ...amp, tile: undefined }, tile), 0);
+});
+
+test('Peavey seats the first ten-pixel dash across the outgoing corner in both board and preview',()=>{
+  const tile={width:242,height:91};
+  const amp={id:'1e170e52-9ff7-40ff-995f-fab2cdef7cf5',instance:'p',iconUrl:'peavey.webp',tile};
+  const cables=['in','p'].flatMap(from=>[0,1].map(n=>({
+    ...cable(from,from==='in'?'p':'out',n,n),lane:n+1
+  })));
+  const layout=arrange([amp],cables,indexCables(cables),88);
+  assert.deepEqual(cables.map(c=>layout.routes.get(cableId(c)).dashLanding),[false,true,false,false]);
+  const size=makeRoom(layout,cableId(cables[0]),amp).size;
+  const overlap=cardInset(amp,size);
+  const padding=(size.width-600*size.height/227)/2;
+  const beyond=overlap-padding-6*size.height/227;
+  assert.ok(Math.abs(beyond-6)<.00001);
+  assert.ok(overlap<10);
+  assert.equal(layout.routes.get(cableId(cables[1])).targetInset,overlap);
+  assert.equal(layout.routes.get(cableId(cables[3])).sourceInset,overlap);
+});
+
+test('Satch Green terminates the right dash under the visible edge in a slot and during insertion', () => {
+  const tile = { width: 156, height: 156 };
+  const cab = { id: '731c81dc-7cb5-5ce6-b218-34595969adc7', instance: 'g', iconUrl: 'cab.webp', tile };
+  const cables = ['in', 'g'].flatMap(from => [0, 1].map(n => ({
+    ...cable(from, from === 'in' ? 'g' : 'out', n, n), lane: n + 1
+  })));
+  const layout = arrange([cab], cables, indexCables(cables), 88);
+  assert.deepEqual(cables.map(c => layout.routes.get(cableId(c)).dashLanding), [false, true, false, false]);
+  assert.equal(cardStopsDash(cab), true);
+  assert.equal(cardStopsDash({ ...cab, iconUrl: undefined }), false);
+  assert.equal(cardStopsDash({ ...cab, tile: undefined }), false);
+  assert.equal(cardStopsDash({ ...cab, id: 'constructor' }), false);
+  assert.equal(contactDash(30, 42), ' M 20 42 H 30');
+  assert.equal(cardInset(cab, tile), tile.width * 18 / 502 + 6);
 });
 
 test('sizing and insertion space follow the package only with a complete icon and tile', () => {

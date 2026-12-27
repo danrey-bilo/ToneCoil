@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
-import { validateCatalog, validateDiagnosticAliases } from '../validate-catalog.mjs';
+import { validateCatalog, validateCoverage, validateDiagnosticAliases } from '../validate-catalog.mjs';
 
 const fixture = {
   defaultLanguage: 'ru',
@@ -81,6 +81,18 @@ test('the web editor uses the requested language and resolves unknown preference
   assert.equal(resolveLanguage('toString'), defaultLanguage);
   assert.equal(translator('en')('nav.signalChain'), 'Signal chain');
   assert.equal(translator('ru')('nav.signalChain'), 'Схема подключения');
+  assert.equal(translator('uk')('nav.signalChain'), 'Схема підключення');
+  assert.equal(translator('de')('nav.signalChain'), 'Signalkette');
+  assert.equal(translator('fr')('nav.signalChain'), 'Chaîne du signal');
+});
+
+test('shipped locales cover the application, diagnostics and hardware', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../src/i18n/catalog.json', import.meta.url), 'utf8'));
+  const devices = JSON.parse(readFileSync(new URL('../src/i18n/devices.json', import.meta.url), 'utf8'));
+  validateCoverage(catalog, devices);
+  assert.deepEqual(Object.keys(catalog.languages), ['en', 'ru', 'uk', 'de', 'fr']);
+  delete devices.labels['Microphone B Level'].uk;
+  assert.throws(() => validateCoverage(catalog, devices), /Microphone B Level.uk/);
 });
 
 test('the web editor falls back per cell and substitutes named values', async () => {
@@ -97,10 +109,47 @@ test('graph warnings translate their reason and preserve raw module errors', asy
   const { formatDiagnostic, translator } = await loadTranslator();
   const id = 'status.graphPreparationFailed';
   const detail = { id: 'native.wiring.feedbackLoop' };
-  for (const language of ['en', 'ru']) {
+  for (const language of ['en', 'ru', 'uk', 'de', 'fr']) {
     const tr = translator(language);
     assert.equal(formatDiagnostic({ id, detail }, tr), tr(id, { reason: tr(detail.id) }));
     const raw = 'Error from module: native.wiring.feedbackLoop';
     assert.equal(formatDiagnostic({ id, values: { reason: raw } }, tr), tr(id, { reason: raw }));
+  }
+});
+
+test('hardware readouts follow the locale while faceplate modes and note divisions stay intact', async () => {
+  const bundle = await build({
+    stdin: {
+      contents: "export * from './modules/tweed/text';export * from './modules/hardware/controlName';" +
+                "export * from './modules/unitText';export * from './i18n';",
+      resolveDir: fileURLToPath(new URL('../src/', import.meta.url))
+    },
+    bundle: true, format: 'esm', platform: 'node', write: false
+  });
+  const { translator, tweedText, switchPositions, unitText, controlName } = await import(
+    'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+  for (const language of ['en', 'ru', 'uk', 'de', 'fr']) {
+    const tr = translator(language);
+    const text = tweedText(tr, new Map([['volume','Volume'], ['division','BPMMeter']]), [
+      {key:'Volume', name:'localized volume'}, {key:'BPMMeter', name:'localized note'}
+    ]);
+    assert.equal(text.label('volume', 'VOLUME'), 'localized volume');
+    assert.equal(text.label('division', 'RATE'), 'localized note');
+    assert.equal(text.label('power', 'Power'), tr('equipment.ampPower'));
+    assert.equal(text.state('enabled', false), tr('board.bypassed'));
+    assert.equal(text.input(2), tr('common.input') + ' 2');
+    assert.equal(text.channel('MIC.'), tr('tweed.microphone'));
+    assert.equal(text.channel('BRIGHT'), 'BRIGHT');
+    assert.equal(text.amount('1/8 T'), '1/8 T');
+    assert.equal(text.mode(3), tr('equipment.lcr'));
+    for (const unit of ['ms', 'dB', 'Hz']) {
+      const decimal = language === 'en' ? '.' : ',';
+      assert.equal(text.amount('2.51 ' + unit), '2' + decimal + '51 ' + unitText(unit, tr));
+    }
+    assert.equal(unitText('%',tr), '%');
+    assert.equal(unitText('custom',tr), 'custom');
+    assert.equal(controlName('RHYTHM', 'Rhythm'), 'RHYTHM');
+    assert.deepEqual(switchPositions({states:['NORMAL','BRIDGE']}, undefined, tr), ['NORMAL','BRIDGE']);
+    assert.deepEqual(switchPositions({states:['OFF','ON']}, undefined, tr), [tr('controls.off'),tr('controls.on')]);
   }
 });

@@ -15,7 +15,7 @@ export function audioPedal(effect?: Pick<Effect, 'id'> | null): PedalKind | unde
 export function impulseFormat({ irChannels, irSeconds }: Effect, tr: Translate) {
   const channels = irChannels === 1 ? tr('board.monoDrop') : irChannels === 2 ? tr('board.stereo')
     : irChannels ? '×' + irChannels : '';
-  const duration = !irSeconds ? '' : irSeconds < .1 ? Math.round(irSeconds * 1000) + ' ms'
-    : irSeconds.toFixed(2).replace('.', tr('preference.decimalSeparator')) + ' s';
+  const duration = !irSeconds ? '' : irSeconds < .1 ? Math.round(irSeconds * 1000) + ' ' + tr('unit.milliseconds')
+    : irSeconds.toFixed(2).replace('.', tr('preference.decimalSeparator')) + ' ' + tr('unit.seconds');
   return [channels, duration].filter(Boolean).join(' · ');
 }

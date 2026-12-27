@@ -1,0 +1,94 @@
+/* A crossing cable or a transparent corner of one sprite must never steal
+   the next microphone. A visible pressed or keyboard-focused rig can lead. */
+.equipment-body:is(
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-rig {
+  pointer-events: none;
+}
+.equipment-body:is(
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-rig::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  clip-path: var(--mic-grip, inset(16% 6%));
+  cursor: inherit;
+  touch-action: none;
+}
+.equipment-body:is(
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-rig:hover:not(:focus-visible, [data-dragging='true'], [aria-expanded='true']) {
+  z-index: 3;
+}
+/* Silver grille cloth and original red lamp for the black 60 W combo.
+   The jacket and flange of the lamp never change with power. */
+.hp-sonic .hp-speakers {
+  opacity: 1;
+}
+.equipment-body[data-baffle='super-sonic']:has(.hp-rig:focus-visible) .hp-speakers,
+.equipment-body[data-baffle='super-sonic']:has(.hp-rig[data-dragging='true']) .hp-speakers {
+  opacity: 1;
+}
+.equipment-body[data-baffle='super-sonic']:has(.hp-rig:focus-visible) .hp-cover {
+  opacity: 0.76;
+}
+.equipment-body[data-baffle='super-sonic']:has(.hp-rig[data-dragging='true']) .hp-cover {
+  opacity: 0.595;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-lens[data-mount='jewel'] {
+  --gem:255 36 8;
+  background: var(--red-pilot) center/100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0.08cqw 0.19cqw 0.24cqw #070404ef);
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-lens .hp-bloom {
+  inset: -109%;
+  background: radial-gradient(closest-side, #ff4b1f5a, #ff30151c 39%, #ff2a0000 99%);
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-lens .hp-glass {
+  inset: 15.5%;
+  box-shadow: none;
+  background:
+    radial-gradient(ellipse at 56% 55%, #6e0812f5 4%, #660b13b8 36%, #2d08104d 79%),
+    var(--red-pilot) center/144.928% no-repeat;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1b050b62;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-glass [data-layer='filament'] {
+  background: var(--red-pilot) center/144.928% no-repeat;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-glass [data-layer='reflection'] {
+  background: linear-gradient(133deg, #fff8ebbb, #ffefea29);
+  clip-path: polygon(9% 29%, 31% 11%, 49% 39%, 21% 45%);
+  opacity: 0.34;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-glass [data-layer='reflection']::before {
+  content: none;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-lever:focus-visible {
+  outline-width: 1.5px;
+  outline-offset: -1.5px;
+}
+.hp-body[data-hardware-id='super-sonic'] .hp-lever:is([data-gripped='true'], :active):focus-visible {
+  outline: none;
+}

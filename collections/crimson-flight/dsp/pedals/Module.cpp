@@ -18,6 +18,7 @@ public:
         // Match Aqua's cold start at factory settings, then apply stored fields in
         // physical parameter order. Each engine maintains its own 64-frame clock.
         effect.prepare(static_cast<float>(format.rate));
+        effect.raw.shareIdenticalInput();
         for (size_t i = 0; i < values.size(); ++i)
             apply(i, values[i]);
         for (size_t i = 0; i < selection.size(); ++i)
@@ -28,6 +29,8 @@ public:
         const auto v = static_cast<float>(value);
         if (effect.controls[index] != v) effect.set(index, v);
     }
+
+    void suspend() { effect.reset(); }
 
     bool process(float* left, float* right, uint32_t frames) {
         return sunset::processBlocks(left, right, frames, stereo, [this](float* io, uint32_t count) {
@@ -43,3 +46,7 @@ private:
 }
 
 #include "abi/Exports.inc"
+
+extern "C" __attribute__((export_name("tc_suspend"))) void tc_suspend() {
+    slot().effect.suspend();
+}

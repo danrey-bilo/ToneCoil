@@ -65,6 +65,24 @@ float PluginProcessor::trimDb(int side) const noexcept
     return juce::isPositiveAndBelow(side, 2) ? trims[side].value->get() : 0.f;
 }
 
+void PluginProcessor::setTempoBpm(double bpm)
+{
+    {
+        std::lock_guard lock(control);
+        if (!tempo.set(bpm)) return;
+    }
+    notifyHostOfStateChange();
+}
+
+void PluginProcessor::tapTempo(double milliseconds)
+{
+    {
+        std::lock_guard lock(control);
+        if (!tempo.tap(milliseconds)) return;
+    }
+    notifyHostOfStateChange();
+}
+
 void PluginProcessor::setTrimDb(int side, float db)
 {
     if (juce::isPositiveAndBelow(side, 2) && std::isfinite(db)) trims[side].change(std::clamp(db, minTrimDb, maxTrimDb));

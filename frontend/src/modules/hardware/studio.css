@@ -1,0 +1,281 @@
+/* One drawing space per instrument. Screen shadows never turn with the shaft. */
+.equipment-body.hp-body {
+  --equipment-width: 1800px;
+  max-width: none;
+  filter: none;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hp-body[data-mounted='pedal'] {
+  --equipment-width: 760px;
+}
+.hp-face,
+.hp-lamps {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hp-face {
+  text-anchor: middle;
+  font-family: TCPanel, 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-rendering: geometricPrecision;
+  filter: drop-shadow(0 11px 16px #0009);
+}
+.hp-face .hp-heavy {
+  font-family: TCStamp, Arial, sans-serif;
+  font-weight: 800;
+}
+.hp-face .hp-script {
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-weight: 700;
+  font-style: italic;
+}
+.hp-face .hp-serif {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+.hp-face .hp-slant {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+}
+.hp-face .hp-oblique {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+}
+.hp-face .hp-thin {
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+}
+.hp-valves {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hp-body button.hp-control:hover,
+.hp-body button.hp-control:active,
+.hp-body .hp-control {
+  position: absolute;
+  display: block;
+  z-index: 3;
+  box-sizing: border-box;
+  container-type: size;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  border-radius: 12%;
+  cursor: pointer;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+}
+.hp-skirt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  font-family: TCPanel, sans-serif;
+  font-weight: 700;
+}
+.hp-body .hp-control:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.hp-body .hp-control.equipment-power::before {
+  content: none;
+}
+.hp-body .hp-control:is(.held, [data-gripped='true']):focus-visible,
+.audio-dial [data-gripped='true']:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.hp-control.held[data-circular='true'],
+.parameter-dial.held[data-circular='true'] {
+  cursor: grabbing !important;
+}
+.hp-body .hp-control:focus-visible {
+  outline: 2px solid #ffbd77;
+  outline-offset: 2px;
+  z-index: 8;
+}
+.hp-body .hp-dial-hit:focus-visible {
+  outline: 1.5px solid #ffc783;
+  outline-offset: 0;
+}
+.hp-body .hp-slider-hit:focus-visible {
+  outline: 1.5px solid #ffc783;
+  outline-offset: -2px;
+}
+.hp-control > * {
+  pointer-events: none;
+}
+.hp-body :is(.hp-dial-hit, .hp-foot) {
+  border-radius: 50%;
+}
+.hp-body :is(.hp-dial-hit, .hp-slider-hit) {
+  cursor: ns-resize;
+}
+.hp-body .hp-rim {
+  z-index: 3;
+}
+.hp-body .hp-center {
+  z-index: 5;
+}
+.hp-body .hp-rim:focus-visible {
+  z-index: 3;
+}
+.hp-body .hp-override,
+.hp-body .hp-select,
+.hp-body .hp-lever {
+  z-index: 4;
+}
+.hp-part,
+.hp-dial,
+.hp-shaft {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.hp-part {
+  transform-origin: 50% 50%;
+}
+.hp-part .lit-part {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hp-part .lit-part[data-failed='true'] {
+  width: 48%;
+  height: 48%;
+  inset: 26%;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 46%, #fdfaf0 47% 53%, transparent 54%) center top/100% 48% no-repeat,
+    radial-gradient(at 25% 15%, #525354, #101112 70%);
+  box-shadow: 0 2px 3px #0009;
+}
+.hp-dial .hp-part {
+  inset: -54%;
+}
+.hp-dial[data-dial='rail'] .hp-part,
+.hp-dial[data-dial='vintage'] .hp-part {
+  inset: -40%;
+}
+.hp-dial[data-dial='spear'] .hp-part {
+  inset: -47%;
+}
+.hp-dial[data-dial='paddle'] .hp-part {
+  inset: -46%;
+}
+.hp-shaft {
+  display: grid;
+  place-items: center;
+}
+.hp-shaft .hp-part {
+  width: 175%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.hp-shaft .hp-part[data-part='mini'] {
+  width: 176%;
+}
+.hp-shaft[data-axis='horizontal'] .hp-part {
+  width: 124%;
+}
+.hp-part[data-part='foot'] {
+  inset: -30%;
+}
+.hp-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(90deg, #171514, #080707 25%, #010101 72%, #151313) center / 24% 100% no-repeat;
+  pointer-events: auto;
+  border-radius: 8%;
+}
+.hp-track::before {
+  content: '';
+  position: absolute;
+  width: 24%;
+  inset: 0 38%;
+  border-radius: 7%;
+  box-shadow:
+    -2cqw -1cqw 1cqw #100f0ecc,
+    1cqw 2cqw 2cqw #ead9bc47,
+    inset 0 4cqw 4cqw #000;
+}
+.hp-track .cap {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 21%;
+  translate: 0 -50%;
+  transition: top 68ms cubic-bezier(0.23, 0.66, 0.42, 1);
+}
+.hp-track[data-moving='true'] .cap {
+  transition: none;
+}
+.hp-slider-cap {
+  --shade-x:3.4cqw;
+  position: absolute;
+  inset: -7% 3%;
+  border-radius: 8% 8% 11% 11%;
+  box-shadow:
+    0 2cqw 2cqw #050402ed,
+    var(--shade-x) calc(8cqw + var(--hp-throw) * 2cqw) 6cqw #000c,
+    9cqw calc(11cqw + var(--hp-throw) * 7cqw) 12cqw #0006;
+  background: linear-gradient(
+    #c0b9a8,
+    #3c3731 6%,
+    #474640 13%,
+    #1d1b18 22%,
+    #080709 47%,
+    #191715 77%,
+    #070709 89%,
+    #161615
+  );
+}
+.hp-slider-cap > span {
+  position: absolute;
+  inset: 6% 3% 15%;
+  border-radius: 8%;
+  background:
+    linear-gradient(93deg, #fff3df14, transparent 11% 84%, #0007),
+    linear-gradient(#48453f, #262421 35%, #141311 63%, #211f1e 96%, #3c3a36);
+  box-shadow:
+    0 2cqw 2cqw #000d,
+    inset 0 1cqw 2cqw #e6ddc645;
+}
+.hp-slider-cap > span::before {
+  content: '';
+  position: absolute;
+  inset: 47% -2% 44%;
+  background: linear-gradient(90deg, #544d41, #928978 9%, #b0a28e 62%, #8c826e 90%, #423c33);
+  box-shadow: 0 1cqw 1cqw #000c;
+}
+[data-hardware-id='tube-driver'] .hp-part[data-part='driver-foot'] {
+  inset: -13%;
+}

@@ -1,0 +1,130 @@
+{
+  "id": "fc48618d-3dc3-4d3a-9183-fa3362bd277d",
+  "name": "BOSS OD-1",
+  "family": "Overdrive",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Drive",
+      "name": "Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 3.2
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#ffd24a",
+    "tile": {
+      "width": 96,
+      "height": 144
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Level",
+          "Drive"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Level": [
+          291,
+          195
+        ],
+        "Drive": [
+          707,
+          195
+        ]
+      },
+      "power": [
+        498,
+        759
+      ],
+      "sprites": {
+        "dial.Level": [
+          6,
+          4,
+          263,
+          175
+        ],
+        "dial.Drive": [
+          6,
+          4,
+          263,
+          175
+        ],
+        "pilotOn": [
+          278,
+          4,
+          250,
+          167
+        ],
+        "pilotOff": [
+          538,
+          4,
+          250,
+          167
+        ],
+        "powerOn": [
+          6,
+          186,
+          766,
+          311
+        ],
+        "powerOff": [
+          6,
+          186,
+          766,
+          311
+        ]
+      },
+      "indicators": [
+        [
+          499,
+          83
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 96,
+    "height": 144
+  },
+  "accent": "#ffd24a",
+  "instance": "3"
+}

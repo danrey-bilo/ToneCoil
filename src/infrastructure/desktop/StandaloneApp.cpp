@@ -1,8 +1,13 @@
 #include "infrastructure/desktop/editor/WebEditor.h"
 #include "infrastructure/desktop/editor/WindowSizing.h"
 #include "infrastructure/desktop/presets/PresetCatalog.h"
+#include "infrastructure/storage/ApplicationProfile.h"
 #include <juce_audio_utils/juce_audio_utils.h>
+#if JUCE_WINDOWS
+#include "WindowsStandalone.h"
+#else
 #include <juce_audio_plugin_client/Standalone/juce_StandaloneFilterWindow.h>
+#endif
 
 #if JUCE_WINDOWS
 static_assert(JUCE_ASIO, "The Windows standalone app requires ASIO support.");
@@ -12,15 +17,27 @@ namespace tonecoil
 {
 namespace
 {
+#if JUCE_WINDOWS
+using StandaloneHost = WindowsStandalone;
+#else
+using StandaloneHost = juce::StandalonePluginHolder;
+#endif
+
 juce::String applicationName()
 {
+   #if defined(TONECOIL_STUDIO_MIC_LEVELS)
+    return "ToneCoil - Studio Optimized (Test)";
+   #elif defined(TONECOIL_STUDIO_PREVIEW)
+    return "ToneCoil - Studio Test";
+   #else
     return juce::String::fromUTF8(JucePlugin_Name);
+   #endif
 }
 
 class StandaloneWindow final : public juce::DocumentWindow
 {
 public:
-    StandaloneWindow(juce::StandalonePluginHolder& pluginHolder, juce::PropertiesFile& store)
+    StandaloneWindow(StandaloneHost& pluginHolder, juce::PropertiesFile& store)
         : DocumentWindow(applicationName(), juce::Colour(0xff181b20), minimiseButton | closeButton),
           holder(pluginHolder), settings(store)
     {
@@ -30,7 +47,9 @@ public:
         if (editor == nullptr) return;
         if (auto* web = dynamic_cast<WebEditor*>(editor))
         {
+           #if !JUCE_WINDOWS
             web->deviceManager = &holder.deviceManager;
+           #endif
             web->onInputMuteChange = [this](bool mute) { holder.getMuteInputValue().setValue(mute); };
         }
         setResizable(editor->isResizable(), false);
@@ -73,7 +92,7 @@ public:
     void closeButtonPressed() override { juce::JUCEApplication::getInstance()->systemRequestedQuit(); }
 
 private:
-    juce::StandalonePluginHolder& holder;
+    StandaloneHost& holder;
     juce::PropertiesFile& settings;
 };
 }
@@ -89,7 +108,7 @@ public:
     void initialise(const juce::String&) override
     {
         juce::PropertiesFile::Options options;
-        options.applicationName = "ToneCoil Offline";
+        options.applicationName = applicationProfile();
         options.filenameSuffix = ".settings";
         options.osxLibrarySubFolder = "Application Support";
        #if JUCE_LINUX || JUCE_BSD
@@ -97,12 +116,24 @@ public:
        #endif
         properties.setStorageParameters(options);
         auto* store = properties.getUserSettings();
-        holder = std::make_unique<juce::StandalonePluginHolder>(store, false);
+       #if JUCE_WINDOWS
+        holder = std::make_unique<StandaloneHost>(*store);
+       #else
+        holder = std::make_unique<StandaloneHost>(store, false);
+       #endif
         auto& processor = static_cast<PluginProcessor&>(*holder->processor);
         processor.setInputMuted(static_cast<bool>(holder->getMuteInputValue().getValue()));
         // A saved empty board is a deliberate choice. Seed only the first standalone session.
         if (!store->containsKey("filterState"))
+        {
+           #if defined(TONECOIL_STUDIO_PREVIEW)
+            processor.loadPreset(presetCatalog::factoryRoot(processor.presetDirectory())
+                .getChildFile("Velvet Room/Stereo Jazz Clean 1.tonecoilpreset"));
+           #else
             processor.loadPreset(presetCatalog::firstSessionPreset(processor.presetDirectory()));
+           #endif
+        }
+       #if !JUCE_WINDOWS
         // Older standalone preferences could enable two physical input ports.
         auto setup = holder->deviceManager.getAudioDeviceSetup();
         if (setup.inputChannels.countNumberOfSetBits() > 1) {
@@ -112,11 +143,15 @@ public:
             setup.useDefaultInputChannels = false;
             holder->deviceManager.setAudioDeviceSetup(setup, true);
         }
+       #endif
         if (!juce::Desktop::getInstance().getDisplays().displays.isEmpty())
         {
             window = std::make_unique<StandaloneWindow>(*holder, *store);
             window->setVisible(true);
         }
+       #if JUCE_WINDOWS
+        holder->start();
+       #endif
     }
 
     void systemRequestedQuit() override
@@ -142,7 +177,7 @@ public:
 
 private:
     juce::ApplicationProperties properties;
-    std::unique_ptr<juce::StandalonePluginHolder> holder;
+    std::unique_ptr<StandaloneHost> holder;
     std::unique_ptr<StandaloneWindow> window;
 };
 }

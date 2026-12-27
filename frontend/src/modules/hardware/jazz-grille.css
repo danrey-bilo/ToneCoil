@@ -1,0 +1,15 @@
+.hp-combo[data-model='jazz-combo'] .hp-stack-bottom {
+  clip-path: none !important;
+}
+.hp-combo[data-model='jazz-combo'] .hp-stack-top {
+  top: 0 !important;
+}
+.equipment-body[data-baffle='jazz-combo']:has(.hp-rig:focus-visible) .hp-speakers {
+  opacity: 0.78;
+}
+.equipment-body[data-baffle='jazz-combo']:has(.hp-rig[data-dragging='true']) .hp-speakers {
+  opacity: 1;
+}
+.stage[data-open-face='true'] .hp-jazz .hp-jazz-sign {
+  display: none;
+}

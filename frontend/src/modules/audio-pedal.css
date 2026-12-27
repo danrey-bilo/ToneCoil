@@ -28,13 +28,33 @@
   --paint: none;
 }
 .nam-chassis { --paint: hue-rotate(198deg) saturate(.88) brightness(1.09); }
-.audio-chassis::before {
+.audio-tile .audio-chassis::before, .audio-plate {
   content: '';
   position: absolute;
   inset: 0;
   background: url('./stompbox.webp') center / 100% 100% no-repeat;
   filter: var(--paint);
 }
+.audio-plate { pointer-events:none; }
+/* Use bare enamel from this casting underneath the two independent moving
+   parts. The tile still uses the original one-image thumbnail. */
+.audio-plate::before,.audio-plate::after {
+  content:"";
+  position:absolute;
+  left:35%;
+  width:30%;
+  height:20%;
+  background:url('./stompbox.webp') 7% 56.2% / 333.333% 500% no-repeat;
+  mask:radial-gradient(closest-side,black 83%,transparent);
+}
+.audio-plate::before { top:44.95%; }
+.audio-plate::after { top:71.4%;left:34.2%;background-position:92.5% 89%; }
+.audio-panel .audio-dial .hp-dial { inset:16%; }
+.audio-panel .nam-lever .hp-shaft { inset:19% 16%; }
+.audio-panel .audio-chassis > .hp-lens {
+  left:21.8%;top:77.55%;width:10.15%;aspect-ratio:1;
+}
+.audio-panel .audio-power .hp-part { inset:-32%; }
 .audio-brand, .audio-bypass, .audio-output, .nam-switch {
   line-height: 1;
   text-shadow: 0 .28cqw .27cqw #0009;
@@ -112,7 +132,7 @@
   border: none;
   box-shadow: none;
 }
-.ir-chassis .ir-preview svg { filter: drop-shadow(0 0 .58cqw #53ffe896); }
+.ir-chassis .ir-preview svg { display:block; width:100%; height:100%; filter: drop-shadow(0 0 .58cqw #53ffe896); }
 .ir-format {
   position: absolute;
   inset: auto 0 0;
@@ -127,8 +147,7 @@
 .audio-tile .ir-preview { bottom: 3%; }
 [data-off=true] .audio-glass :is(.nam-network, .ir-preview) { opacity: .27; }
 
-/* Keep the target comfortably larger than the 228 px cap. Only its index
-   rotates, so the studio reflection stays aligned with the enclosure. */
+/* Keep the target comfortably larger than the cap. The scale never rotates. */
 .audio-dial {
   position: absolute;
   width: 34%; aspect-ratio: 1;
@@ -237,8 +256,7 @@
   min-height: 0;
   padding: 0;
 }
-/* Three registered photographs share one pivot. Snap through the centre
-   frame so the lever foreshortens without turning the washer upside down. */
+/* Static thumbnails do not instantiate an animation or load an atlas. */
 .nam-mount {
   position: absolute;
   width: 87%; aspect-ratio: 1;
@@ -249,9 +267,6 @@
   filter: drop-shadow(.32cqw .69cqw .52cqw #100700a6);
 }
 .nam-switch[data-lite=true] .nam-mount { background-position-x: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  button.nam-lever .nam-mount { transition: background-position-x 84ms steps(3, jump-none); }
-}
 .audio-lamp {
   position: absolute;
   left: 23.55%; top: 78.9%;

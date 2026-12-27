@@ -14,7 +14,15 @@ Thumbs.db
 # Build output
 /build*/
 dist/
-/out/
+/out/**
+# The workshop uses these four editable layers to reproduce each atlas.
+!/out/hardware/
+!/out/hardware/passes/
+!/out/hardware/passes/*/
+!/out/hardware/passes/*/body.webp
+!/out/hardware/passes/*/index.webp
+!/out/hardware/passes/*/shadow.webp
+!/out/hardware/passes/*/specular.webp
 CMakeFiles/
 CMakeCache.txt
 compile_commands.json

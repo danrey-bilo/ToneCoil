@@ -4,7 +4,9 @@
 #include "usecases/session/SignalFlow.h"
 #include <algorithm>
 #include <chrono>
+#include <future>
 #include <map>
+#include <system_error>
 #include <utility>
 
 namespace tonecoil
@@ -21,6 +23,35 @@ PublishedAudio resolveAsset(const ChainSlot& slot, localAudio::Store& local, Pac
     auto published = packages.resolvePublishedAudio(id, &stopping, slot.revision);
     if (published.revision.isNotEmpty() && slot.version.isNotEmpty() && published.version != slot.version) return {};
     return published;
+}
+
+// The graph worker normally resolves in signal order. Overlap one different
+// cold processor from the far end of this exact preset. Never create a helper
+// for a warm chain or keep a thread when the request has finished.
+std::future<void> prepareLastProcessor(const SessionChain& chain, PackageLibrary& packages,
+                                      const std::atomic<bool>& cancelled)
+{
+    static const bool allowOverlap = std::thread::hardware_concurrency() >= 8;
+    if (!allowOverlap || chain.size() < 2) return {};
+    const ChainSlot* first = nullptr;
+    const ChainSlot* last = nullptr;
+    for (const auto& slot : chain) {
+        if (!packages.needsCompilation(slot.id, slot.revision)) continue;
+        if (!first) first = &slot;
+        else if (first->id != slot.id) last = &slot;
+    }
+    if (!last) return {};
+    // All instances in a DAW share one extra compilation at most. If busy,
+    // preparation continues on the normal worker. The future joins on exit.
+    try {
+        return std::async(std::launch::async, [last, &packages, &cancelled] {
+            static std::mutex gate;
+            const std::unique_lock lock(gate, std::try_to_lock);
+            if (lock && !cancelled.load()) packages.resolvePublishedAudio(last->id, &cancelled, last->revision);
+        });
+    } catch (const std::system_error&) {
+        return {};
+    }
 }
 }
 
@@ -62,7 +93,7 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
     };
     for (size_t i = 0; i < slots.size(); ++i)
     {
-        if (stopping.load(std::memory_order_relaxed)) return {};
+        if (interruptBuild.load(std::memory_order_relaxed)) return {};
         const auto& slot = slots[i];
         const auto& id = slot.id;
         const auto number = slotNumbers ? (*slotNumbers)[i] : firstSlotNumber + static_cast<int>(i);
@@ -89,7 +120,10 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
             continue;
         }
         auto [it, first] = assets.try_emplace(std::make_tuple(id, slot.revision, slot.version));
-        if (first) it->second = resolveAsset(slot, localAssets, packages, stopping);
+        if (first) {
+            it->second = resolveAsset(slot, localAssets, packages, interruptBuild);
+            if (interruptBuild.load(std::memory_order_relaxed)) return {};
+        }
         const auto& asset = it->second;
         if (!asset.program && !asset.bytes) {
             missing.addIfNotAlreadyThere(id);
@@ -101,12 +135,12 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
         EffectModule effect{.effectId = effectId, .slotNumber = number, .values = slot.values,
             .controls = slot.controls, .hostBypassed = slot.bypassed, .feed = feed,
             .localFactory = localAudio::factory(asset.bytes, asset.neural, lane), .channelProcessing = lane,
-            .assetRevision = asset.revision.toStdString(), .program = asset.program};
+            .assetRevision = asset.revision.toStdString(), .program = asset.program, .clock = &tempo};
         modules.push_back(std::move(effect));
     }
     if (!missing.isEmpty())
         warnings.push_back({"status.graphUnavailableModules", {}, {{"modules", missing.joinIntoString(", ")}}});
-    if (modules.empty())
+    if (modules.empty() || interruptBuild.load(std::memory_order_relaxed))
         return {};
 
     if (!slotNumbers && currentGraph && !currentGraph->patch && !currentGraph->omittedSlots && getFaultedSlot() == 0 && currentGraph->epoch == spec.epoch
@@ -143,6 +177,7 @@ std::unique_ptr<PluginProcessor::RenderGraph> PluginProcessor::buildGraph(
         warnings.push_back({"status.graphDisabled", {}, {{"reason", juce::String::fromUTF8(error.c_str())}}});
         return {};
     }
+    if (interruptBuild.load(std::memory_order_relaxed)) return {};
     graph->report = graph->engine.loadAvailableSlots(std::move(modules), error, &budget, AudioEngine::Selection::discard);
     if (!error.empty()) {
         graph->omittedSlots = true;
@@ -174,9 +209,13 @@ void PluginProcessor::runWorker()
             if (stopping) return;
             continue;
         }
-        if (work->scanLibrary) scanLibrary(work->imports, !work->prepareAudio);
+        if (work->scanLibrary) {
+            scanLibrary(work->imports, !work->prepareAudio);
+            panelUpdates.sendChangeMessage();
+        }
         if (!work->prepareAudio || stopping || work->request != graphRequest) continue;
         applyPreparedGraph(*work, prepareGraph(*work));
+        panelUpdates.sendChangeMessage();
     }
 }
 
@@ -188,6 +227,13 @@ std::optional<PluginProcessor::GraphWork> PluginProcessor::takeGraphWork()
     if (!wake.wait_for(lock, std::chrono::milliseconds(retiredGraphs.empty() ? 100 : 25), ready))
         return {};
     if (stopping) return {};
+    if (needsGraph && !needsScan && prepareAfter > std::chrono::steady_clock::now()) {
+        const auto due = prepareAfter;
+        const auto request = graphRequest.load();
+        if (wake.wait_until(lock, due, [this, request] {
+                return stopping || needsScan || graphRequest.load() != request || resetRequested.load() != format.reset;
+            })) return {};
+    }
     const auto reset = resetRequested.load();
     if (reset != format.reset) {
         format.reset = reset;
@@ -196,6 +242,7 @@ std::optional<PluginProcessor::GraphWork> PluginProcessor::takeGraphWork()
     const bool scan = needsScan || (!needsGraph && discoverCatalog);
     if (scan) discoverCatalog = false;
     if (scan && !needsGraph) interruptDiscovery.store(false);
+    if (needsGraph) interruptBuild.store(false);
     GraphWork work{format, state.chain, {}, graphRequest, inspectedInstance, state.explicitRouting, scan,
                    needsGraph, refreshOnly};
     needsScan = false;
@@ -233,6 +280,8 @@ PluginProcessor::PreparedGraph PluginProcessor::prepareGraph(const GraphWork& wo
                 prepared.keepCurrent = true;
                 return prepared;
             }
+            if (interruptBuild.load(std::memory_order_relaxed)) return prepared;
+            auto preparation = prepareLastProcessor(work.chain, packages, interruptBuild);
             GraphBudget budget;
             prepared.graph = buildGraph(budget, work.target, work.chain, prepared.warnings, prepared.keepCurrent, work.explicitRouting);
             if (auto* graph = prepared.graph.get()) {

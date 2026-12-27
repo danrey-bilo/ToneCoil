@@ -1,0 +1,960 @@
+{
+  "id": "4af9d89a-c06b-4c8f-b137-af72bc58fded",
+  "name": "Mesa/Boogie Mark III",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Drive_MesaMKIIILead",
+      "name": "Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 3.8125
+    },
+    {
+      "key": "Volume_MesaMKIIILead",
+      "name": "Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 8.80469
+    },
+    {
+      "key": "Treble_MesaMKIIILead",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 4.67734
+    },
+    {
+      "key": "Bass_MesaMKIIILead",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 5.33125
+    },
+    {
+      "key": "Middle_MesaMKIIILead",
+      "name": "Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 3.4539
+    },
+    {
+      "key": "Master_MesaMKIIILead",
+      "name": "Master",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 4.16406
+    },
+    {
+      "key": "Presence_MesaMKIIILead",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 7.1875
+    },
+    {
+      "key": "Reverb_MesaMKIIILead",
+      "name": "Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 1
+    },
+    {
+      "key": "Band80Hz_MesaMKIIILead",
+      "name": "EQ 80 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.77273
+    },
+    {
+      "key": "Band240Hz_MesaMKIIILead",
+      "name": "EQ 240 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.86364
+    },
+    {
+      "key": "Band750Hz_MesaMKIIILead",
+      "name": "EQ 750 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.18182
+    },
+    {
+      "key": "Band2200Hz_MesaMKIIILead",
+      "name": "EQ 2200 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5
+    },
+    {
+      "key": "Band6600Hz_MesaMKIIILead",
+      "name": "EQ 6600 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.45455
+    },
+    {
+      "key": "LeadMaster_MesaMKIIILead",
+      "name": "Lead Master",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 10,
+      "step": 0,
+      "value": 4.2
+    },
+    {
+      "key": "mic.a.x",
+      "name": "Микрофон A · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Микрофон A · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Микрофон B · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Микрофон B · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "Bright_MesaMKIIILead",
+      "name": "Lead Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "TrebleShift_MesaMKIIILead",
+      "name": "Treble Shift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "BassShift_MesaMKIIILead",
+      "name": "Bass Shift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Rhythm2_MesaMKIIILead",
+      "name": "Rhythm 2",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Deep_MesaMKIIILead",
+      "name": "Deep",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Eq_MesaMKIIILead",
+      "name": "Graphic EQ",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Lead_MesaMKIIILead",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Rhythm",
+        "Lead"
+      ],
+      "value": 1
+    },
+    {
+      "key": "VolumeBright_MesaMKIIILead",
+      "name": "Volume Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Class_MesaMKIIILead",
+      "name": "Power amp class",
+      "kind": "choice",
+      "items": [
+        "Class A",
+        "Simul-Class"
+      ],
+      "value": 1
+    },
+    {
+      "key": "cab.profile",
+      "name": "Профиль кабинета",
+      "kind": "choice",
+      "items": [
+        "10681 A · Hard Rock Lead Wah",
+        "10691 A · Rock Drive 1",
+        "10694 A · Rock Lead 1",
+        "10682 A · Hard Rock Lead",
+        "10683 A · Hard Rock Riff",
+        "10692 A · Rock Drive 2",
+        "10695 A · Rock Lead 2"
+      ],
+      "value": 4
+    },
+    {
+      "key": "mic.a",
+      "name": "Микрофон A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10681A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10681A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10691A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10691A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10694A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10694A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10682A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10682A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10683A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10683A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10692A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10692A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10695A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10695A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Микрофон B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10681A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10681A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10691A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10691A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10694A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10694A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10682A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10682A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10683A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10683A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10692A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10692A",
+        "Dynamic 57 · X -0.131579 Y 0 D 0.0263158 A 0 Sp 0 · 10695A",
+        "Condenser 87 · X 0.8 Y 0 D 0.014286 A 0 Sp 0 · 10695A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Комната",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Mid Studio · Condenser 87 · 10681A",
+        "Mid Studio · Condenser 87 · 10691A",
+        "Mid Studio · Condenser 87 · 10694A",
+        "Mid Studio · Condenser 87 · 10682A",
+        "Mid Studio · Condenser 87 · 10683A",
+        "Mid Studio · Condenser 87 · 10692A",
+        "Mid Studio · Condenser 87 · 10695A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Состояние при запуске",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.8",
+  "collection": "Sunset Drive",
+  "panel": {
+    "accent": "#e9bc7a",
+    "equipment": {
+      "amp": {
+        "anchors": {
+          "Band2200Hz_MesaMKIIILead": [
+            745,
+            310
+          ],
+          "Band240Hz_MesaMKIIILead": [
+            670,
+            310
+          ],
+          "Band6600Hz_MesaMKIIILead": [
+            782,
+            310
+          ],
+          "Band750Hz_MesaMKIIILead": [
+            708,
+            310
+          ],
+          "Band80Hz_MesaMKIIILead": [
+            633,
+            310
+          ],
+          "BassShift_MesaMKIIILead": [
+            304,
+            247
+          ],
+          "Bass_MesaMKIIILead": [
+            318,
+            324
+          ],
+          "Bright_MesaMKIIILead": [
+            566,
+            247
+          ],
+          "Class_MesaMKIIILead": [
+            944,
+            671
+          ],
+          "Deep_MesaMKIIILead": [
+            434,
+            247
+          ],
+          "Drive_MesaMKIIILead": [
+            515,
+            324
+          ],
+          "Eq_MesaMKIIILead": [
+            825,
+            310
+          ],
+          "LeadMaster_MesaMKIIILead": [
+            581,
+            324
+          ],
+          "Lead_MesaMKIIILead": [
+            500,
+            247
+          ],
+          "Master_MesaMKIIILead": [
+            449,
+            324
+          ],
+          "Middle_MesaMKIIILead": [
+            384,
+            324
+          ],
+          "Presence_MesaMKIIILead": [
+            472,
+            726
+          ],
+          "Reverb_MesaMKIIILead": [
+            586,
+            726
+          ],
+          "Rhythm2_MesaMKIIILead": [
+            370,
+            247
+          ],
+          "TrebleShift_MesaMKIIILead": [
+            239,
+            247
+          ],
+          "Treble_MesaMKIIILead": [
+            252,
+            324
+          ],
+          "VolumeBright_MesaMKIIILead": [
+            173,
+            247
+          ],
+          "Volume_MesaMKIIILead": [
+            186,
+            324
+          ]
+        },
+        "flip": {
+          "back": [
+            96,
+            360,
+            38,
+            83
+          ],
+          "front": [
+            100,
+            819,
+            46,
+            85
+          ]
+        },
+        "kind": "amp",
+        "power": [
+          874,
+          310
+        ],
+        "sprites": {
+          "counter.Bass_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.Drive_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.LeadMaster_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.Master_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.Middle_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.Presence_MesaMKIIILead": [
+            67,
+            7,
+            64,
+            128
+          ],
+          "counter.Reverb_MesaMKIIILead": [
+            67,
+            7,
+            64,
+            128
+          ],
+          "counter.Treble_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "counter.Volume_MesaMKIIILead": [
+            3,
+            7,
+            58,
+            117
+          ],
+          "fader.Band2200Hz_MesaMKIIILead": [
+            136,
+            7,
+            33,
+            158
+          ],
+          "fader.Band240Hz_MesaMKIIILead": [
+            136,
+            7,
+            33,
+            158
+          ],
+          "fader.Band6600Hz_MesaMKIIILead": [
+            136,
+            7,
+            33,
+            158
+          ],
+          "fader.Band750Hz_MesaMKIIILead": [
+            136,
+            7,
+            33,
+            158
+          ],
+          "fader.Band80Hz_MesaMKIIILead": [
+            136,
+            7,
+            33,
+            158
+          ],
+          "off.BassShift_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.Bright_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.Class_MesaMKIIILead": [
+            480,
+            7,
+            41,
+            106
+          ],
+          "off.Deep_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.Eq_MesaMKIIILead": [
+            377,
+            7,
+            31,
+            89
+          ],
+          "off.Lead_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.Rhythm2_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.TrebleShift_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "off.VolumeBright_MesaMKIIILead": [
+            351,
+            7,
+            21,
+            36
+          ],
+          "on.BassShift_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.Bright_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.Class_MesaMKIIILead": [
+            304,
+            7,
+            41,
+            106
+          ],
+          "on.Deep_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.Eq_MesaMKIIILead": [
+            201,
+            7,
+            31,
+            89
+          ],
+          "on.Lead_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.Rhythm2_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.TrebleShift_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "on.VolumeBright_MesaMKIIILead": [
+            175,
+            7,
+            21,
+            36
+          ],
+          "powerOff": [
+            414,
+            7,
+            61,
+            94
+          ],
+          "powerOn": [
+            238,
+            7,
+            61,
+            94
+          ]
+        }
+      },
+      "cabinet": {
+        "area": [
+          90,
+          16,
+          820,
+          845
+        ],
+        "kind": "cabinet",
+        "micKeys": [
+          "mic.a",
+          "mic.b"
+        ],
+        "profileKey": "cab.profile",
+        "profileMics": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "speakerCircles": [
+          [
+            235,
+            34,
+            530,
+            932
+          ],
+          [
+            235,
+            34,
+            530,
+            932
+          ]
+        ],
+        "sprites": {
+          "condenser-414": [
+            345,
+            20,
+            300,
+            121
+          ],
+          "condenser-87": [
+            20,
+            320,
+            300,
+            121
+          ],
+          "dynamic-421": [
+            670,
+            20,
+            300,
+            121
+          ],
+          "dynamic-57": [
+            20,
+            20,
+            300,
+            121
+          ],
+          "ribbon-121": [
+            345,
+            320,
+            300,
+            121
+          ]
+        },
+        "profileMicDb10": [
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ],
+          [
+            -20,
+            -180
+          ]
+        ]
+      },
+      "cabinetCropTop": 0,
+      "kind": "combo"
+    },
+    "labels": {
+      "cab.profile": {
+        "en": "Cabinet profile",
+        "ru": "Профиль кабинета"
+      },
+      "capture.start": {
+        "ru": "Состояние при запуске"
+      },
+      "mic.a": {
+        "en": "Microphone A",
+        "ru": "Микрофон A"
+      },
+      "mic.a.x": {
+        "en": "Microphone A · X",
+        "ru": "Микрофон A · X"
+      },
+      "mic.a.y": {
+        "en": "Microphone A · Y",
+        "ru": "Микрофон A · Y"
+      },
+      "mic.b": {
+        "en": "Microphone B",
+        "ru": "Микрофон B"
+      },
+      "mic.b.x": {
+        "en": "Microphone B · X",
+        "ru": "Микрофон B · X"
+      },
+      "mic.b.y": {
+        "en": "Microphone B · Y",
+        "ru": "Микрофон B · Y"
+      },
+      "room.capture": {
+        "en": "Room",
+        "ru": "Комната"
+      }
+    },
+    "newSlotChoices": {
+      "cab.profile": 4
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Volume_MesaMKIIILead",
+          "Treble_MesaMKIIILead",
+          "Bass_MesaMKIIILead",
+          "Middle_MesaMKIIILead",
+          "Master_MesaMKIIILead",
+          "Drive_MesaMKIIILead",
+          "LeadMaster_MesaMKIIILead",
+          "Presence_MesaMKIIILead",
+          "Reverb_MesaMKIIILead",
+          "Band80Hz_MesaMKIIILead",
+          "Band240Hz_MesaMKIIILead",
+          "Band750Hz_MesaMKIIILead",
+          "Band2200Hz_MesaMKIIILead",
+          "Band6600Hz_MesaMKIIILead",
+          "VolumeBright_MesaMKIIILead",
+          "TrebleShift_MesaMKIIILead",
+          "BassShift_MesaMKIIILead",
+          "Rhythm2_MesaMKIIILead",
+          "Deep_MesaMKIIILead",
+          "Lead_MesaMKIIILead",
+          "Bright_MesaMKIIILead",
+          "Eq_MesaMKIIILead",
+          "Class_MesaMKIIILead"
+        ],
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        }
+      },
+      {
+        "controls": [
+          "cab.profile",
+          "mic.a",
+          "mic.b",
+          "room.capture"
+        ],
+        "title": {
+          "en": "Microphones & room",
+          "ru": "Микрофоны и комната"
+        }
+      },
+      {
+        "controls": [
+          "capture.start"
+        ],
+        "title": {
+          "en": "Startup",
+          "ru": "Запуск"
+        }
+      },
+      {
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ],
+        "title": {
+          "en": "Capsule position",
+          "ru": "Положение капсюлей"
+        }
+      }
+    ],
+    "tile": {
+      "height": 160,
+      "width": 214
+    }
+  },
+  "tile": {
+    "height": 160,
+    "width": 214
+  },
+  "accent": "#e9bc7a",
+  "instance": "18"
+}

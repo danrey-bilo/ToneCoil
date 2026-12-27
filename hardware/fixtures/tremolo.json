@@ -1,0 +1,108 @@
+{
+  "id": "50378f09-a919-4dee-9bbe-c242403a52a2",
+  "name": "Fender Opto-Tremolo",
+  "family": "Modulation",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Rate",
+      "name": "Rate",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.747913360595703
+    },
+    {
+      "key": "Depth",
+      "name": "Depth",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.890625
+    },
+    {
+      "key": "BPMSync",
+      "name": "BPM Sync",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 1
+    },
+    {
+      "key": "BPMMeter",
+      "name": "Division",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 13,
+      "step": 1,
+      "value": 6
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.0",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#cb965e",
+    "equipment": {
+      "anchors": {
+        "Depth": [
+          696,
+          399
+        ],
+        "Rate": [
+          304,
+          399
+        ]
+      },
+      "kind": "amp",
+      "power": [
+        500,
+        826
+      ]
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Rate",
+          "Depth"
+        ],
+        "title": {
+          "en": "Controls",
+          "ru": "Управление"
+        }
+      },
+      {
+        "controls": [
+          "BPMSync",
+          "BPMMeter"
+        ],
+        "title": {
+          "en": "Sync",
+          "ru": "Синхронизация"
+        }
+      }
+    ],
+    "tile": {
+      "height": 144,
+      "width": 96
+    }
+  },
+  "tile": {
+    "height": 144,
+    "width": 96
+  },
+  "accent": "#cb965e",
+  "instance": "29"
+}

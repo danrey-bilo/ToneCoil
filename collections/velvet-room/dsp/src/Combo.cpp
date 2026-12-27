@@ -57,6 +57,11 @@ public:
     bool bypassed() const { return amp.bypassed() && cabinet.bypassed(); }
     double tail() const { return amp.tail() + cabinet.tail(); }
 
+    void suspend() {
+        amp.clearHistory();
+        cabinet.clearHistory();
+    }
+
     bool process(float* left, float* right, uint32_t frames) {
         return velvet::processBlocks(left, right, frames, stereo, [this](float* signal, uint32_t count) {
             amp.process(signal, count);
@@ -80,3 +85,7 @@ private:
 }
 
 #include "abi/Exports.inc"
+
+extern "C" __attribute__((export_name("tc_suspend"))) void tc_suspend() {
+    slot().effect.suspend();
+}

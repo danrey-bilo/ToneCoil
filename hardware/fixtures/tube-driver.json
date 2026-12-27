@@ -1,0 +1,172 @@
+{
+  "id": "be3bb897-6e7d-4d9a-ba58-8a034919dc3b",
+  "name": "Chandler Tube Driver",
+  "family": "Overdrive",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Drive",
+      "name": "Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.7
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 7.5
+    },
+    {
+      "key": "EqLo",
+      "name": "EqLo",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "EqHi",
+      "name": "EqHi",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#e3d6af",
+    "tile": {
+      "width": 109,
+      "height": 144
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Level",
+          "EqHi",
+          "EqLo",
+          "Drive"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Level": [
+          167,
+          278
+        ],
+        "EqHi": [
+          391,
+          278
+        ],
+        "EqLo": [
+          610,
+          278
+        ],
+        "Drive": [
+          832,
+          278
+        ]
+      },
+      "power": [
+        500,
+        775
+      ],
+      "sprites": {
+        "dial.Level": [
+          5,
+          4,
+          174,
+          132
+        ],
+        "dial.EqHi": [
+          5,
+          4,
+          174,
+          132
+        ],
+        "dial.EqLo": [
+          5,
+          4,
+          174,
+          132
+        ],
+        "dial.Drive": [
+          5,
+          4,
+          174,
+          132
+        ],
+        "pilotOn": [
+          188,
+          4,
+          234,
+          178
+        ],
+        "pilotOff": [
+          432,
+          4,
+          234,
+          178
+        ],
+        "powerOn": [
+          675,
+          4,
+          212,
+          156
+        ],
+        "powerOff": [
+          675,
+          4,
+          212,
+          156
+        ]
+      },
+      "indicators": [
+        [
+          585,
+          89
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 109,
+    "height": 144
+  },
+  "accent": "#e3d6af",
+  "instance": "7"
+}

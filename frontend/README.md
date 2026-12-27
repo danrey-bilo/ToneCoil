@@ -42,7 +42,50 @@ The preset title opens the preset browser. The editor uses preset generation and
 3. [EquipmentPanel](src/modules/EquipmentPanel.tsx) reads the panel layout and binds artwork anchors to prepared parameter keys. [ModuleParameters](src/modules/ModuleParameters.tsx) supplies the inspector for devices without equipment artwork. A combo exposes only the amplifier and cabinet views. Missing artwork in a declared view shows a localized error. Retry the image or use **Module settings** for direct controls. A panel can expose choices, stepped or continuous controls and compatible banks of faders.
 4. [ModuleRecovery](src/modules/ModuleRecovery.tsx) groups missing instances by opaque module ID. The host's `localAudio` flag determines whether to offer the original file import. For a missing built-in device, open the slot to replace it or turn on bypass.
 
-Keep device defaults, artwork and labels in the corresponding collection. Use the existing [commands](src/api/commands.ts) for edits. Keep the [native commands](../src/adapters/web/CommandNames.def) and [host handlers](../src/infrastructure/desktop/editor/WebCommands.cpp) in step with the editor.
+Keep the signed defaults and device identities in the corresponding collection. Put shared hardware in [hardware](../hardware/), and translated presentation text in the editor catalogs. Use the existing [commands](src/api/commands.ts) for edits. Keep the [native commands](../src/adapters/web/CommandNames.def) and [host handlers](../src/infrastructure/desktop/editor/WebCommands.cpp) in step with the editor.
+
+## Updates and translations
+
+[createLiveFeed](src/api/liveFeed.ts) separates the board status, level meters and DSP readout. A repeated frame keeps the old snapshot. Only the relevant view subscribes to fast-changing peaks and DSP load. On Windows the initial editor signals `boardPainted` after the first faceplates decode. The fallback timer in the host also covers a failed or hidden WebView.
+
+[The editor client](src/api/client.ts) passes both the current model and the last complete snapshot to its subscriber. Use the current model for commands, permissions, history and live parameters. The modal board keeps the last snapshot underneath while the hardware panel consumes each edit. A complete snapshot or closing the dialog redraws the board. Compare field contents only at the [render boundary](src/modules/hardware/HardwareControl.tsx). Edit hooks use the incoming object identity to acknowledge or reject a pending gesture.
+
+The shipped languages are English, Russian, Ukrainian, German and French. The application stores one language preference per data profile. Changing language keeps the current signal chain and parameter values.
+
+1. Add application text, accessible labels and native diagnostic messages to [catalog.json](src/i18n/catalog.json). Preserve every placeholder in all five translations. Map legacy diagnostic strings in [legacy_diagnostics.json](src/i18n/legacy_diagnostics.json).
+2. Add device descriptions by UUID and control labels by their original English key in [devices.json](src/i18n/devices.json). The native host reads this file from its own embedded resources. Existing package translations supply the original English and Russian descriptions unless a row explicitly overrides them. For labels such as `Band1600`, keep the stable key and add a readable English caption in the `en` column. The hardware lettering stays on the original artwork. The [Tweed readout](src/modules/tweed/text.ts) and [control hints](src/modules/hardware/controlName.ts) use translated names and [display units](src/modules/unitText.ts).
+3. Keep hardware lettering, raw microphone and room capture names, port names, model IDs, preset titles and numeric wire values stable. Use the locale decimal separator for text. Accept a comma or period in an editable level.
+4. Run `node validate-catalog.mjs`, `npm test` and the native catalog test. On a small window check menus, faders, keyboard focus and the longest device names after a live language switch.
+
+## Display sizes
+
+The [hardware renderer](../hardware/renderer/) builds reusable WebP atlases and lossless display layers. The editable sources and full zoom assets stay available. The [lighting code](src/modules/hardware/lighting.ts) measures the unrotated control, uses the display pixel ratio and shares one image per finish. All controls in a resize batch use the largest required source for that finish. Old decode callbacks cannot overwrite a more recent zoom level. Inactive decoded atlases are limited to 24 MiB for up to 2.5 seconds.
+
+[The density observer](src/modules/hardware/pixelDensity.ts) shares one resolution query between the panel, grille, cables and moving controls. A host may move a window to another display without changing its CSS size. After changing monitors, confirm that detail returns at the new scale, then move back and close the editor. No interval runs while it is idle.
+
+[SurfaceLayer](src/modules/hardware/SurfaceLayer.tsx) selects the smallest static image with at least 1.25 source pixels per device pixel on both axes. The full master is the fallback. The generated [surface index](src/modules/hardware/surfaceSizes.json) uses paths relative to `hardware/art/` without extensions. Each entry lists width and height in pairs. A second pair gives the smaller level for tall 4×12 cabinets. Set `fitViewport` only for a full-face shell or pattern defined in SVG `defs`. Leave grilles, perforations, panel lettering and moving parts separate.
+
+Each speaker in the four 4×12 cabinets has its own 576 px level and 1152 px master. Satch 60 and Satch Green also have separate half-size grille layers. Below 513 physical pixels across the Green grille, use its calibrated 394 × 387 swatch to avoid moiré. Verify both sides of that threshold, the transition to the full master, the exposed speakers and a return from zoom. Check `SVGImageElement.decode()` for every visible layer before measuring a complete cabinet. The first frame alone can precede the grille.
+
+[Hardware paths](src/modules/hardware/hardwareFiles.ts) use the built-in `/factory/hardware/` prefix. The comparison builder binds [embedded resources](atelier/embeddedHardware.ts) to the same functions, so the one-file previews can change resolution without a local server. Build `frontend/atelier/build.mjs` before `frontend/atelier/compare.mjs` and pass the device slug to the second command. `TONECOIL_ATELIER_OUTPUT` chooses the workshop directory. `TONECOIL_COMPARISON_OUTPUT` chooses the parent directory for individual previews.
+
+For controls, [atlasSizes.json](src/modules/hardware/atlasSizes.json) lists the available cell dimensions. A smaller cell must retain a 20% raster margin. The Jazz head uses a strip cropped from its master shell. The Tweed indicators retain their original [registration](src/modules/tweed/parts.json).
+
+[Row sizes](src/modules/hardware/rowSizes.json) identify dials with large 8 × 8 lighting sheets. For a smaller display level the row cell must agree with the atlas size. For an original-size set it must match the renderer profile. [AtlasRows](src/modules/hardware/atlasCache.ts) pins the visible samples and a neighbour, then requests the remaining light samples on hover, focus or movement. The main atlas remains the fallback if a row is missing. Test the first drag immediately after touching the dial and again across the boundary between two rows.
+
+[FittingLayer](src/modules/hardware/FittingLayer.tsx) uses one sheet for a set of isolated corner protectors, feet or fasteners. The [packing tool](../hardware/renderer/fittings.cjs) splits only along fully transparent gaps. It keeps the original resolution and a guard around each region. After encoding it restores each pixel to the original coordinates and verifies the entire alpha channel and all visible colours. Register a source only if it has separate parts and a large empty area. Keep the original in `hardware/art/stock` as the fallback. Rebuild the [placement table](src/modules/hardware/fittings.json) with the assets.
+
+Run these commands from the **repository root**. Use the pinned image dependencies. The check regenerates the levels in memory and compares the pixels and dimensions.
+
+```sh
+npm ci --prefix hardware/renderer
+node hardware/renderer/display.cjs --check
+node frontend/atelier/build.mjs
+node hardware/renderer/check-atelier.cjs
+node hardware/renderer/check-motion.cjs
+```
+
+Run `node hardware/renderer/display.cjs` after changing masters. Pass an atlas ID to limit the rebuild, or use `--rows-only`, `--stock-only`, `--jazz-only`, `--fittings-only` or `--tweed-only`. The optional `TONECOIL_ATELIER_OUTPUT` redirects the workshop build. Pass that directory to both check scripts and set `TONECOIL_ART_QA` to redirect reports. Inspect full and normal zoom on the actual device panel. The [hardware manual](../docs/ru/hardware.md) covers reference photographs, separate layers and motion checks.
 
 ## Tests
 
@@ -50,6 +93,9 @@ Keep device defaults, artwork and labels in the corresponding collection. Use th
 | --- | --- |
 | [Web API](tests/api.test.mjs) | Standalone client, subscription lifetime, command transport, incompatible versions and incremental snapshots |
 | [Board routing](tests/boardRouting.test.mjs) | Fan-out, cycles, signal tracing, nested branches, cable hit detection, preview offsets, stale drops, tile labels and a 256-slot viewport |
+| [Runtime](tests/performance.test.mjs) | Snapshot isolation, pixel density changes, sheet bounds, image leases and stale decode recovery |
+| [Tweed Custom](tests/tweed.test.mjs) | Physical control counts and reset positions against the factory defaults |
+| [Hardware](tests/hardware.test.mjs) | Physical control inventory, microphone geometry, motion and pressure |
 | [Localization](tests/localization.test.mjs) | Language fallback, placeholders and native diagnostics |
 | [Module panels](tests/modulePanels.test.mjs) | Catalog search, unknown categories, recovery, draggable cards and server-rendered controls for synthetic descriptors |
 

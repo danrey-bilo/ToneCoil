@@ -1,0 +1,202 @@
+/* V3M · light passes are behind the actual apertures in the steel.
+   The cold sheet is always present. Disconnecting the LEDs leaves only
+   the heaters, whereas the power rocker releases both circuits. */
+.hp-body[data-hardware-id='v3m'] .hp-face {
+  font-family: TCPanel, sans-serif;
+}
+.hp-body[data-hardware-id='v3m'] .hp-face [data-layer='print'] {
+  opacity: 0.954;
+}
+.hp-body[data-hardware-id='v3m'] .hp-face [data-layer='scales'] {
+  opacity: 0.93;
+}
+.hp-body[data-hardware-id='v3m'] .hp-face[data-drawing] [data-pass]:not([data-pass='cold']) {
+  opacity: 0;
+  transition: opacity 0.073s ease-out;
+}
+.hp-body[data-hardware-id='v3m'] .hp-face[data-drawing] [data-pass='heat']:not([data-pass='cold']) {
+  transition-duration: 0.39s;
+}
+.hp-body[data-hardware-id='v3m']:is(
+    [data-on='true']:not(:has([data-part='v3-power'][data-contact='false'])),
+    :has([data-part='v3-power'][data-contact='true'])
+  ) {
+  & .hp-face[data-drawing] [data-pass='heat'] {
+    opacity: 1;
+  }
+  &[data-illumination='blue'] .hp-face[data-drawing] [data-pass='blue'],
+  &[data-illumination='red'] .hp-face[data-drawing] [data-pass='red'] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-hardware-id='v3m'] .hp-face[data-drawing] [data-pass]:not([data-pass='cold']) {
+    transition: none !important;
+  }
+}
+.hp-body[data-hardware-id='v3m'] .hp-dial[data-dial='bar'] .hp-part {
+  inset: -32%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-shaft .hp-part[data-part='v3-toggle'] {
+  width: 139%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-toggle {
+  border-radius: 6.5% / 5%;
+  background: linear-gradient(125deg, #393738, #242325 24%, #19191b 65%, #0f1011 97%);
+  box-shadow:
+    inset 1.8cqw 2cqw 1.8cqw #fff3,
+    inset -2cqw -2.1cqw 1.8cqw #0009,
+    0.4cqw 2cqw 1cqw #000c,
+    3cqw 7cqw 8cqw #0b0809c9;
+}
+.hp-body[data-hardware-id='v3m'] .hp-toggle::before {
+  inset: 5.8% 8%;
+  border-radius: 16% / 10%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-toggle .hp-keycap {
+  inset: -10% -30.4%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-push-shell[data-face='ivory'] {
+  border-radius: 13%;
+  background: linear-gradient(171deg, #141312, #151516 20%, #292929 66%, #a7a5a4 97%);
+  box-shadow: 0.9cqw 3.2cqw 3cqw #070404b6;
+}
+.hp-body[data-hardware-id='v3m'] .hp-push-shell[data-face='ivory'] .hp-push-lip {
+  inset: 1.75%;
+  border-radius: 11%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-button-travel {
+  inset: -31.5%;
+}
+.hp-body[data-hardware-id='v3m'] span.hp-slide {
+  overflow: hidden;
+  border-radius: 11% / 3.6%;
+  box-shadow:
+    0 2cqw 1cqw #fff4,
+    0 -1.6cqw 1.3cqw #0009,
+    inset 0 4cqw 8cqw #000d,
+    inset 0 0 0 1.4cqw #070606;
+  background:
+    linear-gradient(#060507ee, #0c0b09 7%, #171713df 41%, #393526aa 80%, #150e0de0),
+    linear-gradient(
+      90deg,
+      #1d1b18,
+      #695950 10%,
+      #554b3c 22% 48%,
+      #151514 52%,
+      #b5a27f 54%,
+      #766452 64%,
+      #806e50 79%,
+      #483f33 86%,
+      #1e1a18 97%
+    );
+}
+.hp-body[data-hardware-id='v3m'] span.hp-slide > [data-layer='keycap'] {
+  box-shadow: none;
+  background: none;
+  left: 2%;
+  width: 96%;
+  height: 30%;
+}
+.hp-body[data-hardware-id='v3m'] span.hp-slide img[data-layer='grip'] {
+  background: none;
+  box-shadow: none;
+  inset: -36% -36% auto;
+  width: 172%;
+  height: 166%;
+  object-fit: fill;
+}
+/* Small signal diodes switch at the rocker contact. No extra fade or
+   transient GPU layer per lens. The glass and reflection stay in place. */
+.hp-body[data-hardware-id='v3m'] .hp-lamps [data-mount='diode'] :is(.hp-bloom, [data-layer='filament']) {
+  transition: none;
+}
+.hp-body[data-hardware-id='v3m']:has([data-part='v3-power'][data-contact='true'])
+  .hp-lamps
+  [data-wired='true']
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 1;
+}
+.hp-body[data-hardware-id='v3m']:has([data-part='v3-power'][data-contact='false'])
+  .hp-lamps
+  [data-wired]
+  :is(.hp-bloom, [data-layer='filament']) {
+  opacity: 0;
+}
+.hp-body[data-hardware-id='v3m'] .hp-lens[data-mount='diode'] {
+  box-shadow:
+    0.01em 0.042em 0.032em #ccc6,
+    0 -0.04em 0.021em #111b;
+  background: #080808;
+}
+.hp-body[data-hardware-id='v3m'] .hp-lens[data-color='amber'] {
+  --gem:255 205 20;
+  --core:255 247 113;
+  --tint:134 100 19;
+}
+.hp-body[data-hardware-id='v3m'] .hp-lens[data-mount='diode'] .hp-glass {
+  inset: 8%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-lens[data-mount='diode'] [data-layer='reflection'] {
+  background:
+    radial-gradient(ellipse at 34% 18%, #fff 0 3%, #fff7 8%, transparent 23%),
+    radial-gradient(ellipse at 76% 76%, #ffe8ce73, transparent 11%),
+    linear-gradient(144deg, #ebf1ff8c 0%, transparent 32%, #100c1124 63%, #fff2);
+}
+.hp-body[data-hardware-id='v3m'] .hp-rocker::after {
+  content: '';
+  position: absolute;
+  inset: -37% -9% -8%;
+  background: transparent;
+}
+/* Visible ink and the stop on either side of the lever sit inside its
+   pointer area, away from both neighbouring knob rims. */
+.hp-body[data-hardware-id='v3m'] :is(.hp-override, .hp-select, .hp-lever, .hp-push, .hp-slide)::after {
+  content: '';
+  position: absolute;
+  inset: -23% -10%;
+  background: transparent;
+}
+.hp-body[data-hardware-id='v3m'] .hp-lever[data-parameter^='MultiSwitch']::after {
+  inset: -26% -7% -66%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-push::after {
+  inset: -53% -13%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-push[data-parameter^='Boost']::after {
+  inset: -12% -169% -12% -9%;
+}
+.hp-body[data-hardware-id='v3m'] button.hp-slide::after {
+  inset: -3% -25%;
+}
+.hp-body[data-hardware-id='v3m'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='v3m'] .hp-dial-hit:focus-visible:not(.held, [data-pointer-focus])::before {
+  content: '';
+  position: absolute;
+  inset: 3.1%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.9cqw #ffc67b;
+}
+.hp-body[data-hardware-id='v3m']
+  :is(.hp-push, .hp-slide, .hp-rocker):focus-visible:not([data-gripped='true'], [data-pointer-focus])
+  > span::after {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  box-shadow: inset 0 0 0 max(1px, 2.1cqw) #ffc67b;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hp-body[data-hardware-id='v3m']
+  :is(.hp-lever, .hp-override, .hp-select):focus-visible:not([data-gripped='true'], [data-pointer-focus])
+  .hp-shaft::before {
+  content: '';
+  display: block;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 max(1px, 2.5cqw) #ffc67b;
+}

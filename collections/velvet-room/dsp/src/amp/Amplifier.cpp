@@ -68,6 +68,12 @@ void Effect::prepare(double rate, std::span<const uint32_t> selection, std::span
     state->load.prepare(static_cast<SpeakerLoad::Mode>(selection[3]), rate, values.subspan(ampControlCount));
 }
 
+void Effect::clearHistory() {
+    state->circuit.reset();
+    state->modulation.clearHistory();
+    state->load.clearHistory();
+}
+
 void Effect::apply(uint32_t index, double value) {
     if (index == 6) state->modulation.setSpeed(value);
     else if (index == 7) state->modulation.setDepth(value);

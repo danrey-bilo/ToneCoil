@@ -4,23 +4,23 @@
     "id": "4af9d89a-c06b-4c8f-b137-af72bc58fded",
     "name": "Mesa/Boogie Mark III",
     "category": "combo",
-    "version": "1.1.5",
-    "sha256": "1366e9143a32d2a12485849a75d9fa8b34a5beb7628c38c049ca29fe78b35e28"
+    "version": "1.1.8",
+    "sha256": "dce1204ed21803f4377c955bb3d104ad87189f5af3ff946d2393e0d70675de82"
   },
   {
     "slug": "metal-zone",
     "id": "1910832b-2b47-46ff-b14c-46ec168e50e6",
     "name": "BOSS MT-2 Metal Zone",
     "category": "distortion",
-    "version": "1.1.2",
-    "sha256": "54aeda65a1e102507e18d38136ef7e5c773eb0b908407b56c3995626964b0301"
+    "version": "1.1.5",
+    "sha256": "e9e49bed8d63bdcbc87e65d3ece11e60c366caa7d552358165f850fa78f47de5"
   },
   {
     "slug": "super-sonic",
     "id": "f4b89ab3-8ca6-44ee-b90b-a570040c8a3d",
     "name": "Fender Super-Sonic 60",
     "category": "combo",
-    "version": "1.1.3",
-    "sha256": "deaa0a21704da9fad0b7614fee83ae6eccc574d729d47e55622c99b9eeb1cea6"
+    "version": "1.1.6",
+    "sha256": "705f08a0f2bd49cd83c10f698c7ce606a31c6fa476d7b056fcb8bed8b3dd3a8f"
   }
 ]

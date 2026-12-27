@@ -9,6 +9,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(portable INTERFACE)
+target_include_directories(portable INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/../../../include")
 target_include_directories(portable INTERFACE src src/amp src/dsp src/models/shared)
 target_compile_options(portable INTERFACE
   "$<$<COMPILE_LANGUAGE:CXX>:-fwasm-exceptions;-mllvm;-wasm-use-legacy-eh=false;-ffp-contract=off;-fno-fast-math;-msimd128>")

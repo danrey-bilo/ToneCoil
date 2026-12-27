@@ -1,5 +1,7 @@
 #include "WebEditor.h"
 #include "WindowSizing.h"
+#include "infrastructure/storage/ApplicationProfile.h"
+#include "infrastructure/packages/PackageLibrary.h"
 #include "adapters/web/BridgeValues.h"
 #include "adapters/web/WebAudioDevice.h"
 #include "core/audio/TunerPitch.h"
@@ -28,7 +30,7 @@ constexpr auto tuningFrameMs = 1000.0 / PluginProcessor::tunerDisplayHz;
 WebBrowserComponent::Options webViewOptions()
 {
     using Options = WebBrowserComponent::Options;
-    constexpr auto browserProfile = "ToneCoil Offline/WebView2";
+    const auto browserProfile = applicationProfile() + "/WebView2";
     return Options{}.withBackend(Options::Backend::webview2)
         .withWinWebView2Options(Options::WinWebView2{}
             .withUserDataFolder(File::getSpecialLocation(File::userApplicationDataDirectory).getChildFile(browserProfile)));
@@ -57,6 +59,13 @@ std::optional<WebBrowserComponent::Resource> WebEditor::resource(const String& p
     if (path == "/" || path == "/index.html") return webAsset("index_html", "text/html");
     if (path == "/app.js") return webAsset("app_js", "text/javascript");
     if (path == "/app.css") return webAsset("app_css", "text/css");
+    if (path.startsWith("/factory/")) {
+        const auto asset = PackageLibrary::artworkFor(path);
+        if (asset.data) return bytes(asset.data, asset.size, asset.mime);
+        return std::nullopt;
+    }
+    if (path == "/stompbox.webp") return webAsset("stompbox_webp", "image/webp");
+    if (path == "/toggle.webp") return webAsset("toggle_webp", "image/webp");
     if (path == "/vh4Dial.webp") return webAsset("vh4Dial_webp", "image/webp");
     if (path == "/powerballDial.webp") return webAsset("powerballDial_webp", "image/webp");
 #if JUCE_ASIO
@@ -65,12 +74,9 @@ std::optional<WebBrowserComponent::Resource> WebEditor::resource(const String& p
     if (path.startsWith("/art/")) {
         for (const auto& entry : art) {
             if (entry.second.url != path) continue;
-            if (const auto* webp = std::get_if<std::shared_ptr<const MemoryBlock>>(&entry.second.image))
-                return bytes(static_cast<const char*>((*webp)->getData()), static_cast<int>((*webp)->getSize()), "image/webp");
-            MemoryOutputStream stream;
-            if (PNGImageFormat().writeImageToStream(std::get<Image>(entry.second.image), stream))
-                return bytes(static_cast<const char*>(stream.getData()), static_cast<int>(stream.getDataSize()), "image/png");
-            break;
+            const auto& image = entry.second.image;
+            return bytes(static_cast<const char*>(image->getData()), static_cast<int>(image->getSize()),
+                         path.endsWith(".png") ? "image/png" : "image/webp");
         }
     }
     return std::nullopt;
@@ -89,6 +95,7 @@ WebEditor::WebEditor(PluginProcessor& owner)
         .withResourceProvider([this](const String& path) { return resource(path); })
         .withEventListener("command", [this](const var& message) { command(message); }))
 {
+    processor.preparationUpdates().addChangeListener(this);
     // Other instances may have imported a local model or impulse response.
     processor.refreshCatalog();
     addAndMakeVisible(browser);
@@ -111,8 +118,10 @@ WebEditor::WebEditor(PluginProcessor& owner)
 
 WebEditor::~WebEditor()
 {
+    processor.preparationUpdates().removeChangeListener(this);
     if (cancelCatalogScan) cancelCatalogScan->store(true, std::memory_order_relaxed);
     stopTimer(panelTimer);
+    stopTimer(navigationTimer);
     stopTimer(tuningTimer);
     stopTimer(startupTimer);
 #if JUCE_WINDOWS
@@ -177,6 +186,22 @@ void WebEditor::finishStartup()
 #endif
 }
 
+void WebEditor::devicesOpened(juce::AudioDeviceManager& manager)
+{
+    deviceManager = &manager;
+    startingDevices = false;
+    if (settingsRequested) devices = deviceSettings(manager);
+    nextDeviceCheck = 0;
+    refreshModel = true;
+    publish(true);
+}
+
+void WebEditor::changeListenerCallback(ChangeBroadcaster*)
+{
+    // Do not wait for the next meter tick when a graph or catalog becomes ready.
+    publish(false);
+}
+
 void WebEditor::publish(bool force)
 {
     if (!ready || !browser.isShowing()) return;
@@ -203,7 +228,11 @@ void WebEditor::publish(bool force)
         }
     }
     refreshCatalog();
-    if (changed || force || refreshModel || lastLanguage != language->code()) {
+    // Slot edits reach the active panel immediately. Coalesce only their
+    // redundant board snapshots, never an external change or explicit refresh.
+    const bool flushEdits = editBurstStart > 0. && (now - editBurstLast >= 35. || now - editBurstStart >= 300.);
+    if (changed || force || refreshModel || flushEdits || lastLanguage != language->code()) {
+        editBurstStart = 0.;
         auto snapshot = model();
         // Equality includes placement flags, localized labels and artwork URLs. Always seed a new WebView.
         if (!force && pickerOpen && lastLibraryRows == snapshot["library"])
@@ -214,22 +243,39 @@ void WebEditor::publish(bool force)
         refreshModel = false;
         lastLanguage = language->code();
     }
-    Array<var> peaks;
+    publishLevels(force);
+}
+
+void WebEditor::publishLevels(bool force)
+{
     const auto levels = processor.takePeaks();
+    bool quiet = true;
     for (size_t i = 0; i < levels.amplitude.size(); ++i) {
         const auto v = levels.amplitude[i];
         if (v >= 1.f) clipped[i/2] = true;
-        peaks.add(Decibels::gainToDecibels(v, -72.f));
+        if (v != 0.f) quiet = false;
     }
-    const bool muted = processor.isInputMuted();
-    const auto live = object({{"peaks", peaks}, {"inputs", levels.inputs}, {"outputs", levels.outputs},
-        {"clipIn", clipped[0]}, {"clipOut", clipped[1]}, {"dsp", processor.getDspLoadPercent()},
-        {"rate", state.sampleRate}, {"fault", processor.getFaultedSlot()}, {"trimIn", processor.trimDb(0)}, {"trimOut", processor.trimDb(1)},
-        {"initialOutputDb", processor.initialOutputDb()},
-        {"muted", muted}, {"silentTuning", processor.isTuningSilently()}});
-    if (!force && muted && live == lastMutedLive) return;
-    browser.emitEventIfBrowserIsVisible("live", live);
-    lastMutedLive = muted ? live : var{};
+    const LiveFrame frame{levels.amplitude, levels.inputs, levels.outputs, clipped,
+        processor.getDspLoadPercent(), state.sampleRate, processor.getFaultedSlot(),
+        processor.trimDb(0), processor.trimDb(1), processor.initialOutputDb(),
+        processor.isInputMuted(), processor.isTuningSilently(), processor.tempoBpm()};
+
+    // Compare before allocating any JUCE objects. Active meters still get a
+    // continuous feed, even for steady tones and newly opened rack displays.
+    if (quiet || frame.muted) {
+        if (!force && lastQuietFrame == frame) return;
+        lastQuietFrame = frame;
+    } else lastQuietFrame.reset();
+
+    Array<var> peaks;
+    peaks.ensureStorageAllocated(static_cast<int>(frame.amplitude.size()));
+    for (auto v : frame.amplitude) peaks.add(Decibels::gainToDecibels(v, -72.f));
+    browser.emitEventIfBrowserIsVisible("live", object({
+        {"peaks", peaks}, {"inputs", frame.inputs}, {"outputs", frame.outputs},
+        {"clipIn", frame.clips[0]}, {"clipOut", frame.clips[1]}, {"dsp", frame.dsp},
+        {"rate", frame.rate}, {"fault", frame.fault}, {"trimIn", frame.trimIn}, {"trimOut", frame.trimOut},
+        {"initialOutputDb", frame.initialOutputDb}, {"muted", frame.muted},
+        {"silentTuning", frame.silentTuning}, {"tempo", frame.tempo}}));
 }
 
 void WebEditor::showTuner(bool active)
@@ -283,6 +329,12 @@ void WebEditor::timerCallback(int id)
 #if JUCE_WINDOWS
     if (id == startupTimer) { showStartupHelp(); return; }
 #endif
+    if (id == navigationTimer) {
+        // The shared JUCE timer can wake immediately after a long idle tick.
+        if (pendingPresetStep && Time::getMillisecondCounterHiRes() < pendingPresetStep->due) return;
+        stopTimer(navigationTimer);
+        if (!pendingPresetStep) return;
+    }
     if (id == tuningTimer) publishTuning();
     else publish(false);
 }

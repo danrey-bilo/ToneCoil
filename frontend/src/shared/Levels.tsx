@@ -1,19 +1,19 @@
 import { Range } from './Range';
-import { send, type Live, type Translate } from '../api';
+import { send, type Translate } from '../api';
+import { useLive, type LiveFeed, type Meters, type Status } from '../api/liveFeed';
 import { clamp } from './clamp';
 
-function decibels(value: number) {
-  return (value > 0 ? '+' : '') + value.toFixed(1) + ' dB';
-}
-
-function Gain({ live, side, tr }: { live?: Live; side: 0 | 1; tr: Translate }) {
+function Gain({ live, side, tr }: { live?: Meters; side: 0 | 1; tr: Translate }) {
+  const decimal = tr('preference.decimalSeparator');
+  const unit = tr('unit.decibels');
+  const decibels = (value: number) => (value > 0 ? '+' : '') + value.toFixed(1).replace('.', decimal) + ' ' + unit;
   const name = side ? tr('common.output') : tr('common.input');
   const trim = (side ? live?.trimOut : live?.trimIn) ?? 0;
   const count = (side ? live?.outputs : live?.inputs) ?? 0;
   const clipped = side ? live?.clipOut : live?.clipIn;
   const initial = side ? live?.initialOutputDb ?? 0 : 0;
   const reset = () => { if (live) send('trim', { side, value: initial }); };
-  const resetLabel = tr('levels.resetGain', { side: name, db: String(initial) });
+  const resetLabel = tr('levels.resetGain', { side: name, db: String(initial).replace('.', decimal) });
   return (
     <section className="gain" aria-label={name}>
       <b>{name}</b>
@@ -30,8 +30,8 @@ function Gain({ live, side, tr }: { live?: Live; side: 0 | 1; tr: Translate }) {
             return (
               <div key={ch} className="meter-line" role="meter"
                 aria-label={name + (ch ? ' R' : ' L')} aria-valuemin={-72} aria-valuemax={0}
-                aria-valuenow={peak} aria-valuetext={db <= -72 ? '−∞ dB' : decibels(db)}>
-                <i style={{ width: (-peak * 100) / 72 + '%' }} />
+                aria-valuenow={peak} aria-valuetext={db <= -72 ? '−∞ ' + unit : decibels(db)}>
+                <i style={{ transform: 'scaleX(' + (-peak / 72) + ')' }} />
               </div>
             );
           })}
@@ -46,7 +46,7 @@ function Gain({ live, side, tr }: { live?: Live; side: 0 | 1; tr: Translate }) {
   );
 }
 
-export function InputStatus({ live, tr, standalone }: { live?: Live; tr: Translate; standalone?: boolean }) {
+export function InputStatus({ live, tr, standalone }: { live?: Status; tr: Translate; standalone?: boolean }) {
   const muted = live?.muted ?? false;
   const label = tr(muted ? 'levels.unmuteInput' : 'levels.muteInput');
   const hint = muted ? tr(standalone ? 'health.mutedApp' : 'health.muted')
@@ -62,7 +62,8 @@ export function InputStatus({ live, tr, standalone }: { live?: Live; tr: Transla
   );
 }
 
-export function Levels({ live, tr }: { live?: Live; tr: Translate }) {
+export function Levels({ feed, tr }: { feed: LiveFeed; tr: Translate }) {
+  const live = useLive(feed.meters);
   return (
     <footer className="monitor">
       <Gain live={live} side={0} tr={tr} />

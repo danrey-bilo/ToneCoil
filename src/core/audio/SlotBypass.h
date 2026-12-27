@@ -14,6 +14,23 @@ public:
         dryDelay.assign(static_cast<size_t>(channels) * samples, 0.0f);
     }
 
+    // An opted-in sleeping processor still owes the graph its declared delay.
+    // Keep the dry ring current even when the host changes block length.
+    bool passDry(float* const* channels, int count, int frames) noexcept {
+        if (delay > 0) {
+            for (int c = 0; c < count; ++c) {
+                auto* ring = dryDelay.data() + c * delay;
+                auto cursor = delayCursor;
+                for (int i = 0; i < frames; ++i) {
+                    std::swap(channels[c][i], ring[cursor]);
+                    if (++cursor == delay) cursor = 0;
+                }
+            }
+            delayCursor = (delayCursor + frames) % delay;
+        }
+        return !faulted;
+    }
+
     template<typename Render>
     bool process(float* const* channels, int count, int frames, float* scratch, Render render) noexcept {
         if (faulted && delay == 0)

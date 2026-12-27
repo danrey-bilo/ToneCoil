@@ -1,0 +1,501 @@
+{
+  "id": "a0fa7c56-0772-4ddd-9320-c2ee254a3c4a",
+  "name": "Fender ’57 Custom Champ",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Volume_Fender57CustomChamp",
+      "name": "Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 1,
+      "max": 12,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Input_Fender57CustomChamp",
+      "name": "Input",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "value": 0
+    },
+    {
+      "key": "mic.a.x",
+      "name": "Microphone A X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Microphone A Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Microphone B X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Microphone B Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "cab.profile",
+      "name": "Factory configuration",
+      "kind": "choice",
+      "items": [
+        "10152 A · Double Champ",
+        "10152 B · Double Champ",
+        "10154 A · Funky Disco",
+        "10758 A · Clean Chorus",
+        "10759 A · Ethereal Space 1",
+        "10760 A · Ethereal Space 2",
+        "10761 A · Heavy Filtered",
+        "10762 A · Sat Sound 1",
+        "10763 A · Sat Sound 2",
+        "10765 A · Small And Clean 1",
+        "10766 A · Small And Clean 2",
+        "10764 A · Small And Angry",
+        "10767 A · Solo Lead 1",
+        "10769 A · Telephone call",
+        "10768 A · Solo Lead 2",
+        "10770 A · Trembling 1",
+        "10771 A · Trembling 2",
+        "10772 A · Trembling 3"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.a",
+      "name": "Microphone A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 87 · X -0.348274 Y -3.04471e-08 D 0.118053 A 0 Sp 0 · 10152A",
+        "Dynamic 57 · X 0.282222 Y -0.0177558 D 0.0773283 A 0 Sp 0 · 10152A",
+        "Dynamic 57 · X 0 Y 0 D 0.0817935 A 0 Sp 0 · 10152B",
+        "Dynamic 57 · X 0 Y 0 D 0.133333 A 0 Sp 0 · 10152B",
+        "Condenser 87 · X -0.27122 Y 0 D 0.0131137 A 0 Sp 0 · 10154A",
+        "Dynamic 57 · X 0.258536 Y -0.0162656 D 0.036696 A 0 Sp 0 · 10154A",
+        "Dynamic 57 · X -0.052632 Y 0 D 0 A 0 Sp 0 · 10758A",
+        "Condenser 87 · X 0.026316 Y -0.039474 D 0.939759 A 0 Sp 0 · 10758A",
+        "Dynamic 57 · X -0.328947 Y -0.013158 D 0.026316 A 0 Sp 0 · 10759A",
+        "Condenser 87 · X 0.184211 Y 0.026316 D 0.590361 A 0 Sp 0 · 10759A",
+        "Dynamic 57 · X -0.328947 Y -0.013158 D 0.026316 A 0 Sp 0 · 10760A",
+        "Condenser 87 · X 0.184211 Y 0.026316 D 0.590361 A 0 Sp 0 · 10760A",
+        "Dynamic 57 · X -0.272727 Y 0 D 0 A 0 Sp 0 · 10761A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10761A",
+        "Dynamic 57 · X -0.197368 Y -0.039474 D 0 A 0 Sp 0 · 10762A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10762A",
+        "Dynamic 57 · X -0.197368 Y -0.039474 D 0 A 0 Sp 0 · 10763A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10763A",
+        "Dynamic 57 · X -0.181818 Y 0 D 0.028571 A 0 Sp 0 · 10765A",
+        "Condenser 87 · X 0.242424 Y -0.030303 D 0.111942 A 0 Sp 0 · 10765A",
+        "Dynamic 57 · X -0.181818 Y 0 D 0.028571 A 0 Sp 0 · 10766A",
+        "Condenser 87 · X 0.242424 Y -0.030303 D 0.111942 A 0 Sp 0 · 10766A",
+        "Dynamic 57 · X -0.272727 Y 0 D 0 A 0 Sp 0 · 10764A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10764A",
+        "Condenser 87 · X -0.026316 Y 0.052632 D 0.445783 A 0 Sp 0 · 10767A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10767A",
+        "Condenser 87 · X 0 Y -0.039474 D 0 A 0 Sp 0 · 10769A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10769A",
+        "Dynamic 57 · X -0.026316 Y 0.052632 D 0.445783 A 0 Sp 0 · 10768A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10768A",
+        "Dynamic 57 · X 0 Y 0 D 0 A 0 Sp 0 · 10770A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10770A",
+        "Dynamic 57 · X -0.666667 Y 0 D 0 A 0 Sp 0 · 10771A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10771A",
+        "Condenser 87 · X 0 Y 0 D 0.164474 A 0 Sp 0 · 10772A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10772A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Microphone B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 87 · X -0.348274 Y -3.04471e-08 D 0.118053 A 0 Sp 0 · 10152A",
+        "Dynamic 57 · X 0.282222 Y -0.0177558 D 0.0773283 A 0 Sp 0 · 10152A",
+        "Dynamic 57 · X 0 Y 0 D 0.0817935 A 0 Sp 0 · 10152B",
+        "Dynamic 57 · X 0 Y 0 D 0.133333 A 0 Sp 0 · 10152B",
+        "Condenser 87 · X -0.27122 Y 0 D 0.0131137 A 0 Sp 0 · 10154A",
+        "Dynamic 57 · X 0.258536 Y -0.0162656 D 0.036696 A 0 Sp 0 · 10154A",
+        "Dynamic 57 · X -0.052632 Y 0 D 0 A 0 Sp 0 · 10758A",
+        "Condenser 87 · X 0.026316 Y -0.039474 D 0.939759 A 0 Sp 0 · 10758A",
+        "Dynamic 57 · X -0.328947 Y -0.013158 D 0.026316 A 0 Sp 0 · 10759A",
+        "Condenser 87 · X 0.184211 Y 0.026316 D 0.590361 A 0 Sp 0 · 10759A",
+        "Dynamic 57 · X -0.328947 Y -0.013158 D 0.026316 A 0 Sp 0 · 10760A",
+        "Condenser 87 · X 0.184211 Y 0.026316 D 0.590361 A 0 Sp 0 · 10760A",
+        "Dynamic 57 · X -0.272727 Y 0 D 0 A 0 Sp 0 · 10761A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10761A",
+        "Dynamic 57 · X -0.197368 Y -0.039474 D 0 A 0 Sp 0 · 10762A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10762A",
+        "Dynamic 57 · X -0.197368 Y -0.039474 D 0 A 0 Sp 0 · 10763A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10763A",
+        "Dynamic 57 · X -0.181818 Y 0 D 0.028571 A 0 Sp 0 · 10765A",
+        "Condenser 87 · X 0.242424 Y -0.030303 D 0.111942 A 0 Sp 0 · 10765A",
+        "Dynamic 57 · X -0.181818 Y 0 D 0.028571 A 0 Sp 0 · 10766A",
+        "Condenser 87 · X 0.242424 Y -0.030303 D 0.111942 A 0 Sp 0 · 10766A",
+        "Dynamic 57 · X -0.272727 Y 0 D 0 A 0 Sp 0 · 10764A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10764A",
+        "Condenser 87 · X -0.026316 Y 0.052632 D 0.445783 A 0 Sp 0 · 10767A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10767A",
+        "Condenser 87 · X 0 Y -0.039474 D 0 A 0 Sp 0 · 10769A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10769A",
+        "Dynamic 57 · X -0.026316 Y 0.052632 D 0.445783 A 0 Sp 0 · 10768A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10768A",
+        "Dynamic 57 · X 0 Y 0 D 0 A 0 Sp 0 · 10770A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10770A",
+        "Dynamic 57 · X -0.666667 Y 0 D 0 A 0 Sp 0 · 10771A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10771A",
+        "Condenser 87 · X 0 Y 0 D 0.164474 A 0 Sp 0 · 10772A",
+        "Condenser 87 · X 0.039474 Y -0.039474 D 0.939759 A 0 Sp 0 · 10772A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Room and room microphones",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Large Studio · Condenser 87 · 10152A",
+        "Large Studio · Condenser 87 · 10154A",
+        "Mid Studio · Condenser 87 · 10758A",
+        "Mid Studio · Condenser 87 · 10759A",
+        "Mid Studio · Condenser 87 · 10760A",
+        "Mid Studio · Condenser 87 · 10761A",
+        "Mid Studio · Condenser 87 · 10762A",
+        "Mid Studio · Condenser 87 · 10763A",
+        "Mid Studio · Condenser 87 · 10765A",
+        "Mid Studio · Condenser 87 · 10766A",
+        "Mid Studio · Condenser 87 · 10764A",
+        "Mid Studio · Condenser 87 · 10767A",
+        "Mid Studio · Condenser 87 · 10768A",
+        "Mid Studio · Condenser 87 · 10770A",
+        "Mid Studio · Condenser 87 · 10771A",
+        "Mid Studio · Condenser 87 · 10772A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Initial DSP state",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.1.3",
+  "collection": "Tweed Custom",
+  "panel": {
+    "accent": "#e9ac60",
+    "equipment": {
+      "amp": {
+        "anchors": {
+          "Volume_Fender57CustomChamp": [
+            490,
+            705
+          ]
+        },
+        "kind": "amp",
+        "power": [
+          256,
+          705
+        ]
+      },
+      "cabinet": {
+        "area": [
+          240,
+          265,
+          516,
+          552
+        ],
+        "kind": "cabinet",
+        "micKeys": [
+          "mic.a",
+          "mic.b"
+        ],
+        "profileKey": "cab.profile",
+        "profileMics": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            22,
+            23
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            36,
+            1
+          ]
+        ],
+        "speakerCircles": [
+          [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          [
+            0,
+            0,
+            1000,
+            1000
+          ]
+        ],
+        "profileMicDb10": [
+          [
+            -40,
+            -37
+          ],
+          [
+            -13,
+            -18
+          ],
+          [
+            -51,
+            -30
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -2010
+          ],
+          [
+            0,
+            -2010
+          ],
+          [
+            -20,
+            -2010
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -2010
+          ],
+          [
+            0,
+            -2010
+          ],
+          [
+            10,
+            -2010
+          ],
+          [
+            0,
+            -2010
+          ],
+          [
+            -40,
+            -2010
+          ],
+          [
+            -40,
+            -2010
+          ],
+          [
+            -40,
+            -2010
+          ]
+        ]
+      },
+      "cabinetCropTop": 0,
+      "kind": "combo"
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Volume_Fender57CustomChamp",
+          "Input_Fender57CustomChamp"
+        ],
+        "title": {
+          "en": "Amplifier",
+          "ru": "Усилитель"
+        }
+      },
+      {
+        "controls": [
+          "mic.a",
+          "mic.b"
+        ],
+        "title": {
+          "en": "Microphones",
+          "ru": "Микрофоны"
+        }
+      },
+      {
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ],
+        "title": {
+          "en": "Microphone position",
+          "ru": "Положение микрофонов"
+        }
+      },
+      {
+        "controls": [
+          "cab.profile",
+          "room.capture",
+          "capture.start"
+        ],
+        "title": {
+          "en": "Options",
+          "ru": "Настройки"
+        }
+      }
+    ],
+    "tile": {
+      "height": 161,
+      "width": 174
+    }
+  },
+  "tile": {
+    "height": 161,
+    "width": 174
+  },
+  "accent": "#e9ac60",
+  "instance": "21"
+}

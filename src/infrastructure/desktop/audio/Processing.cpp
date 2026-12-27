@@ -40,6 +40,7 @@ bool PluginProcessor::waitForGraph()
 void PluginProcessor::processAudio(juce::AudioBuffer<float>& buffer, DspProfile* profile, bool bypassed)
 {
     juce::ScopedNoDenormals noDenormals;
+    tempo.beginBlock();
     const int inputs = std::min(buffer.getNumChannels(), getTotalNumInputChannels());
     const int outputs = std::min(buffer.getNumChannels(), getTotalNumOutputChannels());
     const bool live = !isNonRealtime();

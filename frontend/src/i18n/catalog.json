@@ -2,1920 +2,3574 @@
   "defaultLanguage": "en",
   "languages": {
     "en": "English",
-    "ru": "Русский"
+    "ru": "Русский",
+    "uk": "Українська",
+    "de": "Deutsch",
+    "fr": "Français"
   },
   "messages": {
+    "equipment.scaleValue": {
+      "en": "Dial {mark} · ToneCoil {parameter}",
+      "ru": "Шкала {mark} · ToneCoil {parameter}",
+      "uk": "Шкала {mark} · ToneCoil {parameter}",
+      "de": "Skala {mark} · ToneCoil {parameter}",
+      "fr": "Graduation {mark} · ToneCoil {parameter}"
+    },
+    "equipment.front": {
+      "en": "Front",
+      "ru": "Спереди",
+      "uk": "Спереду",
+      "de": "Vorderseite",
+      "fr": "Avant"
+    },
+    "equipment.rear": {
+      "en": "Rear",
+      "ru": "Сзади",
+      "uk": "Ззаду",
+      "de": "Rückseite",
+      "fr": "Arrière"
+    },
+    "tweed.microphone": {
+      "en": "Microphone",
+      "ru": "Микрофон",
+      "uk": "Мікрофон",
+      "de": "Mikrofon",
+      "fr": "Micro"
+    },
+    "tweed.mics": {
+      "en": "Mics",
+      "ru": "Микрофоны",
+      "uk": "Мікрофони",
+      "de": "Mikrofone",
+      "fr": "Micros"
+    },
+    "tempo.bpm": {
+      "en": "Global tempo in beats per minute",
+      "ru": "Общий темп в ударах в минуту",
+      "uk": "Загальний темп в ударах за хвилину",
+      "de": "Globales Tempo in Schlägen pro Minute",
+      "fr": "Tempo global en battements par minute"
+    },
+    "tempo.tap": {
+      "en": "Tap at least twice to set the global tempo",
+      "ru": "Нажмите в ритм два раза или больше, чтобы задать общий темп",
+      "uk": "Натисніть у ритм принаймні двічі, щоб задати загальний темп",
+      "de": "Mindestens zweimal im Takt tippen, um das globale Tempo einzustellen",
+      "fr": "Tapez au moins deux fois en rythme pour régler le tempo global"
+    },
+    "tweed.controls": {
+      "en": "Amplifier",
+      "ru": "Усилитель",
+      "uk": "Підсилювач",
+      "de": "Verstärker",
+      "fr": "Ampli"
+    },
+    "tweed.chooseMic": {
+      "en": "Choose microphone",
+      "ru": "Выбрать микрофон",
+      "uk": "Вибрати мікрофон",
+      "de": "Mikrofon wählen",
+      "fr": "Choisir un micro"
+    },
     "updates.automatic": {
       "en": "Check GitHub for updates",
-      "ru": "Проверять обновления на GitHub"
+      "ru": "Проверять обновления на GitHub",
+      "uk": "Перевіряти оновлення на GitHub",
+      "de": "Auf GitHub nach Updates suchen",
+      "fr": "Rechercher des mises à jour sur GitHub"
     },
     "updates.available": {
       "en": "New version available · {version}",
-      "ru": "Доступна новая версия · {version}"
+      "ru": "Доступна новая версия · {version}",
+      "uk": "Доступна нова версія · {version}",
+      "de": "Neue Version verfügbar · {version}",
+      "fr": "Nouvelle version disponible · {version}"
     },
     "updates.compact": {
       "en": "New version {version}",
-      "ru": "Новая версия {version}"
+      "ru": "Новая версия {version}",
+      "uk": "Нова версія {version}",
+      "de": "Neue Version {version}",
+      "fr": "Nouvelle version {version}"
     },
     "updates.download": {
       "en": "Download",
-      "ru": "Скачать"
+      "ru": "Скачать",
+      "uk": "Завантажити",
+      "de": "Herunterladen",
+      "fr": "Télécharger"
     },
     "updates.repository": {
       "en": "Open ToneCoil on GitHub",
-      "ru": "Открыть ToneCoil на GitHub"
+      "ru": "Открыть ToneCoil на GitHub",
+      "uk": "Відкрити ToneCoil на GitHub",
+      "de": "ToneCoil auf GitHub öffnen",
+      "fr": "Ouvrir ToneCoil sur GitHub"
     },
     "audio.asioCompatible": {
       "en": "ASIO compatible",
-      "ru": "Совместимо с ASIO"
+      "ru": "Совместимо с ASIO",
+      "uk": "Сумісність з ASIO",
+      "de": "ASIO-kompatibel",
+      "fr": "Compatible ASIO"
     },
     "audio.asioTrademark": {
       "en": "ASIO is a registered trademark of Steinberg Media Technologies GmbH.",
-      "ru": "ASIO является зарегистрированным товарным знаком Steinberg Media Technologies GmbH."
+      "ru": "ASIO является зарегистрированным товарным знаком Steinberg Media Technologies GmbH.",
+      "uk": "ASIO є зареєстрованою торговельною маркою Steinberg Media Technologies GmbH.",
+      "de": "ASIO ist eine eingetragene Marke der Steinberg Media Technologies GmbH.",
+      "fr": "ASIO est une marque déposée de Steinberg Media Technologies GmbH."
     },
     "audio.audioDevice": {
       "en": "Audio device",
-      "ru": "Аудиоустройство"
+      "ru": "Аудиоустройство",
+      "uk": "Аудіопристрій",
+      "de": "Audiogerät",
+      "fr": "Périphérique audio"
     },
     "audio.bufferSamples": {
       "en": "Buffer, samples",
-      "ru": "Буфер, сэмплы"
+      "ru": "Буфер, сэмплы",
+      "uk": "Буфер, семпли",
+      "de": "Puffer in Samples",
+      "fr": "Tampon en échantillons"
     },
     "audio.device": {
       "en": "Device",
-      "ru": "Устройство"
+      "ru": "Устройство",
+      "uk": "Пристрій",
+      "de": "Gerät",
+      "fr": "Périphérique"
     },
     "audio.driver": {
       "en": "Driver",
-      "ru": "Драйвер"
+      "ru": "Драйвер",
+      "uk": "Драйвер",
+      "de": "Treiber",
+      "fr": "Pilote"
     },
     "audio.driverControlPanel": {
       "en": "Driver control panel…",
-      "ru": "Панель драйвера…"
+      "ru": "Панель драйвера…",
+      "uk": "Панель керування драйвером…",
+      "de": "Treibereinstellungen…",
+      "fr": "Panneau de configuration du pilote…"
     },
     "audio.inputChannels": {
       "en": "Guitar input · mono",
-      "ru": "Гитарный вход · моно"
+      "ru": "Гитарный вход · моно",
+      "uk": "Гітарний вхід · моно",
+      "de": "Gitarreneingang · Mono",
+      "fr": "Entrée guitare · mono"
     },
     "audio.outputChannels": {
       "en": "Output · mono or stereo",
-      "ru": "Выход · моно или стерео"
+      "ru": "Выход · моно или стерео",
+      "uk": "Вихід · моно або стерео",
+      "de": "Ausgang · Mono oder Stereo",
+      "fr": "Sortie · mono ou stéréo"
     },
     "audio.sampleRateHz": {
       "en": "Sample rate, Hz",
-      "ru": "Частота, Гц"
+      "ru": "Частота, Гц",
+      "uk": "Частота дискретизації, Гц",
+      "de": "Abtastrate in Hz",
+      "fr": "Fréquence d’échantillonnage en Hz"
     },
     "audio.testOutput": {
       "en": "Test output",
-      "ru": "Тест выхода"
+      "ru": "Тест выхода",
+      "uk": "Перевірити вихід",
+      "de": "Ausgang testen",
+      "fr": "Tester la sortie"
     },
     "board.bypass": {
       "en": "Bypass · {name}",
-      "ru": "Обход · {name}"
+      "ru": "Обход · {name}",
+      "uk": "Обхід · {name}",
+      "de": "Bypass · {name}",
+      "fr": "Bypass · {name}"
     },
     "board.bypassed": {
       "en": "Bypassed",
-      "ru": "В обход"
+      "ru": "В обход",
+      "uk": "В обхід",
+      "de": "Im Bypass",
+      "fr": "Bypass actif"
     },
     "board.channelMap": {
       "en": "L/R channels",
-      "ru": "Каналы L/R"
+      "ru": "Каналы L/R",
+      "uk": "Канали L/R",
+      "de": "Kanäle L/R",
+      "fr": "Canaux G/D"
     },
     "board.connect": {
       "en": "Connect…",
-      "ru": "Соединить…"
+      "ru": "Соединить…",
+      "uk": "Під’єднати…",
+      "de": "Verbinden…",
+      "fr": "Connecter…"
     },
     "board.missing": {
       "en": "Missing",
-      "ru": "Нет модуля"
+      "ru": "Нет модуля",
+      "uk": "Немає",
+      "de": "Fehlt",
+      "fr": "Manquant"
     },
     "board.mixer": {
       "en": "Mixer",
-      "ru": "Микшер"
+      "ru": "Микшер",
+      "uk": "Мікшер",
+      "de": "Mixer",
+      "fr": "Mixeur"
     },
     "board.on": {
       "en": "On",
-      "ru": "Включён"
+      "ru": "Включён",
+      "uk": "Увімк.",
+      "de": "Ein",
+      "fr": "Activé"
     },
     "board.outputDisconnected": {
       "en": "Output disconnected",
-      "ru": "Выход отсоединён"
+      "ru": "Выход отсоединён",
+      "uk": "Вихід від’єднано",
+      "de": "Ausgang getrennt",
+      "fr": "Sortie déconnectée"
     },
     "board.showChannelMap": {
       "en": "Show left and right channel routing",
-      "ru": "Показать разводку левого и правого каналов"
+      "ru": "Показать разводку левого и правого каналов",
+      "uk": "Показати маршрути лівого й правого каналів",
+      "de": "Signalwege des linken und rechten Kanals anzeigen",
+      "fr": "Afficher le routage des canaux gauche et droit"
     },
     "board.splitter": {
       "en": "Splitter",
-      "ru": "Разветвитель"
+      "ru": "Разветвитель",
+      "uk": "Розгалужувач",
+      "de": "Splitter",
+      "fr": "Répartiteur"
     },
     "board.zoom": {
       "en": "Pedalboard zoom",
-      "ru": "Масштаб цепи"
+      "ru": "Масштаб цепи",
+      "uk": "Масштаб педалборда",
+      "de": "Pedalboard-Zoom",
+      "fr": "Zoom du pédalier"
     },
     "board.zoomIn": {
       "en": "Zoom in",
-      "ru": "Увеличить"
+      "ru": "Увеличить",
+      "uk": "Збільшити",
+      "de": "Vergrößern",
+      "fr": "Zoom avant"
     },
     "board.zoomOut": {
       "en": "Zoom out",
-      "ru": "Уменьшить"
+      "ru": "Уменьшить",
+      "uk": "Зменшити",
+      "de": "Verkleinern",
+      "fr": "Zoom arrière"
     },
     "board.dragHint": {
       "en": "Click to add or drag onto a cable",
-      "ru": "Нажмите для добавления или перетащите на кабель"
+      "ru": "Нажмите для добавления или перетащите на кабель",
+      "uk": "Клацніть, щоб додати, або перетягніть на кабель",
+      "de": "Zum Hinzufügen anklicken oder auf ein Kabel ziehen",
+      "fr": "Cliquez pour ajouter ou faites glisser sur un câble"
     },
     "board.dragModule": {
       "en": "Drag {name} to a cable or press to append",
-      "ru": "Перетащите {name} на кабель или нажмите для добавления в конец"
+      "ru": "Перетащите {name} на кабель или нажмите для добавления в конец",
+      "uk": "Перетягніть {name} на кабель або натисніть, щоб додати в кінець",
+      "de": "{name} auf ein Kabel ziehen oder zum Anhängen anklicken",
+      "fr": "Faites glisser {name} sur un câble ou cliquez pour l’ajouter à la fin"
     },
     "board.dragOnly": {
       "en": "Drag {name} to a compatible cable. Cannot append here.",
-      "ru": "Перетащите {name} на подходящий кабель. В конец цепи добавить нельзя."
+      "ru": "Перетащите {name} на подходящий кабель. В конец цепи добавить нельзя.",
+      "uk": "Перетягніть {name} на сумісний кабель. Тут додати в кінець неможливо.",
+      "de": "{name} auf ein passendes Kabel ziehen. Anhängen ist hier nicht möglich.",
+      "fr": "Faites glisser {name} sur un câble compatible. Impossible de l’ajouter à la fin ici."
     },
     "board.resetZoom": {
       "en": "Reset zoom to 100%",
-      "ru": "Масштаб 100%"
+      "ru": "Масштаб 100%",
+      "uk": "Повернути масштаб 100%",
+      "de": "Zoom auf 100 % zurücksetzen",
+      "fr": "Rétablir le zoom à 100 %"
     },
     "board.scrollLeft": {
       "en": "Scroll left",
-      "ru": "Листать влево"
+      "ru": "Листать влево",
+      "uk": "Прокрутити ліворуч",
+      "de": "Nach links scrollen",
+      "fr": "Faire défiler vers la gauche"
     },
     "board.scrollPosition": {
       "en": "Position on signal path",
-      "ru": "Положение в цепи"
+      "ru": "Положение в цепи",
+      "uk": "Позиція на шляху сигналу",
+      "de": "Position im Signalweg",
+      "fr": "Position sur le trajet du signal"
     },
     "board.scrollRight": {
       "en": "Scroll right",
-      "ru": "Листать вправо"
+      "ru": "Листать вправо",
+      "uk": "Прокрутити праворуч",
+      "de": "Nach rechts scrollen",
+      "fr": "Faire défiler vers la droite"
+    },
+    "cabinet.micLevels": {
+      "en": "Microphone levels",
+      "ru": "Громкость микрофонов",
+      "uk": "Рівні мікрофонів",
+      "de": "Mikrofonpegel",
+      "fr": "Niveaux des micros"
+    },
+    "cabinet.micGain": {
+      "en": "Microphone {letter} level",
+      "ru": "Громкость микрофона {letter}",
+      "uk": "Рівень мікрофона {letter}",
+      "de": "Pegel von Mikrofon {letter}",
+      "fr": "Niveau du micro {letter}"
+    },
+    "cabinet.micLevelHint": {
+      "en": "Hold Shift for fine adjustment. Double-click to return to 0 dB.",
+      "ru": "Удерживайте Shift для точной настройки. Двойной щелчок вернёт 0 дБ.",
+      "uk": "Утримуйте Shift для точного налаштування. Подвійне клацання повертає 0 дБ.",
+      "de": "Für die Feinabstimmung Umschalt gedrückt halten. Doppelklick setzt auf 0 dB zurück.",
+      "fr": "Maintenez Maj pour un réglage fin. Double-cliquez pour revenir à 0 dB."
+    },
+    "cabinet.micProfileHint": {
+      "en": "Double-click to restore the profile level. Press 0 for 0 dB. Hold Shift for fine adjustment.",
+      "ru": "Двойной щелчок вернёт уровень из профиля. Клавиша 0 выставит 0 дБ. Удерживайте Shift для точной настройки.",
+      "uk": "Подвійне клацання відновлює рівень із профілю. Натисніть 0 для 0 дБ. Утримуйте Shift для точного налаштування.",
+      "de": "Doppelklick stellt den Profilpegel wieder her. Für 0 dB die Taste 0 drücken. Für die Feinabstimmung Umschalt gedrückt halten.",
+      "fr": "Double-cliquez pour rétablir le niveau du profil. Appuyez sur 0 pour régler à 0 dB. Maintenez Maj pour un réglage fin."
+    },
+    "cabinet.micEntry": {
+      "en": "Enter level in dB",
+      "ru": "Ввести значение в дБ",
+      "uk": "Введіть рівень у дБ",
+      "de": "Pegel in dB eingeben",
+      "fr": "Saisir le niveau en dB"
     },
     "cabinet.microphonePositions": {
       "en": "Microphone positions",
-      "ru": "Позиции микрофонов"
+      "ru": "Позиции микрофонов",
+      "uk": "Розташування мікрофонів",
+      "de": "Mikrofonpositionen",
+      "fr": "Position des micros"
     },
     "cabinet.off": {
       "en": "Off",
-      "ru": "Выключен"
+      "ru": "Выключен",
+      "uk": "Вимк.",
+      "de": "Aus",
+      "fr": "Désactivé"
     },
     "cabinet.turnOff": {
       "en": "Turn off",
-      "ru": "Выключить"
+      "ru": "Выключить",
+      "uk": "Вимкнути",
+      "de": "Ausschalten",
+      "fr": "Désactiver"
     },
     "cable.connect": {
       "en": "Connect",
-      "ru": "Подключить"
+      "ru": "Подключить",
+      "uk": "Під’єднати",
+      "de": "Verbinden",
+      "fr": "Connecter"
     },
     "cable.connectTitle": {
       "en": "Connect a cable",
-      "ru": "Подключение кабеля"
+      "ru": "Подключение кабеля",
+      "uk": "Під’єднати кабель",
+      "de": "Kabel anschließen",
+      "fr": "Brancher un câble"
     },
     "cable.destinationInput": {
       "en": "Destination input",
-      "ru": "Вход назначения"
+      "ru": "Вход назначения",
+      "uk": "Вхід призначення",
+      "de": "Zieleingang",
+      "fr": "Entrée de destination"
     },
     "cable.disconnect": {
       "en": "Disconnect",
-      "ru": "Отсоединить"
+      "ru": "Отсоединить",
+      "uk": "Від’єднати",
+      "de": "Trennen",
+      "fr": "Déconnecter"
     },
     "cable.insertModule": {
       "en": "Insert a module on this cable…",
-      "ru": "Вставить модуль в кабель…"
+      "ru": "Вставить модуль в кабель…",
+      "uk": "Вставити модуль на цей кабель…",
+      "de": "Modul in dieses Kabel einfügen…",
+      "fr": "Insérer un module sur ce câble…"
     },
     "cable.moveHere": {
       "en": "Move here · {name}",
-      "ru": "Перенести сюда · {name}"
+      "ru": "Перенести сюда · {name}",
+      "uk": "Перемістити сюди · {name}",
+      "de": "Hierhin verschieben · {name}",
+      "fr": "Déplacer ici · {name}"
     },
     "cable.ports": {
       "en": "Ports",
-      "ru": "Разъёмы"
+      "ru": "Разъёмы",
+      "uk": "Порти",
+      "de": "Anschlüsse",
+      "fr": "Ports"
     },
     "cable.source": {
       "en": "Source",
-      "ru": "Источник"
+      "ru": "Источник",
+      "uk": "Джерело",
+      "de": "Quelle",
+      "fr": "Source"
     },
     "cable.unconnected": {
       "en": "Unconnected",
-      "ru": "Без кабеля"
+      "ru": "Без кабеля",
+      "uk": "Не під’єднано",
+      "de": "Nicht verbunden",
+      "fr": "Non connecté"
     },
     "common.cancel": {
       "en": "Cancel",
-      "ru": "Отмена"
+      "ru": "Отмена",
+      "uk": "Скасувати",
+      "de": "Abbrechen",
+      "fr": "Annuler"
     },
     "common.close": {
       "en": "Close",
-      "ru": "Закрыть"
+      "ru": "Закрыть",
+      "uk": "Закрити",
+      "de": "Schließen",
+      "fr": "Fermer"
     },
     "common.controls": {
       "en": "Controls",
-      "ru": "Параметры"
+      "ru": "Параметры",
+      "uk": "Регулятори",
+      "de": "Regler",
+      "fr": "Commandes"
     },
     "common.input": {
       "en": "Input",
-      "ru": "Вход"
+      "ru": "Вход",
+      "uk": "Вхід",
+      "de": "Eingang",
+      "fr": "Entrée"
     },
     "common.language": {
       "en": "Language",
-      "ru": "Язык"
+      "ru": "Язык",
+      "uk": "Мова",
+      "de": "Sprache",
+      "fr": "Langue"
     },
     "common.module": {
       "en": "Module",
-      "ru": "Модуль"
+      "ru": "Модуль",
+      "uk": "Модуль",
+      "de": "Modul",
+      "fr": "Module"
     },
     "common.output": {
       "en": "Output",
-      "ru": "Выход"
+      "ru": "Выход",
+      "uk": "Вихід",
+      "de": "Ausgang",
+      "fr": "Sortie"
     },
     "common.save": {
       "en": "Save",
-      "ru": "Сохранить"
+      "ru": "Сохранить",
+      "uk": "Зберегти",
+      "de": "Speichern",
+      "fr": "Enregistrer"
     },
     "controls.enterValue": {
       "en": "Type a value and press Enter",
-      "ru": "Введите значение и нажмите Enter"
+      "ru": "Введите значение и нажмите Enter",
+      "uk": "Введіть значення й натисніть Enter",
+      "de": "Wert eingeben und Eingabetaste drücken",
+      "fr": "Saisissez une valeur et appuyez sur Entrée"
     },
     "controls.exactValue": {
       "en": "Exact value: {name}",
-      "ru": "Точное значение: {name}"
+      "ru": "Точное значение: {name}",
+      "uk": "Точне значення · {name}",
+      "de": "Genauer Wert · {name}",
+      "fr": "Valeur exacte · {name}"
     },
     "controls.nextPage": {
       "en": "Next page",
-      "ru": "Следующая страница"
+      "ru": "Следующая страница",
+      "uk": "Наступна сторінка",
+      "de": "Nächste Seite",
+      "fr": "Page suivante"
     },
     "controls.noMatches": {
       "en": "No matches.",
-      "ru": "Ничего не найдено."
+      "ru": "Ничего не найдено.",
+      "uk": "Збігів немає.",
+      "de": "Keine Treffer.",
+      "fr": "Aucun résultat."
     },
     "controls.off": {
       "en": "Off",
-      "ru": "Выкл."
+      "ru": "Выкл.",
+      "uk": "Вимк.",
+      "de": "Aus",
+      "fr": "Désactivé"
     },
     "controls.on": {
       "en": "On",
-      "ru": "Вкл."
+      "ru": "Вкл.",
+      "uk": "Увімк.",
+      "de": "Ein",
+      "fr": "Activé"
     },
     "controls.previousPage": {
       "en": "Previous page",
-      "ru": "Предыдущая страница"
+      "ru": "Предыдущая страница",
+      "uk": "Попередня сторінка",
+      "de": "Vorherige Seite",
+      "fr": "Page précédente"
     },
     "controls.reset": {
       "en": "Reset {name}",
-      "ru": "Сбросить {name}"
+      "ru": "Сбросить {name}",
+      "uk": "Скинути {name}",
+      "de": "{name} zurücksetzen",
+      "fr": "Réinitialiser {name}"
     },
     "controls.restoreDefaultValue": {
       "en": "Restore default value",
-      "ru": "Вернуть исходное значение"
+      "ru": "Вернуть исходное значение",
+      "uk": "Відновити типове значення",
+      "de": "Standardwert wiederherstellen",
+      "fr": "Rétablir la valeur par défaut"
     },
     "controls.restoreFactory": {
       "en": "Restore factory settings",
-      "ru": "Вернуть заводские настройки"
+      "ru": "Вернуть заводские настройки",
+      "uk": "Відновити заводські налаштування",
+      "de": "Werkseinstellungen wiederherstellen",
+      "fr": "Rétablir les réglages d’usine"
     },
     "controls.searchByName": {
       "en": "Search by name…",
-      "ru": "Поиск по названию…"
+      "ru": "Поиск по названию…",
+      "uk": "Пошук за назвою…",
+      "de": "Nach Namen suchen…",
+      "fr": "Rechercher par nom…"
     },
     "controls.searchChoices": {
       "en": "Search choices",
-      "ru": "Поиск вариантов"
+      "ru": "Поиск вариантов",
+      "uk": "Пошук варіантів",
+      "de": "Optionen durchsuchen",
+      "fr": "Rechercher une option"
     },
     "equipment.artworkUnavailable": {
       "en": "Could not load the device image. You can still use the module settings.",
-      "ru": "Не удалось загрузить изображение. Настройки модуля доступны."
+      "ru": "Не удалось загрузить изображение. Настройки модуля доступны.",
+      "uk": "Не вдалося завантажити зображення пристрою. Налаштування модуля й далі доступні.",
+      "de": "Das Gerätebild konnte nicht geladen werden. Die Moduleinstellungen sind weiterhin verfügbar.",
+      "fr": "Impossible de charger l’image de l’appareil. Les réglages du module restent accessibles."
     },
     "equipment.ampPower": {
       "en": "Power",
-      "ru": "Питание"
+      "ru": "Питание",
+      "uk": "Живлення",
+      "de": "Netzschalter",
+      "fr": "Alimentation"
+    },
+    "equipment.turnDial": {
+      "en": "Drag vertically or hold Ctrl (⌘) and turn in a circle. Hold Shift for fine adjustment.",
+      "ru": "Тяните вверх или вниз. С Ctrl (⌘) крутите по кругу. Для точной настройки удерживайте Shift.",
+      "uk": "Перетягуйте вгору або вниз чи обертайте по колу, утримуючи Ctrl (⌘). Для точного налаштування утримуйте Shift.",
+      "de": "Vertikal ziehen oder mit gedrückter Strg-Taste (⌘) im Kreis drehen. Für die Feinabstimmung Umschalt gedrückt halten.",
+      "fr": "Faites glisser verticalement ou tournez en maintenant Ctrl (⌘). Maintenez Maj pour un réglage fin."
     },
     "equipment.dragUpOrDown": {
       "en": "Drag up or down",
-      "ru": "Перетаскивайте вверх или вниз"
+      "ru": "Перетаскивайте вверх или вниз",
+      "uk": "Перетягуйте вгору або вниз",
+      "de": "Nach oben oder unten ziehen",
+      "fr": "Faire glisser vers le haut ou le bas"
     },
     "equipment.showAmplifierControls": {
       "en": "Show amplifier controls",
-      "ru": "Показать панель усилителя"
+      "ru": "Показать панель усилителя",
+      "uk": "Показати регулятори підсилювача",
+      "de": "Verstärkerregler anzeigen",
+      "fr": "Afficher les commandes de l’ampli"
     },
     "equipment.showRear": {
       "en": "Show rear panel",
-      "ru": "Показать заднюю панель"
+      "ru": "Показать заднюю панель",
+      "uk": "Показати задню панель",
+      "de": "Rückseite anzeigen",
+      "fr": "Afficher la face arrière"
     },
     "equipment.showFront": {
       "en": "Show front panel",
-      "ru": "Показать переднюю панель"
+      "ru": "Показать переднюю панель",
+      "uk": "Показати передню панель",
+      "de": "Vorderseite anzeigen",
+      "fr": "Afficher la face avant"
     },
     "equipment.showCabinet": {
       "en": "Show speakers and microphones",
-      "ru": "Показать динамики и микрофоны"
+      "ru": "Показать динамики и микрофоны",
+      "uk": "Показати динаміки й мікрофони",
+      "de": "Lautsprecher und Mikrofone anzeigen",
+      "fr": "Afficher les haut-parleurs et les micros"
     },
     "family.amp": {
       "en": "Amps",
-      "ru": "Усилители"
+      "ru": "Усилители",
+      "uk": "Підсилювачі",
+      "de": "Verstärker",
+      "fr": "Amplis"
     },
     "family.cabinet": {
       "en": "Cabinets",
-      "ru": "Кабинеты"
+      "ru": "Кабинеты",
+      "uk": "Кабінети",
+      "de": "Boxen",
+      "fr": "Baffles"
     },
     "family.chorus": {
       "en": "Chorus",
-      "ru": "Хорус"
+      "ru": "Хорус",
+      "uk": "Хорус",
+      "de": "Chorus",
+      "fr": "Chorus"
     },
     "family.delay": {
       "en": "Delay",
-      "ru": "Задержка"
+      "ru": "Задержка",
+      "uk": "Затримка",
+      "de": "Delay",
+      "fr": "Delay"
     },
     "family.distortion": {
       "en": "Distortion",
-      "ru": "Дисторшн"
+      "ru": "Дисторшн",
+      "uk": "Дисторшн",
+      "de": "Distortion",
+      "fr": "Distorsion"
     },
     "family.dynamics": {
       "en": "Dynamics",
-      "ru": "Динамика"
+      "ru": "Динамика",
+      "uk": "Динаміка",
+      "de": "Dynamik",
+      "fr": "Dynamique"
     },
     "family.effect": {
       "en": "Effects",
-      "ru": "Эффекты"
+      "ru": "Эффекты",
+      "uk": "Ефекти",
+      "de": "Effekte",
+      "fr": "Effets"
     },
     "family.eq": {
       "en": "EQ",
-      "ru": "Эквалайзеры"
+      "ru": "Эквалайзеры",
+      "uk": "Еквалайзери",
+      "de": "EQ",
+      "fr": "Égaliseurs"
     },
     "family.filter": {
       "en": "Filters",
-      "ru": "Фильтры"
+      "ru": "Фильтры",
+      "uk": "Фільтри",
+      "de": "Filter",
+      "fr": "Filtres"
     },
     "family.fuzz": {
       "en": "Fuzz",
-      "ru": "Фузз"
+      "ru": "Фузз",
+      "uk": "Фуз",
+      "de": "Fuzz",
+      "fr": "Fuzz"
     },
     "family.gate": {
       "en": "Gates",
-      "ru": "Шумоподавление"
+      "ru": "Шумоподавление",
+      "uk": "Гейти",
+      "de": "Gates",
+      "fr": "Gates"
     },
     "family.impulse": {
       "en": "Impulse responses",
-      "ru": "Импульсы"
+      "ru": "Импульсы",
+      "uk": "Імпульсні характеристики",
+      "de": "Impulsantworten",
+      "fr": "Réponses impulsionnelles"
     },
     "family.mix": {
       "en": "Mix",
-      "ru": "Микшеры"
+      "ru": "Микшеры",
+      "uk": "Мікс",
+      "de": "Mix",
+      "fr": "Mixage"
     },
     "family.modulation": {
       "en": "Modulation",
-      "ru": "Модуляция"
+      "ru": "Модуляция",
+      "uk": "Модуляція",
+      "de": "Modulation",
+      "fr": "Modulation"
     },
     "family.neural": {
       "en": "NAM models",
-      "ru": "Модели NAM"
+      "ru": "Модели NAM",
+      "uk": "Моделі NAM",
+      "de": "NAM-Modelle",
+      "fr": "Modèles NAM"
     },
     "family.overdrive": {
       "en": "Overdrive",
-      "ru": "Овердрайв"
+      "ru": "Овердрайв",
+      "uk": "Овердрайв",
+      "de": "Overdrive",
+      "fr": "Overdrive"
     },
     "family.phaser": {
       "en": "Phaser",
-      "ru": "Фейзер"
+      "ru": "Фейзер",
+      "uk": "Фейзер",
+      "de": "Phaser",
+      "fr": "Phaser"
     },
     "family.pitch": {
       "en": "Pitch",
-      "ru": "Высота тона"
+      "ru": "Высота тона",
+      "uk": "Висота тону",
+      "de": "Tonhöhe",
+      "fr": "Hauteur"
     },
     "family.reverb": {
       "en": "Reverb",
-      "ru": "Реверберация"
+      "ru": "Реверберация",
+      "uk": "Реверберація",
+      "de": "Hall",
+      "fr": "Réverbération"
     },
     "family.room": {
       "en": "Room",
-      "ru": "Помещение"
+      "ru": "Помещение",
+      "uk": "Приміщення",
+      "de": "Raum",
+      "fr": "Pièce"
     },
     "family.routing": {
       "en": "Routing",
-      "ru": "Маршрутизация"
+      "ru": "Маршрутизация",
+      "uk": "Маршрутизація",
+      "de": "Routing",
+      "fr": "Routage"
     },
     "family.split": {
       "en": "Split",
-      "ru": "Разветвители"
+      "ru": "Разветвители",
+      "uk": "Розгалуження",
+      "de": "Aufteilung",
+      "fr": "Séparation"
     },
     "levels.clearOverloadIndicator": {
       "en": "Clear overload indicator · {side}",
-      "ru": "Сбросить индикатор перегрузки · {side}"
+      "ru": "Сбросить индикатор перегрузки · {side}",
+      "uk": "Скинути індикатор перевантаження · {side}",
+      "de": "Übersteuerungsanzeige zurücksetzen · {side}",
+      "fr": "Réinitialiser le témoin de surcharge · {side}"
     },
     "levels.dspLoad": {
       "en": "DSP load",
-      "ru": "Нагрузка DSP"
+      "ru": "Нагрузка DSP",
+      "uk": "Навантаження DSP",
+      "de": "DSP-Auslastung",
+      "fr": "Charge DSP"
     },
     "levels.gain": {
       "en": "{side} gain",
-      "ru": "{side} · усиление"
+      "ru": "{side} · усиление",
+      "uk": "{side} · підсилення",
+      "de": "{side} · Verstärkung",
+      "fr": "{side} · gain"
     },
     "levels.resetGain": {
       "en": "Reset {side} gain to {db} dB",
-      "ru": "{side} · вернуть усиление к {db} дБ"
+      "ru": "{side} · вернуть усиление к {db} дБ",
+      "uk": "{side} · повернути підсилення до {db} дБ",
+      "de": "{side} · Verstärkung auf {db} dB zurücksetzen",
+      "fr": "{side} · rétablir le gain à {db} dB"
     },
     "levels.muteInput": {
       "en": "Mute input",
-      "ru": "Заглушить вход"
+      "ru": "Заглушить вход",
+      "uk": "Вимкнути вхід",
+      "de": "Eingang stummschalten",
+      "fr": "Couper l’entrée"
     },
     "levels.resetClipHint": {
       "en": "Clipping. Click to reset.",
-      "ru": "Перегрузка. Нажмите для сброса."
+      "ru": "Перегрузка. Нажмите для сброса.",
+      "uk": "Перевантаження. Клацніть, щоб скинути індикатор.",
+      "de": "Übersteuerung. Zum Zurücksetzen klicken.",
+      "fr": "Écrêtage. Cliquez pour réinitialiser."
     },
     "levels.unmuteInput": {
       "en": "Unmute input",
-      "ru": "Включить вход"
+      "ru": "Включить вход",
+      "uk": "Увімкнути вхід",
+      "de": "Eingang aktivieren",
+      "fr": "Activer l’entrée"
     },
     "library.addModule": {
       "en": "Add a module",
-      "ru": "Добавить модуль"
+      "ru": "Добавить модуль",
+      "uk": "Додати модуль",
+      "de": "Modul hinzufügen",
+      "fr": "Ajouter un module"
     },
     "library.categories": {
       "en": "Categories",
-      "ru": "Категории"
+      "ru": "Категории",
+      "uk": "Категорії",
+      "de": "Kategorien",
+      "fr": "Catégories"
     },
     "library.chooseCategory": {
       "en": "Choose a category",
-      "ru": "Выберите категорию"
+      "ru": "Выберите категорию",
+      "uk": "Виберіть категорію",
+      "de": "Kategorie wählen",
+      "fr": "Choisir une catégorie"
     },
     "library.clearFilters": {
       "en": "Clear filters",
-      "ru": "Сбросить фильтры"
+      "ru": "Сбросить фильтры",
+      "uk": "Скинути фільтри",
+      "de": "Filter zurücksetzen",
+      "fr": "Effacer les filtres"
     },
     "library.clearSearch": {
       "en": "Clear search",
-      "ru": "Очистить поиск"
+      "ru": "Очистить поиск",
+      "uk": "Очистити пошук",
+      "de": "Suche löschen",
+      "fr": "Effacer la recherche"
     },
     "library.pedals": {
       "en": "Pedals and effects",
-      "ru": "Педали и эффекты"
+      "ru": "Педали и эффекты",
+      "uk": "Педалі й ефекти",
+      "de": "Pedale und Effekte",
+      "fr": "Pédales et effets"
     },
     "library.impulses": {
       "en": "Impulse responses (IR)",
-      "ru": "Импульсы (IR)"
+      "ru": "Импульсы (IR)",
+      "uk": "Імпульсні характеристики (IR)",
+      "de": "Impulsantworten (IR)",
+      "fr": "Réponses impulsionnelles (IR)"
     },
     "library.emptyNam": {
       "en": "Import a .nam file to add your first model.",
-      "ru": "Загрузите файл .nam, чтобы добавить первую модель."
+      "ru": "Загрузите файл .nam, чтобы добавить первую модель.",
+      "uk": "Імпортуйте файл .nam, щоб додати першу модель.",
+      "de": "Importiere eine .nam-Datei, um dein erstes Modell hinzuzufügen.",
+      "fr": "Importez un fichier .nam pour ajouter votre premier modèle."
     },
     "library.emptyIr": {
       "en": "Import a .wav file to add your first impulse response.",
-      "ru": "Загрузите файл .wav, чтобы добавить первый импульс."
+      "ru": "Загрузите файл .wav, чтобы добавить первый импульс.",
+      "uk": "Імпортуйте файл .wav, щоб додати першу імпульсну характеристику.",
+      "de": "Importiere eine .wav-Datei, um deine erste Impulsantwort hinzuzufügen.",
+      "fr": "Importez un fichier .wav pour ajouter votre première réponse impulsionnelle."
     },
     "library.importNamWav": {
       "en": "Import NAM / WAV…",
-      "ru": "Импорт NAM / WAV…"
+      "ru": "Импорт NAM / WAV…",
+      "uk": "Імпортувати NAM / WAV…",
+      "de": "NAM / WAV importieren…",
+      "fr": "Importer NAM / WAV…"
     },
     "library.importNam": {
       "en": "Import NAM…",
-      "ru": "Загрузить NAM…"
+      "ru": "Загрузить NAM…",
+      "uk": "Імпортувати NAM…",
+      "de": "NAM importieren…",
+      "fr": "Importer un NAM…"
     },
     "library.importIr": {
       "en": "Import IR (.wav)…",
-      "ru": "Загрузить импульс (.wav)…"
+      "ru": "Загрузить импульс (.wav)…",
+      "uk": "Імпортувати IR (.wav)…",
+      "de": "IR (.wav) importieren…",
+      "fr": "Importer une IR (.wav)…"
     },
     "library.newImport": {
       "en": "Just imported",
-      "ru": "Только что загружено"
+      "ru": "Только что загружено",
+      "uk": "Щойно імпортовано",
+      "de": "Gerade importiert",
+      "fr": "Import récent"
     },
     "ir.changeModel": {
       "en": "Change impulse response, currently {name}",
-      "ru": "Сменить импульс, сейчас {name}"
+      "ru": "Сменить импульс, сейчас {name}",
+      "uk": "Змінити імпульсну характеристику. Поточна · {name}",
+      "de": "Impulsantwort wechseln. Aktuell · {name}",
+      "fr": "Changer de réponse impulsionnelle. Sélection actuelle · {name}"
     },
     "ir.chooseModel": {
       "en": "Choose an impulse response",
-      "ru": "Выберите импульс"
+      "ru": "Выберите импульс",
+      "uk": "Вибрати імпульсну характеристику",
+      "de": "Impulsantwort wählen",
+      "fr": "Choisir une réponse impulsionnelle"
     },
     "ir.active": {
       "en": "Current impulse",
-      "ru": "Текущий импульс"
+      "ru": "Текущий импульс",
+      "uk": "Поточний імпульс",
+      "de": "Aktuelle Impulsantwort",
+      "fr": "Impulsion actuelle"
     },
     "nam.changeModel": {
       "en": "Change NAM model, currently {name}",
-      "ru": "Сменить модель NAM, сейчас {name}"
+      "ru": "Сменить модель NAM, сейчас {name}",
+      "uk": "Змінити модель NAM. Поточна · {name}",
+      "de": "NAM-Modell wechseln. Aktuell · {name}",
+      "fr": "Changer de modèle NAM. Sélection actuelle · {name}"
     },
     "nam.chooseModel": {
       "en": "Choose a NAM model",
-      "ru": "Выберите модель NAM"
+      "ru": "Выберите модель NAM",
+      "uk": "Вибрати модель NAM",
+      "de": "NAM-Modell wählen",
+      "fr": "Choisir un modèle NAM"
     },
     "nam.active": {
       "en": "Current model",
-      "ru": "Текущая модель"
+      "ru": "Текущая модель",
+      "uk": "Поточна модель",
+      "de": "Aktuelles Modell",
+      "fr": "Modèle actuel"
     },
     "nam.volume": {
       "en": "Volume",
-      "ru": "Громкость"
+      "ru": "Громкость",
+      "uk": "Гучність",
+      "de": "Lautstärke",
+      "fr": "Volume"
     },
     "nam.full": {
       "en": "Full",
-      "ru": "Полная"
+      "ru": "Полная",
+      "uk": "Повний",
+      "de": "Voll",
+      "fr": "Complet"
     },
     "nam.switch": {
       "en": "Switch to {name}",
-      "ru": "Переключить на {name}"
+      "ru": "Переключить на {name}",
+      "uk": "Перемкнути на {name}",
+      "de": "Zu {name} wechseln",
+      "fr": "Passer à {name}"
     },
     "library.insertTarget": {
       "en": "Before {name}",
-      "ru": "Перед {name}"
+      "ru": "Перед {name}",
+      "uk": "Перед {name}",
+      "de": "Vor {name}",
+      "fr": "Avant {name}"
     },
     "library.loadingLibrary": {
       "en": "Loading library…",
-      "ru": "Загрузка библиотеки…"
+      "ru": "Загрузка библиотеки…",
+      "uk": "Завантаження бібліотеки…",
+      "de": "Bibliothek wird geladen…",
+      "fr": "Chargement de la bibliothèque…"
     },
     "library.noMatchingModules": {
       "en": "No matching modules",
-      "ru": "Модули не найдены"
+      "ru": "Модули не найдены",
+      "uk": "Відповідних модулів немає",
+      "de": "Keine passenden Module",
+      "fr": "Aucun module correspondant"
     },
     "library.replaceModule": {
       "en": "Replace module",
-      "ru": "Замена модуля"
+      "ru": "Замена модуля",
+      "uk": "Замінити модуль",
+      "de": "Modul ersetzen",
+      "fr": "Remplacer le module"
     },
     "library.replaceTarget": {
       "en": "In place of {name}",
-      "ru": "Вместо {name}"
+      "ru": "Вместо {name}",
+      "uk": "Замість {name}",
+      "de": "Anstelle von {name}",
+      "fr": "À la place de {name}"
     },
     "library.searchCategory": {
       "en": "Search this category",
-      "ru": "Поиск в категории"
+      "ru": "Поиск в категории",
+      "uk": "Пошук у цій категорії",
+      "de": "Diese Kategorie durchsuchen",
+      "fr": "Rechercher dans cette catégorie"
     },
     "library.searchModules": {
       "en": "Search modules",
-      "ru": "Поиск модулей"
+      "ru": "Поиск модулей",
+      "uk": "Пошук модулів",
+      "de": "Module suchen",
+      "fr": "Rechercher un module"
     },
     "library.unavailableAtThisPosition": {
       "en": "Unavailable at this position",
-      "ru": "Недоступно в этой позиции цепи"
+      "ru": "Недоступно в этой позиции цепи",
+      "uk": "Недоступно в цій позиції",
+      "de": "An dieser Stelle nicht verfügbar",
+      "fr": "Indisponible à cet emplacement"
     },
     "module.bothChannels": {
       "en": "Both channels",
-      "ru": "Оба канала"
+      "ru": "Оба канала",
+      "uk": "Обидва канали",
+      "de": "Beide Kanäle",
+      "fr": "Les deux canaux"
     },
     "module.bypassHint": {
       "en": "Compare the sound with and without this effect",
-      "ru": "Сравнить звук с эффектом и без него"
+      "ru": "Сравнить звук с эффектом и без него",
+      "uk": "Порівняти звучання з ефектом і без нього",
+      "de": "Klang mit und ohne diesen Effekt vergleichen",
+      "fr": "Comparer le son avec et sans cet effet"
     },
     "module.chainPosition": {
       "en": "Position in the chain",
-      "ru": "Порядок в цепи"
+      "ru": "Порядок в цепи",
+      "uk": "Позиція в ланцюгу",
+      "de": "Position in der Kette",
+      "fr": "Position dans la chaîne"
     },
     "module.channelRouting": {
       "en": "Channel routing",
-      "ru": "Настройка каналов"
+      "ru": "Настройка каналов",
+      "uk": "Маршрутизація каналів",
+      "de": "Kanalrouting",
+      "fr": "Routage des canaux"
     },
     "module.enlargeImage": {
       "en": "Enlarge image",
-      "ru": "Увеличить изображение"
+      "ru": "Увеличить изображение",
+      "uk": "Збільшити зображення",
+      "de": "Bild vergrößern",
+      "fr": "Agrandir l’image"
     },
     "module.faders": {
       "en": "Faders",
-      "ru": "Фейдеры"
+      "ru": "Фейдеры",
+      "uk": "Фейдери",
+      "de": "Fader",
+      "fr": "Faders"
     },
     "module.fromModule": {
       "en": "From module",
-      "ru": "От модуля"
+      "ru": "От модуля",
+      "uk": "З модуля",
+      "de": "Vom Modul",
+      "fr": "Depuis le module"
     },
     "module.image": {
       "en": "Image of {name}",
-      "ru": "Изображение модуля {name}"
+      "ru": "Изображение модуля {name}",
+      "uk": "Зображення {name}",
+      "de": "Abbildung von {name}",
+      "fr": "Image de {name}"
     },
     "module.inputSignal": {
       "en": "Input signal",
-      "ru": "Источник сигнала"
+      "ru": "Источник сигнала",
+      "uk": "Вхідний сигнал",
+      "de": "Eingangssignal",
+      "fr": "Signal d’entrée"
     },
     "module.insertBefore": {
       "en": "Insert before…",
-      "ru": "Вставить перед…"
+      "ru": "Вставить перед…",
+      "uk": "Вставити перед…",
+      "de": "Einfügen vor…",
+      "fr": "Insérer avant…"
     },
     "module.left": {
       "en": "Left",
-      "ru": "Левый"
+      "ru": "Левый",
+      "uk": "Лівий",
+      "de": "Links",
+      "fr": "Gauche"
     },
     "module.loadingControls": {
       "en": "Loading controls…",
-      "ru": "Загрузка параметров…"
+      "ru": "Загрузка параметров…",
+      "uk": "Завантаження регуляторів…",
+      "de": "Regler werden geladen…",
+      "fr": "Chargement des commandes…"
     },
     "module.missingModuleId": {
       "en": "Missing module ID",
-      "ru": "ID отсутствующего модуля"
+      "ru": "ID отсутствующего модуля",
+      "uk": "Немає ідентифікатора модуля",
+      "de": "Fehlende Modul-ID",
+      "fr": "Identifiant du module manquant"
     },
     "module.moduleControls": {
       "en": "Module controls",
-      "ru": "Параметры модуля"
+      "ru": "Параметры модуля",
+      "uk": "Регулятори модуля",
+      "de": "Modulregler",
+      "fr": "Commandes du module"
     },
     "module.moveEarlier": {
       "en": "Move earlier",
-      "ru": "Переместить раньше"
+      "ru": "Переместить раньше",
+      "uk": "Перемістити до початку",
+      "de": "Nach vorne verschieben",
+      "fr": "Déplacer vers le début"
     },
     "module.moveLater": {
       "en": "Move later",
-      "ru": "Переместить позже"
+      "ru": "Переместить позже",
+      "uk": "Перемістити до кінця",
+      "de": "Nach hinten verschieben",
+      "fr": "Déplacer vers la fin"
     },
     "module.noControls": {
       "en": "This module has no adjustable controls.",
-      "ru": "У этого модуля нет регулируемых параметров."
+      "ru": "У этого модуля нет регулируемых параметров.",
+      "uk": "Цей модуль не має регуляторів.",
+      "de": "Dieses Modul hat keine einstellbaren Regler.",
+      "fr": "Ce module ne possède aucun réglage."
     },
     "module.noMatchingControls": {
       "en": "No controls match your search.",
-      "ru": "Нет параметров с таким названием."
+      "ru": "Нет параметров с таким названием.",
+      "uk": "За запитом не знайдено регуляторів.",
+      "de": "Keine passenden Regler gefunden.",
+      "fr": "Aucune commande ne correspond à la recherche."
     },
     "module.otherControls": {
       "en": "Other controls",
-      "ru": "Другие параметры"
+      "ru": "Другие параметры",
+      "uk": "Інші регулятори",
+      "de": "Weitere Regler",
+      "fr": "Autres commandes"
     },
     "module.panelSection": {
       "en": "Panel section",
-      "ru": "Раздел панели"
+      "ru": "Раздел панели",
+      "uk": "Секція панелі",
+      "de": "Panelbereich",
+      "fr": "Section du panneau"
     },
     "module.passThrough": {
       "en": "Pass through",
-      "ru": "Сквозной сигнал"
+      "ru": "Сквозной сигнал",
+      "uk": "Пропустити без обробки",
+      "de": "Durchschleifen",
+      "fr": "Laisser passer"
     },
     "module.preparationFailed": {
       "en": "The audio engine could not prepare this module.",
-      "ru": "Движок не смог подготовить этот модуль."
+      "ru": "Движок не смог подготовить этот модуль.",
+      "uk": "Аудіорушію не вдалося підготувати цей модуль.",
+      "de": "Die Audio-Engine konnte dieses Modul nicht vorbereiten.",
+      "fr": "Le moteur audio n’a pas pu préparer ce module."
     },
     "module.process": {
       "en": "Process",
-      "ru": "Обрабатывать"
+      "ru": "Обрабатывать",
+      "uk": "Обробляти",
+      "de": "Verarbeiten",
+      "fr": "Traiter"
     },
     "module.removeBranch": {
       "en": "Remove branch",
-      "ru": "Удалить ветвь"
+      "ru": "Удалить ветвь",
+      "uk": "Видалити гілку",
+      "de": "Zweig entfernen",
+      "fr": "Supprimer la branche"
     },
     "module.removeBranchHint": {
       "en": "This removes both ends of the branch and the modules between them.",
-      "ru": "Из цепи будут удалены оба конца ветви и все модули между ними."
+      "ru": "Из цепи будут удалены оба конца ветви и все модули между ними.",
+      "uk": "Буде видалено обидва кінці гілки й усі модулі між ними.",
+      "de": "Beide Enden des Zweigs und alle Module dazwischen werden entfernt.",
+      "fr": "Les deux extrémités de la branche et tous les modules intermédiaires seront supprimés."
     },
     "module.removeThisBranch": {
       "en": "Remove this branch?",
-      "ru": "Удалить ветвь?"
+      "ru": "Удалить ветвь?",
+      "uk": "Видалити цю гілку?",
+      "de": "Diesen Zweig entfernen?",
+      "fr": "Supprimer cette branche ?"
     },
     "module.replace": {
       "en": "Replace…",
-      "ru": "Заменить…"
+      "ru": "Заменить…",
+      "uk": "Замінити…",
+      "de": "Ersetzen…",
+      "fr": "Remplacer…"
     },
     "module.restoreAudioHint": {
       "en": "Import the original NAM or WAV to restore this sound.",
-      "ru": "Импортируйте исходный файл NAM или WAV, чтобы вернуть этот звук."
+      "ru": "Импортируйте исходный файл NAM или WAV, чтобы вернуть этот звук.",
+      "uk": "Імпортуйте вихідний файл NAM або WAV, щоб відновити звучання.",
+      "de": "Importiere die ursprüngliche NAM- oder WAV-Datei, um den Klang wiederherzustellen.",
+      "fr": "Importez le fichier NAM ou WAV d’origine pour retrouver ce son."
     },
     "module.restoreReleaseHint": {
       "en": "This preset uses a different version. Choose the available version or bypass this slot.",
-      "ru": "В пресете другая версия. Выберите доступную версию или включите обход."
+      "ru": "В пресете другая версия. Выберите доступную версию или включите обход.",
+      "uk": "У цьому пресеті використано іншу версію. Виберіть доступну версію або ввімкніть обхід цього слота.",
+      "de": "Dieses Preset verwendet eine andere Version. Wähle die verfügbare Version oder schalte den Slot auf Bypass.",
+      "fr": "Ce preset utilise une autre version. Choisissez la version disponible ou activez le bypass de cet emplacement."
     },
     "module.retryPreparation": {
       "en": "Retry preparation",
-      "ru": "Повторить подготовку"
+      "ru": "Повторить подготовку",
+      "uk": "Повторити підготовку",
+      "de": "Vorbereitung wiederholen",
+      "fr": "Réessayer la préparation"
     },
     "module.right": {
       "en": "Right",
-      "ru": "Правый"
+      "ru": "Правый",
+      "uk": "Правий",
+      "de": "Rechts",
+      "fr": "Droite"
     },
     "module.searchControls": {
       "en": "Find a control",
-      "ru": "Поиск параметров"
+      "ru": "Поиск параметров",
+      "uk": "Знайти регулятор",
+      "de": "Regler suchen",
+      "fr": "Rechercher une commande"
     },
     "module.searchControlsPlaceholder": {
       "en": "Find a control…",
-      "ru": "Найти параметр…"
+      "ru": "Найти параметр…",
+      "uk": "Знайти регулятор…",
+      "de": "Regler suchen…",
+      "fr": "Rechercher une commande…"
     },
     "module.selectedModuleSettings": {
       "en": "Selected module settings",
-      "ru": "Настройка выбранного модуля"
+      "ru": "Настройка выбранного модуля",
+      "uk": "Налаштування вибраного модуля",
+      "de": "Einstellungen des ausgewählten Moduls",
+      "fr": "Réglages du module sélectionné"
     },
     "module.splitStereo": {
       "en": "Split into separate L and R modules",
-      "ru": "Разделить модуль на L и R"
+      "ru": "Разделить модуль на L и R",
+      "uk": "Розділити на окремі модулі L та R",
+      "de": "In separate L- und R-Module aufteilen",
+      "fr": "Séparer en deux modules G et D"
     },
     "module.sumStereo": {
       "en": "Sum L + R",
-      "ru": "Сумма L + R"
+      "ru": "Сумма L + R",
+      "uk": "Сумувати L + R",
+      "de": "L + R summieren",
+      "fr": "Additionner G + D"
     },
     "nav.settings": {
       "en": "Settings",
-      "ru": "Настройки"
+      "ru": "Настройки",
+      "uk": "Налаштування",
+      "de": "Einstellungen",
+      "fr": "Réglages"
     },
     "nav.tuner": {
       "en": "Tuner",
-      "ru": "Тюнер"
+      "ru": "Тюнер",
+      "uk": "Тюнер",
+      "de": "Stimmgerät",
+      "fr": "Accordeur"
     },
     "preference.decimalSeparator": {
       "en": ".",
-      "ru": ","
+      "ru": ",",
+      "uk": ",",
+      "de": ",",
+      "fr": ","
     },
     "preset.active": {
       "en": "Active",
-      "ru": "Активен"
+      "ru": "Активен",
+      "uk": "Активний",
+      "de": "Aktiv",
+      "fr": "Actif"
     },
     "preset.allBanks": {
       "en": "All banks",
-      "ru": "Все банки"
+      "ru": "Все банки",
+      "uk": "Усі банки",
+      "de": "Alle Bänke",
+      "fr": "Toutes les banques"
     },
     "preset.delete": {
       "en": "Delete preset",
-      "ru": "Удалить пресет"
+      "ru": "Удалить пресет",
+      "uk": "Видалити пресет",
+      "de": "Preset löschen",
+      "fr": "Supprimer le preset"
     },
     "preset.deleteNamed": {
       "en": "Delete “{name}”",
-      "ru": "Удалить «{name}»"
+      "ru": "Удалить «{name}»",
+      "uk": "Видалити «{name}»",
+      "de": "„{name}“ löschen",
+      "fr": "Supprimer « {name} »"
     },
     "preset.deleteQuestion": {
       "en": "Delete this preset?",
-      "ru": "Удалить этот пресет?"
+      "ru": "Удалить этот пресет?",
+      "uk": "Видалити цей пресет?",
+      "de": "Dieses Preset löschen?",
+      "fr": "Supprimer ce preset ?"
     },
     "preset.deleteActive": {
       "en": "The preset will be removed from My presets. Your current sound will stay open as an unsaved preset.",
-      "ru": "Пресет исчезнет из раздела «Мои пресеты». Текущая цепь продолжит звучать, её можно будет сохранить заново."
+      "ru": "Пресет исчезнет из раздела «Мои пресеты». Текущая цепь продолжит звучать, её можно будет сохранить заново.",
+      "uk": "Пресет буде видалено з розділу «Мої пресети». Поточний звук залишиться відкритим як незбережений пресет.",
+      "de": "Das Preset wird aus „Meine Presets“ entfernt. Der aktuelle Klang bleibt als ungespeichertes Preset geöffnet.",
+      "fr": "Le preset sera supprimé de « Mes presets ». Le son actuel restera ouvert sous forme de preset non enregistré."
     },
     "preset.deleteHint": {
       "en": "This removes the saved preset from this computer. Your current sound will stay the same.",
-      "ru": "Сохранённый пресет будет удалён с этого компьютера. Текущий звук сохранится."
+      "ru": "Сохранённый пресет будет удалён с этого компьютера. Текущий звук сохранится.",
+      "uk": "Збережений пресет буде видалено з цього комп’ютера. Поточне звучання збережеться.",
+      "de": "Das gespeicherte Preset wird von diesem Computer gelöscht. Der aktuelle Klang bleibt erhalten.",
+      "fr": "Le preset enregistré sera supprimé de cet ordinateur. Le son actuel restera inchangé."
     },
     "preset.deleted": {
       "en": "Preset deleted.",
-      "ru": "Пресет удалён."
+      "ru": "Пресет удалён.",
+      "uk": "Пресет видалено.",
+      "de": "Preset gelöscht.",
+      "fr": "Preset supprimé."
     },
     "native.preset.deleteStale": {
       "en": "This preset changed or is no longer available. Check the refreshed list.",
-      "ru": "Пресет изменился или больше недоступен. Проверьте обновлённый список."
+      "ru": "Пресет изменился или больше недоступен. Проверьте обновлённый список.",
+      "uk": "Цей пресет змінено або він більше недоступний. Перевірте оновлений список.",
+      "de": "Dieses Preset wurde geändert oder ist nicht mehr verfügbar. Prüfe die aktualisierte Liste.",
+      "fr": "Ce preset a été modifié ou n’est plus disponible. Consultez la liste actualisée."
     },
     "native.preset.deleteFailed": {
       "en": "Could not delete the preset. Check file permissions.",
-      "ru": "Не удалось удалить пресет. Проверьте права на файл."
+      "ru": "Не удалось удалить пресет. Проверьте права на файл.",
+      "uk": "Не вдалося видалити пресет. Перевірте права доступу до файлу.",
+      "de": "Das Preset konnte nicht gelöscht werden. Prüfe die Dateiberechtigungen.",
+      "fr": "Impossible de supprimer le preset. Vérifiez les droits d’accès au fichier."
     },
     "preset.confirmSave": {
       "en": "Save changes to the current preset before continuing?",
-      "ru": "Сохранить изменения текущего пресета перед переходом?"
+      "ru": "Сохранить изменения текущего пресета перед переходом?",
+      "uk": "Зберегти зміни в поточному пресеті, перш ніж продовжити?",
+      "de": "Änderungen am aktuellen Preset vor dem Fortfahren speichern?",
+      "fr": "Enregistrer les modifications du preset actuel avant de continuer ?"
     },
     "preset.copySuffix": {
       "en": " - copy",
-      "ru": " — копия"
+      "ru": " — копия",
+      "uk": " - копія",
+      "de": " - Kopie",
+      "fr": " - copie"
     },
     "preset.discardChanges": {
       "en": "Discard changes",
-      "ru": "Продолжить без сохранения"
+      "ru": "Продолжить без сохранения",
+      "uk": "Відхилити зміни",
+      "de": "Änderungen verwerfen",
+      "fr": "Ignorer les modifications"
     },
     "preset.edited": {
       "en": "Edited",
-      "ru": "Изменён"
+      "ru": "Изменён",
+      "uk": "Змінено",
+      "de": "Geändert",
+      "fr": "Modifié"
     },
     "preset.catalogUnavailable": {
       "en": "Could not read the preset library.",
-      "ru": "Не удалось прочитать библиотеку пресетов."
+      "ru": "Не удалось прочитать библиотеку пресетов.",
+      "uk": "Не вдалося прочитати бібліотеку пресетів.",
+      "de": "Die Preset-Bibliothek konnte nicht gelesen werden.",
+      "fr": "Impossible de lire la bibliothèque de presets."
     },
     "preset.unreadableFolders": {
       "en": "Preset folders that could not be read ({count})",
-      "ru": "Не удалось прочитать папки пресетов ({count})"
+      "ru": "Не удалось прочитать папки пресетов ({count})",
+      "uk": "Не вдалося прочитати папки пресетів ({count})",
+      "de": "Nicht lesbare Preset-Ordner ({count})",
+      "fr": "Dossiers de presets illisibles ({count})"
     },
     "preset.noPresetsToSwitch": {
       "en": "No presets to switch to. Save a preset or open a preset file.",
-      "ru": "Нет пресетов для переключения. Сохраните пресет или откройте файл."
+      "ru": "Нет пресетов для переключения. Сохраните пресет или откройте файл.",
+      "uk": "Немає інших пресетів. Збережіть пресет або відкрийте файл пресета.",
+      "de": "Keine weiteren Presets vorhanden. Speichere ein Preset oder öffne eine Preset-Datei.",
+      "fr": "Aucun autre preset disponible. Enregistrez un preset ou ouvrez un fichier de preset."
     },
     "preset.changedWhileOpening": {
       "en": "The preset changed. Your edits are still open. Try again when ready.",
-      "ru": "Пресет изменился. Правки остались в цепи. Повторите действие, когда будете готовы."
+      "ru": "Пресет изменился. Правки остались в цепи. Повторите действие, когда будете готовы.",
+      "uk": "Пресет змінено. Ваші правки залишилися відкритими. Спробуйте ще раз.",
+      "de": "Das Preset wurde geändert. Deine Bearbeitung bleibt geöffnet. Versuche es erneut.",
+      "fr": "Le preset a été modifié. Vos changements restent ouverts. Réessayez quand vous le souhaitez."
     },
     "preset.emptyLibraryHint": {
       "en": "Save your chain or open a preset file.",
-      "ru": "Сохраните цепочку или откройте файл пресета."
+      "ru": "Сохраните цепочку или откройте файл пресета.",
+      "uk": "Збережіть ланцюг або відкрийте файл пресета.",
+      "de": "Speichere deine Kette oder öffne eine Preset-Datei.",
+      "fr": "Enregistrez votre chaîne ou ouvrez un fichier de preset."
     },
     "preset.factoryCopyHint": {
       "en": "A copy of this factory preset will be saved in My presets.",
-      "ru": "Копия заводского пресета будет сохранена в «Мои пресеты»."
+      "ru": "Копия заводского пресета будет сохранена в «Мои пресеты».",
+      "uk": "Копію цього заводського пресета буде збережено в розділі «Мої пресети».",
+      "de": "Eine Kopie dieses Werks-Presets wird unter „Meine Presets“ gespeichert.",
+      "fr": "Une copie de ce preset d’usine sera enregistrée dans « Mes presets »."
     },
     "preset.findPreset": {
       "en": "Find preset",
-      "ru": "Найти пресет"
+      "ru": "Найти пресет",
+      "uk": "Знайти пресет",
+      "de": "Preset suchen",
+      "fr": "Rechercher un preset"
     },
     "preset.loadingCatalog": {
       "en": "Loading presets…",
-      "ru": "Загрузка пресетов…"
+      "ru": "Загрузка пресетов…",
+      "uk": "Завантаження пресетів…",
+      "de": "Presets werden geladen…",
+      "fr": "Chargement des presets…"
     },
     "preset.myPresets": {
       "en": "My presets",
-      "ru": "Мои пресеты"
+      "ru": "Мои пресеты",
+      "uk": "Мої пресети",
+      "de": "Meine Presets",
+      "fr": "Mes presets"
     },
     "preset.name": {
       "en": "Name",
-      "ru": "Название"
+      "ru": "Название",
+      "uk": "Назва",
+      "de": "Name",
+      "fr": "Nom"
     },
     "preset.new": {
       "en": "New",
-      "ru": "Создать"
+      "ru": "Создать",
+      "uk": "Створити",
+      "de": "Neu",
+      "fr": "Nouveau"
     },
     "preset.newHint": {
       "en": "Create an empty pedalboard",
-      "ru": "Создать пустой педалборд"
+      "ru": "Создать пустой педалборд",
+      "uk": "Створити порожній педалборд",
+      "de": "Leeres Pedalboard erstellen",
+      "fr": "Créer un pédalier vide"
     },
     "preset.newPreset": {
       "en": "New preset",
-      "ru": "Новый пресет"
+      "ru": "Новый пресет",
+      "uk": "Новий пресет",
+      "de": "Neues Preset",
+      "fr": "Nouveau preset"
     },
     "preset.nextPreset": {
       "en": "Next preset",
-      "ru": "Следующий пресет"
+      "ru": "Следующий пресет",
+      "uk": "Наступний пресет",
+      "de": "Nächstes Preset",
+      "fr": "Preset suivant"
     },
     "preset.noMatchingPresets": {
       "en": "No matching presets",
-      "ru": "Нет подходящих пресетов"
+      "ru": "Нет подходящих пресетов",
+      "uk": "Відповідних пресетів немає",
+      "de": "Keine passenden Presets",
+      "fr": "Aucun preset correspondant"
     },
     "preset.openFile": {
       "en": "Open file…",
-      "ru": "Открыть файл…"
+      "ru": "Открыть файл…",
+      "uk": "Відкрити файл…",
+      "de": "Datei öffnen…",
+      "fr": "Ouvrir un fichier…"
     },
     "preset.openLibrary": {
       "en": "Open preset library · {name}",
-      "ru": "Открыть библиотеку пресетов · {name}"
+      "ru": "Открыть библиотеку пресетов · {name}",
+      "uk": "Відкрити бібліотеку пресетів · {name}",
+      "de": "Preset-Bibliothek öffnen · {name}",
+      "fr": "Ouvrir la bibliothèque de presets · {name}"
     },
     "preset.presetBank": {
       "en": "Preset bank",
-      "ru": "Банк пресетов"
+      "ru": "Банк пресетов",
+      "uk": "Банк пресетів",
+      "de": "Preset-Bank",
+      "fr": "Banque de presets"
     },
     "preset.presetLibrary": {
       "en": "Preset library",
-      "ru": "Библиотека пресетов"
+      "ru": "Библиотека пресетов",
+      "uk": "Бібліотека пресетів",
+      "de": "Preset-Bibliothek",
+      "fr": "Bibliothèque de presets"
     },
     "preset.previousPreset": {
       "en": "Previous preset",
-      "ru": "Предыдущий пресет"
+      "ru": "Предыдущий пресет",
+      "uk": "Попередній пресет",
+      "de": "Vorheriges Preset",
+      "fr": "Preset précédent"
     },
     "preset.saveAndContinue": {
       "en": "Save and continue",
-      "ru": "Сохранить и продолжить"
+      "ru": "Сохранить и продолжить",
+      "uk": "Зберегти й продовжити",
+      "de": "Speichern und fortfahren",
+      "fr": "Enregistrer et continuer"
     },
     "preset.saveAs": {
       "en": "Save as…",
-      "ru": "Сохранить под другим именем…"
+      "ru": "Сохранить под другим именем…",
+      "uk": "Зберегти як…",
+      "de": "Speichern unter…",
+      "fr": "Enregistrer sous…"
     },
     "preset.saveCopy": {
       "en": "Save copy",
-      "ru": "Сохранить копию"
+      "ru": "Сохранить копию",
+      "uk": "Зберегти копію",
+      "de": "Kopie speichern",
+      "fr": "Enregistrer une copie"
     },
     "preset.saveCopyTitle": {
       "en": "Save a preset copy",
-      "ru": "Сохранить копию пресета"
+      "ru": "Сохранить копию пресета",
+      "uk": "Зберегти копію пресета",
+      "de": "Preset-Kopie speichern",
+      "fr": "Enregistrer une copie du preset"
     },
     "preset.saveHint": {
       "en": "Save the current preset",
-      "ru": "Сохранить текущий пресет"
+      "ru": "Сохранить текущий пресет",
+      "uk": "Зберегти поточний пресет",
+      "de": "Aktuelles Preset speichern",
+      "fr": "Enregistrer le preset actuel"
     },
     "preset.savePreset": {
       "en": "Save preset",
-      "ru": "Сохранить пресет"
+      "ru": "Сохранить пресет",
+      "uk": "Зберегти пресет",
+      "de": "Preset speichern",
+      "fr": "Enregistrer le preset"
     },
     "preset.retryCatalog": {
       "en": "Retry loading presets",
-      "ru": "Повторить загрузку пресетов"
+      "ru": "Повторить загрузку пресетов",
+      "uk": "Спробувати завантажити пресети ще раз",
+      "de": "Presets erneut laden",
+      "fr": "Réessayer de charger les presets"
     },
     "preset.unsavedChanges": {
       "en": "Unsaved changes",
-      "ru": "Изменения не сохранены"
+      "ru": "Изменения не сохранены",
+      "uk": "Незбережені зміни",
+      "de": "Ungespeicherte Änderungen",
+      "fr": "Modifications non enregistrées"
     },
     "recovery.importOriginalNamWav": {
       "en": "Import original NAM / WAV…",
-      "ru": "Импорт исходных NAM / WAV…"
+      "ru": "Импорт исходных NAM / WAV…",
+      "uk": "Імпортувати вихідний NAM / WAV…",
+      "de": "Ursprüngliche NAM- oder WAV-Datei importieren…",
+      "fr": "Importer le fichier NAM ou WAV d’origine…"
     },
     "recovery.missingCount": {
       "en": "Modules missing from this chain ({count})",
-      "ru": "В цепи отсутствуют модули ({count})"
+      "ru": "В цепи отсутствуют модули ({count})",
+      "uk": "Відсутні модулі в цьому ланцюгу ({count})",
+      "de": "Fehlende Module in dieser Kette ({count})",
+      "fr": "Modules manquants dans cette chaîne ({count})"
     },
     "recovery.missingModules": {
       "en": "Missing modules",
-      "ru": "Недостающие модули"
+      "ru": "Недостающие модули",
+      "uk": "Відсутні модулі",
+      "de": "Fehlende Module",
+      "fr": "Modules manquants"
     },
     "recovery.moduleId": {
       "en": "Module ID {name}",
-      "ru": "ID модуля {name}"
+      "ru": "ID модуля {name}",
+      "uk": "Ідентифікатор модуля {name}",
+      "de": "Modul-ID {name}",
+      "fr": "Identifiant du module {name}"
     },
     "recovery.restore": {
       "en": "View details",
-      "ru": "Подробнее"
+      "ru": "Подробнее",
+      "uk": "Докладніше",
+      "de": "Details anzeigen",
+      "fr": "Voir les détails"
     },
     "recovery.restoreAudioHint": {
       "en": "For a local model or impulse response, import the original NAM or WAV file.",
-      "ru": "Для локальной модели или импульса импортируйте тот же файл NAM или WAV."
+      "ru": "Для локальной модели или импульса импортируйте тот же файл NAM или WAV.",
+      "uk": "Щоб відновити локальну модель або імпульсну характеристику, імпортуйте вихідний файл NAM або WAV.",
+      "de": "Importiere für ein lokales Modell oder eine Impulsantwort die ursprüngliche NAM- oder WAV-Datei.",
+      "fr": "Pour une modélisation locale ou une réponse impulsionnelle, importez le fichier NAM ou WAV d’origine."
     },
     "recovery.restoreModuleHint": {
       "en": "Your settings are safe. Open a missing device on the board to replace or bypass it.",
-      "ru": "Настройки сохранены. Откройте отсутствующее устройство в цепочке, чтобы заменить его или включить обход."
+      "ru": "Настройки сохранены. Откройте отсутствующее устройство в цепочке, чтобы заменить его или включить обход.",
+      "uk": "Ваші налаштування збережено. Відкрийте відсутній пристрій на схемі, щоб замінити його або ввімкнути обхід.",
+      "de": "Deine Einstellungen bleiben erhalten. Öffne das fehlende Gerät auf dem Pedalboard, um es zu ersetzen oder auf Bypass zu schalten.",
+      "fr": "Vos réglages sont conservés. Ouvrez l’appareil manquant sur le pédalier pour le remplacer ou activer le bypass."
     },
     "recovery.slot": {
       "en": "Slot {positions}",
-      "ru": "Слот {positions}"
+      "ru": "Слот {positions}",
+      "uk": "Слот {positions}",
+      "de": "Slot {positions}",
+      "fr": "Emplacement {positions}"
     },
     "recovery.slots": {
       "en": "Slots {positions}",
-      "ru": "Слоты {positions}"
+      "ru": "Слоты {positions}",
+      "uk": "Слоти {positions}",
+      "de": "Slots {positions}",
+      "fr": "Emplacements {positions}"
     },
     "recovery.unknownModule": {
       "en": "Unknown module",
-      "ru": "Неизвестный модуль"
+      "ru": "Неизвестный модуль",
+      "uk": "Невідомий модуль",
+      "de": "Unbekanntes Modul",
+      "fr": "Module inconnu"
     },
     "routing.directSignal": {
       "en": "Direct signal",
-      "ru": "Прямой сигнал"
+      "ru": "Прямой сигнал",
+      "uk": "Прямий сигнал",
+      "de": "Direktsignal",
+      "fr": "Signal direct"
     },
     "routing.monoToStereo": {
       "en": "Mono → Stereo",
-      "ru": "Моно → Стерео"
+      "ru": "Моно → Стерео",
+      "uk": "Моно → стерео",
+      "de": "Mono → Stereo",
+      "fr": "Mono → Stéréo"
     },
     "routing.stereoToMono": {
       "en": "Stereo → Mono",
-      "ru": "Стерео → Моно"
+      "ru": "Стерео → Моно",
+      "uk": "Стерео → моно",
+      "de": "Stereo → Mono",
+      "fr": "Stéréo → Mono"
     },
     "routing.monoToBoth": {
       "en": "Mono → L/R",
-      "ru": "Моно → Л/П"
+      "ru": "Моно → Л/П",
+      "uk": "Моно → L/R",
+      "de": "Mono → L/R",
+      "fr": "Mono → G/D"
     },
     "routing.leftToBoth": {
       "en": "L → L/R",
-      "ru": "Л → Л/П"
+      "ru": "Л → Л/П",
+      "uk": "L → L/R",
+      "de": "L → L/R",
+      "fr": "G → G/D"
     },
     "routing.rightToBoth": {
       "en": "R → L/R",
-      "ru": "П → Л/П"
+      "ru": "П → Л/П",
+      "uk": "R → L/R",
+      "de": "R → L/R",
+      "fr": "D → G/D"
     },
     "routing.leftToMono": {
       "en": "L → Mono",
-      "ru": "Л → Моно"
+      "ru": "Л → Моно",
+      "uk": "L → моно",
+      "de": "L → Mono",
+      "fr": "G → Mono"
     },
     "routing.rightToMono": {
       "en": "R → Mono",
-      "ru": "П → Моно"
+      "ru": "П → Моно",
+      "uk": "R → моно",
+      "de": "R → Mono",
+      "fr": "D → Mono"
     },
     "routing.parallelLeft": {
       "en": "Parallel L",
-      "ru": "Параллельная ветка Л"
+      "ru": "Параллельная ветка Л",
+      "uk": "Паралельно L",
+      "de": "Parallel L",
+      "fr": "Parallèle G"
     },
     "routing.parallelRight": {
       "en": "Parallel R",
-      "ru": "Параллельная ветка П"
+      "ru": "Параллельная ветка П",
+      "uk": "Паралельно R",
+      "de": "Parallel R",
+      "fr": "Parallèle D"
     },
     "routing.leftChannel": {
       "en": "Left channel",
-      "ru": "Левый канал"
+      "ru": "Левый канал",
+      "uk": "Лівий канал",
+      "de": "Linker Kanal",
+      "fr": "Canal gauche"
     },
     "routing.mixerHint": {
       "en": "Level of each path in the combined signal.",
-      "ru": "Громкость каждой ветви в общей смеси."
+      "ru": "Громкость каждой ветви в общей смеси.",
+      "uk": "Рівень кожної гілки в сумарному сигналі.",
+      "de": "Pegel jedes Signalwegs im gemischten Signal.",
+      "fr": "Niveau de chaque voie dans le signal mixé."
     },
     "routing.numberOfPaths": {
       "en": "Number of paths",
-      "ru": "Число ветвей"
+      "ru": "Число ветвей",
+      "uk": "Кількість гілок",
+      "de": "Anzahl der Signalwege",
+      "fr": "Nombre de voies"
     },
     "routing.remove": {
       "en": "Remove",
-      "ru": "Удалить"
+      "ru": "Удалить",
+      "uk": "Видалити",
+      "de": "Entfernen",
+      "fr": "Supprimer"
     },
     "routing.removeMixer": {
       "en": "Remove mixer?",
-      "ru": "Удалить микшер?"
+      "ru": "Удалить микшер?",
+      "uk": "Видалити мікшер?",
+      "de": "Mixer entfernen?",
+      "fr": "Supprimer le mixeur ?"
     },
     "routing.removeMixerHint": {
       "en": "Input A will feed the next module. The other modules stay on the board.",
-      "ru": "Дальше пойдёт сигнал со входа A. Остальные модули останутся на доске."
+      "ru": "Дальше пойдёт сигнал со входа A. Остальные модули останутся на доске.",
+      "uk": "Сигнал із входу A надійде на наступний модуль. Решта модулів залишиться на схемі.",
+      "de": "Eingang A wird mit dem nächsten Modul verbunden. Die anderen Module bleiben auf dem Pedalboard.",
+      "fr": "L’entrée A alimentera le module suivant. Les autres modules resteront sur le pédalier."
     },
     "routing.removeSplitter": {
       "en": "Remove splitter?",
-      "ru": "Удалить разветвитель?"
+      "ru": "Удалить разветвитель?",
+      "uk": "Видалити розгалужувач?",
+      "de": "Splitter entfernen?",
+      "fr": "Supprimer le répartiteur ?"
     },
     "routing.removeSplitterHint": {
       "en": "The branch cables will reconnect to the upstream source.",
-      "ru": "Кабели ветвей будут подключены к прежнему источнику."
+      "ru": "Кабели ветвей будут подключены к прежнему источнику.",
+      "uk": "Кабелі гілок буде під’єднано до попереднього джерела сигналу.",
+      "de": "Die Kabel der Zweige werden wieder mit der vorgeschalteten Quelle verbunden.",
+      "fr": "Les câbles des branches seront reconnectés à la source en amont."
     },
     "routing.resizeHint": {
       "en": "To remove the last paths, move their effects and reconnect the direct cables.",
-      "ru": "Чтобы убрать последние ветви, перенесите их эффекты и восстановите прямые кабели."
+      "ru": "Чтобы убрать последние ветви, перенесите их эффекты и восстановите прямые кабели.",
+      "uk": "Щоб видалити останні гілки, перемістіть з них ефекти й відновіть прямі з’єднання.",
+      "de": "Um die letzten Signalwege zu entfernen, verschiebe ihre Effekte und stelle die direkten Kabelverbindungen wieder her.",
+      "fr": "Pour supprimer les dernières voies, déplacez leurs effets et rétablissez les connexions directes."
     },
     "routing.rightChannel": {
       "en": "Right channel",
-      "ru": "Правый канал"
+      "ru": "Правый канал",
+      "uk": "Правий канал",
+      "de": "Rechter Kanal",
+      "fr": "Canal droit"
     },
     "routing.routingDiagram": {
       "en": "Routing diagram",
-      "ru": "Схема маршрутизации"
+      "ru": "Схема маршрутизации",
+      "uk": "Схема підключення",
+      "de": "Signalfluss",
+      "fr": "Routage"
     },
     "routing.scrollRoutingDiagram": {
       "en": "Scroll routing diagram",
-      "ru": "Прокрутить схему"
+      "ru": "Прокрутить схему",
+      "uk": "Прокрутити схему підключення",
+      "de": "Durch den Signalfluss scrollen",
+      "fr": "Faire défiler le schéma de routage"
     },
     "routing.splitterHint": {
       "en": "Each output carries the same signal. Use + on a cable to add effects to that path.",
-      "ru": "Одинаковый сигнал поступает на каждый выход. Добавляйте эффекты кнопкой + на нужном кабеле."
+      "ru": "Одинаковый сигнал поступает на каждый выход. Добавляйте эффекты кнопкой + на нужном кабеле.",
+      "uk": "На всі виходи надходить однаковий сигнал. Натисніть + на кабелі, щоб додати ефект до цієї гілки.",
+      "de": "Alle Ausgänge führen dasselbe Signal. Mit + auf einem Kabel fügst du Effekte zu diesem Signalweg hinzu.",
+      "fr": "Chaque sortie transmet le même signal. Cliquez sur + sur un câble pour ajouter des effets à cette voie."
     },
     "settings.hostDeviceHint": {
       "en": "Choose inputs, outputs and buffer size in your DAW.",
-      "ru": "Выберите вход, выход и размер буфера в DAW."
+      "ru": "Выберите вход, выход и размер буфера в DAW.",
+      "uk": "Виберіть входи, виходи й розмір буфера у своїй DAW.",
+      "de": "Wähle Ein- und Ausgänge sowie die Puffergröße in deiner DAW.",
+      "fr": "Choisissez les entrées, les sorties et la taille du tampon dans votre station audionumérique."
     },
     "settings.languageSaveFailed": {
       "en": "Could not save your language preference.",
-      "ru": "Не удалось сохранить выбранный язык."
+      "ru": "Не удалось сохранить выбранный язык.",
+      "uk": "Не вдалося зберегти вибрану мову.",
+      "de": "Die Spracheinstellung konnte nicht gespeichert werden.",
+      "fr": "Impossible d’enregistrer la langue choisie."
     },
     "settings.library": {
       "en": "Library",
-      "ru": "Библиотека"
+      "ru": "Библиотека",
+      "uk": "Бібліотека",
+      "de": "Bibliothek",
+      "fr": "Bibliothèque"
     },
     "settings.namWavFolder": {
       "en": "NAM / WAV folder…",
-      "ru": "Папка NAM / WAV…"
+      "ru": "Папка NAM / WAV…",
+      "uk": "Папка NAM / WAV…",
+      "de": "NAM-/WAV-Ordner…",
+      "fr": "Dossier NAM / WAV…"
     },
     "settings.refresh": {
       "en": "Refresh",
-      "ru": "Обновить"
+      "ru": "Обновить",
+      "uk": "Оновити",
+      "de": "Aktualisieren",
+      "fr": "Actualiser"
     },
     "settings.interface": {
       "en": "Interface",
-      "ru": "Интерфейс"
+      "ru": "Интерфейс",
+      "uk": "Інтерфейс",
+      "de": "Oberfläche",
+      "fr": "Interface"
     },
     "status.processing": {
       "en": "Importing files and matching levels…",
-      "ru": "Загружаем файлы и выравниваем громкость…"
+      "ru": "Загружаем файлы и выравниваем громкость…",
+      "uk": "Імпорт файлів і вирівнювання рівнів…",
+      "de": "Dateien werden importiert und Pegel angeglichen…",
+      "fr": "Importation des fichiers et ajustement des niveaux…"
     },
     "status.audioFilesImported": {
       "en": "Imported and level matched {count} of {total} files.",
-      "ru": "Загружено с выравниванием громкости — {count} из {total}."
+      "ru": "Загружено с выравниванием громкости — {count} из {total}.",
+      "uk": "Імпортовано файлів із вирівнюванням рівнів · {count} із {total}.",
+      "de": "{count} von {total} Dateien importiert und im Pegel angeglichen.",
+      "fr": "Importation et ajustement des niveaux terminés pour {count} fichiers sur {total}."
     },
     "status.importCancelled": {
       "en": "Import cancelled.",
-      "ru": "Импорт отменён."
+      "ru": "Импорт отменён.",
+      "uk": "Імпорт скасовано.",
+      "de": "Import abgebrochen.",
+      "fr": "Importation annulée."
     },
     "status.bypassing": {
       "en": "Module {slot} stopped working. Audio is bypassing it.",
-      "ru": "Модуль {slot} перестал работать. Звук идёт в обход."
+      "ru": "Модуль {slot} перестал работать. Звук идёт в обход.",
+      "uk": "Модуль {slot} перестав працювати. Сигнал проходить в обхід.",
+      "de": "Modul {slot} reagiert nicht mehr. Das Signal wird daran vorbeigeleitet.",
+      "fr": "Le module {slot} ne répond plus. Le signal le contourne."
     },
     "status.graphUnavailableModules": {
       "en": "Unavailable modules skipped: {modules}",
-      "ru": "Пропущены недоступные модули: {modules}"
+      "ru": "Пропущены недоступные модули: {modules}",
+      "uk": "Пропущено недоступні модулі · {modules}",
+      "de": "Nicht verfügbare Module übersprungen · {modules}",
+      "fr": "Modules indisponibles ignorés · {modules}"
     },
     "status.graphDisabled": {
       "en": "Signal chain disabled: {reason}",
-      "ru": "Цепь отключена: {reason}"
+      "ru": "Цепь отключена: {reason}",
+      "uk": "Ланцюг вимкнено · {reason}",
+      "de": "Signalkette deaktiviert · {reason}",
+      "fr": "Chaîne désactivée · {reason}"
     },
     "status.graphIncompatibleSlots": {
       "en": "Incompatible slots skipped: {reason}",
-      "ru": "Пропущены несовместимые слоты: {reason}"
+      "ru": "Пропущены несовместимые слоты: {reason}",
+      "uk": "Пропущено несумісні слоти · {reason}",
+      "de": "Inkompatible Slots übersprungen · {reason}",
+      "fr": "Emplacements incompatibles ignorés · {reason}"
     },
     "status.graphPreparationFailed": {
       "en": "Could not prepare the new chain: {reason}",
-      "ru": "Не удалось подготовить новую цепь: {reason}"
+      "ru": "Не удалось подготовить новую цепь: {reason}",
+      "uk": "Не вдалося підготувати новий ланцюг · {reason}",
+      "de": "Neue Signalkette konnte nicht vorbereitet werden · {reason}",
+      "fr": "Impossible de préparer la nouvelle chaîne · {reason}"
     },
     "status.graphDelayLimit": {
       "en": "Parallel latency compensation exceeds the buffer limit.",
-      "ru": "Для компенсации задержки параллельных веток нужен буфер больше допустимого."
+      "ru": "Для компенсации задержки параллельных веток нужен буфер больше допустимого.",
+      "uk": "Компенсація затримки паралельних гілок перевищує розмір буфера.",
+      "de": "Der Latenzausgleich paralleler Signalwege überschreitet die Puffergrenze.",
+      "fr": "La compensation de latence des voies parallèles dépasse la capacité du tampon."
     },
     "status.graphInvalidLatency": {
       "en": "A parallel module reported invalid latency.",
-      "ru": "Модуль в параллельной ветке сообщил недопустимую задержку."
+      "ru": "Модуль в параллельной ветке сообщил недопустимую задержку.",
+      "uk": "Модуль у паралельній гілці повідомив некоректну затримку.",
+      "de": "Ein Modul im parallelen Signalweg meldet eine ungültige Latenz.",
+      "fr": "Un module en parallèle a signalé une latence invalide."
     },
     "status.loading": {
       "en": "ToneCoil · Loading…",
-      "ru": "ToneCoil · Загрузка…"
+      "ru": "ToneCoil · Загрузка…",
+      "uk": "ToneCoil · Завантаження…",
+      "de": "ToneCoil · Wird geladen…",
+      "fr": "ToneCoil · Chargement…"
     },
     "status.preview": {
       "en": "Preview · processor disconnected",
-      "ru": "Предпросмотр · процессор не подключён"
+      "ru": "Предпросмотр · процессор не подключён",
+      "uk": "Попередній перегляд · процесор не під’єднано",
+      "de": "Vorschau · Prozessor getrennt",
+      "fr": "Aperçu · processeur déconnecté"
     },
     "tuner.a4ReferencePitch": {
       "en": "A4 reference pitch",
-      "ru": "Опорная частота A4"
+      "ru": "Опорная частота A4",
+      "uk": "Опорна частота A4",
+      "de": "Kammerton A4",
+      "fr": "Fréquence de référence du la (A4)"
     },
     "tuner.auto": {
       "en": "Auto",
-      "ru": "Авто"
+      "ru": "Авто",
+      "uk": "Авто",
+      "de": "Auto",
+      "fr": "Auto"
     },
     "tuner.checkString": {
       "en": "Check the selected string",
-      "ru": "Проверьте выбранную струну"
+      "ru": "Проверьте выбранную струну",
+      "uk": "Перевірте вибрану струну",
+      "de": "Gewählte Saite prüfen",
+      "fr": "Vérifiez la corde sélectionnée"
     },
     "tuner.chromatic": {
       "en": "Chromatic",
-      "ru": "Хроматический"
+      "ru": "Хроматический",
+      "uk": "Хроматичний",
+      "de": "Chromatisch",
+      "fr": "Chromatique"
     },
     "tuner.dadgad": {
       "en": "DADGAD",
-      "ru": "DADGAD"
+      "ru": "DADGAD",
+      "uk": "DADGAD",
+      "de": "DADGAD",
+      "fr": "DADGAD"
     },
     "tuner.displayType": {
       "en": "Display type",
-      "ru": "Вид индикатора"
+      "ru": "Вид индикатора",
+      "uk": "Тип індикатора",
+      "de": "Anzeigeart",
+      "fr": "Type d’affichage"
     },
     "tuner.dropD": {
       "en": "Drop D",
-      "ru": "Drop D"
+      "ru": "Drop D",
+      "uk": "Drop D",
+      "de": "Drop D",
+      "fr": "Drop D"
     },
     "tuner.flat": {
       "en": "Flat",
-      "ru": "Ниже"
+      "ru": "Ниже",
+      "uk": "Нижче",
+      "de": "Zu tief",
+      "fr": "Trop bas"
     },
     "tuner.halfDown": {
       "en": "E♭ Standard",
-      "ru": "На полтона ниже"
+      "ru": "На полтона ниже",
+      "uk": "Стандартний E♭",
+      "de": "E♭-Standard",
+      "fr": "Mi♭ standard"
     },
     "tuner.inputMuted": {
       "en": "Input muted",
-      "ru": "Вход заглушён"
+      "ru": "Вход заглушён",
+      "uk": "Вхід вимкнено",
+      "de": "Eingang stumm",
+      "fr": "Entrée coupée"
     },
     "tuner.inTune": {
       "en": "In tune",
-      "ru": "В строю"
+      "ru": "В строю",
+      "uk": "Налаштовано",
+      "de": "Gestimmt",
+      "fr": "Juste"
     },
     "tuner.measuredFrequency": {
       "en": "Measured frequency",
-      "ru": "Измеренная частота"
+      "ru": "Измеренная частота",
+      "uk": "Виміряна частота",
+      "de": "Gemessene Frequenz",
+      "fr": "Fréquence mesurée"
     },
     "tuner.meter": {
       "en": "Meter",
-      "ru": "Шкала"
+      "ru": "Шкала",
+      "uk": "Шкала",
+      "de": "Skala",
+      "fr": "Jauge"
     },
     "tuner.needle": {
       "en": "Needle",
-      "ru": "Стрелка"
+      "ru": "Стрелка",
+      "uk": "Стрілка",
+      "de": "Zeiger",
+      "fr": "Aiguille"
     },
     "tuner.pitchDeviationInCents": {
       "en": "Pitch deviation in cents",
-      "ru": "Отклонение в центах"
+      "ru": "Отклонение в центах",
+      "uk": "Відхилення висоти звуку в центах",
+      "de": "Tonhöhenabweichung in Cent",
+      "fr": "Écart de hauteur en cents"
     },
     "tuner.playOneString": {
       "en": "Play one string",
-      "ru": "Сыграйте одну струну"
+      "ru": "Сыграйте одну струну",
+      "uk": "Зіграйте на одній струні",
+      "de": "Eine einzelne Saite anschlagen",
+      "fr": "Jouez une seule corde"
     },
     "tuner.playOpenString": {
       "en": "Play an open string in the selected tuning",
-      "ru": "Сыграйте открытую струну выбранного строя"
+      "ru": "Сыграйте открытую струну выбранного строя",
+      "uk": "Зіграйте на відкритій струні у вибраному строї",
+      "de": "Eine Leersaite in der gewählten Stimmung anschlagen",
+      "fr": "Jouez une corde à vide dans l’accordage choisi"
     },
     "tuner.sharp": {
       "en": "Sharp",
-      "ru": "Выше"
+      "ru": "Выше",
+      "uk": "Вище",
+      "de": "Zu hoch",
+      "fr": "Trop haut"
     },
     "tuner.silentTuning": {
       "en": "Silent tuning",
-      "ru": "Тихая настройка"
+      "ru": "Тихая настройка",
+      "uk": "Беззвучне налаштування",
+      "de": "Lautlos stimmen",
+      "fr": "Accordage silencieux"
     },
     "tuner.silentTuningHint": {
       "en": "Mute the output while tuning your guitar",
-      "ru": "Заглушить выход на время настройки гитары"
+      "ru": "Заглушить выход на время настройки гитары",
+      "uk": "Вимкнути вихідний звук під час налаштування гітари",
+      "de": "Ausgang beim Stimmen der Gitarre stummschalten",
+      "fr": "Couper la sortie pendant l’accordage de la guitare"
     },
     "tuner.standard": {
       "en": "Standard E",
-      "ru": "Стандартный E"
+      "ru": "Стандартный E",
+      "uk": "Стандартний E",
+      "de": "E-Standard",
+      "fr": "Mi standard"
     },
     "tuner.string": {
       "en": "String {number}",
-      "ru": "Струна {number}"
+      "ru": "Струна {number}",
+      "uk": "Струна {number}",
+      "de": "Saite {number}",
+      "fr": "Corde {number}"
     },
     "tuner.targetString": {
       "en": "Target string",
-      "ru": "Целевая струна"
+      "ru": "Целевая струна",
+      "uk": "Струна для налаштування",
+      "de": "Zielsaite",
+      "fr": "Corde à accorder"
     },
     "tuner.tuneDown": {
       "en": "Tune down ↓",
-      "ru": "Ослабьте ↓"
+      "ru": "Ослабьте ↓",
+      "uk": "Знизьте тон ↓",
+      "de": "Tiefer stimmen ↓",
+      "fr": "Desserrez ↓"
     },
     "tuner.tuneUp": {
       "en": "Tune up ↑",
-      "ru": "Подтяните ↑"
+      "ru": "Подтяните ↑",
+      "uk": "Підвищте тон ↑",
+      "de": "Höher stimmen ↑",
+      "fr": "Tendez ↑"
     },
     "tuner.tuning": {
       "en": "Tuning",
-      "ru": "Строй"
+      "ru": "Строй",
+      "uk": "Стрій",
+      "de": "Stimmung",
+      "fr": "Accordage"
     },
     "tuner.wholeDown": {
       "en": "D Standard",
-      "ru": "На тон ниже"
+      "ru": "На тон ниже",
+      "uk": "Стандартний D",
+      "de": "D-Standard",
+      "fr": "Ré standard"
     },
     "unit.decibels": {
       "en": "dB",
-      "ru": "дБ"
+      "ru": "дБ",
+      "uk": "дБ",
+      "de": "dB",
+      "fr": "dB"
     },
     "host.choosePreset": {
       "en": "Choose a ToneCoil preset",
-      "ru": "Выберите пресет ToneCoil"
+      "ru": "Выберите пресет ToneCoil",
+      "uk": "Виберіть пресет ToneCoil",
+      "de": "ToneCoil-Preset wählen",
+      "fr": "Choisir un preset ToneCoil"
     },
     "host.chooseAudio": {
       "en": "Choose NAM / WAV files",
-      "ru": "Выберите файлы NAM / WAV"
+      "ru": "Выберите файлы NAM / WAV",
+      "uk": "Виберіть файли NAM / WAV",
+      "de": "NAM- oder WAV-Dateien wählen",
+      "fr": "Choisir des fichiers NAM ou WAV"
     },
     "host.chooseNam": {
       "en": "Choose NAM models (.nam)",
-      "ru": "Выберите модели NAM (.nam)"
+      "ru": "Выберите модели NAM (.nam)",
+      "uk": "Виберіть моделі NAM (.nam)",
+      "de": "NAM-Modelle wählen (.nam)",
+      "fr": "Choisir des modèles NAM (.nam)"
     },
     "host.chooseIr": {
       "en": "Choose cabinet impulses (.wav)",
-      "ru": "Выберите импульсы кабинетов (.wav)"
+      "ru": "Выберите импульсы кабинетов (.wav)",
+      "uk": "Виберіть імпульсні характеристики кабінетів (.wav)",
+      "de": "Boxenimpulse wählen (.wav)",
+      "fr": "Choisir des réponses impulsionnelles de baffles (.wav)"
     },
     "host.invalidFileName": {
       "en": "Enter a valid file name.",
-      "ru": "Введите допустимое имя файла."
+      "ru": "Введите допустимое имя файла.",
+      "uk": "Введіть коректну назву файлу.",
+      "de": "Gib einen gültigen Dateinamen ein.",
+      "fr": "Saisissez un nom de fichier valide."
     },
     "host.cannotAddModule": {
       "en": "This module cannot be added at this point in the chain.",
-      "ru": "В этой точке цепи нельзя добавить выбранный модуль."
+      "ru": "В этой точке цепи нельзя добавить выбранный модуль.",
+      "uk": "У цю позицію ланцюга неможливо додати модуль.",
+      "de": "Dieses Modul kann an dieser Stelle der Kette nicht eingefügt werden.",
+      "fr": "Ce module ne peut pas être ajouté à cet emplacement de la chaîne."
     },
     "native.dsp.savedSettingsRejected": {
       "en": "Portable DSP rejected the slot settings",
-      "ru": "Модуль отклонил сохранённые настройки"
+      "ru": "Модуль отклонил сохранённые настройки",
+      "uk": "Переносний модуль DSP відхилив налаштування слота",
+      "de": "Die portable DSP-Engine hat die Slot-Einstellungen abgelehnt",
+      "fr": "Le processeur DSP portable a refusé les réglages de l’emplacement"
     },
     "native.preset.missingModules": {
       "en": "This preset uses modules that are unavailable in this build.",
-      "ru": "Этот пресет содержит неподдерживаемые модули."
+      "ru": "Этот пресет содержит неподдерживаемые модули.",
+      "uk": "У цьому пресеті є модулі, недоступні в цій збірці.",
+      "de": "Dieses Preset verwendet Module, die in dieser Version nicht verfügbar sind.",
+      "fr": "Ce preset utilise des modules indisponibles dans cette version."
     },
     "native.audio.emptyImportFolder": {
       "en": "No NAM or WAV files in this folder.",
-      "ru": "В папке нет файлов NAM или WAV."
+      "ru": "В папке нет файлов NAM или WAV.",
+      "uk": "У цій папці немає файлів NAM або WAV.",
+      "de": "Dieser Ordner enthält keine NAM- oder WAV-Dateien.",
+      "fr": "Ce dossier ne contient aucun fichier NAM ou WAV."
     },
     "native.audio.unsupportedNamVersion": {
       "en": "Supported NAM file versions: 0.5.x to 0.7.x",
-      "ru": "Поддерживаются версии NAM от 0.5.x до 0.7.x"
+      "ru": "Поддерживаются версии NAM от 0.5.x до 0.7.x",
+      "uk": "Підтримуються версії файлів NAM від 0.5.x до 0.7.x",
+      "de": "NAM-Dateiversionen von 0.5.x bis 0.7.x werden unterstützt",
+      "fr": "Les versions 0.5.x à 0.7.x du format NAM sont prises en charge"
     },
     "native.audio.unsupportedNamArchitecture": {
       "en": "Supported NAM architectures: WaveNet, LSTM and SlimmableContainer",
-      "ru": "Поддерживаемые архитектуры NAM: WaveNet, LSTM и SlimmableContainer"
+      "ru": "Поддерживаемые архитектуры NAM: WaveNet, LSTM и SlimmableContainer",
+      "uk": "Підтримуються архітектури NAM WaveNet, LSTM та SlimmableContainer",
+      "de": "Unterstützte NAM-Architekturen sind WaveNet, LSTM und SlimmableContainer",
+      "fr": "Les architectures NAM compatibles sont WaveNet, LSTM et SlimmableContainer"
     },
     "native.audio.invalidWavFormat": {
       "en": "Choose a 1, 2 or 4 channel WAV impulse at 8–192 kHz.",
-      "ru": "Выберите импульс WAV с 1, 2 или 4 каналами и частотой 8–192 кГц."
+      "ru": "Выберите импульс WAV с 1, 2 или 4 каналами и частотой 8–192 кГц.",
+      "uk": "Виберіть імпульс WAV з 1, 2 або 4 каналами й частотою 8–192 кГц.",
+      "de": "Wähle eine WAV-Impulsantwort mit 1, 2 oder 4 Kanälen und 8–192 kHz.",
+      "fr": "Choisissez une réponse impulsionnelle WAV à 1, 2 ou 4 canaux entre 8 et 192 kHz."
     },
     "native.audio.invalidFileSize": {
       "en": "Choose a nonempty NAM file up to 16 MiB.",
-      "ru": "Выберите непустой файл NAM размером до 16 МиБ."
+      "ru": "Выберите непустой файл NAM размером до 16 МиБ.",
+      "uk": "Виберіть непорожній файл NAM розміром до 16 МіБ.",
+      "de": "Wähle eine nicht leere NAM-Datei mit höchstens 16 MiB.",
+      "fr": "Choisissez un fichier NAM non vide de 16 Mio maximum."
     },
     "native.audio.impulseMemory": {
       "en": "This impulse needs more memory than the audio engine can allocate.",
-      "ru": "Для этого импульса недостаточно памяти в звуковом движке."
+      "ru": "Для этого импульса недостаточно памяти в звуковом движке.",
+      "uk": "Для цієї імпульсної характеристики потрібно більше пам’яті, ніж може виділити аудіорушій.",
+      "de": "Diese Impulsantwort benötigt mehr Speicher, als die Audio-Engine bereitstellen kann.",
+      "fr": "Cette réponse impulsionnelle nécessite plus de mémoire que le moteur audio ne peut en allouer."
     },
     "native.audio.silentOutput": {
       "en": "Couldn’t measure the volume. The file produced silence or an invalid signal.",
-      "ru": "Громкость измерить не удалось. На выходе тишина или некорректный сигнал."
+      "ru": "Громкость измерить не удалось. На выходе тишина или некорректный сигнал.",
+      "uk": "Не вдалося виміряти гучність. Файл дав тишу або некоректний сигнал.",
+      "de": "Die Lautstärke konnte nicht gemessen werden. Die Datei lieferte Stille oder ein ungültiges Signal.",
+      "fr": "Impossible de mesurer le volume. Le fichier a produit du silence ou un signal invalide."
     },
     "native.preset.nameTaken": {
       "en": "A preset with that name already exists.",
-      "ru": "Пресет с таким именем уже существует."
+      "ru": "Пресет с таким именем уже существует.",
+      "uk": "Пресет із такою назвою вже існує.",
+      "de": "Ein Preset mit diesem Namen existiert bereits.",
+      "fr": "Un preset porte déjà ce nom."
     },
     "native.preset.activeChanged": {
       "en": "The active preset has changed.",
-      "ru": "Активный пресет изменился."
+      "ru": "Активный пресет изменился.",
+      "uk": "Активний пресет змінився.",
+      "de": "Das aktive Preset hat sich geändert.",
+      "fr": "Le preset actif a changé."
     },
     "native.preset.writeBusy": {
       "en": "Another window is saving a preset.",
-      "ru": "Файл сейчас сохраняется в другом окне."
+      "ru": "Файл сейчас сохраняется в другом окне.",
+      "uk": "В іншому вікні триває збереження пресета.",
+      "de": "In einem anderen Fenster wird gerade ein Preset gespeichert.",
+      "fr": "Un preset est en cours d’enregistrement dans une autre fenêtre."
     },
     "native.preset.invalidConverter": {
       "en": "Invalid channel converter preset.",
-      "ru": "Некорректный пресет преобразователя каналов."
+      "ru": "Некорректный пресет преобразователя каналов.",
+      "uk": "Некоректний пресет перетворювача каналів.",
+      "de": "Ungültiges Preset für die Kanalumwandlung.",
+      "fr": "Preset du convertisseur de canaux invalide."
     },
     "native.preset.invalidChannelGain": {
       "en": "Invalid channel gain.",
-      "ru": "Некорректное усиление канала."
+      "ru": "Некорректное усиление канала.",
+      "uk": "Некоректне підсилення каналу.",
+      "de": "Ungültige Kanalverstärkung.",
+      "fr": "Gain de canal invalide."
     },
     "native.preset.unknownSchema": {
       "en": "Unknown ToneCoil preset format or version.",
-      "ru": "Неизвестный формат или версия пресета ToneCoil."
+      "ru": "Неизвестный формат или версия пресета ToneCoil.",
+      "uk": "Невідомий формат або версія пресета ToneCoil.",
+      "de": "Unbekanntes Format oder unbekannte Version des ToneCoil-Presets.",
+      "fr": "Format ou version du preset ToneCoil inconnu."
     },
     "native.preset.invalidEffect": {
       "en": "The preset contains an invalid slot or effect ID.",
-      "ru": "В пресете найден некорректный слот или ID эффекта."
+      "ru": "В пресете найден некорректный слот или ID эффекта.",
+      "uk": "Пресет містить некоректний слот або ідентифікатор ефекту.",
+      "de": "Das Preset enthält einen ungültigen Slot oder eine ungültige Effekt-ID.",
+      "fr": "Le preset contient un emplacement ou un identifiant d’effet invalide."
     },
     "native.wiring.invalidPreset": {
       "en": "Invalid wiring in the preset.",
-      "ru": "Некорректная схема соединений."
+      "ru": "Некорректная схема соединений.",
+      "uk": "Некоректні з’єднання в пресеті.",
+      "de": "Ungültige Verbindungen im Preset.",
+      "fr": "Câblage du preset invalide."
     },
     "native.wiring.outputFull": {
       "en": "This output already has four cables. Add a splitter.",
-      "ru": "У этого выхода уже четыре кабеля. Добавьте разветвитель."
+      "ru": "У этого выхода уже четыре кабеля. Добавьте разветвитель.",
+      "uk": "До цього виходу вже під’єднано чотири кабелі. Додайте розгалужувач.",
+      "de": "An diesem Ausgang sind bereits vier Kabel angeschlossen. Füge einen Splitter hinzu.",
+      "fr": "Quatre câbles sont déjà branchés sur cette sortie. Ajoutez un répartiteur."
     },
     "native.wiring.legacyPairMustBeSerial": {
       "en": "Keep the modules inside this L/R pair in series.",
-      "ru": "Внутри старой пары L/R сохраните последовательное соединение."
+      "ru": "Внутри старой пары L/R сохраните последовательное соединение.",
+      "uk": "Залиште модулі цієї пари L/R з’єднаними послідовно.",
+      "de": "Belasse die Module dieses L/R-Paars in Reihe.",
+      "fr": "Conservez les modules de cette paire G/D en série."
     },
     "native.wiring.feedbackLoop": {
       "en": "This cable would create a feedback loop.",
-      "ru": "Соединение создаёт петлю обратной связи."
+      "ru": "Соединение создаёт петлю обратной связи.",
+      "uk": "Цей кабель утворить петлю зворотного зв’язку.",
+      "de": "Dieses Kabel würde eine Rückkopplungsschleife erzeugen.",
+      "fr": "Ce câble créerait une boucle de rétroaction."
     },
     "native.wiring.cableChanged": {
       "en": "This cable has changed. Select it again.",
-      "ru": "Кабель уже изменился. Выберите его снова."
+      "ru": "Кабель уже изменился. Выберите его снова.",
+      "uk": "Цей кабель змінився. Виберіть його ще раз.",
+      "de": "Dieses Kabel wurde geändert. Wähle es erneut aus.",
+      "fr": "Ce câble a changé. Sélectionnez-le à nouveau."
     },
     "native.wiring.invalidPorts": {
       "en": "Check the selected ports.",
-      "ru": "Проверьте выбранные разъёмы."
+      "ru": "Проверьте выбранные разъёмы.",
+      "uk": "Перевірте вибрані порти.",
+      "de": "Prüfe die ausgewählten Anschlüsse.",
+      "fr": "Vérifiez les ports sélectionnés."
     },
     "native.wiring.slotLimit": {
       "en": "A signal chain supports up to {limit} slots.",
-      "ru": "Цепь может содержать до {limit} слотов."
+      "ru": "Цепь может содержать до {limit} слотов.",
+      "uk": "Ланцюг сигналу підтримує до {limit} слотів.",
+      "de": "Eine Signalkette unterstützt bis zu {limit} Slots.",
+      "fr": "Une chaîne peut contenir jusqu’à {limit} emplacements."
     },
     "native.preset.invalidSlotParameter": {
       "en": "The preset contains an invalid slot parameter.",
-      "ru": "В пресете некорректный параметр слота."
+      "ru": "В пресете некорректный параметр слота.",
+      "uk": "Пресет містить некоректний параметр слота.",
+      "de": "Das Preset enthält einen ungültigen Slot-Parameter.",
+      "fr": "Le preset contient un paramètre d’emplacement invalide."
     },
     "native.preset.invalidNumericValue": {
       "en": "The preset contains an invalid numeric value.",
-      "ru": "В пресете некорректное числовое значение."
+      "ru": "В пресете некорректное числовое значение.",
+      "uk": "Пресет містить некоректне числове значення.",
+      "de": "Das Preset enthält einen ungültigen Zahlenwert.",
+      "fr": "Le preset contient une valeur numérique invalide."
     },
     "native.preset.invalidChoice": {
       "en": "The preset contains an invalid parameter selection.",
-      "ru": "В пресете некорректный выбор параметра слота."
+      "ru": "В пресете некорректный выбор параметра слота.",
+      "uk": "У пресеті вибрано некоректний варіант параметра.",
+      "de": "Das Preset enthält eine ungültige Parameterauswahl.",
+      "fr": "Le preset contient une option de paramètre invalide."
     },
     "native.preset.writeTemporaryFailed": {
       "en": "Could not write the temporary preset file.",
-      "ru": "Не удалось записать временный файл пресета."
+      "ru": "Не удалось записать временный файл пресета.",
+      "uk": "Не вдалося записати тимчасовий файл пресета.",
+      "de": "Die temporäre Preset-Datei konnte nicht geschrieben werden.",
+      "fr": "Impossible d’écrire le fichier temporaire du preset."
     },
     "native.preset.commitFailed": {
       "en": "Could not finish writing the preset.",
-      "ru": "Не удалось завершить запись пресета."
+      "ru": "Не удалось завершить запись пресета.",
+      "uk": "Не вдалося завершити запис пресета.",
+      "de": "Das Schreiben des Presets konnte nicht abgeschlossen werden.",
+      "fr": "Impossible de terminer l’enregistrement du preset."
     },
     "native.preset.destinationFailed": {
       "en": "Could not save the preset in the selected folder.",
-      "ru": "Не удалось сохранить файл пресета в выбранной папке."
+      "ru": "Не удалось сохранить файл пресета в выбранной папке.",
+      "uk": "Не вдалося зберегти пресет у вибраній папці.",
+      "de": "Das Preset konnte nicht im gewählten Ordner gespeichert werden.",
+      "fr": "Impossible d’enregistrer le preset dans le dossier sélectionné."
     },
     "native.preset.openFailed": {
       "en": "Could not open the preset file.",
-      "ru": "Не удалось открыть файл пресета."
+      "ru": "Не удалось открыть файл пресета.",
+      "uk": "Не вдалося відкрити файл пресета.",
+      "de": "Die Preset-Datei konnte nicht geöffnet werden.",
+      "fr": "Impossible d’ouvrir le fichier de preset."
     },
     "native.preset.tooLarge": {
       "en": "The preset exceeds 16 MiB.",
-      "ru": "Размер пресета превышает 16 МиБ."
+      "ru": "Размер пресета превышает 16 МиБ.",
+      "uk": "Розмір пресета перевищує 16 МіБ.",
+      "de": "Das Preset ist größer als 16 MiB.",
+      "fr": "Le preset dépasse 16 Mio."
     },
     "native.preset.emptyOrMissing": {
       "en": "The preset file is empty or inaccessible.",
-      "ru": "Пустой или недоступный файл пресета."
+      "ru": "Пустой или недоступный файл пресета.",
+      "uk": "Файл пресета порожній або недоступний.",
+      "de": "Die Preset-Datei ist leer oder nicht zugänglich.",
+      "fr": "Le fichier de preset est vide ou inaccessible."
     },
     "native.preset.invalidFile": {
       "en": "Invalid ToneCoil preset file.",
-      "ru": "Некорректный файл пресета ToneCoil."
+      "ru": "Некорректный файл пресета ToneCoil.",
+      "uk": "Некоректний файл пресета ToneCoil.",
+      "de": "Ungültige ToneCoil-Preset-Datei.",
+      "fr": "Fichier de preset ToneCoil invalide."
     },
     "native.dsp.invalidChoiceDescriptor": {
       "en": "Invalid choice descriptor",
-      "ru": "Некорректное описание параметра выбора"
+      "ru": "Некорректное описание параметра выбора",
+      "uk": "Некоректний опис параметра вибору",
+      "de": "Ungültige Beschreibung des Auswahlparameters",
+      "fr": "Description du paramètre de sélection invalide"
     },
     "native.dsp.invalidChoiceId": {
       "en": "Invalid or duplicate choice ID",
-      "ru": "Неверный или повторяющийся ID параметра выбора"
+      "ru": "Неверный или повторяющийся ID параметра выбора",
+      "uk": "Некоректний або повторний ідентифікатор параметра вибору",
+      "de": "Ungültige oder doppelte Auswahl-ID",
+      "fr": "Identifiant de sélection invalide ou en double"
     },
     "native.dsp.choiceCatalogTooLarge": {
       "en": "Choice catalog too large",
-      "ru": "Слишком большой каталог вариантов"
+      "ru": "Слишком большой каталог вариантов",
+      "uk": "Список варіантів завеликий",
+      "de": "Auswahlliste zu groß",
+      "fr": "Liste d’options trop longue"
     },
     "native.dsp.invalidChoiceCatalog": {
       "en": "Invalid or oversized choice catalog",
-      "ru": "Каталог вариантов повреждён или слишком велик"
+      "ru": "Каталог вариантов повреждён или слишком велик",
+      "uk": "Некоректний або завеликий список варіантів",
+      "de": "Ungültige oder zu große Auswahlliste",
+      "fr": "Liste d’options invalide ou trop longue"
     },
     "native.dsp.invalidControlDescriptor": {
       "en": "Invalid numeric descriptor",
-      "ru": "Некорректное описание регулятора"
+      "ru": "Некорректное описание регулятора",
+      "uk": "Некоректний опис числового параметра",
+      "de": "Ungültige Beschreibung des Zahlenparameters",
+      "fr": "Description du paramètre numérique invalide"
     },
     "native.dsp.invalidBlockDomain": {
       "en": "Invalid native block domain",
-      "ru": "Неверный формат обработки блоков модуля"
+      "ru": "Неверный формат обработки блоков модуля",
+      "uk": "Некоректні параметри блокової обробки",
+      "de": "Ungültige native Blockverarbeitung",
+      "fr": "Paramètres de traitement natif par blocs invalides"
     },
     "native.dsp.setupFailed": {
       "en": "Error during native module setup",
-      "ru": "Ошибка настройки модуля"
+      "ru": "Ошибка настройки модуля",
+      "uk": "Помилка під час налаштування нативного модуля",
+      "de": "Fehler beim Einrichten des nativen Moduls",
+      "fr": "Erreur de configuration du module natif"
     },
     "native.dsp.audioTransportFailed": {
       "en": "cannot prepare native audio transport",
-      "ru": "не удалось подготовить передачу аудиоданных"
+      "ru": "не удалось подготовить передачу аудиоданных",
+      "uk": "не вдалося підготувати передавання аудіо",
+      "de": "native Audioübertragung konnte nicht vorbereitet werden",
+      "fr": "impossible de préparer le transfert audio natif"
     },
     "native.dsp.groupSetupFailed": {
       "en": "Native module group could not initialise at slot ",
-      "ru": "Не удалось запустить группу модулей в слоте "
+      "ru": "Не удалось запустить группу модулей в слоте ",
+      "uk": "Не вдалося ініціалізувати групу нативних модулів у слоті ",
+      "de": "Initialisierung der nativen Modulgruppe fehlgeschlagen bei Slot ",
+      "fr": "Impossible d’initialiser le groupe de modules natifs à l’emplacement "
     },
     "native.dsp.invalidProcessingFormat": {
       "en": "Expected a positive sample rate and block size, and one or two channels",
-      "ru": "Нужны положительные частота дискретизации и размер блока, а также один или два канала"
+      "ru": "Нужны положительные частота дискретизации и размер блока, а также один или два канала",
+      "uk": "Потрібні додатна частота дискретизації, додатний розмір блока та один або два канали",
+      "de": "Abtastrate und Blockgröße müssen positiv sein. Ein oder zwei Kanäle sind erforderlich",
+      "fr": "La fréquence d’échantillonnage et la taille de bloc doivent être positives. Un ou deux canaux sont requis"
     },
     "native.preset.invalidChannel": {
       "en": "Invalid module channel.",
-      "ru": "Некорректный канал модуля."
+      "ru": "Некорректный канал модуля.",
+      "uk": "Некоректний канал модуля.",
+      "de": "Ungültiger Modulkanal.",
+      "fr": "Canal du module invalide."
     },
     "native.preset.unknownChannelSource": {
       "en": "Unknown channel source.",
-      "ru": "Неизвестный источник канала."
+      "ru": "Неизвестный источник канала.",
+      "uk": "Невідоме джерело каналу.",
+      "de": "Unbekannte Kanalquelle.",
+      "fr": "Source du canal inconnue."
     },
     "native.preset.useExtension": {
       "en": "Use a .tcpr file.",
-      "ru": "Укажите файл с расширением .tcpr."
+      "ru": "Укажите файл с расширением .tcpr.",
+      "uk": "Скористайтеся файлом .tcpr.",
+      "de": "Verwende eine .tcpr-Datei.",
+      "fr": "Utilisez un fichier .tcpr."
     },
     "preset.invalidPatchPort": {
       "en": "The preset contains an invalid cable port.",
-      "ru": "В пресете указан недопустимый разъём."
+      "ru": "В пресете указан недопустимый разъём.",
+      "uk": "Пресет містить некоректний порт кабелю.",
+      "de": "Das Preset enthält einen ungültigen Kabelanschluss.",
+      "fr": "Le preset contient un port de câble invalide."
     },
     "preset.invalidPosition": {
       "en": "The preset contains an invalid pedalboard position.",
-      "ru": "В пресете указана недопустимая позиция модуля."
+      "ru": "В пресете указана недопустимая позиция модуля.",
+      "uk": "Пресет містить некоректну позицію на педалборді.",
+      "de": "Das Preset enthält eine ungültige Position auf dem Pedalboard.",
+      "fr": "Le preset contient une position invalide sur le pédalier."
     },
     "preset.missingPatchRouting": {
       "en": "The preset is missing its wiring.",
-      "ru": "В пресете отсутствует схема соединений."
+      "ru": "В пресете отсутствует схема соединений.",
+      "uk": "У пресеті немає схеми з’єднань.",
+      "de": "Im Preset fehlt die Verkabelung.",
+      "fr": "Le câblage manque dans le preset."
     },
     "preset.invalidLocalSlot": {
       "en": "The preset has an invalid local audio slot.",
-      "ru": "В пресете некорректный слот локального аудио."
+      "ru": "В пресете некорректный слот локального аудио.",
+      "uk": "У пресеті є некоректний слот локального аудіо.",
+      "de": "Das Preset enthält einen ungültigen Slot für lokales Audio.",
+      "fr": "Le preset contient un emplacement audio local invalide."
     },
     "preset.invalidBranch": {
       "en": "The preset contains an invalid signal split.",
-      "ru": "В пресете некорректное разветвление сигнала."
+      "ru": "В пресете некорректное разветвление сигнала.",
+      "uk": "Пресет містить некоректне розгалуження сигналу.",
+      "de": "Das Preset enthält eine ungültige Signalaufteilung.",
+      "fr": "Le preset contient une dérivation de signal invalide."
     },
     "preset.invalidBranchReturn": {
       "en": "The signal return does not match its split.",
-      "ru": "Возврат сигнала не соответствует разветвлению."
+      "ru": "Возврат сигнала не соответствует разветвлению.",
+      "uk": "Точка повернення сигналу не відповідає розгалуженню.",
+      "de": "Die Signalrückführung passt nicht zur Aufteilung.",
+      "fr": "Le retour du signal ne correspond pas à sa dérivation."
     },
     "preset.missingBranchReturn": {
       "en": "The preset is missing a signal return.",
-      "ru": "В пресете отсутствует возврат сигнала."
+      "ru": "В пресете отсутствует возврат сигнала.",
+      "uk": "У пресеті немає точки повернення сигналу.",
+      "de": "Im Preset fehlt eine Signalrückführung.",
+      "fr": "Un retour de signal manque dans le preset."
     },
     "native.preset.chooseFile": {
       "en": "Choose a .tcpr file.",
-      "ru": "Выберите файл .tcpr."
+      "ru": "Выберите файл .tcpr.",
+      "uk": "Виберіть файл .tcpr.",
+      "de": "Wähle eine .tcpr-Datei.",
+      "fr": "Choisissez un fichier .tcpr."
     },
     "nav.signalChain": {
       "en": "Signal chain",
-      "ru": "Схема подключения"
+      "ru": "Схема подключения",
+      "uk": "Схема підключення",
+      "de": "Signalkette",
+      "fr": "Chaîne du signal"
     },
     "status.incompatibleApi": {
       "en": "This editor needs a different version of the host.",
-      "ru": "Для этого интерфейса нужна другая версия приложения."
+      "ru": "Для этого интерфейса нужна другая версия приложения.",
+      "uk": "Цей редактор потребує іншої версії основної програми.",
+      "de": "Für diesen Editor ist eine andere Host-Version erforderlich.",
+      "fr": "Cet éditeur nécessite une autre version de l’application hôte."
     },
     "board.releaseRemove": {
       "en": "Release to remove",
-      "ru": "Отпустите для удаления"
+      "ru": "Отпустите для удаления",
+      "uk": "Відпустіть, щоб видалити",
+      "de": "Zum Entfernen loslassen",
+      "fr": "Relâchez pour supprimer"
     },
     "board.dropRemove": {
       "en": "Drag here to remove",
-      "ru": "Перетащите для удаления"
+      "ru": "Перетащите для удаления",
+      "uk": "Перетягніть сюди, щоб видалити",
+      "de": "Zum Entfernen hierher ziehen",
+      "fr": "Faites glisser ici pour supprimer"
     },
     "board.emptyChain": {
       "en": "Drag a device from the library onto the cable",
-      "ru": "Перетащите устройство из библиотеки на кабель"
+      "ru": "Перетащите устройство из библиотеки на кабель",
+      "uk": "Перетягніть пристрій із бібліотеки на кабель",
+      "de": "Ziehe ein Gerät aus der Bibliothek auf das Kabel",
+      "fr": "Faites glisser un appareil de la bibliothèque sur le câble"
     },
     "board.monoDrop": {
       "en": "Mono",
-      "ru": "Моно"
+      "ru": "Моно",
+      "uk": "Моно",
+      "de": "Mono",
+      "fr": "Mono"
     },
     "board.stereo": {
       "en": "Stereo",
-      "ru": "Стерео"
+      "ru": "Стерео",
+      "uk": "Стерео",
+      "de": "Stereo",
+      "fr": "Stéréo"
     },
     "board.stereoDrop": {
       "en": "Stereo · L + R",
-      "ru": "Стерео · L + R"
+      "ru": "Стерео · L + R",
+      "uk": "Стерео · L + R",
+      "de": "Stereo · L + R",
+      "fr": "Stéréo · G + D"
     },
     "board.moveHint": {
       "en": "Click to edit · Drag to move or remove",
-      "ru": "Нажмите для настройки · Перетащите для перемещения или удаления"
+      "ru": "Нажмите для настройки · Перетащите для перемещения или удаления",
+      "uk": "Клацніть для редагування · Перетягніть, щоб перемістити або видалити",
+      "de": "Zum Bearbeiten klicken · Zum Verschieben oder Entfernen ziehen",
+      "fr": "Cliquez pour modifier · Faites glisser pour déplacer ou supprimer"
     },
     "library.devices": {
       "en": "Devices",
-      "ru": "Устройства"
+      "ru": "Устройства",
+      "uk": "Пристрої",
+      "de": "Geräte",
+      "fr": "Appareils"
     },
     "routing.inactive": {
       "en": "Idle",
-      "ru": "Пауза"
+      "ru": "Пауза",
+      "uk": "Неактивно",
+      "de": "Inaktiv",
+      "fr": "Inactif"
     },
     "routing.splitLevels": {
       "en": "Independent L and R levels",
-      "ru": "Раздельные уровни L и R"
+      "ru": "Раздельные уровни L и R",
+      "uk": "Незалежні рівні L та R",
+      "de": "Getrennte Pegel für L und R",
+      "fr": "Niveaux G et D indépendants"
     },
     "routing.sumLevels": {
       "en": "Mix L and R to mono",
-      "ru": "Сведение L и R в моно"
+      "ru": "Сведение L и R в моно",
+      "uk": "Звести L та R у моно",
+      "de": "L und R zu Mono mischen",
+      "fr": "Mixer G et D en mono"
     },
     "routing.monoMonitor": {
       "en": "Mono out",
-      "ru": "Моно"
+      "ru": "Моно",
+      "uk": "Моновихід",
+      "de": "Mono-Ausgang",
+      "fr": "Sortie mono"
     },
     "preset.sourceChanged": {
       "en": "Another editor changed this preset. Save your changes as a copy or reload the file.",
-      "ru": "Другая копия редактора изменила пресет. Сохраните изменения отдельно или откройте файл заново."
+      "ru": "Другая копия редактора изменила пресет. Сохраните изменения отдельно или откройте файл заново.",
+      "uk": "Цей пресет змінено в іншому редакторі. Збережіть свої зміни як копію або відкрийте файл знову.",
+      "de": "Dieses Preset wurde in einem anderen Editor geändert. Speichere deine Änderungen als Kopie oder lade die Datei neu.",
+      "fr": "Un autre éditeur a modifié ce preset. Enregistrez vos modifications dans une copie ou rechargez le fichier."
     },
     "status.releaseMissing": {
       "en": "This preset needs another version of this module.",
-      "ru": "Для этого пресета нужна другая версия модуля."
+      "ru": "Для этого пресета нужна другая версия модуля.",
+      "uk": "Для цього пресета потрібна інша версія модуля.",
+      "de": "Dieses Preset benötigt eine andere Version dieses Moduls.",
+      "fr": "Ce preset nécessite une autre version du module."
     },
     "status.releaseUnknown": {
       "en": "This preset has no saved version. The built-in version is playing.",
-      "ru": "В пресете не указана версия. Используется встроенная версия."
+      "ru": "В пресете не указана версия. Используется встроенная версия.",
+      "uk": "У пресеті не вказано версію модуля. Використовується вбудована версія.",
+      "de": "Im Preset ist keine Modulversion gespeichert. Die integrierte Version wird verwendet.",
+      "fr": "Aucune version n’est enregistrée dans ce preset. La version intégrée est utilisée."
     },
     "status.graphBudget": {
       "en": "This board exceeds the processing limit. Remove a module or simplify the routing.",
-      "ru": "Превышен лимит обработки. Удалите модуль или упростите схему."
+      "ru": "Превышен лимит обработки. Удалите модуль или упростите схему.",
+      "uk": "Цей педалборд перевищує ліміт обробки. Видаліть модуль або спростіть схему.",
+      "de": "Dieses Pedalboard überschreitet das Verarbeitungslimit. Entferne ein Modul oder vereinfache das Routing.",
+      "fr": "Ce pédalier dépasse la limite de traitement. Supprimez un module ou simplifiez le routage."
     },
     "host.runtimeMissing": {
       "en": "Install Microsoft Edge WebView2 Runtime, then restart ToneCoil or your DAW. Your audio project is unchanged.",
-      "ru": "Установите Microsoft Edge WebView2 Runtime и перезапустите ToneCoil или DAW. Аудиопроект не изменён."
+      "ru": "Установите Microsoft Edge WebView2 Runtime и перезапустите ToneCoil или DAW. Аудиопроект не изменён.",
+      "uk": "Установіть Microsoft Edge WebView2 Runtime і перезапустіть ToneCoil або свою DAW. Аудіопроєкт залишився без змін.",
+      "de": "Installiere die Microsoft Edge WebView2 Runtime und starte ToneCoil oder deine DAW neu. Dein Audioprojekt bleibt unverändert.",
+      "fr": "Installez Microsoft Edge WebView2 Runtime, puis redémarrez ToneCoil ou votre station audionumérique. Votre projet audio reste intact."
     },
     "host.editorTimeout": {
       "en": "The editor is taking too long to start. Try again. If this keeps happening, check WebView2 and reopen the plug-in.",
-      "ru": "Редактор долго запускается. Попробуйте ещё раз. Если это не поможет, проверьте WebView2 и откройте плагин заново."
+      "ru": "Редактор долго запускается. Попробуйте ещё раз. Если это не поможет, проверьте WebView2 и откройте плагин заново.",
+      "uk": "Запуск редактора триває надто довго. Спробуйте ще раз. Якщо помилка повториться, перевірте WebView2 та відкрийте плагін знову.",
+      "de": "Der Editor braucht zu lange zum Starten. Versuche es erneut. Wenn das Problem bestehen bleibt, prüfe WebView2 und öffne das Plug-in erneut.",
+      "fr": "L’éditeur met trop de temps à démarrer. Réessayez. Si le problème persiste, vérifiez WebView2 et rouvrez le plug-in."
     },
     "host.retryEditor": {
       "en": "Reload editor",
-      "ru": "Перезагрузить редактор"
+      "ru": "Перезагрузить редактор",
+      "uk": "Перезавантажити редактор",
+      "de": "Editor neu laden",
+      "fr": "Recharger l’éditeur"
     },
     "audio.noAsioDriver": {
       "en": "No ASIO devices found. Install the 64-bit driver for your audio interface and reopen ToneCoil.",
-      "ru": "Устройства ASIO не найдены. Установите 64-разрядный драйвер для своего аудиоинтерфейса и перезапустите ToneCoil."
+      "ru": "Устройства ASIO не найдены. Установите 64-разрядный драйвер для своего аудиоинтерфейса и перезапустите ToneCoil.",
+      "uk": "Пристроїв ASIO не знайдено. Установіть 64-розрядний драйвер аудіоінтерфейсу й перезапустіть ToneCoil.",
+      "de": "Keine ASIO-Geräte gefunden. Installiere den 64-Bit-Treiber für dein Audiointerface und starte ToneCoil neu.",
+      "fr": "Aucun périphérique ASIO détecté. Installez le pilote 64 bits de votre interface audio et relancez ToneCoil."
     },
     "audio.noActiveOutput": {
       "en": "Choose a working device and enable an output channel first.",
-      "ru": "Выберите работающее устройство и включите канал выхода."
+      "ru": "Выберите работающее устройство и включите канал выхода.",
+      "uk": "Спершу виберіть справний пристрій і ввімкніть вихідний канал.",
+      "de": "Wähle zuerst ein funktionsfähiges Gerät und aktiviere einen Ausgangskanal.",
+      "fr": "Choisissez d’abord un périphérique fonctionnel et activez un canal de sortie."
     },
     "audio.replaceOutput": {
       "en": "Selecting {next} will turn off {old}.",
-      "ru": "При выборе «{next}» отключится «{old}»."
+      "ru": "При выборе «{next}» отключится «{old}».",
+      "uk": "Якщо вибрати {next}, канал {old} буде вимкнено.",
+      "de": "Die Auswahl von {next} deaktiviert {old}.",
+      "fr": "La sélection de {next} désactivera {old}."
     },
     "audio.channelLimit": {
       "en": "Choose one or two output channels. At least one must stay on.",
-      "ru": "Включите один или два канала выхода. Нельзя отключить последний канал."
+      "ru": "Включите один или два канала выхода. Нельзя отключить последний канал.",
+      "uk": "Виберіть один або два вихідні канали. Принаймні один має залишатися ввімкненим.",
+      "de": "Wähle einen oder zwei Ausgangskanäle. Mindestens einer muss aktiv bleiben.",
+      "fr": "Choisissez un ou deux canaux de sortie. Au moins un doit rester actif."
     },
     "module.allControls": {
       "en": "Module settings",
-      "ru": "Настройки модуля"
+      "ru": "Настройки модуля",
+      "uk": "Налаштування модуля",
+      "de": "Moduleinstellungen",
+      "fr": "Réglages du module"
     },
     "module.panelView": {
       "en": "Back to the panel",
-      "ru": "Вернуться к панели"
+      "ru": "Вернуться к панели",
+      "uk": "Назад до панелі",
+      "de": "Zurück zum Panel",
+      "fr": "Retour au panneau"
     },
     "module.removeConfirm": {
       "en": "Remove {name}?",
-      "ru": "Удалить «{name}»?"
+      "ru": "Удалить «{name}»?",
+      "uk": "Видалити {name}?",
+      "de": "{name} entfernen?",
+      "fr": "Supprimer {name} ?"
     },
     "module.removeDetails": {
       "en": "You can undo this edit on the board.",
-      "ru": "Это действие можно отменить на доске."
+      "ru": "Это действие можно отменить на доске.",
+      "uk": "Цю дію можна скасувати на схемі.",
+      "de": "Diese Änderung lässt sich auf dem Pedalboard rückgängig machen.",
+      "fr": "Vous pouvez annuler cette modification sur le pédalier."
     },
     "module.removeDevice": {
       "en": "Remove {name}",
-      "ru": "Удалить «{name}»"
+      "ru": "Удалить «{name}»",
+      "uk": "Видалити {name}",
+      "de": "{name} entfernen",
+      "fr": "Supprimer {name}"
     },
     "board.limitReached": {
       "en": "Board full. Replace a module or remove one before adding more.",
-      "ru": "На доске нет места. Замените модуль или удалите один из них."
+      "ru": "На доске нет места. Замените модуль или удалите один из них.",
+      "uk": "На педалборді немає місця. Замініть або видаліть модуль, перш ніж додавати новий.",
+      "de": "Das Pedalboard ist voll. Ersetze oder entferne ein Modul, bevor du weitere hinzufügst.",
+      "fr": "Le pédalier est plein. Remplacez ou supprimez un module avant d’en ajouter un autre."
     },
     "levels.muteExport": {
       "en": "Mute silences playback and export in the DAW. Click again to resume.",
-      "ru": "Заглушение отключит воспроизведение и экспорт в DAW. Нажмите ещё раз, чтобы вернуть звук."
+      "ru": "Заглушение отключит воспроизведение и экспорт в DAW. Нажмите ещё раз, чтобы вернуть звук.",
+      "uk": "Вимкнення звуку діє на відтворення й експорт у DAW. Клацніть ще раз, щоб увімкнути звук.",
+      "de": "Die Stummschaltung gilt für Wiedergabe und Export in der DAW. Zum Aufheben erneut klicken.",
+      "fr": "La coupure du son s’applique à la lecture et à l’export dans votre station audionumérique. Cliquez à nouveau pour rétablir le son."
     },
     "board.undo": {
       "en": "Undo board edit",
-      "ru": "Отменить правку доски"
+      "ru": "Отменить правку доски",
+      "uk": "Скасувати зміну на схемі",
+      "de": "Änderung am Pedalboard rückgängig machen",
+      "fr": "Annuler la modification du pédalier"
     },
     "board.redo": {
       "en": "Redo board edit",
-      "ru": "Вернуть правку доски"
+      "ru": "Вернуть правку доски",
+      "uk": "Повторити зміну на схемі",
+      "de": "Änderung am Pedalboard wiederholen",
+      "fr": "Rétablir la modification du pédalier"
     },
     "preset.reload": {
       "en": "Reload from disk",
-      "ru": "Перечитать с диска"
+      "ru": "Перечитать с диска",
+      "uk": "Перезавантажити з диска",
+      "de": "Von Festplatte neu laden",
+      "fr": "Recharger depuis le disque"
     },
     "preset.reloadWarning": {
       "en": "Discard your unsaved changes and read the newest file?",
-      "ru": "Загрузить последнюю версию файла? Несохранённые изменения пропадут."
+      "ru": "Загрузить последнюю версию файла? Несохранённые изменения пропадут.",
+      "uk": "Відхилити незбережені зміни й прочитати останню версію файлу?",
+      "de": "Ungespeicherte Änderungen verwerfen und die neueste Datei laden?",
+      "fr": "Ignorer les modifications non enregistrées et charger la dernière version du fichier ?"
     },
     "preset.exportCompatible": {
       "en": "Export a compatible copy",
-      "ru": "Создать совместимую копию"
+      "ru": "Создать совместимую копию",
+      "uk": "Експортувати сумісну копію",
+      "de": "Kompatible Kopie exportieren",
+      "fr": "Exporter une copie compatible"
     },
     "preset.exportHint": {
       "en": "Choose a new file name. The copy keeps the control settings without pinning module versions, so the sound may change. The .tcpr file does not back up a DAW project.",
-      "ru": "Выберите новое имя. Копия сохранит настройки без привязки к версиям модулей, поэтому звучание может измениться. Файл .tcpr не заменяет резервную копию проекта DAW."
+      "ru": "Выберите новое имя. Копия сохранит настройки без привязки к версиям модулей, поэтому звучание может измениться. Файл .tcpr не заменяет резервную копию проекта DAW.",
+      "uk": "Виберіть нову назву файлу. Копія збереже налаштування регуляторів без прив’язки до версій модулів, тому звучання може змінитися. Файл .tcpr не є резервною копією проєкту DAW.",
+      "de": "Wähle einen neuen Dateinamen. Die Kopie enthält die Reglereinstellungen ohne feste Modulversionen. Dadurch kann sich der Klang ändern. Eine .tcpr-Datei sichert kein DAW-Projekt.",
+      "fr": "Choisissez un nouveau nom de fichier. La copie conserve les réglages sans imposer de version des modules. Le son peut donc changer. Le fichier .tcpr ne sauvegarde pas le projet de votre station audionumérique."
     },
     "preset.exported": {
       "en": "A separate preset was exported.",
-      "ru": "Создан отдельный файл пресета."
+      "ru": "Создан отдельный файл пресета.",
+      "uk": "Експортовано окремий пресет.",
+      "de": "Ein separates Preset wurde exportiert.",
+      "fr": "Un preset distinct a été exporté."
     },
     "status.graphTimeout": {
       "en": "Preparing the chain took over 30 seconds. Check the modules and export again.",
-      "ru": "Сборка цепочки заняла больше 30 секунд. Проверьте модули и повторите экспорт."
+      "ru": "Сборка цепочки заняла больше 30 секунд. Проверьте модули и повторите экспорт.",
+      "uk": "Підготовка ланцюга тривала понад 30 секунд. Перевірте модулі й повторіть експорт.",
+      "de": "Die Vorbereitung der Signalkette hat über 30 Sekunden gedauert. Prüfe die Module und exportiere erneut.",
+      "fr": "La préparation de la chaîne a pris plus de 30 secondes. Vérifiez les modules et relancez l’exportation."
     },
     "revision.requested": {
       "en": "Saved version",
-      "ru": "Сохранённая версия"
+      "ru": "Сохранённая версия",
+      "uk": "Збережена версія",
+      "de": "Gespeicherte Version",
+      "fr": "Version enregistrée"
     },
     "revision.local": {
       "en": "Available version",
-      "ru": "Доступная версия"
+      "ru": "Доступная версия",
+      "uk": "Доступна версія",
+      "de": "Verfügbare Version",
+      "fr": "Version disponible"
     },
     "revision.none": {
       "en": "Unavailable",
-      "ru": "Недоступно"
+      "ru": "Недоступно",
+      "uk": "Недоступна",
+      "de": "Nicht verfügbar",
+      "fr": "Indisponible"
     },
     "revision.unknown": {
       "en": "Not recorded",
-      "ru": "Не указана"
+      "ru": "Не указана",
+      "uk": "Не вказано",
+      "de": "Nicht erfasst",
+      "fr": "Non enregistrée"
     },
     "revision.use": {
       "en": "Use available version",
-      "ru": "Выбрать доступную версию"
+      "ru": "Выбрать доступную версию",
+      "uk": "Використати доступну версію",
+      "de": "Verfügbare Version verwenden",
+      "fr": "Utiliser la version disponible"
     },
     "revision.warning": {
       "en": "The sound may change. Save a copy if you want to keep the original version of this preset.",
-      "ru": "Звук может измениться. Сохраните копию, если хотите оставить исходную версию пресета."
+      "ru": "Звук может измениться. Сохраните копию, если хотите оставить исходную версию пресета.",
+      "uk": "Звучання може змінитися. Збережіть копію, щоб залишити оригінальну версію пресета.",
+      "de": "Der Klang kann sich ändern. Speichere eine Kopie, um die ursprüngliche Preset-Version zu behalten.",
+      "fr": "Le son peut changer. Enregistrez une copie pour conserver la version d’origine du preset."
     },
     "library.getStarted": {
       "en": "Import a NAM model or a WAV impulse response to add it to your library.",
-      "ru": "Чтобы пополнить библиотеку, импортируйте модель NAM или импульс WAV."
+      "ru": "Чтобы пополнить библиотеку, импортируйте модель NAM или импульс WAV.",
+      "uk": "Імпортуйте модель NAM або імпульсну характеристику WAV, щоб додати її до бібліотеки.",
+      "de": "Importiere ein NAM-Modell oder eine WAV-Impulsantwort, um deine Bibliothek zu erweitern.",
+      "fr": "Importez un modèle NAM ou une réponse impulsionnelle WAV pour l’ajouter à votre bibliothèque."
     },
     "health.title": {
       "en": "Check sound",
-      "ru": "Проверка звука"
+      "ru": "Проверка звука",
+      "uk": "Перевірити звук",
+      "de": "Klang prüfen",
+      "fr": "Vérifier le son"
     },
     "health.titleShort": {
       "en": "Check sound",
-      "ru": "Проверить звук"
+      "ru": "Проверить звук",
+      "uk": "Перевірити звук",
+      "de": "Klang prüfen",
+      "fr": "Vérifier le son"
     },
     "health.titleNew": {
       "en": "First sound",
-      "ru": "Первый звук"
+      "ru": "Первый звук",
+      "uk": "Перший звук",
+      "de": "Erster Ton",
+      "fr": "Premier son"
     },
     "health.playing": {
       "en": "Active preset",
-      "ru": "Активный пресет"
+      "ru": "Активный пресет",
+      "uk": "Активний пресет",
+      "de": "Aktives Preset",
+      "fr": "Preset actif"
     },
     "health.latency": {
       "en": "Latency",
-      "ru": "Задержка"
+      "ru": "Задержка",
+      "uk": "Затримка",
+      "de": "Latenz",
+      "fr": "Latence"
     },
     "health.samples": {
       "en": "{count} samples",
-      "ru": "{count} семпл."
+      "ru": "{count} семпл.",
+      "uk": "Семплів · {count}",
+      "de": "{count} Samples",
+      "fr": "{count} échantillons"
     },
     "health.memory": {
       "en": "Audio buffers",
-      "ru": "Память буферов"
+      "ru": "Память буферов",
+      "uk": "Аудіобуфери",
+      "de": "Audiopuffer",
+      "fr": "Tampons audio"
     },
     "health.ready": {
       "en": "Ready to play",
-      "ru": "Можно играть"
+      "ru": "Можно играть",
+      "uk": "Можна грати",
+      "de": "Spielbereit",
+      "fr": "Prêt à jouer"
     },
     "health.pending": {
       "en": "Loading sound…",
-      "ru": "Загрузка звука…"
+      "ru": "Загрузка звука…",
+      "uk": "Завантаження звуку…",
+      "de": "Klang wird geladen…",
+      "fr": "Chargement du son…"
     },
     "health.muted": {
       "en": "Playback and DAW export are muted",
-      "ru": "Звук и экспорт в DAW отключены"
+      "ru": "Звук и экспорт в DAW отключены",
+      "uk": "Звук вимкнено під час відтворення й експорту в DAW",
+      "de": "Wiedergabe und DAW-Export sind stummgeschaltet",
+      "fr": "Lecture et export audio coupés dans la station audionumérique"
     },
     "health.mutedApp": {
       "en": "Input muted",
-      "ru": "Вход отключён"
+      "ru": "Вход отключён",
+      "uk": "Вхід вимкнено",
+      "de": "Eingang stumm",
+      "fr": "Entrée coupée"
     },
     "health.silent": {
       "en": "Silent tuning is on",
-      "ru": "Включена тихая настройка"
+      "ru": "Включена тихая настройка",
+      "uk": "Увімкнено беззвучне налаштування",
+      "de": "Lautloses Stimmen ist aktiviert",
+      "fr": "Accordage silencieux activé"
     },
     "health.history": {
       "en": "Recent messages",
-      "ru": "Недавние сообщения"
+      "ru": "Недавние сообщения",
+      "uk": "Останні повідомлення",
+      "de": "Letzte Meldungen",
+      "fr": "Messages récents"
     },
     "health.retry": {
       "en": "Restart audio processing",
-      "ru": "Перезапустить обработку звука"
+      "ru": "Перезапустить обработку звука",
+      "uk": "Перезапустити обробку звуку",
+      "de": "Audioverarbeitung neu starten",
+      "fr": "Redémarrer le traitement audio"
     },
     "health.inputHost": {
       "en": "Select the guitar input on your DAW track. Turn monitoring on or play a recording.",
-      "ru": "На дорожке в DAW выберите гитарный вход. Включите мониторинг или воспроизведите запись."
+      "ru": "На дорожке в DAW выберите гитарный вход. Включите мониторинг или воспроизведите запись.",
+      "uk": "Виберіть гітарний вхід на доріжці в DAW. Увімкніть моніторинг або відтворіть запис.",
+      "de": "Wähle den Gitarreneingang auf deiner DAW-Spur. Aktiviere das Monitoring oder spiele eine Aufnahme ab.",
+      "fr": "Sélectionnez l’entrée guitare sur la piste de votre station audionumérique. Activez le retour d’écoute ou lancez un enregistrement existant."
     },
     "health.inputApp": {
       "en": "Choose your audio device and channels in Settings. Turn the volume down before testing the output.",
-      "ru": "В настройках выберите устройство и каналы. Убавьте громкость перед проверкой выхода."
+      "ru": "В настройках выберите устройство и каналы. Убавьте громкость перед проверкой выхода.",
+      "uk": "У налаштуваннях виберіть аудіопристрій і канали. Зменште гучність перед перевіркою виходу.",
+      "de": "Wähle dein Audiogerät und die Kanäle in den Einstellungen. Drehe die Lautstärke vor dem Ausgangstest herunter.",
+      "fr": "Choisissez le périphérique audio et les canaux dans les réglages. Baissez le volume avant de tester la sortie."
     },
     "health.signal": {
       "en": "Play a few notes. Check both meters. If CLIP lights up, lower the level on that side.",
-      "ru": "Сыграйте несколько нот. Проверьте оба индикатора. Если горит CLIP, убавьте уровень с этой стороны."
+      "ru": "Сыграйте несколько нот. Проверьте оба индикатора. Если горит CLIP, убавьте уровень с этой стороны.",
+      "uk": "Зіграйте кілька нот. Перевірте обидва індикатори. Якщо загориться CLIP, зменште відповідний рівень.",
+      "de": "Spiele ein paar Töne und prüfe beide Pegelanzeigen. Leuchtet CLIP auf, senke den entsprechenden Pegel.",
+      "fr": "Jouez quelques notes et observez les deux indicateurs. Si CLIP s’allume, baissez le niveau correspondant."
     },
     "health.effects": {
       "en": "Check the cables. Open a module to compare the sound with and without it.",
-      "ru": "Проверьте кабели. Откройте модуль и сравните звук с ним и без него."
+      "ru": "Проверьте кабели. Откройте модуль и сравните звук с ним и без него.",
+      "uk": "Перевірте кабелі. Відкрийте модуль, щоб порівняти звук із ним і без нього.",
+      "de": "Prüfe die Kabel. Öffne ein Modul, um den Klang mit und ohne das Modul zu vergleichen.",
+      "fr": "Vérifiez les câbles. Ouvrez un module pour comparer le son avec et sans celui-ci."
     },
     "health.clipping": {
       "en": "Signal too loud. Lower the level marked CLIP.",
-      "ru": "Слишком громкий сигнал. Убавьте уровень там, где горит CLIP."
+      "ru": "Слишком громкий сигнал. Убавьте уровень там, где горит CLIP.",
+      "uk": "Сигнал надто гучний. Зменште рівень біля позначки CLIP.",
+      "de": "Signal zu laut. Senke den mit CLIP markierten Pegel.",
+      "fr": "Signal trop fort. Baissez le niveau signalé par CLIP."
     },
     "health.missing": {
       "en": "Missing devices · {count}. Replace them or turn on bypass.",
-      "ru": "Отсутствуют устройства · {count}. Замените их или включите обход."
+      "ru": "Отсутствуют устройства · {count}. Замените их или включите обход.",
+      "uk": "Бракує пристроїв · {count}. Замініть їх або ввімкніть обхід.",
+      "de": "Fehlende Geräte · {count}. Ersetze sie oder aktiviere den Bypass.",
+      "fr": "Appareils manquants · {count}. Remplacez-les ou activez le bypass."
     },
     "health.levels": {
       "en": "Input and output",
-      "ru": "Вход и выход"
+      "ru": "Вход и выход",
+      "uk": "Вхід і вихід",
+      "de": "Ein- und Ausgang",
+      "fr": "Entrée et sortie"
     },
     "health.modules": {
       "en": "Effects",
-      "ru": "Эффекты"
+      "ru": "Эффекты",
+      "uk": "Ефекти",
+      "de": "Effekte",
+      "fr": "Effets"
     },
     "health.help": {
       "en": "Getting started",
-      "ru": "Как получить звук"
+      "ru": "Как получить звук",
+      "uk": "Початок роботи",
+      "de": "Erste Schritte",
+      "fr": "Prise en main"
     },
     "health.host": {
       "en": "Track input",
-      "ru": "Вход дорожки"
+      "ru": "Вход дорожки",
+      "uk": "Вхід доріжки",
+      "de": "Spureingang",
+      "fr": "Entrée de piste"
     },
     "levels.muteApp": {
       "en": "Mute the input. Click again to resume.",
-      "ru": "Отключить вход. Нажмите ещё раз, чтобы вернуть звук."
+      "ru": "Отключить вход. Нажмите ещё раз, чтобы вернуть звук.",
+      "uk": "Вимкнути вхід. Клацніть ще раз, щоб увімкнути.",
+      "de": "Eingang stummschalten. Zum Aktivieren erneut klicken.",
+      "fr": "Couper l’entrée. Cliquez à nouveau pour la réactiver."
     },
     "revision.retained": {
       "en": "Playing the version saved in this project",
-      "ru": "Звучит версия из проекта"
+      "ru": "Звучит версия из проекта",
+      "uk": "Використовується версія, збережена в цьому проєкті",
+      "de": "Die in diesem Projekt gespeicherte Version wird verwendet",
+      "fr": "La version enregistrée dans ce projet est utilisée"
     },
     "status.graphRenderBlocked": {
       "en": "Audio is off. Choose an available version or bypass the device.",
-      "ru": "Звук выключен. Выберите доступную версию или включите обход устройства."
+      "ru": "Звук выключен. Выберите доступную версию или включите обход устройства.",
+      "uk": "Звук вимкнено. Виберіть доступну версію або ввімкніть обхід пристрою.",
+      "de": "Der Ton ist aus. Wähle eine verfügbare Version oder schalte das Gerät auf Bypass.",
+      "fr": "Le son est coupé. Choisissez une version disponible ou activez le bypass de l’appareil."
     },
     "cabinet.useProfile": {
       "en": "From profile · {name}",
-      "ru": "Из профиля · {name}"
+      "ru": "Из профиля · {name}",
+      "uk": "З профілю · {name}",
+      "de": "Aus dem Profil · {name}",
+      "fr": "Du profil · {name}"
     },
     "cabinet.override": {
       "en": "Manual microphone choice",
-      "ru": "Микрофон выбран вручную"
+      "ru": "Микрофон выбран вручную",
+      "uk": "Вибір мікрофона вручну",
+      "de": "Manuelle Mikrofonwahl",
+      "fr": "Choix manuel du micro"
     },
     "module.quickActions": {
       "en": "Settings for {name} · Right-click or Shift+F10",
-      "ru": "Настройки «{name}» · Правая кнопка мыши или Shift+F10"
+      "ru": "Настройки «{name}» · Правая кнопка мыши или Shift+F10",
+      "uk": "Налаштування {name} · Права кнопка миші або Shift+F10",
+      "de": "Einstellungen für {name} · Rechtsklick oder Umschalt+F10",
+      "fr": "Réglages de {name} · Clic droit ou Maj+F10"
     },
     "compare.title": {
       "en": "Compare two sounds",
-      "ru": "Сравнить два звучания"
+      "ru": "Сравнить два звучания",
+      "uk": "Порівняти два звучання",
+      "de": "Zwei Klänge vergleichen",
+      "fr": "Comparer deux sons"
     },
     "compare.start": {
       "en": "Copy A to B",
-      "ru": "Скопировать A в B"
+      "ru": "Скопировать A в B",
+      "uk": "Копіювати A в B",
+      "de": "A nach B kopieren",
+      "fr": "Copier A vers B"
     },
     "compare.switch": {
       "en": "Switch to {side}",
-      "ru": "Перейти к {side}"
+      "ru": "Перейти к {side}",
+      "uk": "Перемкнути на {side}",
+      "de": "Zu {side} wechseln",
+      "fr": "Passer à {side}"
     },
     "compare.active": {
       "en": "Editing {side}",
-      "ru": "Сейчас выбран {side}"
+      "ru": "Сейчас выбран {side}",
+      "uk": "Редагування {side}",
+      "de": "Bearbeitung von {side}",
+      "fr": "Modification de {side}"
     },
     "compare.intro": {
       "en": "Keep your current sound in A and try changes in B. Each has its own undo history. Input and output levels stay the same when you switch.",
-      "ru": "Текущий звук останется в A. Меняйте настройки в B и переключайтесь между вариантами. У каждого своя история правок. При переключении уровни входа и выхода сохраняются."
+      "ru": "Текущий звук останется в A. Меняйте настройки в B и переключайтесь между вариантами. У каждого своя история правок. При переключении уровни входа и выхода сохраняются.",
+      "uk": "Залиште поточне звучання в A й випробуйте зміни в B. Кожен варіант має власну історію змін. Вхідний і вихідний рівні під час перемикання не змінюються.",
+      "de": "Behalte den aktuellen Klang in A und teste Änderungen in B. Beide haben einen eigenen Bearbeitungsverlauf. Ein- und Ausgangspegel bleiben beim Wechsel gleich.",
+      "fr": "Gardez le son actuel en A et testez vos modifications en B. Chacun a son propre historique. Les niveaux d’entrée et de sortie restent les mêmes lorsque vous passez de l’un à l’autre."
     },
     "compare.temporary": {
       "en": "You can only save the active sound. Save each as a copy before switching presets or closing the editor to keep both.",
-      "ru": "Сохраняется только выбранный вариант. Чтобы оставить оба, сохраните каждый как копию перед сменой пресета или закрытием редактора."
+      "ru": "Сохраняется только выбранный вариант. Чтобы оставить оба, сохраните каждый как копию перед сменой пресета или закрытием редактора.",
+      "uk": "Можна зберегти лише активний варіант. Щоб залишити обидва, збережіть кожен як копію, перш ніж змінити пресет або закрити редактор.",
+      "de": "Nur der aktive Klang lässt sich speichern. Speichere beide Varianten einzeln als Kopie, bevor du das Preset wechselst oder den Editor schließt.",
+      "fr": "Seul le son actif peut être enregistré. Pour garder les deux, enregistrez une copie de chacun avant de changer de preset ou de fermer l’éditeur."
     },
     "compare.keep": {
       "en": "Keep only {side}",
-      "ru": "Оставить только {side}"
+      "ru": "Оставить только {side}",
+      "uk": "Залишити лише {side}",
+      "de": "Nur {side} behalten",
+      "fr": "Garder uniquement {side}"
     },
     "compare.confirm": {
       "en": "Discard the other sound and its edit history?",
-      "ru": "Удалить второй вариант и его историю правок?"
+      "ru": "Удалить второй вариант и его историю правок?",
+      "uk": "Відхилити інший варіант та історію його змін?",
+      "de": "Den anderen Klang und seinen Bearbeitungsverlauf verwerfen?",
+      "fr": "Abandonner l’autre son et son historique de modifications ?"
     },
     "installed.local": {
       "en": "Local audio",
-      "ru": "Локальный звук"
+      "ru": "Локальный звук",
+      "uk": "Локальне аудіо",
+      "de": "Lokales Audio",
+      "fr": "Audio local"
     },
     "health.dependencies": {
       "en": "Modules in this project",
-      "ru": "Модули в проекте"
+      "ru": "Модули в проекте",
+      "uk": "Модулі цього проєкту",
+      "de": "Module in diesem Projekt",
+      "fr": "Modules du projet"
     },
     "health.playingVersion": {
       "en": "In use · {version}",
-      "ru": "В работе · {version}"
+      "ru": "В работе · {version}",
+      "uk": "Використовується · {version}",
+      "de": "In Verwendung · {version}",
+      "fr": "Version utilisée · {version}"
     },
     "health.openSlot": {
       "en": "Open {name}",
-      "ru": "Открыть «{name}»"
+      "ru": "Открыть «{name}»",
+      "uk": "Відкрити {name}",
+      "de": "{name} öffnen",
+      "fr": "Ouvrir {name}"
     },
     "health.signalFlow": {
       "en": "Open a device to check its version, change its settings or bypass it.",
-      "ru": "Откройте устройство, чтобы проверить версию, изменить настройки или включить обход."
+      "ru": "Откройте устройство, чтобы проверить версию, изменить настройки или включить обход.",
+      "uk": "Відкрийте пристрій, щоб перевірити версію, змінити налаштування або ввімкнути обхід.",
+      "de": "Öffne ein Gerät, um die Version zu prüfen, Einstellungen zu ändern oder den Bypass zu aktivieren.",
+      "fr": "Ouvrez un appareil pour vérifier sa version, modifier ses réglages ou activer le bypass."
     },
     "board.position": {
       "en": "Slot {number}",
-      "ru": "Слот {number}"
+      "ru": "Слот {number}",
+      "uk": "Слот {number}",
+      "de": "Slot {number}",
+      "fr": "Emplacement {number}"
     },
     "board.splitName": {
       "en": "Mono to Stereo",
-      "ru": "Моно в стерео"
+      "ru": "Моно в стерео",
+      "uk": "Моно в стерео",
+      "de": "Mono zu Stereo",
+      "fr": "Mono vers stéréo"
     },
     "board.sumName": {
       "en": "Stereo to Mono",
-      "ru": "Стерео в моно"
+      "ru": "Стерео в моно",
+      "uk": "Стерео в моно",
+      "de": "Stereo zu Mono",
+      "fr": "Stéréo vers mono"
     },
     "preset.favorite": {
       "en": "Favorites",
-      "ru": "Избранное"
+      "ru": "Избранное",
+      "uk": "Обране",
+      "de": "Favoriten",
+      "fr": "Favoris"
     },
     "preset.favoriteNamed": {
       "en": "Favorite · {name}",
-      "ru": "Избранное · {name}"
+      "ru": "Избранное · {name}",
+      "uk": "Обране · {name}",
+      "de": "Favorit · {name}",
+      "fr": "Favori · {name}"
     },
     "preset.tagsNamed": {
       "en": "Tags · {name}",
-      "ru": "Метки · {name}"
+      "ru": "Метки · {name}",
+      "uk": "Теги · {name}",
+      "de": "Tags · {name}",
+      "fr": "Étiquettes · {name}"
     },
     "preset.tags": {
       "en": "Preset tags",
-      "ru": "Метки пресета"
+      "ru": "Метки пресета",
+      "uk": "Теги пресета",
+      "de": "Preset-Tags",
+      "fr": "Étiquettes du preset"
     },
     "preset.tagHint": {
       "en": "Use commas to separate up to eight tags. Saved in this editor profile only.",
-      "ru": "До восьми меток через запятую. Они сохраняются только в этом профиле редактора."
+      "ru": "До восьми меток через запятую. Они сохраняются только в этом профиле редактора.",
+      "uk": "Уведіть до восьми тегів через кому. Їх буде збережено лише в цьому профілі редактора.",
+      "de": "Bis zu acht Tags mit Kommas trennen. Sie werden nur in diesem Editorprofil gespeichert.",
+      "fr": "Séparez les étiquettes par des virgules, jusqu’à huit au total. Elles sont enregistrées uniquement dans ce profil de l’éditeur."
     },
     "preset.tagFailed": {
       "en": "Could not save your preferences. Changes are temporary.",
-      "ru": "Не удалось сохранить настройки. Изменения действуют до закрытия страницы."
+      "ru": "Не удалось сохранить настройки. Изменения действуют до закрытия страницы.",
+      "uk": "Не вдалося зберегти налаштування. Зміни тимчасові.",
+      "de": "Die Einstellungen konnten nicht gespeichert werden. Die Änderungen sind vorübergehend.",
+      "fr": "Impossible d’enregistrer vos préférences. Les modifications sont temporaires."
     },
     "preset.searchEverything": {
       "en": "Search by name, collection, tag or module",
-      "ru": "Поиск по названию, коллекции, метке или модулю"
+      "ru": "Поиск по названию, коллекции, метке или модулю",
+      "uk": "Пошук за назвою, колекцією, тегом або модулем",
+      "de": "Nach Name, Sammlung, Tag oder Modul suchen",
+      "fr": "Rechercher par nom, collection, étiquette ou module"
     },
     "routing.leftInput": {
       "en": "Left input",
-      "ru": "Левый вход"
+      "ru": "Левый вход",
+      "uk": "Лівий вхід",
+      "de": "Linker Eingang",
+      "fr": "Entrée gauche"
     },
     "routing.rightInput": {
       "en": "Right input",
-      "ru": "Правый вход"
+      "ru": "Правый вход",
+      "uk": "Правий вхід",
+      "de": "Rechter Eingang",
+      "fr": "Entrée droite"
     },
     "routing.leftOutput": {
       "en": "Left output",
-      "ru": "Левый выход"
+      "ru": "Левый выход",
+      "uk": "Лівий вихід",
+      "de": "Linker Ausgang",
+      "fr": "Sortie gauche"
     },
     "routing.rightOutput": {
       "en": "Right output",
-      "ru": "Правый выход"
+      "ru": "Правый выход",
+      "uk": "Правий вихід",
+      "de": "Rechter Ausgang",
+      "fr": "Sortie droite"
     },
     "equipment.enlarge": {
       "en": "Magnify the panel",
-      "ru": "Увеличить панель"
+      "ru": "Увеличить панель",
+      "uk": "Збільшити панель",
+      "de": "Panel vergrößern",
+      "fr": "Agrandir le panneau"
     },
     "equipment.fit": {
       "en": "Fit panel to window",
-      "ru": "Вписать панель в окно"
+      "ru": "Вписать панель в окно",
+      "uk": "Вмістити панель у вікні",
+      "de": "Panel an Fenster anpassen",
+      "fr": "Ajuster le panneau à la fenêtre"
     },
     "equipment.pan": {
       "en": "Magnified panel. Drag the background or use the arrow keys to pan.",
-      "ru": "Увеличенная панель. Для прокрутки тяните фон или нажимайте стрелки."
+      "ru": "Увеличенная панель. Для прокрутки тяните фон или нажимайте стрелки.",
+      "uk": "Панель збільшено. Щоб перемістити її, перетягуйте тло або натискайте клавіші зі стрілками.",
+      "de": "Panel vergrößert. Zum Verschieben den Hintergrund ziehen oder die Pfeiltasten verwenden.",
+      "fr": "Panneau agrandi. Faites glisser l’arrière-plan ou utilisez les touches fléchées pour le déplacer."
     },
     "preset.format13": {
       "en": "This preset saves device versions. Older versions of ToneCoil may not open it. Keep the original .tcpr file.",
-      "ru": "В пресете сохранятся версии устройств. Старые версии ToneCoil могут не открыть его. Сохраните исходный файл .tcpr."
+      "ru": "В пресете сохранятся версии устройств. Старые версии ToneCoil могут не открыть его. Сохраните исходный файл .tcpr.",
+      "uk": "Цей пресет зберігає версії пристроїв. Старіші версії ToneCoil можуть його не відкрити. Залиште вихідний файл .tcpr.",
+      "de": "Dieses Preset speichert die Geräteversionen. Ältere ToneCoil-Versionen können es möglicherweise nicht öffnen. Bewahre die ursprüngliche .tcpr-Datei auf.",
+      "fr": "Ce preset mémorise les versions des appareils. Les anciennes versions de ToneCoil risquent de ne pas l’ouvrir. Conservez le fichier .tcpr d’origine."
     },
     "preset.dawCopy": {
       "en": "To reopen the project with an older plug-in, keep the original DAW project and save your changes in a copy.",
-      "ru": "Чтобы вернуться к старой версии плагина, сохраните исходный проект DAW и вносите изменения в копию."
+      "ru": "Чтобы вернуться к старой версии плагина, сохраните исходный проект DAW и вносите изменения в копию.",
+      "uk": "Щоб відкрити проєкт зі старішим плагіном, залиште оригінал проєкту DAW і збережіть зміни в копії.",
+      "de": "Behalte das ursprüngliche DAW-Projekt und speichere Änderungen in einer Kopie, damit du das Projekt mit einem älteren Plug-in öffnen kannst.",
+      "fr": "Pour rouvrir le projet avec une ancienne version du plug-in, conservez le projet d’origine de votre station audionumérique et enregistrez vos modifications dans une copie."
     },
     "preset.exportFile": {
       "en": "Export a separate .tcpr…",
-      "ru": "Экспортировать отдельный .tcpr…"
+      "ru": "Экспортировать отдельный .tcpr…",
+      "uk": "Експортувати окремий файл .tcpr…",
+      "de": "Separate .tcpr-Datei exportieren…",
+      "fr": "Exporter un fichier .tcpr distinct…"
     },
     "preset.compatibility": {
       "en": "Using older versions of ToneCoil",
-      "ru": "Совместимость со старыми версиями ToneCoil"
+      "ru": "Совместимость со старыми версиями ToneCoil",
+      "uk": "Використання старіших версій ToneCoil",
+      "de": "Ältere ToneCoil-Versionen verwenden",
+      "fr": "Utiliser d’anciennes versions de ToneCoil"
     },
     "preset.formatHelp": {
       "en": "If an older version cannot open the preset, choose Save → Export a compatible copy. Both versions need the same devices.",
-      "ru": "Если старая версия не открывает пресет, выберите «Сохранить» → «Создать совместимую копию». В обеих версиях нужны те же устройства."
+      "ru": "Если старая версия не открывает пресет, выберите «Сохранить» → «Создать совместимую копию». В обеих версиях нужны те же устройства.",
+      "uk": "Якщо старіша версія не відкриває пресет, виберіть «Зберегти → Експортувати сумісну копію». В обох версіях потрібні ті самі пристрої.",
+      "de": "Falls eine ältere Version das Preset nicht öffnen kann, wähle „Speichern → Kompatible Kopie exportieren“. Beide Versionen benötigen dieselben Geräte.",
+      "fr": "Si une ancienne version ne peut pas ouvrir le preset, choisissez « Enregistrer → Exporter une copie compatible ». Les deux versions doivent disposer des mêmes appareils."
     },
     "settings.advanced": {
       "en": "Advanced",
-      "ru": "Дополнительно"
+      "ru": "Дополнительно",
+      "uk": "Додатково",
+      "de": "Erweitert",
+      "fr": "Avancé"
     },
     "settings.rate": {
       "en": "Sample rate",
-      "ru": "Частота"
+      "ru": "Частота",
+      "uk": "Частота дискретизації",
+      "de": "Abtastrate",
+      "fr": "Fréquence d’échantillonnage"
     },
     "health.attention": {
       "en": "An action failed. Check the details.",
-      "ru": "Не удалось выполнить действие. Проверьте подробности."
+      "ru": "Не удалось выполнить действие. Проверьте подробности.",
+      "uk": "Не вдалося виконати дію. Перегляньте подробиці.",
+      "de": "Aktion fehlgeschlagen. Prüfe die Details.",
+      "fr": "Une action a échoué. Consultez les détails."
     },
     "health.checkModule": {
       "en": "A module stopped working. Check its settings.",
-      "ru": "Модуль перестал работать. Проверьте его настройки."
+      "ru": "Модуль перестал работать. Проверьте его настройки.",
+      "uk": "Модуль перестав працювати. Перевірте його налаштування.",
+      "de": "Ein Modul reagiert nicht mehr. Prüfe seine Einstellungen.",
+      "fr": "Un module ne répond plus. Vérifiez ses réglages."
     },
     "health.unavailable": {
       "en": "A device is unavailable. Replace it or turn on bypass.",
-      "ru": "Устройство недоступно. Замените его или включите обход."
+      "ru": "Устройство недоступно. Замените его или включите обход.",
+      "uk": "Пристрій недоступний. Замініть його або ввімкніть обхід.",
+      "de": "Ein Gerät ist nicht verfügbar. Ersetze es oder aktiviere den Bypass.",
+      "fr": "Un appareil est indisponible. Remplacez-le ou activez le bypass."
     },
     "health.importDone": {
       "en": "Import complete.",
-      "ru": "Импорт завершён."
+      "ru": "Импорт завершён.",
+      "uk": "Імпорт завершено.",
+      "de": "Import abgeschlossen.",
+      "fr": "Importation terminée."
     },
     "health.audioStopped": {
       "en": "Sound processing failed. Check the modules or try again.",
-      "ru": "Не удалось обработать звук. Проверьте модули или повторите попытку."
+      "ru": "Не удалось обработать звук. Проверьте модули или повторите попытку.",
+      "uk": "Збій обробки звуку. Перевірте модулі або спробуйте ще раз.",
+      "de": "Audioverarbeitung fehlgeschlagen. Prüfe die Module oder versuche es erneut.",
+      "fr": "Échec du traitement audio. Vérifiez les modules ou réessayez."
     },
     "health.projectChange": {
       "en": "The preset changed. Check your edits before saving.",
-      "ru": "Пресет изменился. Проверьте правки перед сохранением."
+      "ru": "Пресет изменился. Проверьте правки перед сохранением.",
+      "uk": "Пресет змінився. Перевірте правки, перш ніж зберігати.",
+      "de": "Das Preset wurde geändert. Prüfe deine Änderungen vor dem Speichern.",
+      "fr": "Le preset a changé. Vérifiez vos modifications avant d’enregistrer."
     },
     "common.retry": {
       "en": "Try again",
-      "ru": "Повторить"
+      "ru": "Повторить",
+      "uk": "Спробувати ще раз",
+      "de": "Erneut versuchen",
+      "fr": "Réessayer"
     },
     "revision.details": {
       "en": "Module version",
-      "ru": "Версия модуля"
+      "ru": "Версия модуля",
+      "uk": "Версія модуля",
+      "de": "Modulversion",
+      "fr": "Version du module"
     },
     "revision.identifiers": {
       "en": "File identifiers",
-      "ru": "Идентификаторы файлов"
+      "ru": "Идентификаторы файлов",
+      "uk": "Ідентифікатори файлів",
+      "de": "Dateikennungen",
+      "fr": "Identifiants des fichiers"
     },
     "module.missingDeviceHint": {
       "en": "This device is missing. Choose another device or bypass this slot.",
-      "ru": "Устройство отсутствует. Выберите другое или включите обход."
+      "ru": "Устройство отсутствует. Выберите другое или включите обход.",
+      "uk": "Цього пристрою немає. Виберіть інший або ввімкніть обхід слота.",
+      "de": "Dieses Gerät fehlt. Wähle ein anderes Gerät oder schalte den Slot auf Bypass.",
+      "fr": "Cet appareil est manquant. Choisissez-en un autre ou activez le bypass de cet emplacement."
+    },
+    "audio.inputChannel": {
+      "en": "Input channel {n}",
+      "ru": "Входной канал {n}",
+      "uk": "Вхідний канал {n}",
+      "de": "Eingangskanal {n}",
+      "fr": "Canal d’entrée {n}"
+    },
+    "audio.outputChannel": {
+      "en": "Output channel {n}",
+      "ru": "Выходной канал {n}",
+      "uk": "Вихідний канал {n}",
+      "de": "Ausgangskanal {n}",
+      "fr": "Canal de sortie {n}"
+    },
+    "unit.hertz": {
+      "en": "Hz",
+      "ru": "Гц",
+      "uk": "Гц",
+      "de": "Hz",
+      "fr": "Hz"
+    },
+    "unit.kilohertz": {
+      "en": "kHz",
+      "ru": "кГц",
+      "uk": "кГц",
+      "de": "kHz",
+      "fr": "kHz"
+    },
+    "unit.milliseconds": {
+      "en": "ms",
+      "ru": "мс",
+      "uk": "мс",
+      "de": "ms",
+      "fr": "ms"
+    },
+    "unit.seconds": {
+      "en": "s",
+      "ru": "с",
+      "uk": "с",
+      "de": "s",
+      "fr": "s"
+    },
+    "equipment.effect": {
+      "en": "Effect",
+      "ru": "Эффект",
+      "uk": "Ефект",
+      "de": "Effekt",
+      "fr": "Effet"
+    },
+    "equipment.bridgeInputs": {
+      "en": "Link inputs",
+      "ru": "Объединение входов",
+      "uk": "Об’єднання входів",
+      "de": "Eingänge koppeln",
+      "fr": "Couplage des entrées"
+    },
+    "equipment.instrument": {
+      "en": "Instrument",
+      "ru": "Инструмент",
+      "uk": "Інструмент",
+      "de": "Instrument",
+      "fr": "Instrument"
+    },
+    "equipment.ledTest": {
+      "en": "LED test",
+      "ru": "Проверка индикаторов",
+      "uk": "Перевірка індикаторів",
+      "de": "LED-Test",
+      "fr": "Test des voyants"
+    },
+    "equipment.doubler": {
+      "en": "Doubler",
+      "ru": "Удвоение",
+      "uk": "Подвоєння",
+      "de": "Dopplung",
+      "fr": "Doublage"
+    },
+    "equipment.lcr": {
+      "en": "Left · Center · Right",
+      "ru": "Левый · Центр · Правый",
+      "uk": "Лівий · Центр · Правий",
+      "de": "Links · Mitte · Rechts",
+      "fr": "Gauche · Centre · Droite"
+    },
+    "equipment.pingPong": {
+      "en": "Ping-pong",
+      "ru": "Пинг-понг",
+      "uk": "Пінг-понг",
+      "de": "Pingpong",
+      "fr": "Ping-pong"
+    },
+    "equipment.pickChannel": {
+      "en": "Select channel",
+      "ru": "Выбор канала",
+      "uk": "Вибір каналу",
+      "de": "Kanalwahl",
+      "fr": "Sélection du canal"
+    },
+    "equipment.channelNumber": {
+      "en": "Channel {n}",
+      "ru": "Канал {n}",
+      "uk": "Канал {n}",
+      "de": "Kanal {n}",
+      "fr": "Canal {n}"
+    },
+    "unit.semitones": {
+      "en": "st",
+      "ru": "полут.",
+      "uk": "півт.",
+      "de": "HT",
+      "fr": "demi-tons"
     }
   }
 }

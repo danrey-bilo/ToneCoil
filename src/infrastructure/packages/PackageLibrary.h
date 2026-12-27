@@ -16,6 +16,13 @@ struct FactoryPreset
     size_t size;
 };
 
+struct FactoryArtwork
+{
+    const char* data = nullptr;
+    int size = 0;
+    const char* mime = nullptr;
+};
+
 struct ModuleDefaults
 {
     ChoiceValues choices;
@@ -42,7 +49,9 @@ public:
     std::vector<InstalledEffect> list(const std::atomic<bool>* cancelled = nullptr) const;
     PublishedAudio resolvePublishedAudio(const juce::String& id, const std::atomic<bool>* cancelled = nullptr,
                                          const juce::String& revision = {}) const;
+    bool needsCompilation(const juce::String& id, const juce::String& revision) const;
     static const std::vector<FactoryPreset>& factoryPresets();
+    static FactoryArtwork artworkFor(const juce::String& path);
     static const ModuleDefaults* defaultsFor(const juce::String& id, const juce::String& revision);
     static bool isValidEffectId(const juce::String& id);
     static juce::File defaultRoot();

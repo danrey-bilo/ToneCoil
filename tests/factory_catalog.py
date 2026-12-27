@@ -1,10 +1,13 @@
 """Regression tests for the inputs to the embedded library."""
 
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
+import struct
 import tempfile
+import zlib
 import unittest
 import xml.etree.ElementTree as ET
 import zipfile
@@ -12,8 +15,9 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from check_catalog import COLLECTIONS, read_index
-from embed_factory import check_module, check_preset
+from embed_factory import check_module, check_preset, program_offset
 from factory_defaults import read_defaults
+from factory_png import check_thumbnail
 
 
 class FactoryCatalogTest(unittest.TestCase):
@@ -21,6 +25,38 @@ class FactoryCatalogTest(unittest.TestCase):
         self.bank = COLLECTIONS / "sunset-drive"
         self.key = (self.bank / "modules/publisher.pub").read_text(encoding="ascii").strip()
         self.modules = read_index(self.bank / "modules")
+
+    def test_program_offsets_cover_only_stored_audio(self):
+        for codec in [zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED]:
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, "w", compression=codec) as archive:
+                archive.writestr("manifest.json", '{"entry":"payload/module.wasm"}')
+                archive.writestr("payload/module.wasm", b"\0asm-factory")
+            raw = stream.getvalue()
+            start = program_offset(raw)
+            if codec == zipfile.ZIP_STORED:
+                self.assertEqual(raw[start:start + 12], b"\0asm-factory")
+            else:
+                self.assertEqual(start, 0)
+
+    def test_validate_thumbnail_streams(self):
+        def chunk(name, data):
+            return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+
+        def bitmap(rows, width=1, colour=6, interlace=0):
+            header = struct.pack(">IIBBBBB", width, 1, 8, colour, 0, 0, interlace)
+            return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header)
+                    + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+        row = b"\x00\x01\x02\x03\xff"
+        good = bitmap(row)
+        check_thumbnail(good, icon=True)
+        check_thumbnail(bitmap(row, interlace=1), icon=False)
+        for invalid in (good[:-1], good + b"x", good[:-1] + b"\x00",
+                        bitmap(row, 257), bitmap(b""), bitmap(row * 200),
+                        bitmap(b"\x05" + row[1:]), bitmap(b"\0\1", colour=3)):
+            with self.assertRaises(ValueError):
+                check_thumbnail(invalid, icon=True)
 
     def test_module_checksum(self):
         module = dict(self.modules[0], sha256="0" * 64)

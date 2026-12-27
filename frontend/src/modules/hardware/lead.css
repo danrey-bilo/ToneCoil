@@ -1,0 +1,133 @@
+/* Only the cabinets calibrated in lead.ts use these mechanical parts. */
+.hp-lead,
+.hp-lead canvas,
+.hp-id-tape,
+.hp-connector {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+.hp-lead canvas {
+  height: auto;
+}
+/* Centre the printed end of the compact tag over the barrel, including
+   the reversed A microphone. Keep its pointer target on the same canvas. */
+.equipment-body[data-baffle='mesa-cab'] .hp-id-tape[data-folded='true'] {
+  transform: translateY(calc(-50% - var(--hp-up) * 7.5px)) scaleY(var(--hp-up));
+}
+.hp-capsule > .hp-sheet-body {
+  width: 100%;
+  height: 100%;
+}
+.hp-connector,
+.hp-id-tape {
+  top: 50%;
+  transform: translateY(-50%) scaleY(var(--hp-up));
+}
+.equipment-body:is(
+    [data-baffle='v3m-212'],
+    [data-baffle='mark-iii'],
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-mic-head {
+  --hp-blur:.71cqw;
+}
+.equipment-body:is(
+    [data-baffle='v3m-212'],
+    [data-baffle='mark-iii'],
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-rig[data-dragging='true']
+  .hp-mic-head {
+  --hp-lift:1.28;
+  --hp-blur:1cqw;
+}
+.equipment-body:is(
+    [data-baffle='v3m-212'],
+    [data-baffle='mark-iii'],
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-capsule {
+  filter: contrast(1.045) brightness(1.11);
+}
+.equipment-body:is(
+    [data-baffle='v3m-212'],
+    [data-baffle='mark-iii'],
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-rig[data-dragging='true']
+  .hp-contact {
+  opacity: 0;
+}
+/* A multi-piece microphone may sit at a slight angle in its photograph. */
+.equipment-body:is(
+    [data-baffle='mark-iii'],
+    [data-baffle='super-sonic'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  )
+  .hp-capsule {
+  transform-origin: var(--hp-axis) 50%;
+  transform: scaleY(var(--hp-up)) skewY(var(--hp-cant));
+}
+/* A solid steel panel remains opaque during positioning. Only the light on
+   the speaker changes, so the aperture never fills in or floats away. */
+.equipment-body[data-baffle='v3m-212'] .hp-baffle .hp-cover {
+  opacity: 1 !important;
+}
+.equipment-body[data-baffle='v3m-212'] .hp-baffle .hp-speakers {
+  opacity: var(--cone-opacity) !important;
+}
+.equipment-body[data-baffle='v3m-212']:has(.hp-rig[data-dragging='true']) .hp-baffle .hp-speakers {
+  filter: brightness(1.36);
+}
+
+/* Keep the zoomed stage as tall as its window when a portrait screen has
+   room below the cabinet. A hanging lead must not create an empty scroll area. */
+.equipment-viewport[data-magnified='true']:has(
+    > :is(
+      [data-baffle='v3m-212'],
+      [data-baffle='satch-60'],
+      [data-baffle='satch-green'],
+      [data-baffle='hiwatt-cab'],
+      [data-baffle='mesa-cab']
+    )
+  ) {
+  display: flex;
+  align-items: safe center;
+  height: calc(94dvh - 56px);
+}
+.equipment-viewport[data-magnified='true']
+  > :is(
+    [data-baffle='v3m-212'],
+    [data-baffle='satch-60'],
+    [data-baffle='satch-green'],
+    [data-baffle='hiwatt-cab'],
+    [data-baffle='mesa-cab']
+  ) {
+  flex: none;
+  margin-inline: auto;
+}
+.equipment-viewport[data-magnified='true'] .hp-lead {
+  overflow: clip;
+  overflow-clip-margin: var(--free-lead, 0px);
+}

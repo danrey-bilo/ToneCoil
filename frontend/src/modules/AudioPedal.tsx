@@ -1,5 +1,7 @@
-import { memo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { memo, useRef, type CSSProperties, type ReactNode } from 'react';
 import { send, type Slot, type Translate, type ControlField, type Field } from '../api';
+import { Lens, PartView } from './hardware/Parts';
+import { useLever } from './hardware/useLever';
 import { ExactValue } from './ExactValue';
 import { Rotary } from './Rotary';
 import { useFieldEdit } from './useFieldEdit';
@@ -10,13 +12,14 @@ import './audio-pedal.css';
 
 type PanelProps = { slot: Slot; tr: Translate; generation: string };
 
-function Chassis({ kind, footswitch, model, output, mode, lite, peaks, format }: {
+function Chassis({ kind, footswitch, model, output, mode, lite, peaks, format, active }: {
   kind: PedalKind; footswitch?: ReactNode; model: ReactNode; output?: ReactNode; mode?: ReactNode;
-  lite?: boolean; peaks?: number[]; format?: string;
+  lite?: boolean; active?:boolean; peaks?: number[]; format?: string;
 }) {
   return <span className={kind + '-chassis audio-chassis'}>
-    <span className="audio-brand" aria-hidden="true"><em>{kind.toUpperCase()}</em> TONECOIL</span>
-    <span className={kind + '-glass audio-glass'}>
+    {footswitch && <span className="audio-plate" data-layer="enclosure" aria-hidden="true"/>}
+    <span data-layer="print" className="audio-brand" aria-hidden="true"><em>{kind.toUpperCase()}</em> TONECOIL</span>
+    <span className={kind + '-glass audio-glass'} data-layer="readout">
       {model}
       {kind === 'ir' ? <>
         <ImpulsePreview peaks={peaks}/>
@@ -25,9 +28,10 @@ function Chassis({ kind, footswitch, model, output, mode, lite, peaks, format }:
     </span>
     {output ?? <span className="audio-dial"><span className="parameter-dial"><i/></span></span>}
     {mode}
-    <span className={kind + '-lamp audio-lamp'} aria-hidden="true"/>
+    {footswitch ? <Lens active={!!active} color="red" mounting="pilot"/> :
+      <span className={kind + '-lamp audio-lamp'} aria-hidden="true"/>}
     {footswitch}
-    <span className="audio-bypass" aria-hidden="true">BYPASS</span>
+    <span className="audio-bypass" data-layer="print" aria-hidden="true">BYPASS</span>
   </span>;
 }
 
@@ -56,7 +60,11 @@ function Output({ slot, source, generation, tr }: PanelProps & { source: Control
   const local = { ...field, name: label };
   return <>
     <span className="audio-dial">
-      <Rotary slot={slot} field={local} tr={tr} update={update} format={value => text(value) + ' dB'}/>
+      <Rotary slot={slot} field={local} tr={tr} update={update} format={value => text(value) + ' ' + tr('unit.decibels')}
+        appearance={{ className:'parameter-dial', paint:(amount,dragging)=>
+          <span className="hp-dial" data-layer="knob" data-angle={((amount-.5)*270).toFixed(3)}>
+            <PartView id="jazz" angle={(amount-.5)*270} duration={dragging?0:undefined}/>
+          </span> }}/>
     </span>
     <span className="audio-readout">
       <span className="audio-output">{label}</span>
@@ -70,53 +78,16 @@ type Mode = Extract<Field, { kind: 'choice' }>;
 function ModeSwitch({ slot, source, generation, tr }: PanelProps & { source: Mode }) {
   const { field, update } = useFieldEdit(source, slot.instance, generation);
   const lite = field.value === 1;
-  const drag = useRef<{ id: number; y: number; direction?: boolean } | undefined>(undefined);
-  const skipClick = useRef(false);
-  const [preview, setPreview] = useState<boolean>();
+  const lever = useRef<HTMLButtonElement>(null);
+  const {value:position,dragging} = useLever(lever,true,{value:field.value,count:2,top:0},update);
   const label = (index: number) => field.items[index] === 'Full' ? tr('nam.full') : field.items[index];
-  return <span className="nam-switch" data-lite={preview ?? lite}>
+  return <span className="nam-switch" data-lite={position>=.5}>
     <span aria-hidden="true">{label(0)}</span>
     <button className="nam-lever" type="button" data-parameter={field.key} role="switch"
       aria-label={label(1)} aria-checked={lite} title={tr('nam.switch', { name: label(lite ? 0 : 1) })}
-      onPointerDown={event => {
-        if (!event.isPrimary || event.button !== 0) return;
-        skipClick.current = false;
-        drag.current = { id: event.pointerId, y: event.clientY };
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }}
-      onPointerMove={event => {
-        const start = drag.current;
-        if (!start || event.pointerId !== start.id) return;
-        const delta = event.clientY - start.y;
-        const nearStart = Math.abs(delta) < 5;
-        if (nearStart && start.direction === undefined) return;
-        start.direction = nearStart ? lite : delta > 0;
-        setPreview(start.direction);
-      }}
-      onPointerUp={event => {
-        const start = drag.current;
-        if (!start || event.pointerId !== start.id) return;
-        drag.current = undefined;
-        setPreview(undefined);
-        if (start.direction === undefined) return;
-        skipClick.current = true;
-        if (start.direction !== lite) update(start.direction ? 1 : 0);
-      }}
-      onLostPointerCapture={event => {
-        if (drag.current?.id !== event.pointerId) return;
-        drag.current = undefined;
-        setPreview(undefined);
-      }}
-      onClick={event => {
-        if (!skipClick.current || !event.detail) update(lite ? 0 : 1);
-        skipClick.current = false;
-      }}
-      onKeyDown={event => {
-        if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
-        event.preventDefault();
-        const value = event.key === 'ArrowUp' ? 0 : 1;
-        if (value !== field.value) update(value);
-      }}><span aria-hidden="true" className="nam-mount"/></button>
+      ref={lever} data-layer="switch">
+      <span className="hp-shaft"><PartView id="mini" pose={1-position} duration={dragging?0:106}/></span>
+    </button>
     <span aria-hidden="true">{label(1)}</span>
   </span>;
 }
@@ -130,8 +101,8 @@ export function AudioPanel({ kind, slot, tr, generation, changeModel, magnified 
   const name = modelName(slot.name);
   const props = { slot, generation, tr };
   return <div className={kind + '-panel audio-panel'} data-off={slot.bypassed} data-magnified={!!magnified}>
-    <Chassis kind={kind} peaks={slot.irPreview} format={kind === 'ir' ? impulseFormat(slot, tr) : undefined} model={
-      <button type="button" className={kind + '-model audio-model'} aria-haspopup="dialog" title={name}
+    <Chassis kind={kind} active={!slot.bypassed} peaks={slot.irPreview} format={kind === 'ir' ? impulseFormat(slot, tr) : undefined} model={
+      <button type="button" data-layer="model" className={kind + '-model audio-model'} aria-haspopup="dialog" title={name}
         aria-label={tr(kind === 'ir' ? 'ir.changeModel' : 'nam.changeModel', { name })} onClick={changeModel}>
         <span>{name}</span><svg viewBox="0 0 20 12" aria-hidden="true">
           <path d="M2 2L10 10L18 2" stroke="currentColor" fill="none" strokeWidth="2.3" strokeLinecap="round"/>
@@ -143,7 +114,9 @@ export function AudioPanel({ kind, slot, tr, generation, changeModel, magnified 
       footswitch={
         <button type="button" className={kind + '-power audio-power'} aria-label={tr('board.bypass', { name })} aria-pressed={slot.bypassed}
           title={tr(slot.bypassed ? 'board.bypassed' : 'board.on')} disabled={slot.canBypass === false}
-          onClick={() => send('bypass', { instance: slot.instance, generation, value: !slot.bypassed })}/>
+          onClick={() => send('bypass', { instance: slot.instance, generation, value: !slot.bypassed })} data-layer="switch">
+          <PartView id="foot" stroke/>
+        </button>
       }
     />
   </div>;

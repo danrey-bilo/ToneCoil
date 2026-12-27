@@ -124,6 +124,23 @@
   align-items: center;
   color: inherit;
 }
+/* The short viewport can barely fit a cabinet and its caption. Reserve a
+   space beside the scrollbar for the existing credit, within the board. */
+@media (max-height: 570px) {
+  .patch-canvas:has(> .board-scroll:last-child) { contain: layout; }
+  .patch-viewport:has(+ .board-scroll:last-child) .react-flow__attribution {
+    position: fixed;
+    bottom: calc((var(--tap) - 30px) / 2);
+    right: 3px;
+  }
+  .patch-canvas > .board-scroll:last-child { padding-right: 100px; }
+}
+/* Keep full tap targets even at the minimum standalone height. */
+@media (min-width: 640px) and (max-height: 470px) {
+  .app .top { padding-block: 2px; }
+  .app .top nav button { min-height: var(--tap); }
+  .app .patch-toolbar { padding-block: 3px; }
+}
 .patch-viewport .react-flow__node { background: none; border: 0; padding: 0; border-radius: 8px; }
 
 .patch-unit {
@@ -417,6 +434,14 @@
 .patch-viewport [data-photo=true] .patch-face:hover .patch-product {
   filter: brightness(1.11) drop-shadow(0 9px 10px #000c);
 }
+/* Dim a bypassed head without revealing the cable ends behind its steel. */
+.patch-viewport .patch-unit[data-off=true] :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) {
+  opacity: 1;
+  filter: saturate(.35) brightness(.53) contrast(.91) drop-shadow(0 10px 10px #000b);
+}
+.patch-viewport .patch-unit[data-off=true] .patch-face:hover :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) {
+  filter: saturate(.35) brightness(.64) contrast(.91) drop-shadow(0 9px 10px #000c);
+}
 .patch-viewport [data-photo=true] strong {
   position: absolute;
   top: calc(100% + 10px);
@@ -508,6 +533,26 @@
   padding: 3px 6px;
   right: 0;
   top: -4px;
+}
+/* Keep copy numbers clear of lettering and the upper metal protectors. */
+.patch-viewport [data-photo=true] .shimmer-board-card ~ .patch-ordinal,
+.patch-viewport [data-photo=true] .jvm-board-card ~ .patch-ordinal {
+  top: -13px;
+  right: -9px;
+}
+/* Keep the corner fittings visible on compact cards even with a second
+   instance, a selection mark or a split lane. */
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .patch-ordinal,
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .revision-badge {
+  top:-20px;
+  right:-9px;
+}
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .revision-badge ~ .patch-ordinal {
+  right:20px;
+}
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .patch-side,
+.patch-viewport .patch-face:has(> :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card)) ~ .selection-mark {
+  top:-20px;
 }
 .patch-viewport .wire-preview[data-photo=true] .patch-product {
   filter: drop-shadow(0 0 9px #ffae5899);

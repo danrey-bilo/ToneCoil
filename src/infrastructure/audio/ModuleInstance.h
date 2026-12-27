@@ -25,8 +25,18 @@ public:
     bool process(float* const* channels, int count, int frames, float* scratch) noexcept {
         // A straight connection has no samples to change or state to advance.
         if (feed == ChannelFeed::through || channelProcessing == ChannelProcessing::direct) return true;
+        // A self-contained effect can relinquish its CPU only
+        // after the 128-sample dry crossfade. Group bridges, converters and
+        // time effects without this explicit capability retain their histories.
+        const float target = dryTarget.load(std::memory_order_relaxed) ? 1.f : 0.f;
+        if (canSleep && target == 1.f && dryMix == 1.f) {
+            if (!sleeping) localRender->suspend();
+            sleeping = true;
+            return bypass.passDry(channels, count, frames) && renderHealthy();
+        }
+        sleeping = false;
         const bool healthy = bypass.process(channels, count, frames, scratch, [&] {
-            if (pending.exchange(false, std::memory_order_acquire)) {
+            if (pending.load(std::memory_order_relaxed) && pending.exchange(false, std::memory_order_acquire)) {
                 for (const auto& entry : live) {
                     auto& target = *entry.second;
                     if (target.changed.exchange(false, std::memory_order_acquire)) {
@@ -45,7 +55,6 @@ public:
             return renderHealthy();
         });
         if (!healthy) return false;
-        const float target = dryTarget.load(std::memory_order_relaxed) ? 1.f : 0.f;
         if (target == 0.f && dryMix == 0.f) return true;
         if (target == 1.f && dryMix == 1.f) {
             for (int c = 0; c < count; ++c) std::copy_n(scratch + c * frames, frames, channels[c]);
@@ -238,5 +247,6 @@ private:
     std::string portableId;
     std::atomic<bool> dryTarget{false};
     float dryMix = 0.f;
+    bool canSleep = false, sleeping = false;
 };
 }

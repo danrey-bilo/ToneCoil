@@ -1,6 +1,7 @@
 """Collect notices from the same dependencies used to build the app."""
 
 import argparse
+from collections.abc import Iterator
 import json
 from pathlib import Path
 import re
@@ -50,6 +51,15 @@ def editor_notices(editor, dest):
             shutil.copyfile(path, dest / f"{name}-{label}.txt")
 
 
+def _bundled_licenses() -> Iterator[tuple[Path, str]]:
+    yield PROJECT / "src/infrastructure/packages/vendor/monocypher/LICENCE.md", "Monocypher.md"
+    art = PROJECT / "collections/tweed-custom/art"
+    yield art / "controls-license.txt", "RobotoCondensed.txt"
+    yield art / "title-license.txt", "BarlowCondensed.txt"
+    for path in sorted(PROJECT.glob("collections/*/dsp/*/zlib/LICENSE")):
+        yield path, f"zlib-{path.parents[3].name}.txt"
+
+
 def collect(build, output):
     cache_text = (build / "CMakeCache.txt").read_text(encoding="utf-8")
     cache = dict(re.findall(r"^(\w+):\w+=(.*)$", cache_text, flags=re.MULTILINE))
@@ -62,11 +72,7 @@ def collect(build, output):
     licenses.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(PROJECT / "LICENSE", output / "LICENSE")
     credits = (PROJECT / "THIRD_PARTY.md").read_text(encoding="utf-8")
-    monocypher = "src/infrastructure/packages/vendor/monocypher/LICENCE.md"
-    credits = credits.replace(f"({monocypher})", "(licenses/Monocypher.md)")
-    shutil.copyfile(PROJECT / monocypher, licenses / "Monocypher.md")
-    for path in sorted(PROJECT.glob("collections/*/dsp/*/zlib/LICENSE")):
-        name = f"zlib-{path.parents[3].name}.txt"
+    for path, name in _bundled_licenses():
         credits = credits.replace(f"({path.relative_to(PROJECT).as_posix()})", f"(licenses/{name})")
         shutil.copyfile(path, licenses / name)
     credits = credits.replace("[Dependency lock](frontend/package-lock.json) and the license files in each installed package",

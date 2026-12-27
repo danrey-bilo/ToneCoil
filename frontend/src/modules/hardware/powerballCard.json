@@ -1,0 +1,283 @@
+{
+  "width": 1600,
+  "height": 636,
+  "sheetHeight": 832,
+  "controls": {
+    "Clean": {
+      "point": [
+        840.9844,
+        358.9844
+      ],
+      "frame": 16,
+      "size": 52
+    },
+    "Crunch": {
+      "point": [
+        938.9844,
+        358.9844
+      ],
+      "frame": 18,
+      "size": 52
+    },
+    "LoLead": {
+      "point": [
+        840.9844,
+        463.9844
+      ],
+      "frame": 20,
+      "size": 52
+    },
+    "HiLead": {
+      "point": [
+        938.9844,
+        463.9844
+      ],
+      "frame": 22,
+      "size": 52
+    },
+    "Ch1Gain": {
+      "point": [
+        235,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1Bass": {
+      "point": [
+        422,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1Middle": {
+      "point": [
+        516,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1TrebleClean": {
+      "point": [
+        610,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1TrebleCrunch": {
+      "point": [
+        705,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1CleanVolume": {
+      "point": [
+        802,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch1CrunchVolume": {
+      "point": [
+        900,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Presence": {
+      "point": [
+        1144,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "DepthPunch": {
+      "point": [
+        1242,
+        393
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2Gain": {
+      "point": [
+        235,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2Bass": {
+      "point": [
+        422,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2MidOpen": {
+      "point": [
+        516,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2MidFocused": {
+      "point": [
+        610,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2Treble": {
+      "point": [
+        705,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2LoLedVolume": {
+      "point": [
+        802,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Ch2HiLedVolume": {
+      "point": [
+        900,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Master": {
+      "point": [
+        1193,
+        498
+      ],
+      "size": 93.5938,
+      "lightOffset": 0,
+      "arc": 292,
+      "datum": 0
+    },
+    "Bright": {
+      "point": [
+        303,
+        393
+      ],
+      "frame": 4,
+      "size": 30
+    },
+    "Bottom": {
+      "point": [
+        351,
+        393
+      ],
+      "frame": 2,
+      "size": 30
+    },
+    "LoLeadBottom": {
+      "point": [
+        303,
+        498
+      ],
+      "frame": 12,
+      "size": 30
+    },
+    "HiLeadBottom": {
+      "point": [
+        351,
+        498
+      ],
+      "frame": 8,
+      "size": 30
+    },
+    "OpenFocused": {
+      "point": [
+        974,
+        498
+      ],
+      "frame": 14,
+      "size": 30
+    },
+    "Channel": {
+      "point": [
+        1021.5,
+        498
+      ],
+      "frame": 6,
+      "size": 30
+    },
+    "LoHiGain": {
+      "point": [
+        1069,
+        498
+      ],
+      "frame": 10,
+      "size": 30
+    },
+    "Power": {
+      "point": [
+        1435,
+        445
+      ],
+      "frame": 0,
+      "size": 104
+    },
+    "Valves": {
+      "point": [
+        800,
+        200
+      ],
+      "size": 200,
+      "span": 8,
+      "rows": 2,
+      "frame": 24
+    }
+  }
+}

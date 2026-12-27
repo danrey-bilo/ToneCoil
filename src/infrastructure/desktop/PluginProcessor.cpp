@@ -28,6 +28,7 @@ PluginProcessor::~PluginProcessor()
         std::lock_guard lock(control);
         stopping = true;
         interruptDiscovery.store(true);
+        interruptBuild.store(true);
     }
     wake.notify_one();
     graphReady.notify_all();
@@ -48,6 +49,8 @@ bool PluginProcessor::isBusesLayoutSupported(const BusesLayout& layout) const
 void PluginProcessor::requestGraphLocked(bool refresh)
 {
     interruptDiscovery.store(true);
+    interruptBuild.store(true);
+    prepareAfter = {};
     exportTimedOut = false;
     refreshOnly = refresh && (state.audioGraphReady || refreshOnly);
     needsProcessing.store(!state.chain.empty());

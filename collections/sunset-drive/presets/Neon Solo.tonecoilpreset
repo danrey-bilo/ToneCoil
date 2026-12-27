@@ -1,6 +1,6 @@
 <ToneCoil schema="13" routing="explicit">
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="f4b89ab3-8ca6-44ee-b90b-a570040c8a3d" version="1.1.3" revision="8cd81cc0b81e36e2121c818ad5f420bda47ac890ca280a210ff8b0a138d3f440">
+  <Effect id="f4b89ab3-8ca6-44ee-b90b-a570040c8a3d" version="1.1.6" revision="50bf56adf477ac995ebcae2c46ed244a2189eb1b604056bd4142b4d12e85751d">
     <Control key="Gain1_Supersonic" value="10" />
     <Control key="Gain2_Supersonic" value="3.75" />
     <Control key="Treble_Supersonic" value="8.28125" />

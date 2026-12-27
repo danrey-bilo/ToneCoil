@@ -3,6 +3,10 @@ import { send, type Model, type PickerMode, type Translate } from '../api';
 import type { Viewport } from '@xyflow/react';
 import { Dialog } from '../shared/Dialog';
 import { EquipmentPanel, equipmentFor } from '../modules/EquipmentPanel';
+import { hasMicrophoneLevels } from '../modules/MicrophoneLevels';
+import { PanelFeedback, PanelReadout } from '../modules/hardware/Readout';
+import { BoardSelectors, SelectorContext } from '../modules/hardware/V3MCard';
+import { drawingFor } from '../modules/hardware/registry';
 import { AudioPanel } from '../modules/AudioPedal';
 import { ModuleBrowser } from '../modules/ModuleBrowser';
 import { audioPedal } from '../modules/localAudio';
@@ -16,8 +20,17 @@ import { Icon } from '../shared/Icon';
 import { RouterInspector } from './RouterInspector';
 import './patch.css';
 
+// The native dialog makes the entire board inert. Live edits only change
+// the panel in front, and the next complete snapshot refreshes the tiles.
+// On close, always render the latest command version before enabling input.
+const BoardBackdrop = memo(function BoardBackdrop({ children }: {
+  snapshot?: Model; children: ReactNode;
+}) {
+  return children;
+}, (a, b) => !!a.snapshot && a.snapshot === b.snapshot);
+
 export const Chain = memo(function Chain({
-  model,
+  model, snapshot,
   requestedSlot, selectionHandled,
   tr,
   boardZoom,
@@ -26,6 +39,7 @@ export const Chain = memo(function Chain({
   presetBar: ReactNode;
   camera: RefObject<{ view: Viewport; generation: string } | null>;
   model: Model;
+  snapshot: Model;
   requestedSlot?: string;
   selectionHandled(): void;
   tr: Translate;
@@ -35,7 +49,7 @@ export const Chain = memo(function Chain({
   const slot = model.chain[selected];
   const [dialog, setDialog] = useState<{
     instance: string; generation: string; inspector: boolean; magnified?: boolean;
-    choosingModel?: boolean; replacement?: string;
+    choosingModel?: boolean; replacement?: string; speaker?: boolean; rear?: boolean; levelsHidden?: boolean;
   } | null>(null);
   const openControls = useCallback((instance: string, inspector = false) =>
     setDialog({ instance, generation: model.generation, inspector }), [model.generation]);
@@ -52,7 +66,7 @@ export const Chain = memo(function Chain({
     setDialog(slot?.id === dialog.replacement
       ? { ...dialog, instance: slot.instance, replacement: undefined } : null);
   }, [dialog, generation, slot]);
-  const selectors = useMemo(() => new Map<string, number>(), [generation]);
+  const selectors = useMemo(() => new BoardSelectors(), [generation]);
   const [removal, setRemoval] = useState<{ instance: string; generation: string; presetEdits: string } | null>(null);
   const confirmRemoval = useCallback((instance: string) => {
     setRemoval({ instance, generation, presetEdits });
@@ -67,15 +81,22 @@ export const Chain = memo(function Chain({
     setRequest({ mode, generation, presetEdits });
   };
   const closePicker = useCallback(() => setRequest(null), []);
-  const equipment = equipmentFor(slot);
+  const equipment = dialog ? equipmentFor(slot) : undefined;
   const pedal = !slot?.missing && !slot?.parametersFailed ? audioPedal(slot) : undefined;
   const hasPanel = !!pedal || !!equipment;
   const showEquipment = hasPanel && !dialog?.inspector;
+  const reversible = showEquipment && dialog && (drawingFor(slot)?.pages.length ?? 0) > 1;
+  const combo = equipment?.kind === 'combo';
+  const cabinet = combo && dialog?.speaker ? equipment.cabinet : equipment?.kind === 'cabinet' ? equipment : undefined;
   return <div className="tc-workspace">
-    <PatchBoard model={model} openPicker={openPicker} openControls={openControls} tr={tr}
-      confirmRemoval={confirmRemoval} presetBar={presetBar} savedView={camera} boardZoom={boardZoom} picker={picker} closePicker={closePicker}>
-      {model.libraryReady && <MissingModules key={generation} chain={model.chain} tr={tr}/>}
-    </PatchBoard>
+    <SelectorContext.Provider value={selectors}>
+      <BoardBackdrop snapshot={dialog && dialog.generation === generation && slot?.instance === dialog.instance ? snapshot : undefined}>
+        <PatchBoard model={model} openPicker={openPicker} openControls={openControls} tr={tr}
+          confirmRemoval={confirmRemoval} presetBar={presetBar} savedView={camera} boardZoom={boardZoom} picker={picker} closePicker={closePicker}>
+          {model.libraryReady && <MissingModules key={generation} chain={model.chain} tr={tr}/>}
+        </PatchBoard>
+      </BoardBackdrop>
+    </SelectorContext.Provider>
     {slot && dialog?.instance === slot.instance && dialog.generation === model.generation && (dialog.choosingModel && pedal ?
       <ModuleBrowser tr={tr} model={model} mode="replace"
         close={() => setDialog({ ...dialog, choosingModel: false })}
@@ -83,7 +104,37 @@ export const Chain = memo(function Chain({
       <Dialog tr={tr} key={slot.instance}
       bare className={showEquipment ? 'equipment-dialog' : 'board-controls-dialog'}
       title={hasPanel ? slot.name : tr('common.controls')} close={() => setDialog(null)}>
+      <PanelFeedback>
       <div className="inspector-actions">
+        {showEquipment && <PanelReadout/>}
+        {showEquipment && (combo || reversible) && (
+          <div className="tw-faces" role="group" aria-label={slot.name}>
+            <button type="button" data-action="show-amp" aria-pressed={!dialog.speaker && !dialog.rear}
+              onClick={()=>setDialog({...dialog,speaker:false,rear:false,magnified:false})}>
+              {tr(reversible ? 'equipment.front' : 'tweed.controls')}
+            </button>
+            {reversible && <button type="button" data-action="show-rear" aria-pressed={!!dialog.rear}
+              onClick={()=>setDialog({...dialog,speaker:false,rear:true,magnified:false})}>
+              {tr('equipment.rear')}
+            </button>}
+            {combo && <button type="button" data-action="show-mics" aria-pressed={!!dialog.speaker}
+              onClick={()=>setDialog({...dialog,speaker:true,rear:false,magnified:false})}>
+              {tr('tweed.mics')}
+            </button>}
+          </div>
+        )}
+        {showEquipment && equipment?.kind==='cabinet' && slot.canBypass && <button type="button"
+          data-action="cabinet-power" aria-pressed={!slot.bypassed}
+          aria-label={tr('board.bypass',{name:slot.name})} title={tr('board.bypass',{name:slot.name})}
+          onClick={()=>send('bypass',{instance:slot.instance,value:!slot.bypassed,generation})}>
+          <Icon name="power"/>
+        </button>}
+        {showEquipment && cabinet && hasMicrophoneLevels(slot,cabinet) &&
+          <button type="button" data-action="mic-levels" aria-pressed={!dialog.levelsHidden}
+            aria-label={tr('cabinet.micLevels')} title={tr('cabinet.micLevels')}
+            onClick={()=>setDialog({...dialog,levelsHidden:!dialog.levelsHidden,magnified:false})}>
+            <Icon name="micLevels"/>
+          </button>}
         {showEquipment && <button type="button" data-action="panel-zoom" aria-pressed={!!dialog.magnified}
           aria-label={tr('equipment.enlarge')} title={tr(dialog.magnified ? 'equipment.fit' : 'equipment.enlarge')}
           onClick={() => setDialog({ ...dialog, magnified: !dialog.magnified })}>
@@ -102,10 +153,11 @@ export const Chain = memo(function Chain({
       </div>
       {showEquipment && pedal ? <AudioPanel kind={pedal} slot={slot} generation={generation} tr={tr}
         magnified={dialog.magnified} changeModel={() => setDialog({ ...dialog, choosingModel: true })}/> :
-        showEquipment && equipment ? <EquipmentPanel selectors={selectors} slot={slot} equipment={equipment} generation={model.generation} tr={tr}
+        showEquipment && equipment ? <EquipmentPanel speaker={dialog.speaker} levelsHidden={dialog.levelsHidden} rear={dialog.rear} selectors={selectors} slot={slot} equipment={equipment} generation={model.generation} tr={tr}
         magnified={dialog.magnified} /> :
         slot.kind ? <RouterInspector slot={slot} model={model} tr={tr}/> :
         <ModuleInspector slot={slot} index={selected} model={model} openPicker={openPicker} tr={tr}/>}
+      </PanelFeedback>
     </Dialog>)}
     {removeSlot && <Dialog tr={tr} close={() => setRemoval(null)}
       title={branch ? tr(removeSlot.kind === 'mix' ? 'routing.removeMixer' : removeSlot.kind ? 'routing.removeSplitter' : 'module.removeThisBranch')

@@ -210,6 +210,8 @@ void Scanner::run()
         active = scan.cancelled;
         lock.unlock();
         scan.job();
+        // The future is ready before the owner is notified. No lock is held.
+        if (onComplete) onComplete();
         lock.lock();
         active.reset();
     }

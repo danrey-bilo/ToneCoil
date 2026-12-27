@@ -1,0 +1,22 @@
+{
+  "octave-bar": { "side": 352 },
+  "compact-grip": { "side": 260 },
+  "compact-level": { "side": 208 },
+  "compact-od": { "side": 260 },
+  "compact-mt": { "side": 208 },
+  "compact-dist": { "side": 208 },
+  "band": { "side": 192 },
+  "driver-cap": { "side": 208 },
+  "shimmer-knob": { "side": 240 },
+  "skirted": { "side": 272 },
+  "vintage": { "side": 256 },
+  "honey": { "side": 256 },
+  "alloy": { "side": 256 },
+  "bronze": { "side": 288 },
+  "ebony": { "side": 256 },
+  "precision": { "side": 288 },
+  "radio": { "side": 192 },
+  "jet": { "side": 208 },
+  "paddle": { "side": 192 },
+  "jc-dial": { "side": 208 }
+}

@@ -1,6 +1,6 @@
 <ToneCoil schema="13" routing="explicit">
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="5558e374-6d37-4674-a05e-2e005830d24e" version="1.0.0" revision="b056e7bd5b6074754106005af5e0e388728be791e5b17cd3f3ca320915106b6b">
+  <Effect id="5558e374-6d37-4674-a05e-2e005830d24e" version="1.0.3" revision="b00df084037648b1698fc4b8cacd38ed5bf74ad7933f7557561cfa4aac680427">
     <Choice key="Channel_CarvinV3M" index="0" />
     <Choice key="BoostActive_CarvinV3M" index="1" />
     <Choice key="Power_CarvinV3M" index="1" />
@@ -34,7 +34,7 @@
     <Control key="Presence3_CarvinV3M" value="9.0625" />
     <Control key="Volume3_CarvinV3M" value="10" />
   </Effect>
-  <Effect id="fcc87812-7411-5df6-a20f-6dca83ca767e" version="1.0.0" revision="0584b864681cc04efbdc4f2efab3189e265e463c4b7bf74feb3666b56310d01a">
+  <Effect id="fcc87812-7411-5df6-a20f-6dca83ca767e" version="1.0.3" revision="c002b0deacd6c88ed192db7f1f229cafcdf4d26f47c822ac38bf98922a57ee4d">
     <Choice key="cab.profile" index="7" />
   </Effect>
 </ToneCoil>

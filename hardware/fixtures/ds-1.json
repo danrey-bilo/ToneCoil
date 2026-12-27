@@ -1,0 +1,151 @@
+{
+  "id": "67f25e2b-1c3f-40ff-9ad2-635d782416af",
+  "name": "BOSS DS-1",
+  "family": "Distortion",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Dist",
+      "name": "Dist",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.2
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.7
+    },
+    {
+      "key": "Tone",
+      "name": "Tone",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#ff8336",
+    "tile": {
+      "width": 96,
+      "height": 144
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Tone",
+          "Level",
+          "Dist"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Tone": [
+          269,
+          150
+        ],
+        "Level": [
+          499,
+          230
+        ],
+        "Dist": [
+          729,
+          150
+        ]
+      },
+      "power": [
+        496,
+        758
+      ],
+      "sprites": {
+        "dial.Tone": [
+          6,
+          4,
+          213,
+          142
+        ],
+        "dial.Level": [
+          229,
+          4,
+          158,
+          105
+        ],
+        "dial.Dist": [
+          6,
+          4,
+          213,
+          142
+        ],
+        "pilotOn": [
+          396,
+          4,
+          256,
+          171
+        ],
+        "pilotOff": [
+          662,
+          4,
+          256,
+          171
+        ],
+        "powerOn": [
+          6,
+          181,
+          748,
+          311
+        ],
+        "powerOff": [
+          6,
+          181,
+          748,
+          311
+        ]
+      },
+      "indicators": [
+        [
+          497,
+          85
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "tile": {
+    "width": 96,
+    "height": 144
+  },
+  "accent": "#ff8336",
+  "instance": "1"
+}

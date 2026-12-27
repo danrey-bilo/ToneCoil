@@ -1,0 +1,2106 @@
+{
+  "labels": {
+    "22 W": {
+      "ru": "22\u00a0Вт",
+      "uk": "22\u00a0Вт",
+      "de": "22\u00a0W",
+      "fr": "22\u00a0W"
+    },
+    "50 W": {
+      "ru": "50\u00a0Вт",
+      "uk": "50\u00a0Вт",
+      "de": "50\u00a0W",
+      "fr": "50\u00a0W"
+    },
+    "7 W": {
+      "ru": "7\u00a0Вт",
+      "uk": "7\u00a0Вт",
+      "de": "7\u00a0W",
+      "fr": "7\u00a0W"
+    },
+    "After original silent warm-up": {
+      "ru": "После прогрева в тишине",
+      "uk": "Після розігріву в тиші",
+      "de": "Nach stummer Aufwärmphase",
+      "fr": "Après préchauffage silencieux"
+    },
+    "Amplifier": {
+      "ru": "Усилитель",
+      "uk": "Підсилювач",
+      "de": "Verstärker",
+      "fr": "Amplificateur"
+    },
+    "BPM Sync": {
+      "ru": "Синхронизация с темпом",
+      "uk": "Синхронізація з темпом",
+      "de": "Temposynchronisation",
+      "fr": "Synchro au tempo"
+    },
+    "Balance": {
+      "ru": "Баланс",
+      "uk": "Баланс",
+      "de": "Balance",
+      "fr": "Balance"
+    },
+    "Band100": {
+      "en": "100 Hz",
+      "ru": "100 Гц",
+      "uk": "100 Гц",
+      "de": "100 Hz",
+      "fr": "100 Hz"
+    },
+    "Band1600": {
+      "en": "1600 Hz",
+      "ru": "1600 Гц",
+      "uk": "1600 Гц",
+      "de": "1600 Hz",
+      "fr": "1600 Hz"
+    },
+    "Band200": {
+      "en": "200 Hz",
+      "ru": "200 Гц",
+      "uk": "200 Гц",
+      "de": "200 Hz",
+      "fr": "200 Hz"
+    },
+    "Band3200": {
+      "en": "3200 Hz",
+      "ru": "3200 Гц",
+      "uk": "3200 Гц",
+      "de": "3200 Hz",
+      "fr": "3200 Hz"
+    },
+    "Band400": {
+      "en": "400 Hz",
+      "ru": "400 Гц",
+      "uk": "400 Гц",
+      "de": "400 Hz",
+      "fr": "400 Hz"
+    },
+    "Band6400": {
+      "en": "6400 Hz",
+      "ru": "6400 Гц",
+      "uk": "6400 Гц",
+      "de": "6400 Hz",
+      "fr": "6400 Hz"
+    },
+    "Band800": {
+      "en": "800 Hz",
+      "ru": "800 Гц",
+      "uk": "800 Гц",
+      "de": "800 Hz",
+      "fr": "800 Hz"
+    },
+    "Bass": {
+      "ru": "Низкие частоты",
+      "uk": "Низькі частоти",
+      "de": "Bässe",
+      "fr": "Graves"
+    },
+    "Bass Shift": {
+      "ru": "Сдвиг низких частот",
+      "uk": "Зсув низьких частот",
+      "de": "Bassbereich verschieben",
+      "fr": "Décalage des graves"
+    },
+    "Blue": {
+      "ru": "Синий",
+      "uk": "Синій",
+      "de": "Blau",
+      "fr": "Bleu"
+    },
+    "Boost": {
+      "ru": "Буст",
+      "uk": "Буст",
+      "de": "Boost",
+      "fr": "Boost"
+    },
+    "Boost On": {
+      "ru": "Включить буст",
+      "uk": "Увімкнути буст",
+      "de": "Boost ein",
+      "fr": "Activer le boost"
+    },
+    "Bottom": {
+      "ru": "Подъём басов",
+      "uk": "Підйом басів",
+      "de": "Bassanhebung",
+      "fr": "Renfort des graves"
+    },
+    "Bridge": {
+      "ru": "Bridge",
+      "uk": "Bridge",
+      "de": "Bridge",
+      "fr": "Bridge"
+    },
+    "Bridge Volume": {
+      "ru": "Громкость Bridge",
+      "uk": "Гучність Bridge",
+      "de": "Lautstärke Bridge",
+      "fr": "Volume Bridge"
+    },
+    "Bright": {
+      "ru": "Яркость",
+      "uk": "Яскравість",
+      "de": "Brillanz",
+      "fr": "Brillance"
+    },
+    "Bright Volume": {
+      "ru": "Громкость Bright",
+      "uk": "Гучність Bright",
+      "de": "Lautstärke Bright",
+      "fr": "Volume Bright"
+    },
+    "Bypass": {
+      "ru": "Байпас",
+      "uk": "Обхід",
+      "de": "Bypass",
+      "fr": "Bypass"
+    },
+    "CH 1 · Bass": {
+      "ru": "Канал 1 · Низкие частоты",
+      "uk": "Канал 1 · Низькі частоти",
+      "de": "Kanal 1 · Bässe",
+      "fr": "Canal 1 · Graves"
+    },
+    "CH 1 · Drive": {
+      "ru": "Канал 1 · Перегруз",
+      "uk": "Канал 1 · Перевантаження",
+      "de": "Kanal 1 · Drive",
+      "fr": "Canal 1 · Saturation"
+    },
+    "CH 1 · EQX": {
+      "ru": "Канал 1 · EQX",
+      "uk": "Канал 1 · EQX",
+      "de": "Kanal 1 · EQX",
+      "fr": "Canal 1 · EQX"
+    },
+    "CH 1 · Mid": {
+      "ru": "Канал 1 · Средние частоты",
+      "uk": "Канал 1 · Середні частоти",
+      "de": "Kanal 1 · Mitten",
+      "fr": "Canal 1 · Médiums"
+    },
+    "CH 1 · Mode": {
+      "ru": "Канал 1 · Режим",
+      "uk": "Канал 1 · Режим",
+      "de": "Kanal 1 · Modus",
+      "fr": "Canal 1 · Mode"
+    },
+    "CH 1 · Presence": {
+      "ru": "Канал 1 · Присутствие",
+      "uk": "Канал 1 · Присутність",
+      "de": "Kanal 1 · Präsenz",
+      "fr": "Canal 1 · Présence"
+    },
+    "CH 1 · Treble": {
+      "ru": "Канал 1 · Высокие частоты",
+      "uk": "Канал 1 · Високі частоти",
+      "de": "Kanal 1 · Höhen",
+      "fr": "Canal 1 · Aigus"
+    },
+    "CH 1 · Volume": {
+      "ru": "Канал 1 · Громкость",
+      "uk": "Канал 1 · Гучність",
+      "de": "Kanal 1 · Lautstärke",
+      "fr": "Canal 1 · Volume"
+    },
+    "CH 2 · Bass": {
+      "ru": "Канал 2 · Низкие частоты",
+      "uk": "Канал 2 · Низькі частоти",
+      "de": "Kanal 2 · Bässe",
+      "fr": "Canal 2 · Graves"
+    },
+    "CH 2 · Drive": {
+      "ru": "Канал 2 · Перегруз",
+      "uk": "Канал 2 · Перевантаження",
+      "de": "Kanal 2 · Drive",
+      "fr": "Canal 2 · Saturation"
+    },
+    "CH 2 · EQX": {
+      "ru": "Канал 2 · EQX",
+      "uk": "Канал 2 · EQX",
+      "de": "Kanal 2 · EQX",
+      "fr": "Canal 2 · EQX"
+    },
+    "CH 2 · Mid": {
+      "ru": "Канал 2 · Средние частоты",
+      "uk": "Канал 2 · Середні частоти",
+      "de": "Kanal 2 · Mitten",
+      "fr": "Canal 2 · Médiums"
+    },
+    "CH 2 · Mode": {
+      "ru": "Канал 2 · Режим",
+      "uk": "Канал 2 · Режим",
+      "de": "Kanal 2 · Modus",
+      "fr": "Canal 2 · Mode"
+    },
+    "CH 2 · Presence": {
+      "ru": "Канал 2 · Присутствие",
+      "uk": "Канал 2 · Присутність",
+      "de": "Kanal 2 · Präsenz",
+      "fr": "Canal 2 · Présence"
+    },
+    "CH 2 · Treble": {
+      "ru": "Канал 2 · Высокие частоты",
+      "uk": "Канал 2 · Високі частоти",
+      "de": "Kanal 2 · Höhen",
+      "fr": "Canal 2 · Aigus"
+    },
+    "CH 2 · Volume": {
+      "ru": "Канал 2 · Громкость",
+      "uk": "Канал 2 · Гучність",
+      "de": "Kanal 2 · Lautstärke",
+      "fr": "Canal 2 · Volume"
+    },
+    "CH 3 · Bass": {
+      "ru": "Канал 3 · Низкие частоты",
+      "uk": "Канал 3 · Низькі частоти",
+      "de": "Kanal 3 · Bässe",
+      "fr": "Canal 3 · Graves"
+    },
+    "CH 3 · Drive": {
+      "ru": "Канал 3 · Перегруз",
+      "uk": "Канал 3 · Перевантаження",
+      "de": "Kanal 3 · Drive",
+      "fr": "Canal 3 · Saturation"
+    },
+    "CH 3 · EQX": {
+      "ru": "Канал 3 · EQX",
+      "uk": "Канал 3 · EQX",
+      "de": "Kanal 3 · EQX",
+      "fr": "Canal 3 · EQX"
+    },
+    "CH 3 · Mid": {
+      "ru": "Канал 3 · Средние частоты",
+      "uk": "Канал 3 · Середні частоти",
+      "de": "Kanal 3 · Mitten",
+      "fr": "Canal 3 · Médiums"
+    },
+    "CH 3 · Mode": {
+      "ru": "Канал 3 · Режим",
+      "uk": "Канал 3 · Режим",
+      "de": "Kanal 3 · Modus",
+      "fr": "Canal 3 · Mode"
+    },
+    "CH 3 · Presence": {
+      "ru": "Канал 3 · Присутствие",
+      "uk": "Канал 3 · Присутність",
+      "de": "Kanal 3 · Präsenz",
+      "fr": "Canal 3 · Présence"
+    },
+    "CH 3 · Treble": {
+      "ru": "Канал 3 · Высокие частоты",
+      "uk": "Канал 3 · Високі частоти",
+      "de": "Kanal 3 · Höhen",
+      "fr": "Canal 3 · Aigus"
+    },
+    "CH 3 · Volume": {
+      "ru": "Канал 3 · Громкость",
+      "uk": "Канал 3 · Гучність",
+      "de": "Kanal 3 · Lautstärke",
+      "fr": "Canal 3 · Volume"
+    },
+    "Cabinet profile": {
+      "ru": "Профиль кабинета",
+      "uk": "Профіль кабінету",
+      "de": "Boxenprofil",
+      "fr": "Profil du baffle"
+    },
+    "Capsule position": {
+      "ru": "Положение капсюлей",
+      "uk": "Положення капсулів",
+      "de": "Kapselposition",
+      "fr": "Position des capsules"
+    },
+    "Captured startup": {
+      "ru": "Записанное состояние запуска",
+      "uk": "Записаний стан запуску",
+      "de": "Aufgezeichneter Startzustand",
+      "fr": "État initial enregistré"
+    },
+    "Ch 1": {
+      "ru": "Канал 1",
+      "uk": "Канал 1",
+      "de": "Kanal 1",
+      "fr": "Canal 1"
+    },
+    "Ch 2": {
+      "ru": "Канал 2",
+      "uk": "Канал 2",
+      "de": "Kanal 2",
+      "fr": "Canal 2"
+    },
+    "Ch1": {
+      "en": "Ch 1",
+      "ru": "Канал 1",
+      "uk": "Канал 1",
+      "de": "Kanal 1",
+      "fr": "Canal 1"
+    },
+    "Ch1 Bass": {
+      "en": "Ch 1 Bass",
+      "ru": "Канал 1 · Низкие частоты",
+      "uk": "Канал 1 · Низькі частоти",
+      "de": "Kanal 1 · Bässe",
+      "fr": "Canal 1 · Graves"
+    },
+    "Ch1 Bright": {
+      "en": "Ch 1 Bright",
+      "ru": "Канал 1 · Яркость",
+      "uk": "Канал 1 · Яскравість",
+      "de": "Kanal 1 · Brillanz",
+      "fr": "Canal 1 · Brillance"
+    },
+    "Ch1 Crunch": {
+      "en": "Ch 1 Crunch",
+      "ru": "Канал 1 · Crunch",
+      "uk": "Канал 1 · Crunch",
+      "de": "Kanal 1 · Crunch",
+      "fr": "Canal 1 · Crunch"
+    },
+    "Ch1 Gain": {
+      "en": "Ch 1 Gain",
+      "ru": "Канал 1 · Усиление",
+      "uk": "Канал 1 · Підсилення",
+      "de": "Kanal 1 · Verstärkung",
+      "fr": "Canal 1 · Gain"
+    },
+    "Ch1 High": {
+      "en": "Ch 1 High",
+      "ru": "Канал 1 · Высокое",
+      "uk": "Канал 1 · Високе",
+      "de": "Kanal 1 · Hoch",
+      "fr": "Canal 1 · Élevé"
+    },
+    "Ch1 Low": {
+      "en": "Ch 1 Low",
+      "ru": "Канал 1 · Низкое",
+      "uk": "Канал 1 · Низьке",
+      "de": "Kanal 1 · Niedrig",
+      "fr": "Canal 1 · Faible"
+    },
+    "Ch1 Mid": {
+      "en": "Ch 1 Mid",
+      "ru": "Канал 1 · Средние частоты",
+      "uk": "Канал 1 · Середні частоти",
+      "de": "Kanal 1 · Mitten",
+      "fr": "Canal 1 · Médiums"
+    },
+    "Ch1 PostGain": {
+      "en": "Ch 1 Post Gain",
+      "ru": "Канал 1 · Усиление после обработки",
+      "uk": "Канал 1 · Підсилення після обробки",
+      "de": "Kanal 1 · Nachverstärkung",
+      "fr": "Canal 1 · Gain après traitement"
+    },
+    "Ch1 PreGain": {
+      "en": "Ch 1 Pre Gain",
+      "ru": "Канал 1 · Предусиление",
+      "uk": "Канал 1 · Попереднє підсилення",
+      "de": "Kanal 1 · Vorverstärkung",
+      "fr": "Canal 1 · Préamplification"
+    },
+    "Ch1 Treble": {
+      "en": "Ch 1 Treble",
+      "ru": "Канал 1 · Высокие частоты",
+      "uk": "Канал 1 · Високі частоти",
+      "de": "Kanal 1 · Höhen",
+      "fr": "Canal 1 · Aigus"
+    },
+    "Ch1 Volume": {
+      "en": "Ch 1 Volume",
+      "ru": "Канал 1 · Громкость",
+      "uk": "Канал 1 · Гучність",
+      "de": "Kanal 1 · Lautstärke",
+      "fr": "Canal 1 · Volume"
+    },
+    "Ch2": {
+      "en": "Ch 2",
+      "ru": "Канал 2",
+      "uk": "Канал 2",
+      "de": "Kanal 2",
+      "fr": "Canal 2"
+    },
+    "Ch2 Bass": {
+      "en": "Ch 2 Bass",
+      "ru": "Канал 2 · Низкие частоты",
+      "uk": "Канал 2 · Низькі частоти",
+      "de": "Kanal 2 · Bässe",
+      "fr": "Canal 2 · Graves"
+    },
+    "Ch2 Bright": {
+      "en": "Ch 2 Bright",
+      "ru": "Канал 2 · Яркость",
+      "uk": "Канал 2 · Яскравість",
+      "de": "Kanal 2 · Brillanz",
+      "fr": "Canal 2 · Brillance"
+    },
+    "Ch2 Gain": {
+      "en": "Ch 2 Gain",
+      "ru": "Канал 2 · Усиление",
+      "uk": "Канал 2 · Підсилення",
+      "de": "Kanal 2 · Verstärkung",
+      "fr": "Canal 2 · Gain"
+    },
+    "Ch2 High": {
+      "en": "Ch 2 High",
+      "ru": "Канал 2 · Высокое",
+      "uk": "Канал 2 · Високе",
+      "de": "Kanal 2 · Hoch",
+      "fr": "Canal 2 · Élevé"
+    },
+    "Ch2 Low": {
+      "en": "Ch 2 Low",
+      "ru": "Канал 2 · Низкое",
+      "uk": "Канал 2 · Низьке",
+      "de": "Kanal 2 · Niedrig",
+      "fr": "Canal 2 · Faible"
+    },
+    "Ch2 Mid": {
+      "en": "Ch 2 Mid",
+      "ru": "Канал 2 · Средние частоты",
+      "uk": "Канал 2 · Середні частоти",
+      "de": "Kanal 2 · Mitten",
+      "fr": "Canal 2 · Médiums"
+    },
+    "Ch2 PostGain": {
+      "en": "Ch 2 Post Gain",
+      "ru": "Канал 2 · Усиление после обработки",
+      "uk": "Канал 2 · Підсилення після обробки",
+      "de": "Kanal 2 · Nachverstärkung",
+      "fr": "Canal 2 · Gain après traitement"
+    },
+    "Ch2 PreGain": {
+      "en": "Ch 2 Pre Gain",
+      "ru": "Канал 2 · Предусиление",
+      "uk": "Канал 2 · Попереднє підсилення",
+      "de": "Kanal 2 · Vorverstärkung",
+      "fr": "Canal 2 · Préamplification"
+    },
+    "Ch2 Treble": {
+      "en": "Ch 2 Treble",
+      "ru": "Канал 2 · Высокие частоты",
+      "uk": "Канал 2 · Високі частоти",
+      "de": "Kanal 2 · Höhen",
+      "fr": "Canal 2 · Aigus"
+    },
+    "Ch2 Volume": {
+      "en": "Ch 2 Volume",
+      "ru": "Канал 2 · Громкость",
+      "uk": "Канал 2 · Гучність",
+      "de": "Kanal 2 · Lautstärke",
+      "fr": "Canal 2 · Volume"
+    },
+    "Ch3": {
+      "en": "Ch 3",
+      "ru": "Канал 3",
+      "uk": "Канал 3",
+      "de": "Kanal 3",
+      "fr": "Canal 3"
+    },
+    "Ch3 Bass": {
+      "en": "Ch 3 Bass",
+      "ru": "Канал 3 · Низкие частоты",
+      "uk": "Канал 3 · Низькі частоти",
+      "de": "Kanal 3 · Bässe",
+      "fr": "Canal 3 · Graves"
+    },
+    "Ch3 Bright": {
+      "en": "Ch 3 Bright",
+      "ru": "Канал 3 · Яркость",
+      "uk": "Канал 3 · Яскравість",
+      "de": "Kanal 3 · Brillanz",
+      "fr": "Canal 3 · Brillance"
+    },
+    "Ch3 Gain": {
+      "en": "Ch 3 Gain",
+      "ru": "Канал 3 · Усиление",
+      "uk": "Канал 3 · Підсилення",
+      "de": "Kanal 3 · Verstärkung",
+      "fr": "Canal 3 · Gain"
+    },
+    "Ch3 Mid": {
+      "en": "Ch 3 Mid",
+      "ru": "Канал 3 · Средние частоты",
+      "uk": "Канал 3 · Середні частоти",
+      "de": "Kanal 3 · Mitten",
+      "fr": "Canal 3 · Médiums"
+    },
+    "Ch3 Treble": {
+      "en": "Ch 3 Treble",
+      "ru": "Канал 3 · Высокие частоты",
+      "uk": "Канал 3 · Високі частоти",
+      "de": "Kanal 3 · Höhen",
+      "fr": "Canal 3 · Aigus"
+    },
+    "Ch3 Volume": {
+      "en": "Ch 3 Volume",
+      "ru": "Канал 3 · Громкость",
+      "uk": "Канал 3 · Гучність",
+      "de": "Kanal 3 · Lautstärke",
+      "fr": "Canal 3 · Volume"
+    },
+    "Ch4": {
+      "en": "Ch 4",
+      "ru": "Канал 4",
+      "uk": "Канал 4",
+      "de": "Kanal 4",
+      "fr": "Canal 4"
+    },
+    "Ch4 Bass": {
+      "en": "Ch 4 Bass",
+      "ru": "Канал 4 · Низкие частоты",
+      "uk": "Канал 4 · Низькі частоти",
+      "de": "Kanal 4 · Bässe",
+      "fr": "Canal 4 · Graves"
+    },
+    "Ch4 Bright": {
+      "en": "Ch 4 Bright",
+      "ru": "Канал 4 · Яркость",
+      "uk": "Канал 4 · Яскравість",
+      "de": "Kanal 4 · Brillanz",
+      "fr": "Canal 4 · Brillance"
+    },
+    "Ch4 Gain": {
+      "en": "Ch 4 Gain",
+      "ru": "Канал 4 · Усиление",
+      "uk": "Канал 4 · Підсилення",
+      "de": "Kanal 4 · Verstärkung",
+      "fr": "Canal 4 · Gain"
+    },
+    "Ch4 Mid": {
+      "en": "Ch 4 Mid",
+      "ru": "Канал 4 · Средние частоты",
+      "uk": "Канал 4 · Середні частоти",
+      "de": "Kanal 4 · Mitten",
+      "fr": "Canal 4 · Médiums"
+    },
+    "Ch4 Treble": {
+      "en": "Ch 4 Treble",
+      "ru": "Канал 4 · Высокие частоты",
+      "uk": "Канал 4 · Високі частоти",
+      "de": "Kanal 4 · Höhen",
+      "fr": "Canal 4 · Aigus"
+    },
+    "Ch4 Volume": {
+      "en": "Ch 4 Volume",
+      "ru": "Канал 4 · Громкость",
+      "uk": "Канал 4 · Гучність",
+      "de": "Kanal 4 · Lautstärke",
+      "fr": "Canal 4 · Volume"
+    },
+    "Channel": {
+      "ru": "Канал",
+      "uk": "Канал",
+      "de": "Kanal",
+      "fr": "Canal"
+    },
+    "Channel (0 Inst, 1 Mic)": {
+      "ru": "Канал (0 — инструмент, 1 — микрофон)",
+      "uk": "Канал (0 — інструмент, 1 — мікрофон)",
+      "de": "Kanal (0 Instrument, 1 Mikrofon)",
+      "fr": "Canal (0 instrument, 1 micro)"
+    },
+    "Channel (0 Mic, 1 Inst)": {
+      "ru": "Канал (0 — микрофон, 1 — инструмент)",
+      "uk": "Канал (0 — мікрофон, 1 — інструмент)",
+      "de": "Kanal (0 Mikrofon, 1 Instrument)",
+      "fr": "Canal (0 micro, 1 instrument)"
+    },
+    "Channel (0 Normal, 1 Bright)": {
+      "ru": "Канал (0 — Normal, 1 — Bright)",
+      "uk": "Канал (0 — Normal, 1 — Bright)",
+      "de": "Kanal (0 Normal, 1 Bright)",
+      "fr": "Canal (0 Normal, 1 Bright)"
+    },
+    "Channel 1": {
+      "ru": "Канал 1",
+      "uk": "Канал 1",
+      "de": "Kanal 1",
+      "fr": "Canal 1"
+    },
+    "Channel 1 Bass": {
+      "ru": "Канал 1 · Низкие частоты",
+      "uk": "Канал 1 · Низькі частоти",
+      "de": "Kanal 1 · Bässe",
+      "fr": "Canal 1 · Graves"
+    },
+    "Channel 1 Gain": {
+      "ru": "Канал 1 · Усиление",
+      "uk": "Канал 1 · Підсилення",
+      "de": "Kanal 1 · Verstärkung",
+      "fr": "Canal 1 · Gain"
+    },
+    "Channel 1 Mid": {
+      "ru": "Канал 1 · Средние частоты",
+      "uk": "Канал 1 · Середні частоти",
+      "de": "Kanal 1 · Mitten",
+      "fr": "Canal 1 · Médiums"
+    },
+    "Channel 2": {
+      "ru": "Канал 2",
+      "uk": "Канал 2",
+      "de": "Kanal 2",
+      "fr": "Canal 2"
+    },
+    "Channel 2 Bass": {
+      "ru": "Канал 2 · Низкие частоты",
+      "uk": "Канал 2 · Низькі частоти",
+      "de": "Kanal 2 · Bässe",
+      "fr": "Canal 2 · Graves"
+    },
+    "Channel 2 Gain": {
+      "ru": "Канал 2 · Усиление",
+      "uk": "Канал 2 · Підсилення",
+      "de": "Kanal 2 · Verstärkung",
+      "fr": "Canal 2 · Gain"
+    },
+    "Channel 2 Treble": {
+      "ru": "Канал 2 · Высокие частоты",
+      "uk": "Канал 2 · Високі частоти",
+      "de": "Kanal 2 · Höhen",
+      "fr": "Canal 2 · Aigus"
+    },
+    "Channel 3": {
+      "ru": "Канал 3",
+      "uk": "Канал 3",
+      "de": "Kanal 3",
+      "fr": "Canal 3"
+    },
+    "Chorus": {
+      "ru": "Хорус",
+      "uk": "Хорус",
+      "de": "Chorus",
+      "fr": "Chorus"
+    },
+    "Class A": {
+      "ru": "Класс A",
+      "uk": "Клас A",
+      "de": "Klasse A",
+      "fr": "Classe A"
+    },
+    "Clean": {
+      "ru": "Clean",
+      "uk": "Clean",
+      "de": "Clean",
+      "fr": "Clean"
+    },
+    "Clean Bass": {
+      "ru": "Clean · Низкие частоты",
+      "uk": "Clean · Низькі частоти",
+      "de": "Clean · Bässe",
+      "fr": "Clean · Graves"
+    },
+    "Clean Gain": {
+      "ru": "Clean · Усиление",
+      "uk": "Clean · Підсилення",
+      "de": "Clean · Verstärkung",
+      "fr": "Clean · Gain"
+    },
+    "Clean Gate": {
+      "ru": "Clean · Шумовой гейт",
+      "uk": "Clean · Шумовий гейт",
+      "de": "Clean · Noise-Gate",
+      "fr": "Clean · Porte de bruit"
+    },
+    "Clean Green GateOn": {
+      "en": "Clean Green Noise Gate",
+      "ru": "Clean · Зелёный, гейт вкл.",
+      "uk": "Clean · Зелений, гейт увімк.",
+      "de": "Clean · Grün, Gate ein",
+      "fr": "Clean · Vert, porte activée"
+    },
+    "Clean MasterType": {
+      "en": "Clean Master Select",
+      "ru": "Clean · Тип регулятора Master",
+      "uk": "Clean · Тип регулятора Master",
+      "de": "Clean · Master-Typ",
+      "fr": "Clean · Type de réglage Master"
+    },
+    "Clean Middle": {
+      "ru": "Clean · Средние частоты",
+      "uk": "Clean · Середні частоти",
+      "de": "Clean · Mitten",
+      "fr": "Clean · Médiums"
+    },
+    "Clean Mode": {
+      "ru": "Clean · Режим",
+      "uk": "Clean · Режим",
+      "de": "Clean · Modus",
+      "fr": "Clean · Mode"
+    },
+    "Clean Orange GateOn": {
+      "en": "Clean Orange Noise Gate",
+      "ru": "Clean · Оранжевый, гейт вкл.",
+      "uk": "Clean · Помаранчевий, гейт увімк.",
+      "de": "Clean · Orange, Gate ein",
+      "fr": "Clean · Orange, porte activée"
+    },
+    "Clean Red GateOn": {
+      "en": "Clean Red Noise Gate",
+      "ru": "Clean · Красный, гейт вкл.",
+      "uk": "Clean · Червоний, гейт увімк.",
+      "de": "Clean · Rot, Gate ein",
+      "fr": "Clean · Rouge, porte activée"
+    },
+    "Clean Treble": {
+      "ru": "Clean · Высокие частоты",
+      "uk": "Clean · Високі частоти",
+      "de": "Clean · Höhen",
+      "fr": "Clean · Aigus"
+    },
+    "Clean Volume": {
+      "ru": "Clean · Громкость",
+      "uk": "Clean · Гучність",
+      "de": "Clean · Lautstärke",
+      "fr": "Clean · Volume"
+    },
+    "Controls": {
+      "ru": "Управление",
+      "uk": "Керування",
+      "de": "Bedienelemente",
+      "fr": "Commandes"
+    },
+    "Crunch": {
+      "ru": "Crunch",
+      "uk": "Crunch",
+      "de": "Crunch",
+      "fr": "Crunch"
+    },
+    "Crunch Bass": {
+      "ru": "Crunch · Низкие частоты",
+      "uk": "Crunch · Низькі частоти",
+      "de": "Crunch · Bässe",
+      "fr": "Crunch · Graves"
+    },
+    "Crunch Gain": {
+      "ru": "Crunch · Усиление",
+      "uk": "Crunch · Підсилення",
+      "de": "Crunch · Verstärkung",
+      "fr": "Crunch · Gain"
+    },
+    "Crunch Gate": {
+      "ru": "Crunch · Шумовой гейт",
+      "uk": "Crunch · Шумовий гейт",
+      "de": "Crunch · Noise-Gate",
+      "fr": "Crunch · Porte de bruit"
+    },
+    "Crunch Green GateOn": {
+      "en": "Crunch Green Noise Gate",
+      "ru": "Crunch · Зелёный, гейт вкл.",
+      "uk": "Crunch · Зелений, гейт увімк.",
+      "de": "Crunch · Grün, Gate ein",
+      "fr": "Crunch · Vert, porte activée"
+    },
+    "Crunch MasterType": {
+      "en": "Crunch Master Select",
+      "ru": "Crunch · Тип регулятора Master",
+      "uk": "Crunch · Тип регулятора Master",
+      "de": "Crunch · Master-Typ",
+      "fr": "Crunch · Type de réglage Master"
+    },
+    "Crunch Middle": {
+      "ru": "Crunch · Средние частоты",
+      "uk": "Crunch · Середні частоти",
+      "de": "Crunch · Mitten",
+      "fr": "Crunch · Médiums"
+    },
+    "Crunch Mode": {
+      "ru": "Crunch · Режим",
+      "uk": "Crunch · Режим",
+      "de": "Crunch · Modus",
+      "fr": "Crunch · Mode"
+    },
+    "Crunch Orange GateOn": {
+      "en": "Crunch Orange Noise Gate",
+      "ru": "Crunch · Оранжевый, гейт вкл.",
+      "uk": "Crunch · Помаранчевий, гейт увімк.",
+      "de": "Crunch · Orange, Gate ein",
+      "fr": "Crunch · Orange, porte activée"
+    },
+    "Crunch Red GateOn": {
+      "en": "Crunch Red Noise Gate",
+      "ru": "Crunch · Красный, гейт вкл.",
+      "uk": "Crunch · Червоний, гейт увімк.",
+      "de": "Crunch · Rot, Gate ein",
+      "fr": "Crunch · Rouge, porte activée"
+    },
+    "Crunch Treble": {
+      "ru": "Crunch · Высокие частоты",
+      "uk": "Crunch · Високі частоти",
+      "de": "Crunch · Höhen",
+      "fr": "Crunch · Aigus"
+    },
+    "Crunch Volume": {
+      "ru": "Crunch · Громкость",
+      "uk": "Crunch · Гучність",
+      "de": "Crunch · Lautstärke",
+      "fr": "Crunch · Volume"
+    },
+    "Decay": {
+      "ru": "Затухание",
+      "uk": "Згасання",
+      "de": "Abklingzeit",
+      "fr": "Déclin"
+    },
+    "Deep": {
+      "ru": "Глубокие басы",
+      "uk": "Глибокі баси",
+      "de": "Tiefbass",
+      "fr": "Graves profonds"
+    },
+    "Delay": {
+      "ru": "Задержка",
+      "uk": "Затримка",
+      "de": "Verzögerung",
+      "fr": "Retard"
+    },
+    "Depth": {
+      "ru": "Глубина",
+      "uk": "Глибина",
+      "de": "Tiefe",
+      "fr": "Profondeur"
+    },
+    "Depth Punch": {
+      "ru": "Атака низких частот",
+      "uk": "Атака низьких частот",
+      "de": "Bassdruck",
+      "fr": "Impact des graves"
+    },
+    "Dist": {
+      "ru": "Дисторшн",
+      "uk": "Дисторшн",
+      "de": "Verzerrung",
+      "fr": "Distorsion"
+    },
+    "Distortion": {
+      "ru": "Дисторшн",
+      "uk": "Дисторшн",
+      "de": "Verzerrung",
+      "fr": "Distorsion"
+    },
+    "Division": {
+      "ru": "Длительность ноты",
+      "uk": "Тривалість ноти",
+      "de": "Notenwert",
+      "fr": "Valeur de note"
+    },
+    "Drive": {
+      "ru": "Перегруз",
+      "uk": "Перевантаження",
+      "de": "Drive",
+      "fr": "Saturation"
+    },
+    "EQ 2200 Hz": {
+      "ru": "EQ 2200 Гц",
+      "uk": "EQ 2200 Гц",
+      "de": "EQ 2200 Hz",
+      "fr": "EQ 2200 Hz"
+    },
+    "EQ 240 Hz": {
+      "ru": "EQ 240 Гц",
+      "uk": "EQ 240 Гц",
+      "de": "EQ 240 Hz",
+      "fr": "EQ 240 Hz"
+    },
+    "EQ 6600 Hz": {
+      "ru": "EQ 6600 Гц",
+      "uk": "EQ 6600 Гц",
+      "de": "EQ 6600 Hz",
+      "fr": "EQ 6600 Hz"
+    },
+    "EQ 750 Hz": {
+      "ru": "EQ 750 Гц",
+      "uk": "EQ 750 Гц",
+      "de": "EQ 750 Hz",
+      "fr": "EQ 750 Hz"
+    },
+    "EQ 80 Hz": {
+      "ru": "EQ 80 Гц",
+      "uk": "EQ 80 Гц",
+      "de": "EQ 80 Hz",
+      "fr": "EQ 80 Hz"
+    },
+    "EQX": {
+      "ru": "EQX",
+      "uk": "EQX",
+      "de": "EQX",
+      "fr": "EQX"
+    },
+    "EqHi": {
+      "en": "High EQ",
+      "ru": "Верхняя полоса эквалайзера",
+      "uk": "Верхня смуга еквалайзера",
+      "de": "Höhenregler",
+      "fr": "Aigus de l’égaliseur"
+    },
+    "EqLo": {
+      "en": "Low EQ",
+      "ru": "Нижняя полоса эквалайзера",
+      "uk": "Нижня смуга еквалайзера",
+      "de": "Bassregler",
+      "fr": "Graves de l’égaliseur"
+    },
+    "Factory configuration": {
+      "ru": "Заводские настройки",
+      "uk": "Заводські налаштування",
+      "de": "Werkseinstellungen",
+      "fr": "Configuration d’usine"
+    },
+    "Fat": {
+      "ru": "Плотное звучание",
+      "uk": "Щільне звучання",
+      "de": "Fetter Klang",
+      "fr": "Son épais"
+    },
+    "Feedback": {
+      "ru": "Обратная связь",
+      "uk": "Зворотний зв’язок",
+      "de": "Rückkopplung",
+      "fr": "Réinjection"
+    },
+    "Filter": {
+      "ru": "Фильтр",
+      "uk": "Фільтр",
+      "de": "Filter",
+      "fr": "Filtre"
+    },
+    "Focused": {
+      "ru": "Сфокусированный",
+      "uk": "Сфокусований",
+      "de": "Fokussiert",
+      "fr": "Ciblé"
+    },
+    "Focused Mid": {
+      "ru": "Сфокусированные средние частоты",
+      "uk": "Сфокусовані середні частоти",
+      "de": "Fokussierte Mitten",
+      "fr": "Médiums ciblés"
+    },
+    "Frequency": {
+      "ru": "Частота",
+      "uk": "Частота",
+      "de": "Frequenz",
+      "fr": "Fréquence"
+    },
+    "From profile": {
+      "ru": "Из профиля",
+      "uk": "З профілю",
+      "de": "Aus dem Profil",
+      "fr": "Selon le profil"
+    },
+    "Full": {
+      "ru": "Полная",
+      "uk": "Повна",
+      "de": "Voll",
+      "fr": "Complète"
+    },
+    "Gain": {
+      "ru": "Усиление",
+      "uk": "Підсилення",
+      "de": "Verstärkung",
+      "fr": "Gain"
+    },
+    "Gain1": {
+      "ru": "Усиление 1",
+      "uk": "Підсилення 1",
+      "de": "Verstärkung 1",
+      "fr": "Gain 1"
+    },
+    "Gain2": {
+      "ru": "Усиление 2",
+      "uk": "Підсилення 2",
+      "de": "Verstärkung 2",
+      "fr": "Gain 2"
+    },
+    "Gate": {
+      "ru": "Шумовой гейт",
+      "uk": "Шумовий гейт",
+      "de": "Noise-Gate",
+      "fr": "Porte de bruit"
+    },
+    "Graphic EQ": {
+      "ru": "Графический эквалайзер",
+      "uk": "Графічний еквалайзер",
+      "de": "Grafischer EQ",
+      "fr": "Égaliseur graphique"
+    },
+    "Green": {
+      "ru": "Зелёный",
+      "uk": "Зелений",
+      "de": "Grün",
+      "fr": "Vert"
+    },
+    "Green GateOn": {
+      "en": "Green Noise Gate",
+      "ru": "Зелёный, гейт вкл.",
+      "uk": "Зелений, гейт увімк.",
+      "de": "Grün, Gate ein",
+      "fr": "Vert, porte activée"
+    },
+    "High": {
+      "ru": "Высокое",
+      "uk": "Високе",
+      "de": "Hoch",
+      "fr": "Élevé"
+    },
+    "High Lead Bottom": {
+      "ru": "High Lead · Подъём басов",
+      "uk": "High Lead · Підйом басів",
+      "de": "High Lead · Bassanhebung",
+      "fr": "High Lead · Renfort des graves"
+    },
+    "High Lead Volume": {
+      "ru": "High Lead · Громкость",
+      "uk": "High Lead · Гучність",
+      "de": "High Lead · Lautstärke",
+      "fr": "High Lead · Volume"
+    },
+    "High quality": {
+      "ru": "Высокое качество",
+      "uk": "Висока якість",
+      "de": "Hohe Qualität",
+      "fr": "Haute qualité"
+    },
+    "Initial DSP state": {
+      "ru": "Начальное состояние обработки",
+      "uk": "Початковий стан обробки",
+      "de": "DSP-Startzustand",
+      "fr": "État initial du DSP"
+    },
+    "Input": {
+      "ru": "Вход",
+      "uk": "Вхід",
+      "de": "Eingang",
+      "fr": "Entrée"
+    },
+    "Input jack": {
+      "ru": "Входное гнездо",
+      "uk": "Вхідне гніздо",
+      "de": "Eingangsbuchse",
+      "fr": "Prise d’entrée"
+    },
+    "Input level": {
+      "ru": "Входной уровень",
+      "uk": "Вхідний рівень",
+      "de": "Eingangspegel",
+      "fr": "Niveau d’entrée"
+    },
+    "Instrument Volume": {
+      "ru": "Громкость инструмента",
+      "uk": "Гучність інструмента",
+      "de": "Instrumentenlautstärke",
+      "fr": "Volume de l’instrument"
+    },
+    "Intense": {
+      "ru": "Интенсивный",
+      "uk": "Інтенсивний",
+      "de": "Intensiv",
+      "fr": "Intense"
+    },
+    "LED Color": {
+      "ru": "Цвет индикатора",
+      "uk": "Колір індикатора",
+      "de": "LED-Farbe",
+      "fr": "Couleur du voyant"
+    },
+    "Lead": {
+      "ru": "Соло",
+      "uk": "Соло",
+      "de": "Lead",
+      "fr": "Solo"
+    },
+    "Lead Bright": {
+      "ru": "Яркость канала Lead",
+      "uk": "Яскравість каналу Lead",
+      "de": "Brillanz Lead",
+      "fr": "Brillance du canal Lead"
+    },
+    "Lead Master": {
+      "ru": "Общая громкость Lead",
+      "uk": "Загальна гучність Lead",
+      "de": "Master-Lautstärke Lead",
+      "fr": "Volume général Lead"
+    },
+    "Level": {
+      "ru": "Уровень",
+      "uk": "Рівень",
+      "de": "Pegel",
+      "fr": "Niveau"
+    },
+    "Lite": {
+      "ru": "Облегчённая",
+      "uk": "Полегшена",
+      "de": "Reduziert",
+      "fr": "Allégée"
+    },
+    "Low": {
+      "ru": "Низкое",
+      "uk": "Низьке",
+      "de": "Niedrig",
+      "fr": "Faible"
+    },
+    "Low / High Gain": {
+      "ru": "Низкое / высокое усиление",
+      "uk": "Низьке / високе підсилення",
+      "de": "Niedrige / hohe Verstärkung",
+      "fr": "Gain faible / élevé"
+    },
+    "Low Lead Bottom": {
+      "ru": "Low Lead · Подъём басов",
+      "uk": "Low Lead · Підйом басів",
+      "de": "Low Lead · Bassanhebung",
+      "fr": "Low Lead · Renfort des graves"
+    },
+    "Low Lead Volume": {
+      "ru": "Low Lead · Громкость",
+      "uk": "Low Lead · Гучність",
+      "de": "Low Lead · Lautstärke",
+      "fr": "Low Lead · Volume"
+    },
+    "Main channel": {
+      "ru": "Основной канал",
+      "uk": "Основний канал",
+      "de": "Hauptkanal",
+      "fr": "Canal principal"
+    },
+    "Manual": {
+      "ru": "Вручную",
+      "uk": "Вручну",
+      "de": "Manuell",
+      "fr": "Manuel"
+    },
+    "Master": {
+      "ru": "Общая громкость",
+      "uk": "Загальна гучність",
+      "de": "Gesamtlautstärke",
+      "fr": "Volume général"
+    },
+    "Master & channel": {
+      "ru": "Громкость и канал",
+      "uk": "Гучність і канал",
+      "de": "Lautstärke und Kanal",
+      "fr": "Volume et canal"
+    },
+    "Master & rear panel": {
+      "ru": "Громкость и задняя панель",
+      "uk": "Гучність і задня панель",
+      "de": "Lautstärke und Rückseite",
+      "fr": "Volume et panneau arrière"
+    },
+    "Master1": {
+      "ru": "Общая громкость 1",
+      "uk": "Загальна гучність 1",
+      "de": "Gesamtlautstärke 1",
+      "fr": "Volume général 1"
+    },
+    "Master1 Presence": {
+      "ru": "Master1 · Присутствие",
+      "uk": "Master1 · Присутність",
+      "de": "Master1 · Präsenz",
+      "fr": "Master1 · Présence"
+    },
+    "Master1 Reso": {
+      "ru": "Master1 · Резонанс",
+      "uk": "Master1 · Резонанс",
+      "de": "Master1 · Resonanz",
+      "fr": "Master1 · Résonance"
+    },
+    "Master1 Volume": {
+      "ru": "Master1 · Громкость",
+      "uk": "Master1 · Гучність",
+      "de": "Master1 · Lautstärke",
+      "fr": "Master1 · Volume"
+    },
+    "Master2": {
+      "ru": "Общая громкость 2",
+      "uk": "Загальна гучність 2",
+      "de": "Gesamtlautstärke 2",
+      "fr": "Volume général 2"
+    },
+    "Master2 Presence": {
+      "ru": "Master2 · Присутствие",
+      "uk": "Master2 · Присутність",
+      "de": "Master2 · Präsenz",
+      "fr": "Master2 · Présence"
+    },
+    "Master2 Reso": {
+      "ru": "Master2 · Резонанс",
+      "uk": "Master2 · Резонанс",
+      "de": "Master2 · Resonanz",
+      "fr": "Master2 · Résonance"
+    },
+    "Master2 Volume": {
+      "ru": "Master2 · Громкость",
+      "uk": "Master2 · Гучність",
+      "de": "Master2 · Lautstärke",
+      "fr": "Master2 · Volume"
+    },
+    "MasterType": {
+      "en": "Master Select",
+      "ru": "Тип регулятора Master",
+      "uk": "Тип регулятора Master",
+      "de": "Master-Typ",
+      "fr": "Type de réglage Master"
+    },
+    "Matched": {
+      "ru": "Согласованная",
+      "uk": "Узгоджене",
+      "de": "Abgestimmt",
+      "fr": "Adapté"
+    },
+    "Mic Volume": {
+      "ru": "Громкость микрофона",
+      "uk": "Гучність мікрофона",
+      "de": "Mikrofonlautstärke",
+      "fr": "Volume du micro"
+    },
+    "Microphone A": {
+      "ru": "Микрофон A",
+      "uk": "Мікрофон A",
+      "de": "Mikrofon A",
+      "fr": "Micro A"
+    },
+    "Microphone A Level": {
+      "ru": "Уровень микрофона A",
+      "uk": "Рівень мікрофона A",
+      "de": "Pegel Mikrofon A",
+      "fr": "Niveau du micro A"
+    },
+    "Microphone A X": {
+      "ru": "Микрофон A · X",
+      "uk": "Мікрофон A · X",
+      "de": "Mikrofon A · X",
+      "fr": "Micro A · X"
+    },
+    "Microphone A Y": {
+      "ru": "Микрофон A · Y",
+      "uk": "Мікрофон A · Y",
+      "de": "Mikrofon A · Y",
+      "fr": "Micro A · Y"
+    },
+    "Microphone A · X": {
+      "ru": "Микрофон A · X",
+      "uk": "Мікрофон A · X",
+      "de": "Mikrofon A · X",
+      "fr": "Micro A · X"
+    },
+    "Microphone A · Y": {
+      "ru": "Микрофон A · Y",
+      "uk": "Мікрофон A · Y",
+      "de": "Mikrofon A · Y",
+      "fr": "Micro A · Y"
+    },
+    "Microphone B": {
+      "ru": "Микрофон B",
+      "uk": "Мікрофон B",
+      "de": "Mikrofon B",
+      "fr": "Micro B"
+    },
+    "Microphone B Level": {
+      "ru": "Уровень микрофона B",
+      "uk": "Рівень мікрофона B",
+      "de": "Pegel Mikrofon B",
+      "fr": "Niveau du micro B"
+    },
+    "Microphone B X": {
+      "ru": "Микрофон B · X",
+      "uk": "Мікрофон B · X",
+      "de": "Mikrofon B · X",
+      "fr": "Micro B · X"
+    },
+    "Microphone B Y": {
+      "ru": "Микрофон B · Y",
+      "uk": "Мікрофон B · Y",
+      "de": "Mikrofon B · Y",
+      "fr": "Micro B · Y"
+    },
+    "Microphone B · X": {
+      "ru": "Микрофон B · X",
+      "uk": "Мікрофон B · X",
+      "de": "Mikrofon B · X",
+      "fr": "Micro B · X"
+    },
+    "Microphone B · Y": {
+      "ru": "Микрофон B · Y",
+      "uk": "Мікрофон B · Y",
+      "de": "Mikrofon B · Y",
+      "fr": "Micro B · Y"
+    },
+    "Microphone position": {
+      "ru": "Положение микрофонов",
+      "uk": "Положення мікрофонів",
+      "de": "Mikrofonposition",
+      "fr": "Position des micros"
+    },
+    "Microphones": {
+      "ru": "Микрофоны",
+      "uk": "Мікрофони",
+      "de": "Mikrofone",
+      "fr": "Micros"
+    },
+    "Microphones & room": {
+      "ru": "Микрофоны и помещение",
+      "uk": "Мікрофони й приміщення",
+      "de": "Mikrofone und Raum",
+      "fr": "Micros et pièce"
+    },
+    "Mid": {
+      "ru": "Средние частоты",
+      "uk": "Середні частоти",
+      "de": "Mitten",
+      "fr": "Médiums"
+    },
+    "MidShift": {
+      "en": "Mid Shift",
+      "ru": "Сдвиг средних частот",
+      "uk": "Зсув середніх частот",
+      "de": "Mittenbereich verschieben",
+      "fr": "Décalage des médiums"
+    },
+    "Middle": {
+      "ru": "Средние частоты",
+      "uk": "Середні частоти",
+      "de": "Mitten",
+      "fr": "Médiums"
+    },
+    "Mix": {
+      "ru": "Баланс эффекта",
+      "uk": "Баланс ефекту",
+      "de": "Effektanteil",
+      "fr": "Dosage de l’effet"
+    },
+    "Mod Rate": {
+      "ru": "Скорость модуляции",
+      "uk": "Швидкість модуляції",
+      "de": "Modulationsrate",
+      "fr": "Vitesse de modulation"
+    },
+    "Mod1": {
+      "en": "Mod 1",
+      "ru": "Модуляция 1",
+      "uk": "Модуляція 1",
+      "de": "Modulation 1",
+      "fr": "Modulation 1"
+    },
+    "Mod2": {
+      "en": "Mod 2",
+      "ru": "Модуляция 2",
+      "uk": "Модуляція 2",
+      "de": "Modulation 2",
+      "fr": "Modulation 2"
+    },
+    "Mode": {
+      "ru": "Режим",
+      "uk": "Режим",
+      "de": "Modus",
+      "fr": "Mode"
+    },
+    "Modulation": {
+      "ru": "Модуляция",
+      "uk": "Модуляція",
+      "de": "Modulation",
+      "fr": "Modulation"
+    },
+    "Normal": {
+      "ru": "Normal",
+      "uk": "Normal",
+      "de": "Normal",
+      "fr": "Normal"
+    },
+    "Normal Volume": {
+      "ru": "Громкость Normal",
+      "uk": "Гучність Normal",
+      "de": "Lautstärke Normal",
+      "fr": "Volume Normal"
+    },
+    "Normal master": {
+      "ru": "Общая громкость Normal",
+      "uk": "Загальна гучність Normal",
+      "de": "Master-Lautstärke Normal",
+      "fr": "Volume général Normal"
+    },
+    "Normal preamp": {
+      "ru": "Предусиление Normal",
+      "uk": "Попереднє підсилення Normal",
+      "de": "Vorverstärkung Normal",
+      "fr": "Préampli Normal"
+    },
+    "OD1": {
+      "ru": "OD1",
+      "uk": "OD1",
+      "de": "OD1",
+      "fr": "OD1"
+    },
+    "OD1 Bass": {
+      "ru": "OD1 · Низкие частоты",
+      "uk": "OD1 · Низькі частоти",
+      "de": "OD1 · Bässe",
+      "fr": "OD1 · Graves"
+    },
+    "OD1 Gain": {
+      "ru": "OD1 · Усиление",
+      "uk": "OD1 · Підсилення",
+      "de": "OD1 · Verstärkung",
+      "fr": "OD1 · Gain"
+    },
+    "OD1 Gate": {
+      "ru": "OD1 · Шумовой гейт",
+      "uk": "OD1 · Шумовий гейт",
+      "de": "OD1 · Noise-Gate",
+      "fr": "OD1 · Porte de bruit"
+    },
+    "OD1 Green GateOn": {
+      "en": "OD1 Green Noise Gate",
+      "ru": "OD1 · Зелёный, гейт вкл.",
+      "uk": "OD1 · Зелений, гейт увімк.",
+      "de": "OD1 · Grün, Gate ein",
+      "fr": "OD1 · Vert, porte activée"
+    },
+    "OD1 MasterType": {
+      "en": "OD1 Master Select",
+      "ru": "OD1 · Тип регулятора Master",
+      "uk": "OD1 · Тип регулятора Master",
+      "de": "OD1 · Master-Typ",
+      "fr": "OD1 · Type de réglage Master"
+    },
+    "OD1 MidShift": {
+      "en": "OD1 Mid Shift",
+      "ru": "OD1 · Сдвиг средних частот",
+      "uk": "OD1 · Зсув середніх частот",
+      "de": "OD1 · Mittenbereich verschieben",
+      "fr": "OD1 · Décalage des médiums"
+    },
+    "OD1 Middle": {
+      "ru": "OD1 · Средние частоты",
+      "uk": "OD1 · Середні частоти",
+      "de": "OD1 · Mitten",
+      "fr": "OD1 · Médiums"
+    },
+    "OD1 Mode": {
+      "ru": "OD1 · Режим",
+      "uk": "OD1 · Режим",
+      "de": "OD1 · Modus",
+      "fr": "OD1 · Mode"
+    },
+    "OD1 Orange GateOn": {
+      "en": "OD1 Orange Noise Gate",
+      "ru": "OD1 · Оранжевый, гейт вкл.",
+      "uk": "OD1 · Помаранчевий, гейт увімк.",
+      "de": "OD1 · Orange, Gate ein",
+      "fr": "OD1 · Orange, porte activée"
+    },
+    "OD1 Red GateOn": {
+      "en": "OD1 Red Noise Gate",
+      "ru": "OD1 · Красный, гейт вкл.",
+      "uk": "OD1 · Червоний, гейт увімк.",
+      "de": "OD1 · Rot, Gate ein",
+      "fr": "OD1 · Rouge, porte activée"
+    },
+    "OD1 Treble": {
+      "ru": "OD1 · Высокие частоты",
+      "uk": "OD1 · Високі частоти",
+      "de": "OD1 · Höhen",
+      "fr": "OD1 · Aigus"
+    },
+    "OD1 Volume": {
+      "ru": "OD1 · Громкость",
+      "uk": "OD1 · Гучність",
+      "de": "OD1 · Lautstärke",
+      "fr": "OD1 · Volume"
+    },
+    "OD2": {
+      "ru": "OD2",
+      "uk": "OD2",
+      "de": "OD2",
+      "fr": "OD2"
+    },
+    "OD2 Bass": {
+      "ru": "OD2 · Низкие частоты",
+      "uk": "OD2 · Низькі частоти",
+      "de": "OD2 · Bässe",
+      "fr": "OD2 · Graves"
+    },
+    "OD2 Gain": {
+      "ru": "OD2 · Усиление",
+      "uk": "OD2 · Підсилення",
+      "de": "OD2 · Verstärkung",
+      "fr": "OD2 · Gain"
+    },
+    "OD2 Gate": {
+      "ru": "OD2 · Шумовой гейт",
+      "uk": "OD2 · Шумовий гейт",
+      "de": "OD2 · Noise-Gate",
+      "fr": "OD2 · Porte de bruit"
+    },
+    "OD2 Green GateOn": {
+      "en": "OD2 Green Noise Gate",
+      "ru": "OD2 · Зелёный, гейт вкл.",
+      "uk": "OD2 · Зелений, гейт увімк.",
+      "de": "OD2 · Grün, Gate ein",
+      "fr": "OD2 · Vert, porte activée"
+    },
+    "OD2 MasterType": {
+      "en": "OD2 Master Select",
+      "ru": "OD2 · Тип регулятора Master",
+      "uk": "OD2 · Тип регулятора Master",
+      "de": "OD2 · Master-Typ",
+      "fr": "OD2 · Type de réglage Master"
+    },
+    "OD2 MidShift": {
+      "en": "OD2 Mid Shift",
+      "ru": "OD2 · Сдвиг средних частот",
+      "uk": "OD2 · Зсув середніх частот",
+      "de": "OD2 · Mittenbereich verschieben",
+      "fr": "OD2 · Décalage des médiums"
+    },
+    "OD2 Middle": {
+      "ru": "OD2 · Средние частоты",
+      "uk": "OD2 · Середні частоти",
+      "de": "OD2 · Mitten",
+      "fr": "OD2 · Médiums"
+    },
+    "OD2 Mode": {
+      "ru": "OD2 · Режим",
+      "uk": "OD2 · Режим",
+      "de": "OD2 · Modus",
+      "fr": "OD2 · Mode"
+    },
+    "OD2 Orange GateOn": {
+      "en": "OD2 Orange Noise Gate",
+      "ru": "OD2 · Оранжевый, гейт вкл.",
+      "uk": "OD2 · Помаранчевий, гейт увімк.",
+      "de": "OD2 · Orange, Gate ein",
+      "fr": "OD2 · Orange, porte activée"
+    },
+    "OD2 Red GateOn": {
+      "en": "OD2 Red Noise Gate",
+      "ru": "OD2 · Красный, гейт вкл.",
+      "uk": "OD2 · Червоний, гейт увімк.",
+      "de": "OD2 · Rot, Gate ein",
+      "fr": "OD2 · Rouge, porte activée"
+    },
+    "OD2 Treble": {
+      "ru": "OD2 · Высокие частоты",
+      "uk": "OD2 · Високі частоти",
+      "de": "OD2 · Höhen",
+      "fr": "OD2 · Aigus"
+    },
+    "OD2 Volume": {
+      "ru": "OD2 · Громкость",
+      "uk": "OD2 · Гучність",
+      "de": "OD2 · Lautstärke",
+      "fr": "OD2 · Volume"
+    },
+    "OctaveUp": {
+      "en": "Octave Up",
+      "ru": "Верхняя октава",
+      "uk": "Верхня октава",
+      "de": "Obere Oktave",
+      "fr": "Octave supérieure"
+    },
+    "Off": {
+      "ru": "Выкл.",
+      "uk": "Вимк.",
+      "de": "Aus",
+      "fr": "Désactivé"
+    },
+    "On": {
+      "ru": "Вкл.",
+      "uk": "Увімк.",
+      "de": "Ein",
+      "fr": "Activé"
+    },
+    "Open": {
+      "ru": "Открытый",
+      "uk": "Відкритий",
+      "de": "Offen",
+      "fr": "Ouvert"
+    },
+    "Open / Focused": {
+      "ru": "Открытый / сфокусированный",
+      "uk": "Відкритий / сфокусований",
+      "de": "Offen / fokussiert",
+      "fr": "Ouvert / ciblé"
+    },
+    "Open Mid": {
+      "ru": "Открытые средние частоты",
+      "uk": "Відкриті середні частоти",
+      "de": "Offene Mitten",
+      "fr": "Médiums ouverts"
+    },
+    "Options": {
+      "ru": "Параметры",
+      "uk": "Параметри",
+      "de": "Optionen",
+      "fr": "Options"
+    },
+    "Orange": {
+      "ru": "Оранжевый",
+      "uk": "Помаранчевий",
+      "de": "Orange",
+      "fr": "Orange"
+    },
+    "Orange GateOn": {
+      "en": "Orange Noise Gate",
+      "ru": "Оранжевый, гейт вкл.",
+      "uk": "Помаранчевий, гейт увімк.",
+      "de": "Orange, Gate ein",
+      "fr": "Orange, porte activée"
+    },
+    "Output": {
+      "ru": "Выход",
+      "uk": "Вихід",
+      "de": "Ausgang",
+      "fr": "Sortie"
+    },
+    "Output gain": {
+      "ru": "Выходное усиление",
+      "uk": "Підсилення виходу",
+      "de": "Ausgangsverstärkung",
+      "fr": "Gain de sortie"
+    },
+    "Output level": {
+      "ru": "Выходной уровень",
+      "uk": "Вихідний рівень",
+      "de": "Ausgangspegel",
+      "fr": "Niveau de sortie"
+    },
+    "Overdrive": {
+      "ru": "Овердрайв",
+      "uk": "Овердрайв",
+      "de": "Overdrive",
+      "fr": "Overdrive"
+    },
+    "Overdrive master": {
+      "ru": "Общая громкость Overdrive",
+      "uk": "Загальна гучність Overdrive",
+      "de": "Master-Lautstärke Overdrive",
+      "fr": "Volume général Overdrive"
+    },
+    "Overdrive preamp": {
+      "ru": "Предусиление Overdrive",
+      "uk": "Попереднє підсилення Overdrive",
+      "de": "Vorverstärkung Overdrive",
+      "fr": "Préampli Overdrive"
+    },
+    "Panel LEDs": {
+      "ru": "Индикаторы панели",
+      "uk": "Індикатори панелі",
+      "de": "Panel-LEDs",
+      "fr": "Voyants du panneau"
+    },
+    "Peak": {
+      "ru": "Пик",
+      "uk": "Пік",
+      "de": "Spitze",
+      "fr": "Crête"
+    },
+    "PostGain": {
+      "en": "Post Gain",
+      "ru": "Усиление после обработки",
+      "uk": "Підсилення після обробки",
+      "de": "Nachverstärkung",
+      "fr": "Gain après traitement"
+    },
+    "Power": {
+      "ru": "Мощность",
+      "uk": "Потужність",
+      "de": "Leistung",
+      "fr": "Puissance"
+    },
+    "Power amp & channel": {
+      "ru": "Оконечник и канал",
+      "uk": "Кінцевий підсилювач і канал",
+      "de": "Endstufe und Kanal",
+      "fr": "Ampli de puissance et canal"
+    },
+    "Power amp class": {
+      "ru": "Класс усилителя мощности",
+      "uk": "Клас підсилювача потужності",
+      "de": "Endstufenklasse",
+      "fr": "Classe de l’ampli de puissance"
+    },
+    "PreGain": {
+      "en": "Pre Gain",
+      "ru": "Предусиление",
+      "uk": "Попереднє підсилення",
+      "de": "Vorverstärkung",
+      "fr": "Préamplification"
+    },
+    "Presence": {
+      "ru": "Присутствие",
+      "uk": "Присутність",
+      "de": "Präsenz",
+      "fr": "Présence"
+    },
+    "Quality": {
+      "ru": "Качество",
+      "uk": "Якість",
+      "de": "Qualität",
+      "fr": "Qualité"
+    },
+    "Rate": {
+      "ru": "Скорость",
+      "uk": "Швидкість",
+      "de": "Geschwindigkeit",
+      "fr": "Vitesse"
+    },
+    "Red": {
+      "ru": "Красный",
+      "uk": "Червоний",
+      "de": "Rot",
+      "fr": "Rouge"
+    },
+    "Red GateOn": {
+      "en": "Red Noise Gate",
+      "ru": "Красный, гейт вкл.",
+      "uk": "Червоний, гейт увімк.",
+      "de": "Rot, Gate ein",
+      "fr": "Rouge, porte activée"
+    },
+    "Reso": {
+      "ru": "Резонанс",
+      "uk": "Резонанс",
+      "de": "Resonanz",
+      "fr": "Résonance"
+    },
+    "Resonance": {
+      "ru": "Резонанс",
+      "uk": "Резонанс",
+      "de": "Resonanz",
+      "fr": "Résonance"
+    },
+    "Resonance Q": {
+      "ru": "Добротность Q",
+      "uk": "Добротність Q",
+      "de": "Güte Q",
+      "fr": "Facteur de qualité Q"
+    },
+    "Reverb": {
+      "ru": "Реверберация",
+      "uk": "Реверберація",
+      "de": "Hall",
+      "fr": "Réverbération"
+    },
+    "Rhythm": {
+      "ru": "Ритм",
+      "uk": "Ритм",
+      "de": "Rhythmus",
+      "fr": "Rythmique"
+    },
+    "Rhythm 2": {
+      "ru": "Ритм 2",
+      "uk": "Ритм 2",
+      "de": "Rhythmus 2",
+      "fr": "Rythmique 2"
+    },
+    "Room": {
+      "ru": "Помещение",
+      "uk": "Приміщення",
+      "de": "Raum",
+      "fr": "Pièce"
+    },
+    "Room and room microphones": {
+      "ru": "Помещение и комнатные микрофоны",
+      "uk": "Приміщення й кімнатні мікрофони",
+      "de": "Raum und Raummikrofone",
+      "fr": "Pièce et micros d’ambiance"
+    },
+    "Shift": {
+      "ru": "Сдвиг",
+      "uk": "Зсув",
+      "de": "Verschiebung",
+      "fr": "Décalage"
+    },
+    "Simul-Class": {
+      "ru": "Simul-Class",
+      "uk": "Simul-Class",
+      "de": "Simul-Class",
+      "fr": "Simul-Class"
+    },
+    "Size": {
+      "ru": "Размер",
+      "uk": "Розмір",
+      "de": "Größe",
+      "fr": "Taille"
+    },
+    "Soak": {
+      "ru": "Ослабление",
+      "uk": "Ослаблення",
+      "de": "Dämpfung",
+      "fr": "Atténuation"
+    },
+    "Speaker Load": {
+      "ru": "Нагрузка динамика",
+      "uk": "Навантаження динаміка",
+      "de": "Lautsprecherlast",
+      "fr": "Charge du haut-parleur"
+    },
+    "Speaker load": {
+      "ru": "Нагрузка динамика",
+      "uk": "Навантаження динаміка",
+      "de": "Lautsprecherlast",
+      "fr": "Charge du haut-parleur"
+    },
+    "Speed": {
+      "ru": "Скорость",
+      "uk": "Швидкість",
+      "de": "Geschwindigkeit",
+      "fr": "Vitesse"
+    },
+    "Startup": {
+      "ru": "Запуск",
+      "uk": "Запуск",
+      "de": "Start",
+      "fr": "Démarrage"
+    },
+    "Sync": {
+      "ru": "Синхронизация",
+      "uk": "Синхронізація",
+      "de": "Synchronisation",
+      "fr": "Synchronisation"
+    },
+    "Thick": {
+      "ru": "Плотность",
+      "uk": "Щільність",
+      "de": "Fülle",
+      "fr": "Épaisseur"
+    },
+    "Tone": {
+      "ru": "Тембр",
+      "uk": "Тембр",
+      "de": "Klangfarbe",
+      "fr": "Tonalité"
+    },
+    "Treble": {
+      "ru": "Высокие частоты",
+      "uk": "Високі частоти",
+      "de": "Höhen",
+      "fr": "Aigus"
+    },
+    "Treble Shift": {
+      "ru": "Сдвиг высоких частот",
+      "uk": "Зсув високих частот",
+      "de": "Höhenbereich verschieben",
+      "fr": "Décalage des aigus"
+    },
+    "Vibrato": {
+      "ru": "Вибрато",
+      "uk": "Вібрато",
+      "de": "Vibrato",
+      "fr": "Vibrato"
+    },
+    "Vibrato / Chorus": {
+      "ru": "Вибрато / хорус",
+      "uk": "Вібрато / хорус",
+      "de": "Vibrato / Chorus",
+      "fr": "Vibrato / chorus"
+    },
+    "Volume": {
+      "ru": "Громкость",
+      "uk": "Гучність",
+      "de": "Lautstärke",
+      "fr": "Volume"
+    },
+    "Volume Bright": {
+      "ru": "Яркость регулятора Volume",
+      "uk": "Яскравість регулятора Volume",
+      "de": "Brillanz am Lautstärkeregler",
+      "fr": "Brillance du réglage Volume"
+    }
+  },
+  "descriptions": {
+    "67f25e2b-1c3f-40ff-9ad2-635d782416af": {
+      "name": "BOSS DS-1",
+      "uk": "У Thunder Riff регулятор Level викручено до максимуму, а Dist — до мінімуму, щоб сильніше навантажити вхід Peavey.",
+      "de": "In Thunder Riff steht Level auf Maximum und Dist auf Minimum. Das treibt den Eingang des Peavey stärker an.",
+      "fr": "Dans Thunder Riff, Level est au maximum et Dist au minimum pour attaquer plus fort l’entrée du Peavey."
+    },
+    "57c43635-a976-46e0-a5c1-ef843bbba616": {
+      "name": "Marshall JVM410HJS",
+      "uk": "Чотири канали з трьома режимами в кожному. Спробуйте фуз на Clean або ламповий овердрайв на Crunch Red.",
+      "de": "Vier Kanäle mit je drei Modi. Probiere Fuzz auf Clean oder Röhren-Overdrive auf Crunch Red.",
+      "fr": "Quatre canaux avec trois modes chacun. Essayez une fuzz sur Clean ou un overdrive à lampes sur Crunch Red."
+    },
+    "fc48618d-3dc3-4d3a-9183-fa3362bd277d": {
+      "name": "BOSS OD-1",
+      "uk": "Перша з двох педалей перевантаження у Stacked Drive. Регуляторами Drive і Level змінюйте силу сигналу, що надходить на наступну педаль.",
+      "de": "Die erste von zwei Overdrive-Pedalen in Stacked Drive. Mit Drive und Level steuerst du, wie stark du das nächste Pedal anfährst.",
+      "fr": "Première des deux pédales de saturation de Stacked Drive. Réglez Drive et Level pour doser le signal envoyé à la pédale suivante."
+    },
+    "d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3": {
+      "name": "Satch 60 4×12",
+      "uk": "Цей кабінет 4×12 використовують у Stacked Drive і Ragged Fuzz. Порівняйте звучання двох послідовно з’єднаних педалей зі звуком фузу.",
+      "de": "Diese 4×12-Box kommt in Stacked Drive und Ragged Fuzz zum Einsatz. Vergleiche den Klang zweier hintereinander geschalteter Pedale mit Fuzz.",
+      "fr": "Le baffle 4×12 de Stacked Drive et Ragged Fuzz. Comparez le son de deux pédales en série à celui d’une fuzz."
+    },
+    "731c81dc-7cb5-5ce6-b218-34595969adc7": {
+      "name": "Satch Green 4×12",
+      "uk": "Кабінет 4×12 із Thunder Riff. Спробуйте низькі ноти з приглушенням долонею.",
+      "de": "Die 4×12-Box aus Thunder Riff. Probiere tiefe, mit dem Handballen abgedämpfte Töne.",
+      "fr": "Le baffle 4×12 de Thunder Riff. Essayez des notes graves étouffées avec la paume de la main."
+    },
+    "1e170e52-9ff7-40ff-995f-fab2cdef7cf5": {
+      "name": "Peavey 5150",
+      "uk": "Порівняйте Thunder Riff і Stacked Drive, щоб почути, як різні педалі змінюють атаку.",
+      "de": "Vergleiche Thunder Riff und Stacked Drive, um zu hören, wie die Pedale den Anschlag verändern.",
+      "fr": "Comparez Thunder Riff et Stacked Drive pour entendre comment les pédales modifient l’attaque."
+    },
+    "be3bb897-6e7d-4d9a-ba58-8a034919dc3b": {
+      "name": "Chandler Tube Driver",
+      "uk": "Ламповий овердрайв з окремими регуляторами низьких і високих частот. Спробуйте його з OD-1 у Stacked Drive.",
+      "de": "Röhren-Overdrive mit getrennten Bass- und Höhenreglern. Probiere ihn zusammen mit dem OD-1 in Stacked Drive.",
+      "fr": "Overdrive à lampes avec réglages séparés des graves et des aigus. Essayez-le avec l’OD-1 dans Stacked Drive."
+    },
+    "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2": {
+      "name": "Fulltone Ultimate Octave",
+      "uk": "Фуз з окремим перемикачем верхньої октави. У Ragged Fuzz увімкнено режим Fat, а верхню октаву вимкнено.",
+      "de": "Fuzz mit eigenem Schalter für die obere Oktave. Ragged Fuzz nutzt den Fat-Modus ohne obere Oktave.",
+      "fr": "Fuzz avec interrupteur dédié à l’octave supérieure. Ragged Fuzz utilise le mode Fat sans octave supérieure."
+    },
+    "5558e374-6d37-4674-a05e-2e005830d24e": {
+      "name": "Carvin V3M",
+      "uk": "Три канали з незалежними налаштуваннями. Дев’ять пресетів охоплюють чисту гру пальцями, кранч і протяжні соло.",
+      "de": "Drei unabhängig regelbare Kanäle. Neun Presets reichen von cleanem Fingerpicking über Crunch bis zu lang ausklingenden Soli.",
+      "fr": "Trois canaux à réglages indépendants. Neuf préréglages couvrent le jeu aux doigts en son clair, le crunch et les solos au long sustain."
+    },
+    "fcc87812-7411-5df6-a20f-6dca83ca767e": {
+      "name": "Carvin 2×12",
+      "uk": "Кабінет 2×12 для V3M. Кожен із дев’яти пресетів використовує окремий профіль кабінету.",
+      "de": "Die 2×12-Box zum V3M. Jedes der neun Presets nutzt ein eigenes Boxenprofil.",
+      "fr": "Le baffle 2×12 associé au V3M. Chacun des neuf préréglages utilise un profil de baffle différent."
+    },
+    "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d": {
+      "name": "Hiwatt DR103 Custom 100",
+      "en": "Switch between Normal and Bridge and adjust the channel volumes for a clean tone or a ringing British crunch.",
+      "ru": "Выберите Normal или Bridge и настройте громкость каналов для чистого звука или звонкого британского перегруза.",
+      "uk": "Перемикайтеся між Normal і Bridge та регулюйте гучність каналів для чистого звуку або дзвінкого британського кранчу.",
+      "de": "Wechsle zwischen Normal und Bridge und stelle die Kanalpegel für einen klaren Ton oder britischen Crunch ein.",
+      "fr": "Passez de Normal à Bridge et réglez les volumes des canaux pour obtenir un son clair ou un crunch britannique brillant."
+    },
+    "b323d6f4-b013-5075-a95f-c2e501348ced": {
+      "name": "Hiwatt SE4123 4×12",
+      "uk": "Британський кабінет 4×12 з двома рухомими мікрофонами.",
+      "de": "Britische 4×12-Box mit zwei frei positionierbaren Mikrofonen.",
+      "fr": "Baffle britannique 4×12 avec deux micros déplaçables."
+    },
+    "913db945-c3a9-4e96-ad17-9c8d1053d913": {
+      "name": "Jet City JCA100H",
+      "uk": "Два канали з окремими регуляторами попереднього підсилення й загальної гучності, спільним еквалайзером і регулятором Presence.",
+      "de": "Zwei Kanäle mit eigenen Vorstufen- und Master-Reglern sowie gemeinsamem EQ und Presence-Regler.",
+      "fr": "Deux canaux avec réglages de préampli et de volume général indépendants, égalisation et présence communes."
+    },
+    "b679a441-726c-5dcb-b839-a02b2ccf9b21": {
+      "name": "Mesa/Boogie 4×12 Rectifier Standard Slant",
+      "uk": "Похилий кабінет 4×12 для важких рифів і соло. Змінюйте атаку, переміщуючи мікрофони.",
+      "de": "Abgeschrägte 4×12-Box für schwere Riffs und Soli. Verschiebe die Mikrofone, um den Anschlag zu formen.",
+      "fr": "Baffle incliné 4×12 pour les rythmiques lourdes et les solos. Déplacez les micros pour ajuster l’attaque."
+    },
+    "88d927a0-e399-4a1d-ac68-0699eee85f02": {
+      "name": "ENGL Powerball E645",
+      "uk": "Виберіть Clean, Crunch, Lo Lead або Hi Lead. Змініть характер низьких частот регулятором Depth Punch.",
+      "de": "Wechsle zwischen Clean, Crunch, Lo Lead und Hi Lead. Mit Depth Punch formst du die Bässe.",
+      "fr": "Choisissez entre Clean, Crunch, Lo Lead et Hi Lead. Ajustez les graves avec Depth Punch."
+    },
+    "1520c0ae-a27f-4b36-a73f-942f9cd3e262": {
+      "name": "ToneCoil Shimmer Reverb",
+      "uk": "Стереоревербератор із двома режимами, модуляцією та зсувом висоти тону на октаву вгору або вниз.",
+      "de": "Stereohall mit zwei Modi, Modulation und Tonhöhenverschiebung um eine Oktave nach oben oder unten.",
+      "fr": "Réverbération stéréo avec deux modes, modulation et transposition d’une octave vers le haut ou vers le bas."
+    },
+    "185e9cde-535b-42ab-abd1-4fbdb52d4808": {
+      "name": "Diezel VH4",
+      "uk": "Чотири канали з окремими регуляторами підсилення, гучності, еквалайзерами й перемикачами Bright.",
+      "de": "Vier Kanäle mit unabhängigen Gain-, Lautstärke- und EQ-Reglern sowie eigenen Bright-Schaltern.",
+      "fr": "Quatre canaux avec gain, volume, égalisation et commutateurs Bright indépendants."
+    },
+    "4af9d89a-c06b-4c8f-b137-af72bc58fded": {
+      "name": "Mesa/Boogie Mark III",
+      "en": "Rhythm and Lead channels, separate Lead Master, seven Pull buttons, five-band graphic EQ, presence and spring reverb. 1×12 combo with two movable microphones.",
+      "ru": "Комбо 1×12 с каналами Rhythm и Lead, регулятором Lead Master, семью кнопками Pull, пятиполосным графическим эквалайзером, регулятором Presence, пружинной реверберацией и двумя подвижными микрофонами.",
+      "uk": "Комбопідсилювач 1×12 із каналами Rhythm і Lead, регулятором Lead Master, сімома кнопками Pull, п’ятисмуговим графічним еквалайзером, регулятором Presence, пружинною реверберацією та двома рухомими мікрофонами.",
+      "de": "1×12-Combo mit Rhythm und Lead, eigenem Lead Master, sieben Pull-Tasten, grafischem 5-Band-EQ, Presence, Federhall und zwei frei positionierbaren Mikrofonen.",
+      "fr": "Combo 1×12 avec canaux Rhythm et Lead, réglage Lead Master, sept boutons Pull, égaliseur graphique à cinq bandes, présence, réverbération à ressorts et deux micros déplaçables."
+    },
+    "1910832b-2b47-46ff-b14c-46ec168e50e6": {
+      "name": "BOSS MT-2 Metal Zone",
+      "uk": "Педаль з високим підсиленням, вибором центральної частоти середньої смуги й концентричними регуляторами еквалайзера.",
+      "de": "High-Gain-Pedal mit einstellbarer Mittenfrequenz und konzentrischen EQ-Reglern.",
+      "fr": "Pédale à gain élevé avec fréquence des médiums réglable et potentiomètres d’égalisation concentriques."
+    },
+    "f4b89ab3-8ca6-44ee-b90b-a570040c8a3d": {
+      "name": "Fender Super-Sonic 60",
+      "uk": "Комбопідсилювач 1×12 із двома каскадами підсилення, трисмуговим еквалайзером, пружинною реверберацією та двома рухомими мікрофонами.",
+      "de": "1×12-Combo mit zwei Verstärkungsstufen, 3-Band-Klangregelung, Federhall und zwei frei positionierbaren Mikrofonen.",
+      "fr": "Combo 1×12 avec deux étages de gain, égalisation à trois bandes, réverbération à ressorts et deux micros déplaçables."
+    },
+    "a0fa7c56-0772-4ddd-9320-c2ee254a3c4a": {
+      "name": "Fender ’57 Custom Champ",
+      "uk": "Комбопідсилювач 1×8″ з одним регулятором гучності й двома рівнями чутливості входу.",
+      "de": "1×8″-Combo mit einem Lautstärkeregler und zwei Eingangsempfindlichkeiten.",
+      "fr": "Combo 1×8″ avec un seul réglage de volume et deux sensibilités d’entrée."
+    },
+    "bc6a9f33-ac11-41f8-973d-0327d4f3e018": {
+      "name": "ToneCoil Chorus",
+      "uk": "Стереохорус із регуляторами швидкості, глибини, балансу ефекту й синхронізацією з темпом.",
+      "de": "Stereo-Chorus mit Geschwindigkeit, Tiefe, Effektanteil und Temposynchronisation.",
+      "fr": "Chorus stéréo avec réglages de vitesse, de profondeur et de dosage de l’effet, synchronisable au tempo."
+    },
+    "e11b1dc5-1f7d-42ad-af30-0539b3646b3c": {
+      "name": "ToneCoil Delay",
+      "uk": "Затримка до двох секунд зі зворотним зв’язком, регулятором рівня та синхронізацією з темпом.",
+      "de": "Bis zu zwei Sekunden Verzögerung mit Rückkopplung, Pegelregler und Temposynchronisation.",
+      "fr": "Retard jusqu’à deux secondes avec réglages de réinjection et de niveau, synchronisable au tempo."
+    },
+    "bf860ad9-cd8a-425b-8049-29211fce237a": {
+      "name": "Fender ’57 Custom Deluxe",
+      "uk": "Комбопідсилювач 1×12″ із каналами Instrument і Mic, спільним регулятором тембру та перемикачем Bridge.",
+      "de": "1×12″-Combo mit Instrument- und Mic-Kanal, gemeinsamer Klangregelung und Bridge-Schalter.",
+      "fr": "Combo 1×12″ avec canaux Instrument et Mic, tonalité commune et commutateur Bridge."
+    },
+    "1189979a-db5d-4dc1-9228-7bd974d8a8c5": {
+      "name": "ToneCoil T-RackS Digital Delay",
+      "uk": "П’ять режимів затримки з фільтром у колі зворотного зв’язку та синхронізацією з темпом.",
+      "de": "Fünf Delay-Modi mit Filter im Rückkopplungsweg und Temposynchronisation.",
+      "fr": "Cinq modes de retard avec filtre de réinjection et synchronisation au tempo."
+    },
+    "8d7ff76e-9273-46b6-95d5-3d7bd667fff2": {
+      "name": "BOSS GE-7 Equalizer",
+      "uk": "Сім смуг від 100 Гц до 6,4 кГц та окремий регулятор вихідного рівня.",
+      "de": "Sieben Bänder von 100 Hz bis 6,4 kHz und ein eigener Ausgangspegelregler.",
+      "fr": "Sept bandes de 100 Hz à 6,4 kHz et un réglage de niveau de sortie indépendant."
+    },
+    "7ccf016f-e540-4e46-a124-8f19ce5ab2b1": {
+      "name": "ToneCoil Flanger",
+      "uk": "Стереофленджер із додатним і від’ємним зворотним зв’язком та синхронізацією з темпом.",
+      "de": "Stereo-Flanger mit positiver und negativer Rückkopplung und Temposynchronisation.",
+      "fr": "Flanger stéréo avec réinjection positive ou négative et synchronisation au tempo."
+    },
+    "6c421302-9602-4ee8-b94a-672aa24cdde4": {
+      "name": "Fender ’57 Custom Pro-Amp",
+      "uk": "Комбопідсилювач 1×15″ із двома каналами, перемикачем Bridge та регуляторами Bass, Treble і Presence.",
+      "de": "1×15″-Combo mit zwei Kanälen, Bridge-Schalter, Bass, Treble und Presence.",
+      "fr": "Combo 1×15″ avec deux canaux, commutateur Bridge et réglages Bass, Treble et Presence."
+    },
+    "50378f09-a919-4dee-9bbe-c242403a52a2": {
+      "name": "Fender Opto-Tremolo",
+      "uk": "Оптичне тремоло з регуляторами швидкості, глибини та синхронізацією з темпом.",
+      "de": "Optisches Tremolo mit Geschwindigkeit, Tiefe und Temposynchronisation.",
+      "fr": "Trémolo optique avec réglages de vitesse et de profondeur, synchronisable au tempo."
+    },
+    "4c9e667b-932a-42e3-a5d8-a9d9374c9959": {
+      "name": "Fender ’57 Custom Twin-Amp",
+      "uk": "Комбопідсилювач 2×12″ із каналами Bright і Normal та окремими регуляторами гучності.",
+      "de": "2×12″-Combo mit Bright- und Normal-Kanal und getrennten Lautstärkereglern.",
+      "fr": "Combo 2×12″ avec canaux Bright et Normal et réglages de volume indépendants."
+    },
+    "0e5b27bd-927f-42ba-976a-7ac7a368c20b": {
+      "name": "Jazz Amp 120 Combo",
+      "uk": "Джазовий комбопідсилювач із чистим звуком, вбудованим стереокабінетом 2×12 і двома мікрофонами, які можна переміщувати окремо.",
+      "de": "Jazz-Combo mit klarem Klang, integrierter Stereo-Box im Format 2×12 und zwei unabhängig positionierbaren Mikrofonen.",
+      "fr": "Combo jazz au son clair avec baffle stéréo 2×12 intégré et deux micros positionnables séparément."
+    }
+  }
+}

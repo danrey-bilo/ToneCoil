@@ -1,49 +1,44 @@
 [ToneCoil](../README.md) / [Development](development.md) / **Collections**
 
-# Devices and presets
+# Factory devices and presets
 
-The [collections directory](../collections/) holds 21 devices and 38 presets. CMake packages them with the standalone app and plug-ins. For playing and saving presets, see the [player’s guide](guide.md#pick-a-sound).
-
-## Factory library
+The [five factory collections](../collections/) include **31 devices and 53 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and five speaker cabinets provide separate level controls for both microphones.
 
 | Collection | Devices | Presets | Try first |
 | --- | ---: | ---: | --- |
-| [Sunset Drive](../collections/sunset-drive/) | 3 | 4 | Golden Hour |
-| [Iron Horizon](../collections/iron-horizon/) | 7 | 19 | Aurora Shimmer |
-| [Velvet Room](../collections/velvet-room/) | 1 | 3 | Jazz Tone |
-| [Crimson Flight](../collections/crimson-flight/) | 10 | 12 | Prism Clean |
+| [Sunset Drive](../collections/sunset-drive/dsp/README.md) | 3 | 4 | Golden Hour |
+| [Iron Horizon](../collections/iron-horizon/dsp/README.md) | 7 | 19 | Aurora Shimmer |
+| [Velvet Room](../collections/velvet-room/dsp/README.md) | 1 | 3 | Stereo Jazz Clean 1 |
+| [Crimson Flight](../collections/crimson-flight/dsp/README.md) | 10 | 12 | Thunder Riff |
+| [Tweed Custom](../collections/tweed-custom/dsp/README.md) | 10 | 15 | A Deluxe Clean 2 |
+| **Total** | **31** | **53** | |
 
-[Aurora Shimmer](../collections/iron-horizon/presets/Aurora%20Shimmer.tonecoilpreset) sends the guitar through a Diezel VH4, a Mesa/Boogie 4×12 cabinet and Shimmer Reverb. A combo includes its cabinet. The speaker load is part of the device. The built-in `split` sends the mono signal to both channels.
+## Files and identities
 
-## Files in a collection
+* `dsp/` holds the collection generators, model sources and measurements. Common DSP code lives under [include/tonecoil/dsp](../include/tonecoil/dsp/). The four Tweed combos also use Crimson Flight’s cabinet reader. All five collections are in the same source tree.
+* `modules/index.json` maps each slug to a UUID, name, category, version and package digest. Keep UUIDs stable across naming, language and artwork changes. Each `.tcm` contains a manifest, a DSP payload and panel data. Signed modules use `modules/publisher.pub` or a `<slug>.pub` for an individually signed package. A public key and signature must always appear together.
+* `modules/defaults.json` holds a starting state per slug. The `choices` map uses zero-based indices. The `controls` map uses native units. Leave microphone positions unset to inherit a profile. Presets and saved projects retain their own values.
+* `presets/index.json` lists each preset and its chain. A `.tonecoilpreset` file binds each device to a UUID, version and manifest digest. A combo includes its speaker load and cabinet in one slot. Built-in channel conversions do not count as devices.
+* `art/` is optional. Shared cases, switches, atlas masters and derived sizes are in [hardware/art](../hardware/art/). Keep editable artwork separate from signed DSP packages.
 
-Each collection has three directories. Keep a device's UUID stable when changing its display name.
+## Processor revisions
 
-* `dsp/` contains the processing code, model data and instructions for rebuilding that collection.
-* `modules/` contains an index and one unencrypted `.tcm` archive per device. The archive holds the manifest, artwork, controls and WebAssembly processor. A collection with signed archives includes its public verification key.
-* `presets/` contains an index of signal paths and one `.tonecoilpreset` file per sound. Each device in a preset references the module version and the SHA-256 digest of its manifest.
+ToneCoil 0.9.5 ships the optimized versions of 25 processors. The six effects in Tweed Custom retain their original bytes. [Studio assembly](../tools/studio_catalog.py) checks the source packages and their signatures where present. When a rebuild reproduces the same payload, it preserves the entire package, including its version and signature. For a changed development build, it creates a separate local revision and signs it with a temporary key held in memory.
 
-## Starting sounds
+The [compatibility table](../collections/compatibility.json) records the exact device, version and manifest digest of each supported predecessor. A matching session opens with the current processor. Unrecognized combinations still require recovery. Opening a session leaves its original file intact. Use **Save copy** if you need to open the old version again.
 
-Each device has one entry in [modules/defaults.json](../collections/iron-horizon/modules/defaults.json), keyed by its slug in `index.json`. Use `choices` for zero-based switch and profile indices and `controls` for numeric values in the processor's units. Leave microphone positions out when the cabinet profile supplies them. The build binds each setup to the device ID and manifest revision. Saved presets and DAW sessions keep their own values.
+For microphone panels, [mic_levels.py](../tools/mic_levels.py) reads gain from each capture before panning. It checks all three sample rates, preserves A/B order and supplies tenths of a decibel to the editor. The engine retains the original full-precision gain for an inherited value. Explicit controls replace it. The wire values `-62` and `-61` mean inherit and silence. The user-facing range is −60 to +6 dB, plus −∞. A disconnected microphone and a muted fader are separate states.
 
 ## Check your changes
 
-From the repository root, run `python -B tools/check_catalog.py` for a quick check. The app build also checks package hashes, file lists and preset revisions before embedding them. The host checks signatures for signed collections. Velvet Room uses a pinned package checksum without a publisher signature.
+From the repository root, run `python -B tools/check_catalog.py`. This checks unique identities, module references, defaults and chain entries. `tools/embed_factory.py` also verifies package and member digests, PNG structure, exact preset revisions, artwork paths and the embedded offsets.
 
-After changing a starting sound, rebuild and run `ctest --test-dir build -R module_defaults --output-on-failure`. This renders every device, checks the values the processor actually applied and exercises edits, resets, undo, replacement and session recall.
-
-## Rebuild the processors
-
-To rebuild and compare all processors byte for byte, install WASI SDK 34 and put CMake and Ninja on your PATH. Run the following from the repository root.
+Follow [Studio Optimized](development.md#studio-optimized) for an isolated development build. To compare a clean WASI SDK 34 rebuild with the reviewed processor hashes and the shipping catalog, set `WASI_SDK_PATH`, put Ninja on the executable search path and run the following command.
 
 ```sh
-python -B tools/verify_dsp.py --sdk <path-to-wasi-sdk>
+python -B tools/verify_dsp.py
 ```
 
-The comparison runs in a temporary directory and leaves the packages untouched. For individual builds see [Sunset Drive](../collections/sunset-drive/dsp/README.md), [Iron Horizon](../collections/iron-horizon/dsp/README.md), [Velvet Room](../collections/velvet-room/dsp/README.md) and [Crimson Flight](../collections/crimson-flight/dsp/README.md).
+For an existing processor directory, add `--wasm build-dsp/wasm`. The default check compares every binary with both [the reviewed hashes](../tools/studio_processors.json) and the packages in `collections/`. Use `--library build-dsp/catalog` to compare against a staged catalog instead. After intentionally changing a processor, review its control contract and audio at 44.1, 48 and 96 kHz before updating the reference. Rebuild the app and run the [host and editor checks](development.md#after-a-change). A different binary hash calls for investigation even when a short render happens to match.
 
-
----
-
-[Build and test](development.md) · [Editor](../frontend/README.md) · [License](../LICENSE)
+[Player’s guide](guide.md) · [Editor](../frontend/README.md) · [License](../LICENSE)

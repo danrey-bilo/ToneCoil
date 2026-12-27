@@ -528,7 +528,7 @@ dialog::backdrop {
   position: relative;
   overflow: hidden;
 }
-.meter-line i { position: absolute; inset: 0 0 0 auto; background: #323c40; }
+.meter-line i { position: absolute; inset: 0; transform-origin: right; background: #323c40; }
 .gain-strip input[type='range'] {
   grid-area: 1 / 1;
   position: relative;

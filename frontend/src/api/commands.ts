@@ -32,6 +32,7 @@ type DeviceCommand =
 
 type CommandPayloads = {
   ready: undefined;
+  boardPainted: undefined;
   page: { value: Page };
   openProject: { value: 'repository' | 'release' };
   picker: { value: boolean };
@@ -56,6 +57,8 @@ type CommandPayloads = {
   useInstalled: Version & { instance: string; revision: string };
   retryGraph: Version;
   trimGesture: { side: Side; value: boolean };
+  tempo: { value: number };
+  tapTempo: undefined;
   audio: { format: 'nam' | 'wav' } | undefined;
   audioFolder: undefined;
   refresh: undefined;

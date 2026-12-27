@@ -1,0 +1,74 @@
+{
+  "satch-60": {
+    "id": "d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3",
+    "base": "4f19792944864a56c1645ed39115a27c92c8cc6e226ede1e54e9af6541e79200",
+    "version": "1.0.2",
+    "revision": "5d004e3f0fcb91be68de780c9772227cd474a236a528764baebd1160957c73a4"
+  },
+  "satch-green": {
+    "id": "731c81dc-7cb5-5ce6-b218-34595969adc7",
+    "base": "0d2298d5bc05bcefbec57bfd90790f434ae9673924afbce79cf1db83425a297f",
+    "version": "1.0.2",
+    "revision": "6a78a89d93e8dbb39098fdffad888aa75708b0e83af107d0d42811a919548479"
+  },
+  "v3m-212": {
+    "id": "fcc87812-7411-5df6-a20f-6dca83ca767e",
+    "base": "0584b864681cc04efbdc4f2efab3189e265e463c4b7bf74feb3666b56310d01a",
+    "version": "1.0.2",
+    "revision": "b070435f6f1a96ce17ac2a78298d23b449b44d88b7d688069eee366775ca054c"
+  },
+  "hiwatt-cab": {
+    "id": "b323d6f4-b013-5075-a95f-c2e501348ced",
+    "base": "7b18463c7a2c747b35cd5c36867f9c0d887c5f9322b7ff8427d9999ac81ddb88",
+    "version": "1.0.2",
+    "revision": "b5fbb145680d44d833152d3e4ba14621ebbf303781334a2c3e1d5a4e970eab24"
+  },
+  "mesa-cab": {
+    "id": "b679a441-726c-5dcb-b839-a02b2ccf9b21",
+    "base": "0c4b6a2b132c3ad38f8fcba5e3b56f7daa513b5ae612fb44cd45d84680fe2c6d",
+    "version": "1.0.2",
+    "revision": "653e088b3c65957670df2c06e7c63914dba662e394357bee97edc000658f86f6"
+  },
+  "mark-iii": {
+    "id": "4af9d89a-c06b-4c8f-b137-af72bc58fded",
+    "base": "ae84992ef062211a79ba9a3844142b76846a590185d42ca8df3b6224111f058d",
+    "version": "1.1.7",
+    "revision": "ae07910b0626774dce028b95ae9ebf5ca00a608787336fbd2ea8b3abdecd1a5c"
+  },
+  "super-sonic": {
+    "id": "f4b89ab3-8ca6-44ee-b90b-a570040c8a3d",
+    "base": "8cd81cc0b81e36e2121c818ad5f420bda47ac890ca280a210ff8b0a138d3f440",
+    "version": "1.1.5",
+    "revision": "070ea3a20f9ad4d14e91175b2d0411af0fb7ba7a7d592fe7e09bf02d3494f8ea"
+  },
+  "jazz-combo": {
+    "id": "0e5b27bd-927f-42ba-976a-7ac7a368c20b",
+    "base": "c337284b12bf2e9c1e297c7b041602bdc8bd0af1b1048b965cff08ee23e7c657",
+    "version": "1.0.4",
+    "revision": "87e9727a19e8d64aebd7249c017bde3dcdec1c1cc886e84b164537c7d1f8d090"
+  },
+  "champ": {
+    "id": "a0fa7c56-0772-4ddd-9320-c2ee254a3c4a",
+    "base": "d462fb7f6848c3bc5dc7e3d31a397f3ae3674912d26356623874cff637491b24",
+    "version": "1.1.2",
+    "revision": "77dc47bc1f4dbb715daf7d79d63ce5b96461f14c7def473a2182b7990cf43519"
+  },
+  "deluxe": {
+    "id": "bf860ad9-cd8a-425b-8049-29211fce237a",
+    "base": "ec09881753f727e92844fd7bbb23931eae009a0bffc7e50e629fa547fad8902d",
+    "version": "1.1.2",
+    "revision": "4045863e3d6758a4e43795a749590e1068d3d5a402891d47855b5cf9d50f1c0e"
+  },
+  "pro": {
+    "id": "6c421302-9602-4ee8-b94a-672aa24cdde4",
+    "base": "bc39e2b28d8d4a76493a561934cd751e27e328eb628e3d0e9b52694c268ab580",
+    "version": "1.1.2",
+    "revision": "ba397c6e734e3b41922276bf002e5deac400eba36b1dcfe518fcdf165d252551"
+  },
+  "twin": {
+    "id": "4c9e667b-932a-42e3-a5d8-a9d9374c9959",
+    "base": "70a2c50292a77d047f83cb15951cf8d00bc2dc1f945a2dc08f31196d4421c211",
+    "version": "1.1.2",
+    "revision": "7b23a506e80785cb3dac14f5d0c03d911334858384555998054735ac16313e91"
+  }
+}

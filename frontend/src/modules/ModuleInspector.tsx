@@ -2,6 +2,9 @@ import { useState, type CSSProperties } from 'react';
 import { needsModuleRelease, send, type Model, type PickerMode, type Slot, type Translate } from '../api';
 import { Dialog } from '../shared/Dialog';
 import { ModuleParameters } from './ModuleParameters';
+import { cabinets, instruments } from './hardware/registry';
+import { cardArt } from './hardware/cardArt';
+import { ids as tweedIds } from './tweed/catalog';
 import { moduleLabel, RestoreAudio } from './ModuleRecovery';
 import { familyName } from './families';
 import './inspector.css';
@@ -25,10 +28,17 @@ export function ModuleInspector({
   tr: Translate;
 }) {
   const [photoOpen, setPhotoOpen] = useState(false);
+  const photo = cardArt(slot.id)?.src ?? slot.photoUrl;
   const issue = slot.revisionIssue;
   const needsRelease = needsModuleRelease(issue);
   const [revision, setRevision] = useState<string>();
   const target = { instance: slot.instance, generation: model.generation };
+  // The combo's speaker view owns the mic choices. Capture IDs, room banks and
+  // the measured coordinates are internal, even in the generic control list.
+  const physical = cabinets.has(slot.id) || instruments.has(slot.id) || !!tweedIds[slot.id];
+  const controls = cabinets.has(slot.id) && slot.panel?.equipment
+    ? { ...slot, fields: slot.fields.filter(field =>
+      !/^(?:cab\.profile|room\.capture|capture\.start|mic\.[ab](?:\.(?:[xy]|db))?)$/.test(field.key)) } : slot;
   const move = (offset: number) =>
     send('move', {
       instance: slot.instance,
@@ -42,13 +52,13 @@ export function ModuleInspector({
       style={accentStyle(slot)}
       aria-label={tr('module.selectedModuleSettings')}>
       <div className="tc-inspector-head">
-        {slot.photoUrl ? (
+        {photo ? (
           <button
             className="tc-photo-button"
             title={tr('module.enlargeImage')}
             aria-label={tr('module.image', { name: slot.name })}
             onClick={() => setPhotoOpen(true)}>
-            <img className="tc-unit-photo" src={slot.photoUrl} alt="" />
+            <img className="tc-unit-photo" src={photo} alt="" />
           </button>
         ) : (
           slot.iconUrl && <img className="tc-unit-photo" src={slot.iconUrl} alt="" />
@@ -60,7 +70,7 @@ export function ModuleInspector({
           </small>
           <h2>{moduleLabel(slot, tr)}</h2>
         </div>
-        {slot.canBypass !== false && (
+        {slot.canBypass !== false && !physical && (
           <button
             className="tc-bypass"
             type="button"
@@ -115,9 +125,9 @@ export function ModuleInspector({
           />
           {slot.localAudio && <RestoreAudio tr={tr} />}
         </div>
-      ) : (
-        <ModuleParameters slot={slot} generation={model.generation} language={model.language} tr={tr} />
-      )}
+      ) : controls.fields.length || !controls.parametersReady || controls.parametersFailed ? (
+          <ModuleParameters slot={controls} generation={model.generation} language={model.language} tr={tr} />
+      ) : null}
       <div className="tc-edit-strip">
         {!model.patched && <div className="tc-position" role="group" aria-label={tr('module.chainPosition')}>
           <button
@@ -181,9 +191,9 @@ export function ModuleInspector({
           </div>
         </details>
       )}
-      {photoOpen && slot.photoUrl && (
+      {photoOpen && photo && (
         <Dialog tr={tr} title={slot.name} close={() => setPhotoOpen(false)}>
-          <img className="tc-large-photo" src={slot.photoUrl} alt={slot.name} />
+          <img className="tc-large-photo" src={photo} alt={slot.name} />
         </Dialog>
       )}
     </section>

@@ -1,4 +1,5 @@
 #pragma once
+#include <tonecoil/dsp/StereoCircuit.h>
 #include "audio_scratch.h"
 #include "host_context.h"
 #include "satch_dist_data.h"
@@ -11,4 +12,6 @@ namespace reyfx {class alignas(32) SatchDistMono:public NumericStorage<SatchDist
  void reset(){OriginalHostFloatScope fp;relink();satch_dist_native::SatchDist_27dc900(address());}
  void restore(const std::vector<uint32_t>&a){OriginalHostFloatScope fp;if(a.size()!=SatchDistLayout::stateWords)throw std::invalid_argument("Satch Dist state length");SatchDistMono q;q.prepare(satch_dist_native::hfFloat(a[1]));if(a[2]!=1024||a[3]>1||a[26]!=4096)throw std::invalid_argument("Satch Dist header");for(unsigned i=0;i<146;++i)if(!std::isfinite(satch_dist_native::hfFloat(a[i])))throw std::invalid_argument("Satch Dist root finite");for(unsigned i:{4u,5u,6u}){const float v=satch_dist_native::hfFloat(a[i]);if(v<0||v>1)throw std::invalid_argument("Satch Dist targets");}unsigned pos=146;for(unsigned r=1;r<SatchDistLayout::regionCount;++r){if(SatchDistLayout::scratch[r])continue;const unsigned n=SatchDistLayout::sizes[r];if(r==45){for(unsigned j=0;j<n;++j){if(!std::isfinite(satch_dist_native::hfFloat(a[pos+j])))throw std::invalid_argument("Satch Dist curve finite");if(j%3&&a[pos+j]!=satchDistBanks[0].words[pos+j])throw std::invalid_argument("Satch Dist immutable curve");}}else{for(unsigned j=0;j<n;j+=2){double v;std::memcpy(&v,a.data()+pos+j,8);if(!std::isfinite(v))throw std::invalid_argument("Satch Dist matrix finite");}}pos+=n;}q.loadCanonical(a.data());if(q.snapshot()!=a)throw std::invalid_argument("Satch Dist canonical state");*this=std::move(q);relink();}
  void mono(const float*input,float*output,unsigned n){if(n>1024)throw std::invalid_argument("Satch Dist span");OriginalHostFloatScope fp;relink();satch_dist_native::SatchDist_27dca50(address(),const_cast<float*>(input),output,n);}
-};class SatchDistRaw {public:std::array<SatchDistMono,2>channels;void prepare(float r){for(auto&c:channels)c.prepare(r);}void rawSet(unsigned c,unsigned i,float v){channels.at(c).set(i,v);}void mono(unsigned c,const float*in,float*out,unsigned n){channels.at(c).mono(in,out,n);}void reset(){for(auto&c:channels)c.reset();}void process(float*a,unsigned n){for(unsigned start=0;start<n;start+=1024){const unsigned k=std::min(1024u,n-start);for(unsigned c=0;c<2;++c){reyfx_opt::AudioScratch in(k),out(k);for(unsigned i=0;i<k;++i)in[i]=a[(start+i)*2+c];mono(c,in.data(),out.data(),k);for(unsigned i=0;i<k;++i)a[(start+i)*2+c]=out[i];}}}};}
+};
+using SatchDistRaw = tonecoil::dsp::StereoCircuit<SatchDistMono>;
+}

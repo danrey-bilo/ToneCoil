@@ -250,7 +250,7 @@ export function LibraryShelf({ model, mode, placement, audioPicker, close, tr, f
               {impulse ? <ImpulsePreview peaks={effect.irPreview}/> :
                 pedal ? <AudioTile kind={pedal} device={effect}/> :
                 effect.conversion ? <ChannelFork conversion={effect.conversion}/> :
-                art ? <DeviceImage src={art} thumbnail={effect.thumbnail} /> :
+                art ? <DeviceImage id={effect.id} src={art} thumbnail={effect.thumbnail} /> :
                 <span aria-hidden="true" className="module-initial">{category.slice(0, 2).toLocaleUpperCase()}</span>}
             </span>
             <span className="library-name">

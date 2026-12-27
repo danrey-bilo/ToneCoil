@@ -1,0 +1,267 @@
+{
+  "width": 1600,
+  "height": 764,
+  "sheetHeight": 1024,
+  "controls": {
+    "BoostActive": {
+      "point": [
+        240,
+        461
+      ],
+      "size": 80
+    },
+    "Channel3": {
+      "point": [
+        605,
+        462
+      ],
+      "size": 80
+    },
+    "Channel2": {
+      "point": [
+        976,
+        462
+      ],
+      "size": 80
+    },
+    "Channel1": {
+      "point": [
+        1347,
+        462
+      ],
+      "size": 80
+    },
+    "Power": {
+      "point": [
+        91,
+        520
+      ],
+      "size": 112
+    },
+    "Master": {
+      "point": [
+        193,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": -5.5
+    },
+    "Reverb": {
+      "point": [
+        193,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": -5.6
+    },
+    "Presence1": {
+      "point": [
+        317,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": -4.347
+    },
+    "Volume1": {
+      "point": [
+        440,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": -3.24
+    },
+    "Gain1": {
+      "point": [
+        563,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": -2.133
+    },
+    "Bass1": {
+      "point": [
+        317,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": -4.347
+    },
+    "Mid1": {
+      "point": [
+        440,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": -3.24
+    },
+    "Treble1": {
+      "point": [
+        563,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": -2.133
+    },
+    "MultiSwitch3": {
+      "point": [
+        501.5,
+        493
+      ],
+      "size": 52.8125
+    },
+    "EqX3": {
+      "point": [
+        378.5,
+        625
+      ],
+      "size": 52.8125
+    },
+    "Presence2": {
+      "point": [
+        688,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": -1.008
+    },
+    "Volume2": {
+      "point": [
+        811,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": 0.099
+    },
+    "Gain2": {
+      "point": [
+        934,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": 1.206
+    },
+    "Bass2": {
+      "point": [
+        688,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": -1.008
+    },
+    "Mid2": {
+      "point": [
+        811,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": 0.099
+    },
+    "Treble2": {
+      "point": [
+        934,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": 1.206
+    },
+    "MultiSwitch2": {
+      "point": [
+        872.5,
+        493
+      ],
+      "size": 52.8125
+    },
+    "EqX2": {
+      "point": [
+        749.5,
+        625
+      ],
+      "size": 52.8125
+    },
+    "Presence3": {
+      "point": [
+        1059,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": 2.331
+    },
+    "Volume3": {
+      "point": [
+        1182,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": 3.438
+    },
+    "Gain3": {
+      "point": [
+        1305,
+        522
+      ],
+      "size": 115.594,
+      "lightOffset": 4.545
+    },
+    "Bass3": {
+      "point": [
+        1059,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": 2.331
+    },
+    "Mid3": {
+      "point": [
+        1182,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": 3.438
+    },
+    "Treble3": {
+      "point": [
+        1305,
+        653
+      ],
+      "size": 115.594,
+      "lightOffset": 4.545
+    },
+    "MultiSwitch1": {
+      "point": [
+        1243.5,
+        493
+      ],
+      "size": 52.8125
+    },
+    "EqX1": {
+      "point": [
+        1120.5,
+        625
+      ],
+      "size": 52.8125
+    },
+    "Override": {
+      "point": [
+        1428,
+        492
+      ],
+      "size": 56.9844
+    },
+    "Select": {
+      "point": [
+        1512,
+        492
+      ],
+      "size": 56.9844
+    },
+    "Bay": {
+      "point": [
+        800,
+        216
+      ],
+      "size": 200,
+      "span": 8,
+      "rows": 2
+    }
+  }
+}

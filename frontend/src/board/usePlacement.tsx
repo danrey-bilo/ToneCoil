@@ -13,7 +13,7 @@ import { tileLabel } from './tiles';
 import { ChannelFork } from './ChannelFork';
 import { clamp } from '../shared/clamp';
 
-export type DropPreview = { wire: string; module: Effect; both: boolean };
+export type DropPreview = { wire: string; module: Effect & Partial<Pick<Slot, 'boardValues' | 'bypassed' | 'instance'>>; both: boolean };
 
 type Drag = {
   wire: string;
@@ -238,7 +238,8 @@ export function usePlacement({ model, close, layout, camera, tr, highlight, conf
     <div className="module-ghost" ref={ghost} data-photo={!!pedal || !!active.module.tile} data-removing={removing} aria-hidden="true">
       {active.module.conversion ? <ChannelFork conversion={active.module.conversion}/> : <>
         {pedal ? <AudioTile kind={pedal} device={active.module}/> :
-          active.module.iconUrl && <DeviceImage src={active.module.iconUrl} thumbnail={active.module.thumbnail}/>}
+          active.module.iconUrl && <DeviceImage id={active.module.id} src={active.module.iconUrl} thumbnail={active.module.thumbnail}
+            boardValues={active.source?.boardValues} bypassed={active.source?.bypassed} instance={active.source?.instance}/>}
         <strong>{tileLabel(active.module)}</strong>
       </>}
     </div>

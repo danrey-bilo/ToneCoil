@@ -7,14 +7,15 @@ namespace tonecoil::web
 {
 using namespace juce;
 
-var slotParameters(const ChainSlot& slot, const SlotOptions& options, const var& panel, bool english)
+var slotParameters(const ChainSlot& slot, const SlotOptions& options, const var& panel, const String& locale)
 {
     Array<var> fields;
+    const Identifier language(locale);
     const auto textOf = [&](const var& label, const std::string& fallback) {
-        const auto preferred = label[english ? "en" : "ru"].toString();
-        if (preferred.isNotEmpty()) return preferred;
-        const auto alternate = label[english ? "ru" : "en"].toString();
-        return alternate.isNotEmpty() ? alternate : String::fromUTF8(fallback.c_str());
+        const auto preferred = label[language].toString();
+        if (preferred.isNotEmpty() && locale != "en") return preferred;
+        const auto base = label["en"].toString();
+        return i18n::deviceLabel(base.isNotEmpty() ? base : String::fromUTF8(fallback.c_str()), locale);
     };
     const auto equipment = panel["equipment"];
     const auto micKeys = (equipment["kind"].toString() == "combo" ? equipment["cabinet"] : equipment)["micKeys"];
@@ -23,8 +24,10 @@ var slotParameters(const ChainSlot& slot, const SlotOptions& options, const var&
         if (converter::isBuiltIn(slot.id.toRawUTF8()) && (right || spec.id == converter::leftGain)) {
             const auto label = slot.id == converter::splitId ? (right ? "routing.rightOutput" : "routing.leftOutput")
                                                             : (right ? "routing.rightInput" : "routing.leftInput");
-            return i18n::translate(label, english ? "en" : "ru");
+            return i18n::translate(label, locale);
         }
+        // The Hiwatt uses the original DSP keys but the panel says Normal / Bridge.
+        if (spec.id == "BrightVolume_HiAmp") return i18n::deviceLabel("Bridge Volume", locale);
         return textOf(panel["labels"][key], spec.name);
     };
     for (const auto& spec : options.controls) {
@@ -49,9 +52,17 @@ var slotParameters(const ChainSlot& slot, const SlotOptions& options, const var&
         const auto* labels = panel["choiceLabels"][key].getArray();
         const bool translated = labels && labels->size() == static_cast<int>(spec.items->size());
         Array<var> items, captureItems;
-        const bool preserveCaptures = translated && micKeys.getArray() && micKeys.getArray()->contains(key.toString());
+        const bool microphone = micKeys.getArray() && micKeys.getArray()->contains(key.toString());
+        // Off and From profile occupy indices 1 and 0. Higher indices are raw
+        // capture names. Only send another copy if the panel relabels them.
+        const bool preserveCaptures = translated && microphone;
         for (const auto& item : *spec.items) {
-            items.add(translated ? textOf((*labels)[items.size()], item) : String::fromUTF8(item.c_str()));
+            const auto index = items.size();
+            if (spec.id == "Bright_HiAmp" && index == 1) items.add("Bridge");
+            else if (translated) items.add(textOf((*labels)[index], item));
+            else if (spec.id == "cab.profile" || ((microphone || spec.id == "room.capture") && index > 1))
+                items.add(String::fromUTF8(item.c_str()));
+            else items.add(i18n::deviceLabel(String::fromUTF8(item.c_str()), locale));
             if (preserveCaptures) captureItems.add(String::fromUTF8(item.c_str()));
         }
         const auto it = slot.values.find(spec.id);

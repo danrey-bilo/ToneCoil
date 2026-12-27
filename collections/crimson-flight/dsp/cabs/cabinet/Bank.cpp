@@ -120,14 +120,19 @@ Bank::Bank(std::span<const uint8_t> bytes) {
 }
 
 Bytes Bank::read(uint32_t index) const {
+    Bytes bytes;
+    readInto(index, bytes);
+    return bytes;
+}
+
+void Bank::readInto(uint32_t index, Bytes& bytes) const {
     const auto& chunk = chunks.at(index);
-    if (chunk.rawSize == 0) return {};
-    Bytes bytes(chunk.rawSize);
+    bytes.resize(chunk.rawSize);
+    if (chunk.rawSize == 0) return;
     uLongf length = chunk.rawSize;
     if (uncompress(bytes.data(), &length, chunk.compressed.data(), static_cast<uLong>(chunk.compressed.size())) != Z_OK
         || length != chunk.rawSize)
         throw std::runtime_error("Cannot expand cabinet response");
-    return bytes;
 }
 
 const Bank& bank() {

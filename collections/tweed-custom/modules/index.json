@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "champ",
+    "id": "a0fa7c56-0772-4ddd-9320-c2ee254a3c4a",
+    "name": "Fender ’57 Custom Champ",
+    "category": "amp",
+    "version": "1.1.3",
+    "sha256": "7ab6a9ec99687b215ae6e6a235b341b7ed06a16314326d796beef9815f1c0884"
+  },
+  {
+    "slug": "chorus",
+    "id": "bc6a9f33-ac11-41f8-973d-0327d4f3e018",
+    "name": "ToneCoil Chorus",
+    "category": "chorus",
+    "version": "1.1.0",
+    "sha256": "009c43883bcc765009fade25d401ccb57e8f8afa043be56d4666229a4131fe66"
+  },
+  {
+    "slug": "delay",
+    "id": "e11b1dc5-1f7d-42ad-af30-0539b3646b3c",
+    "name": "ToneCoil Delay",
+    "category": "delay",
+    "version": "1.1.0",
+    "sha256": "cb8b4d370e35e09c9d057d8c3a2dbd78c210985824b4dc255d4e676d040ea450"
+  },
+  {
+    "slug": "deluxe",
+    "id": "bf860ad9-cd8a-425b-8049-29211fce237a",
+    "name": "Fender ’57 Custom Deluxe",
+    "category": "amp",
+    "version": "1.1.3",
+    "sha256": "e6978b7c51ffc1b20efb90799033c7b8bb001d287fd9f04cb5ae95b969e39c7e"
+  },
+  {
+    "slug": "digital",
+    "id": "1189979a-db5d-4dc1-9228-7bd974d8a8c5",
+    "name": "ToneCoil T-RackS Digital Delay",
+    "category": "delay",
+    "version": "1.1.0",
+    "sha256": "4982bfd7af3549848c9c4e5c29939828b02045c52ca0395e82df7c7770dfd639"
+  },
+  {
+    "slug": "eq",
+    "id": "8d7ff76e-9273-46b6-95d5-3d7bd667fff2",
+    "name": "BOSS GE-7 Equalizer",
+    "category": "eq",
+    "version": "1.1.0",
+    "sha256": "7e582bf5c547675958e3bc41b50a6ee6d9343062faada8acb45c7a7eabcaf793"
+  },
+  {
+    "slug": "flanger",
+    "id": "7ccf016f-e540-4e46-a124-8f19ce5ab2b1",
+    "name": "ToneCoil Flanger",
+    "category": "modulation",
+    "version": "1.1.0",
+    "sha256": "600005349f6fe57be7b51901a9be5153dd76c88d4e8f073b6eaec8949d4716a3"
+  },
+  {
+    "slug": "pro",
+    "id": "6c421302-9602-4ee8-b94a-672aa24cdde4",
+    "name": "Fender ’57 Custom Pro-Amp",
+    "category": "amp",
+    "version": "1.1.3",
+    "sha256": "216d998772d064101f722a97c74b4aa22a1dce7b303eecb8ec77d8c829ecb806"
+  },
+  {
+    "slug": "tremolo",
+    "id": "50378f09-a919-4dee-9bbe-c242403a52a2",
+    "name": "Fender Opto-Tremolo",
+    "category": "modulation",
+    "version": "1.1.0",
+    "sha256": "4ffab3f0755ce3b3d783582c7735babe639eaa2ee487414ee75d3e216424bd8b"
+  },
+  {
+    "slug": "twin",
+    "id": "4c9e667b-932a-42e3-a5d8-a9d9374c9959",
+    "name": "Fender ’57 Custom Twin-Amp",
+    "category": "amp",
+    "version": "1.1.3",
+    "sha256": "f033b0656b87178cb0323be747d023964dfc063e9987b7ee31c3cd71ea862d97"
+  }
+]

@@ -1,0 +1,753 @@
+{
+  "id": "0e5b27bd-927f-42ba-976a-7ac7a368c20b",
+  "name": "Jazz Amp 120 Combo",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Volume_Roland120",
+      "name": "Громкость",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 2.2
+    },
+    {
+      "key": "Distortion_Roland120",
+      "name": "Перегруз",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 0
+    },
+    {
+      "key": "Reverb_Roland120",
+      "name": "Реверберация",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 2.89063
+    },
+    {
+      "key": "Treble_Roland120",
+      "name": "Верхние",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.07813
+    },
+    {
+      "key": "Mid_Roland120",
+      "name": "Средние",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Bass_Roland120",
+      "name": "Низкие",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Speed_Roland120",
+      "name": "Скорость",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Depth_Roland120",
+      "name": "Глубина",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "mic.a.x",
+      "name": "Микрофон A · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Микрофон A · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Микрофон B · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Микрофон B · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "Bright_Roland120",
+      "name": "Яркость",
+      "kind": "choice",
+      "items": [
+        "Выкл.",
+        "Вкл."
+      ],
+      "value": 1
+    },
+    {
+      "key": "VibChr_Roland120",
+      "name": "Вибрато / хорус",
+      "kind": "choice",
+      "items": [
+        "Хорус",
+        "Выкл.",
+        "Вибрато"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Bypass",
+      "name": "Внутренний обход",
+      "kind": "choice",
+      "items": [
+        "Выкл.",
+        "Вкл."
+      ],
+      "value": 0
+    },
+    {
+      "key": "load.model",
+      "name": "Нагрузка динамика",
+      "kind": "choice",
+      "items": [
+        "Заводская",
+        "Ручная",
+        "Выкл."
+      ],
+      "value": 0
+    },
+    {
+      "key": "cab.profile",
+      "name": "Профиль кабинета",
+      "kind": "choice",
+      "items": [
+        "1 · Dynamic 57 + Condenser 414",
+        "2 · Dynamic 421",
+        "3 · Condenser 87",
+        "4 · Dynamic 421",
+        "5 · Ribbon 121 A/B",
+        "6 · Ribbon 121 A/B",
+        "7 · Ribbon 121 A/B"
+      ],
+      "value": 5
+    },
+    {
+      "key": "mic.a",
+      "name": "Микрофон A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.438324 Y -3.83195e-08 D 0.330141 A 0 Sp 0",
+        "Condenser 414 · X 0.414376 Y 0 D 0.153052 A 0 Sp 1",
+        "Dynamic 421 · X -0.0657895 Y 0.0131579 D 0.0197368 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Condenser 87 · X -0.0131579 Y 0.0131579 D 0 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Dynamic 421 · X -0.0657895 Y 0.0131579 D 0.0197368 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Микрофон B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.438324 Y -3.83195e-08 D 0.330141 A 0 Sp 0",
+        "Condenser 414 · X 0.414376 Y 0 D 0.153052 A 0 Sp 1",
+        "Dynamic 421 · X -0.0657895 Y 0.0131579 D 0.0197368 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Condenser 87 · X -0.0131579 Y 0.0131579 D 0 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Dynamic 421 · X -0.0657895 Y 0.0131579 D 0.0197368 A 0 Sp 0",
+        "Condenser 87 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1",
+        "Ribbon 121 · X -0.173913 Y 0 D 0.0263154 A 0 Sp 0",
+        "Ribbon 121 · X 0.108696 Y -0.108696 D 0.014286 A 0 Sp 1"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Комната",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Mid Studio · Condenser 12",
+        "Mid Studio · Condenser 87",
+        "Mid Studio · Condenser 87",
+        "Mid Studio · Condenser 87",
+        "Mid Studio · Condenser 87",
+        "Mid Studio · Condenser 87",
+        "Mid Studio · Condenser 87"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Состояние при запуске",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.5",
+  "collection": "Velvet Room",
+  "panel": {
+    "accent": "#c7a677",
+    "choiceLabels": {
+      "Bright_Roland120": [
+        {
+          "ru": "Выкл."
+        },
+        {
+          "ru": "Вкл."
+        }
+      ],
+      "Bypass": [
+        {
+          "ru": "Выкл."
+        },
+        {
+          "ru": "Вкл."
+        }
+      ],
+      "VibChr_Roland120": [
+        {
+          "ru": "Хорус"
+        },
+        {
+          "ru": "Выкл."
+        },
+        {
+          "ru": "Вибрато"
+        }
+      ],
+      "cab.profile": [
+        {
+          "en": "1 · Dynamic 57 + Condenser 414",
+          "ru": "1 · Dynamic 57 + Condenser 414"
+        },
+        {
+          "en": "2 · Dynamic 421",
+          "ru": "2 · Dynamic 421"
+        },
+        {
+          "en": "3 · Condenser 87",
+          "ru": "3 · Condenser 87"
+        },
+        {
+          "en": "4 · Dynamic 421",
+          "ru": "4 · Dynamic 421"
+        },
+        {
+          "en": "5 · Ribbon 121 A/B",
+          "ru": "5 · Ribbon 121 A/B"
+        },
+        {
+          "en": "6 · Ribbon 121 A/B",
+          "ru": "6 · Ribbon 121 A/B"
+        },
+        {
+          "en": "7 · Ribbon 121 A/B",
+          "ru": "7 · Ribbon 121 A/B"
+        }
+      ],
+      "load.model": [
+        {
+          "ru": "Заводская"
+        },
+        {
+          "ru": "Ручная"
+        },
+        {
+          "ru": "Выкл."
+        }
+      ]
+    },
+    "equipment": {
+      "amp": {
+        "anchors": {
+          "Bass_Roland120": [
+            420,
+            738
+          ],
+          "Bright_Roland120": [
+            157,
+            738
+          ],
+          "Depth_Roland120": [
+            688,
+            738
+          ],
+          "Distortion_Roland120": [
+            486,
+            738
+          ],
+          "Mid_Roland120": [
+            355,
+            738
+          ],
+          "Reverb_Roland120": [
+            552,
+            738
+          ],
+          "Speed_Roland120": [
+            644,
+            738
+          ],
+          "Treble_Roland120": [
+            289,
+            738
+          ],
+          "VibChr_Roland120": [
+            739,
+            738
+          ],
+          "Volume_Roland120": [
+            224,
+            738
+          ]
+        },
+        "indicators": [
+          [
+            834,
+            766
+          ],
+          [
+            163,
+            672
+          ],
+          [
+            163,
+            799
+          ]
+        ],
+        "kind": "amp",
+        "power": [
+          880,
+          766
+        ],
+        "sprites": {
+          "bright": [
+            670,
+            20,
+            24,
+            30
+          ],
+          "knob": [
+            20,
+            20,
+            68,
+            68
+          ],
+          "lamp": [
+            345,
+            320,
+            25,
+            25
+          ],
+          "mode": [
+            345,
+            20,
+            68,
+            70
+          ],
+          "power": [
+            20,
+            320,
+            36,
+            34
+          ]
+        }
+      },
+      "cabinet": {
+        "area": [
+          85,
+          284,
+          832,
+          522
+        ],
+        "kind": "cabinet",
+        "micKeys": [
+          "mic.a",
+          "mic.b"
+        ],
+        "profileKey": "cab.profile",
+        "profileMics": [
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "speakerCircles": [
+          [
+            103,
+            79,
+            324,
+            688
+          ],
+          [
+            538,
+            79,
+            324,
+            688
+          ]
+        ],
+        "sprites": {
+          "condenser-414": [
+            345,
+            20,
+            300,
+            121
+          ],
+          "condenser-87": [
+            20,
+            320,
+            300,
+            121
+          ],
+          "dynamic-421": [
+            670,
+            20,
+            300,
+            121
+          ],
+          "dynamic-57": [
+            20,
+            20,
+            300,
+            121
+          ],
+          "ribbon-121": [
+            345,
+            320,
+            300,
+            121
+          ]
+        },
+        "profileMicDb10": [
+          [
+            -40,
+            -20
+          ],
+          [
+            -50,
+            -2010
+          ],
+          [
+            -50,
+            -2010
+          ],
+          [
+            -50,
+            -2010
+          ],
+          [
+            -50,
+            -40
+          ],
+          [
+            -50,
+            -40
+          ],
+          [
+            -50,
+            -40
+          ]
+        ]
+      },
+      "cabinetCropTop": 268,
+      "kind": "combo"
+    },
+    "labels": {
+      "Bass_Roland120": {
+        "ru": "Низкие"
+      },
+      "Bright_Roland120": {
+        "ru": "Яркость"
+      },
+      "Bypass": {
+        "ru": "Внутренний обход"
+      },
+      "Depth_Roland120": {
+        "ru": "Глубина"
+      },
+      "Distortion_Roland120": {
+        "ru": "Перегруз"
+      },
+      "Mid_Roland120": {
+        "ru": "Средние"
+      },
+      "Reverb_Roland120": {
+        "ru": "Реверберация"
+      },
+      "Speed_Roland120": {
+        "ru": "Скорость"
+      },
+      "Treble_Roland120": {
+        "ru": "Верхние"
+      },
+      "VibChr_Roland120": {
+        "ru": "Вибрато / хорус"
+      },
+      "Volume_Roland120": {
+        "ru": "Громкость"
+      },
+      "cab.profile": {
+        "en": "Cabinet profile",
+        "ru": "Профиль кабинета"
+      },
+      "capture.start": {
+        "ru": "Состояние при запуске"
+      },
+      "load.frequency": {
+        "ru": "Частота"
+      },
+      "load.model": {
+        "ru": "Нагрузка динамика"
+      },
+      "load.output": {
+        "ru": "Выход"
+      },
+      "load.peak": {
+        "ru": "Усиление"
+      },
+      "load.q": {
+        "ru": "Добротность Q"
+      },
+      "mic.a": {
+        "en": "Microphone A",
+        "ru": "Микрофон A"
+      },
+      "mic.a.x": {
+        "en": "Microphone A · X",
+        "ru": "Микрофон A · X"
+      },
+      "mic.a.y": {
+        "en": "Microphone A · Y",
+        "ru": "Микрофон A · Y"
+      },
+      "mic.b": {
+        "en": "Microphone B",
+        "ru": "Микрофон B"
+      },
+      "mic.b.x": {
+        "en": "Microphone B · X",
+        "ru": "Микрофон B · X"
+      },
+      "mic.b.y": {
+        "en": "Microphone B · Y",
+        "ru": "Микрофон B · Y"
+      },
+      "room.capture": {
+        "en": "Room",
+        "ru": "Комната"
+      }
+    },
+    "newSlotChoices": {
+      "load.model": 0
+    },
+    "schema": 1,
+    "sections": [
+      {
+        "controls": [
+          "Bright_Roland120",
+          "Volume_Roland120",
+          "Treble_Roland120",
+          "Mid_Roland120",
+          "Bass_Roland120",
+          "Distortion_Roland120",
+          "Reverb_Roland120"
+        ],
+        "title": {
+          "en": "Main channel",
+          "ru": "Основной канал"
+        }
+      },
+      {
+        "controls": [
+          "Speed_Roland120",
+          "Depth_Roland120",
+          "VibChr_Roland120"
+        ],
+        "title": {
+          "en": "Modulation",
+          "ru": "Модуляция"
+        }
+      },
+      {
+        "controls": [
+          "load.model",
+          "load.frequency",
+          "load.peak",
+          "load.q",
+          "load.output",
+          "Bypass"
+        ],
+        "title": {
+          "en": "Speaker load",
+          "ru": "Нагрузка динамика"
+        }
+      },
+      {
+        "controls": [
+          "cab.profile",
+          "mic.a",
+          "mic.b",
+          "room.capture"
+        ],
+        "title": {
+          "en": "Microphones & room",
+          "ru": "Микрофоны и комната"
+        }
+      },
+      {
+        "controls": [
+          "capture.start"
+        ],
+        "title": {
+          "en": "Startup",
+          "ru": "Запуск"
+        }
+      },
+      {
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ],
+        "title": {
+          "en": "Capsule position",
+          "ru": "Положение капсюлей"
+        }
+      }
+    ],
+    "tile": {
+      "height": 162,
+      "width": 216
+    }
+  },
+  "tile": {
+    "height": 162,
+    "width": 216
+  },
+  "accent": "#c7a677",
+  "instance": "31"
+}

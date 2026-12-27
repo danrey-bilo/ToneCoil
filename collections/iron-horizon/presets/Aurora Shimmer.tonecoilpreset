@@ -1,6 +1,6 @@
 <ToneCoil schema="13" routing="explicit">
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="185e9cde-535b-42ab-abd1-4fbdb52d4808" version="1.0.0" revision="d07059823f34cbec3bba53037cfad48d482929e6d6c1d0581daa7cb99bb78fde">
+  <Effect id="185e9cde-535b-42ab-abd1-4fbdb52d4808" version="1.0.3" revision="719e196724072ef0bc3e86dc29ba87518c73a006293788f37259e229561d7ee4">
     <Choice key="Ch1Bright_Diezel" index="1" />
     <Choice key="Ch2Bright_Diezel" index="1" />
     <Choice key="Ch3Bright_Diezel" index="0" />
@@ -30,10 +30,10 @@
     <Control key="Presence_Diezel" value="3.97527" />
     <Control key="Volume_Diezel" value="7.3526" />
   </Effect>
-  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.0" revision="0c4b6a2b132c3ad38f8fcba5e3b56f7daa513b5ae612fb44cd45d84680fe2c6d">
+  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.3" revision="eb8c22cf8c6822dc8f89795a86ba62b3185c2f398813e15129c9cd77825e7c81">
     <Choice key="cab.profile" index="5" />
   </Effect>
-  <Effect id="1520c0ae-a27f-4b36-a73f-942f9cd3e262" version="1.0.0" revision="b1380621ccd8932135e9a418411f0411f18afa84ff77b1cdb06b51ff0c3ff8d2">
+  <Effect id="1520c0ae-a27f-4b36-a73f-942f9cd3e262" version="1.0.3" revision="08cf1f7c6719d3932cf809489f8cdeb937b9f731eb485aa824c7e9b73f9ac0b6">
     <Choice key="Mode" index="0" />
     <Control key="Mix" value="39.4222" />
     <Control key="Decay" value="40.0" />

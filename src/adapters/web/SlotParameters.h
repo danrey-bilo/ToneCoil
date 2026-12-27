@@ -3,5 +3,5 @@
 
 namespace tonecoil::web
 {
-juce::var slotParameters(const ChainSlot&, const SlotOptions&, const juce::var& panel, bool english);
+juce::var slotParameters(const ChainSlot&, const SlotOptions&, const juce::var& panel, const juce::String& locale);
 }

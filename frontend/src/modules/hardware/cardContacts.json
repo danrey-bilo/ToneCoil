@@ -1,0 +1,112 @@
+{
+  "b679a441-726c-5dcb-b839-a02b2ccf9b21": {
+    "width": 460,
+    "height": 500,
+    "margin": 14,
+    "dashLanding": true
+  },
+  "913db945-c3a9-4e96-ad17-9c8d1053d913": {
+    "width": 600,
+    "height": 240,
+    "margin": 3,
+    "dashLanding": true
+  },
+  "88d927a0-e399-4a1d-ac68-0699eee85f02": {
+    "width": 600,
+    "height": 239,
+    "margin": 5,
+    "dashLanding": true
+  },
+  "185e9cde-535b-42ab-abd1-4fbdb52d4808": {
+    "width": 600,
+    "height": 285,
+    "margin": 5,
+    "dashLanding": true
+  },
+  "0e5b27bd-927f-42ba-976a-7ac7a368c20b": {
+    "width": 600,
+    "height": 498,
+    "margin": 4,
+    "dashLanding": true
+  },
+  "b323d6f4-b013-5075-a95f-c2e501348ced": {
+    "width": 500,
+    "height": 500,
+    "margin": 11,
+    "dashLanding": true
+  },
+  "26fbbf20-f88e-46de-a76f-5aabd2c8fd8d": {
+    "width": 600,
+    "height": 250,
+    "margin": 2,
+    "dashLanding": true
+  },
+  "5558e374-6d37-4674-a05e-2e005830d24e": {
+    "width": 600,
+    "height": 287,
+    "margin": 9,
+    "dashLanding": true
+  },
+  "1e170e52-9ff7-40ff-995f-fab2cdef7cf5": {
+    "width": 600,
+    "height": 227,
+    "margin": 6,
+    "dashLanding": true
+  },
+  "731c81dc-7cb5-5ce6-b218-34595969adc7": {
+    "width": 502,
+    "height": 500,
+    "margin": 18,
+    "dashLanding": true
+  },
+  "d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3": {
+    "width": 503,
+    "height": 500,
+    "margin": 18
+  },
+  "57c43635-a976-46e0-a5c1-ef843bbba616": {
+    "width": 600,
+    "height": 248,
+    "margin": 4
+  },
+  "1520c0ae-a27f-4b36-a73f-942f9cd3e262": {
+    "width": 372,
+    "height": 500,
+    "margin": 14
+  },
+  "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2": {
+    "width": 600,
+    "height": 338,
+    "margin": 7
+  },
+  "be3bb897-6e7d-4d9a-ba58-8a034919dc3b": {
+    "width": 290,
+    "height": 500,
+    "margin": 2
+  },
+  "1910832b-2b47-46ff-b14c-46ec168e50e6": {
+    "width": 291,
+    "height": 500,
+    "margin": 24
+  },
+  "fc48618d-3dc3-4d3a-9183-fa3362bd277d": {
+    "width": 291,
+    "height": 500,
+    "margin": 24
+  },
+  "67f25e2b-1c3f-40ff-9ad2-635d782416af": {
+    "width": 291,
+    "height": 500,
+    "margin": 24
+  },
+  "4af9d89a-c06b-4c8f-b137-af72bc58fded": {
+    "width": 550,
+    "height": 500,
+    "margin": 28
+  },
+  "f4b89ab3-8ca6-44ee-b90b-a570040c8a3d": {
+    "width": 600,
+    "height": 448,
+    "margin": 7
+  }
+}

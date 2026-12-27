@@ -1,0 +1,77 @@
+.hp-face[data-drawing='vh4'] [data-layer='fasteners'] image {
+  filter: brightness(1.38);
+}
+.hp-face[data-drawing='vh4'] [data-layer='screws'] image {
+  filter: brightness(0.38);
+}
+.hp-face[data-drawing='vh4'] .hp-vh-script {
+  font-family: 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 500;
+  font-style: italic;
+}
+.hp-face[data-drawing='vh4'] .hp-oblique {
+  font-weight: 700;
+}
+.hp-body[data-hardware-id='vh4'] .hp-shaft .hp-part {
+  width: 142%;
+}
+.hp-body[data-hardware-id='vh4'] .hp-control:focus-visible {
+  outline: none;
+}
+.hp-body[data-hardware-id='vh4']
+  .hp-control:focus-visible:not(.held, [data-pointer-focus], [data-gripped='true'])::before {
+  content: '';
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  outline: 2px solid #006091;
+}
+.hp-body[data-hardware-id='vh4'] .hp-rocker:focus-visible::before {
+  border-radius: 9%;
+}
+.hp-body[data-hardware-id='vh4'] :is(.hp-dial-hit, .hp-channel)::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='vh4'] .hp-push-shell[data-face='glass'] {
+  background: linear-gradient(130deg, #68676a, #272423 37%, #161515 74%, #514a44);
+  box-shadow: 0.07em 0.19em 0.24em #22170ebd;
+}
+.hp-body[data-hardware-id='vh4'] .hp-push-shell .hp-lens {
+  --tint:144 44 31;
+  --gem:255 35 10;
+  --core:255 196 111;
+}
+.hp-body[data-hardware-id='vh4'] .hp-glass [data-layer='reflection']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #390a0675 0 2%, #ffa18a2e 3% 6%, transparent 7% 11%);
+}
+.hp-body[data-hardware-id='vh4'] .hp-lens[data-on='true'] .hp-glass [data-layer='reflection']::before {
+  opacity: 0.53;
+}
+.hp-body[data-hardware-id='vh4'] .hp-faceprint {
+  inset: 19.25% 27.8%;
+}
+.hp-body[data-hardware-id='vh4'] .hp-legend:empty::after {
+  width: 23%;
+  border-color: #fffcf6;
+  opacity: 0.96;
+  bottom: 2%;
+}
+.hp-body[data-hardware-id='vh4'] .hp-legend:empty::before {
+  width: 5.2%;
+  height: 26%;
+  background: #fffcf6;
+  opacity: 0.96;
+  top: 2%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-hardware-id='vh4'] :is(.hp-bloom, [data-layer='filament']) {
+    transition: none !important;
+  }
+}

@@ -40,6 +40,14 @@ public:
         configure();
     }
 
+    void clearHistory() {
+        memory1.fill(0.);
+        memory2.fill(0.);
+        gain = targetGain;
+        bandGain = targetBandGain;
+        matched.clearHistory(bus);
+    }
+
     void process(float* audio, uint32_t frames) {
         if (mode == Mode::matched) matched.process(bus, audio, frames);
         if (mode != Mode::manual) return;
@@ -72,10 +80,7 @@ private:
             if (!matched.active(selectedBus))
                 throw std::runtime_error("Could not prepare matched load");
             bus = selectedBus;
-            for (uint32_t offset = 0; offset < warm; offset += blockFrames) {
-                StereoBlock silent{};
-                matched.process(bus, silent.data(), std::min(blockFrames, warm - offset));
-            }
+            matched.primeSilence(bus, warm);
         }
     }
 

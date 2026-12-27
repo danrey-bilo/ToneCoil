@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { send, type ControlField, type Slot, type Translate } from '../api';
 import { localizedLabel } from '../i18n';
 import { FaderBank, Parameter } from './Controls';
+import { ids as tweedIds } from './tweed/catalog';
+import { cabinets, instruments } from './hardware/registry';
 
 export function parameterGroups(slot: Slot, language: string, tr: Translate) {
   const fields = new Map(slot.fields.map((field) => [field.key, field]));
@@ -47,7 +49,8 @@ export function ModuleParameters({ slot, tr, language, generation }: {
   const firstFader = faders[0];
   const showFaders = firstFader && firstFader.min < firstFader.max &&
     faders.every(({ min, max, unit }) => min === firstFader.min && max === firstFader.max && unit === firstFader.unit);
-  const canReset = slot.hasFactoryDefaults && !slot.parametersFailed && slot.parametersReady !== false;
+  const canReset = !tweedIds[slot.id] && !instruments.has(slot.id) && !cabinets.has(slot.id) &&
+    slot.hasFactoryDefaults && !slot.parametersFailed && slot.parametersReady !== false;
   if (!slot.fields.length && slot.parametersFailed)
     return (
       <div className="tc-no-params" role="status">

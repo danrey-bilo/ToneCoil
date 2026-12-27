@@ -55,6 +55,7 @@ void PluginProcessor::getStateInformation(juce::MemoryBlock& destination)
     if (file.isAChildOf(root)) session.setAttribute("presetRef",file.getRelativePathFrom(root).replaceCharacter('\\','/'));
     if (trimDb(0)!=0.f) session.setAttribute("inputTrimDb",double(trimDb(0)));
     if (trimDb(1)!=0.f) session.setAttribute("outputTrimDb",double(trimDb(1)));
+    if (const auto bpm = tempoBpm(); bpm != EngineTempo::initial) session.setAttribute("tempoBpm",bpm);
     copyXmlToBinary(session,destination);
 }
 
@@ -82,7 +83,16 @@ bool PluginProcessor::restoreChain(SessionChain chain, juce::String name, juce::
     ++state.presetGeneration;
     state.options.clear();
     ++format.generation;
+
+    // Publish the selection immediately. If the next preset replaces one
+    // still loading, give rapid clicks a short window to settle before
+    // starting another cold compilation. Host recalls never wait for this.
+    const auto now = std::chrono::steady_clock::now();
+    const bool interactive = expected && state.presetFile != juce::File{} && format.rate > 0 && !isNonRealtime();
+    const bool browsing = interactive && !state.audioGraphReady && now - lastSelection < std::chrono::milliseconds(90);
+    lastSelection = interactive ? now : std::chrono::steady_clock::time_point{};
     requestGraphLocked();
+    if (browsing) prepareAfter = now + std::chrono::milliseconds(55);
     return true;
 }
 
@@ -125,6 +135,12 @@ void PluginProcessor::setStateInformation(const void* data, int size)
             file=presetDirectory().getChildFile(ref);
     }
     std::array<float,2> io{};
+    double bpm = EngineTempo::initial;
+    if (session->hasAttribute("tempoBpm")) {
+        if (!decimal::read(session->getStringAttribute("tempoBpm").toStdString(),bpm)
+            || !EngineTempo::valid(bpm)) return;
+        session->removeAttribute("tempoBpm");
+    }
     const bool muted = session->hasAttribute("muted");
     if (muted && (session->getIntAttribute("schema") < 13 || session->getStringAttribute("muted") != "1")) return;
     session->removeAttribute("muted");
@@ -140,6 +156,7 @@ void PluginProcessor::setStateInformation(const void* data, int size)
     SessionChain chain;
     bool explicitRouting = false;
     if (presetDetail::readSession(session.get(), chain, explicitRouting).wasOk()) {
+        { std::lock_guard lock(control); tempo.set(bpm); }
         for (int side = 0; side < 2; ++side) trims[side].recall(io[side]);
         recallTrims.store(true, std::memory_order_release);
         if (wrapperType != wrapperType_Standalone && inputMuted.exchange(muted) != muted)

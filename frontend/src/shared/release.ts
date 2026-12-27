@@ -13,6 +13,8 @@ function write(key: string, value: string) {
 }
 
 export function automaticChecks() {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.tweedPreview)
+    return read(preferenceKey) === 'on';
   return read(preferenceKey) !== 'off';
 }
 

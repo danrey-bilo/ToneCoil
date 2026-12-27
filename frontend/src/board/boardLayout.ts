@@ -1,4 +1,5 @@
 import type { Cable, Effect, Slot } from '../api';
+import cardContacts from '../modules/hardware/cardContacts.json';
 import { audioPedal, pedalSize } from '../modules/localAudio';
 import { cableId, letter, inputCount, outputCount, type CableIndex } from './routing';
 
@@ -10,6 +11,7 @@ export type Route = {
   right: number;
   sourceInset: number;
   targetInset: number;
+  dashLanding?: boolean;
   sourceY: number;
   targetY: number;
   turn: number;
@@ -30,6 +32,35 @@ export function deviceSize(effect: Effect, fallback: number) {
   if (effect.iconUrl && tile && [tile.width, tile.height].every(n => Number.isInteger(n) && n >= 48 && n <= 384))
     return tile;
   return { width: fallback, height: fallback };
+}
+
+// Card PNG/WebP margins and object-fit:contain letterboxing are not
+// physical gaps in the signal line. Keep all logical hit areas unchanged.
+export function cardInset(effect: Effect, size: Pick<Box,'width'|'height'>) {
+  if (!effect.iconUrl || !effect.tile) return 0;
+  const fallback = size.width / 16;
+  const card = cardContacts[effect.id as keyof typeof cardContacts];
+  if (!card || !Object.prototype.hasOwnProperty.call(cardContacts, effect.id)) return fallback;
+  const scale = Math.min(size.width / card.width, size.height / card.height);
+  const padding = (size.width - card.width * scale) / 2;
+  // A calibrated stereo pair uses the same overlap on both sides.
+  // On wide heads the generic padding pushes the whole first dash
+  // under the shell. Its following space may then reach the edge.
+  const measured=padding + card.margin * scale + 6;
+  return Math.min(size.width / 2, cardStopsDash(effect)?measured:Math.max(fallback,measured));
+}
+
+// Where the right input meets a calibrated photo, six units of the line
+// are under the frame. Start a fresh dash across those six plus the four
+// units that can fall in a gap. Leave the logical path and hit area intact.
+export function cardStopsDash(effect?: Effect) {
+  if (!effect?.tile || !effect.iconUrl) return false;
+  const card = cardContacts[effect.id as keyof typeof cardContacts];
+  return !!card && 'dashLanding' in card && card.dashLanding === true;
+}
+
+export function contactDash(x: number, y: number) {
+  return ' M ' + (x - 10) + ' ' + y + ' H ' + x;
 }
 
 function commonPath(paths: string[]) {
@@ -145,7 +176,7 @@ export function arrange(chain: readonly Slot[], cables: readonly Cable[], index:
     const slot = slots.get(id);
     if (!slot) return id === 'out' && stereo && !monoMonitor && ports.get(id)?.inputs === 2
       ? terminalRadius : box.width / 2;
-    return slot.iconUrl && slot.tile ? box.width / 16 : 0;
+    return cardInset(slot, box);
   };
   // Shared stereo devices have a common socket pitch regardless of photo height.
   const portY = (box: Box, port: number, count: number) => channelMap && count === 2
@@ -171,7 +202,8 @@ export function arrange(chain: readonly Slot[], cables: readonly Cable[], index:
       : Math.min(maxBend, (right - left) * .4) * (branch > 0 ? 1 - (branch - 1) * .26 : .82);
     const route: Route = {
       cable, left, right, sourceY, targetY, turn, trackY, branch,
-      sourceInset: inset(cable.from, source), targetInset: inset(cable.to, target)
+      sourceInset: inset(cable.from, source), targetInset: inset(cable.to, target),
+      dashLanding: cable.lane === 2 && cardStopsDash(slots.get(cable.to))
     };
     routes.set(cableId(cable), route);
   }

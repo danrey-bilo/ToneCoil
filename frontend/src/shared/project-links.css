@@ -34,7 +34,7 @@
   .project-links .new-release { flex-direction: column; gap: 1px; font-size: 12px; }
   .release-download svg { width: 14px; height: 14px; }
 }
-@media (max-width: 730px) {
+@media (max-width: 639.98px) {
   .top { flex-wrap: wrap; }
   .top nav { flex-basis: 100%; }
   .project-links { margin-right: auto; }

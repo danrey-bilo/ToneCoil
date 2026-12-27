@@ -1,0 +1,159 @@
+.hp-face .hp-od-label {
+  font-family: Arial, sans-serif;
+  font-weight: 400;
+  fill-opacity: 0.982;
+  stroke: currentColor;
+  stroke-width: 1.34;
+  stroke-linejoin: round;
+}
+.hp-face .hp-compact {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+.hp-body[data-compact='true'] .hp-face [data-layer='rules'] {
+  stroke-linecap: round;
+}
+.hp-body[data-compact='true'] .hp-lens {
+  --gem:255 22 2;
+  --core:255 218 123;
+  --tint:134 9 10;
+  box-shadow: 0 0.09em 0.17em #671909a1;
+  background: linear-gradient(151deg, #a84118, #842413 33%, #670a0b 58%, #ffae4d);
+}
+.hp-body[data-compact='true'] .hp-glass {
+  inset: 4%;
+  background: radial-gradient(ellipse at 38% 36%, #ef3833 4%, #b91020 47%, #790309 71%, #4c1115 92%);
+  box-shadow: inset 0 0.025em 0.047em #562221ae;
+}
+.hp-body[data-compact='true'] .hp-glass [data-layer='reflection'] {
+  background:
+    radial-gradient(ellipse 29% 15% at 43% 17%, #fffbeaee 7%, #ffdebc93 47%, transparent 100%),
+    radial-gradient(ellipse 9% 9% at 81% 54%, #fff8, transparent 90%),
+    radial-gradient(ellipse at 51% 45%, transparent 57%, #ff4933aa 64%, #6b050c1f 74%);
+}
+.hp-body[data-compact='true'] .hp-bloom {
+  inset: -154%;
+}
+
+/* Include the visible height of the raised knobs below their axes.
+   Do not shift the shaft, the hit centre used for circular movement or
+   the artwork. Both controls on each axis remain separate tab stops. */
+.hp-body[data-hardware-id='metal-zone'] .hp-dial-hit::after {
+  content: '';
+  position: absolute;
+  inset: -2% -2% -18%;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+.hp-body[data-hardware-id='metal-zone'] .hp-rim::after {
+  inset: -3% -5% -17%;
+}
+.hp-body[data-hardware-id='metal-zone'] .hp-center::after {
+  inset: 1% 0 -11.5%;
+}
+
+.hp-projection,
+.hp-leaf {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hp-projection {
+  container-type: inline-size;
+}
+.hp-projection .hp-face {
+  filter: none;
+}
+.hp-body .hp-pad {
+  border-radius: 3%;
+}
+
+/* Keep the small lens on a consistent pixel grid as the tread is promoted
+   and released. It must not shimmer when the switch is held. */
+.hp-projection[data-hinged] ~ .hp-lamps .hp-lens {
+  transform: translateZ(0);
+}
+
+/* Make both ends of a stroke use a composited SVG on the smallest
+   displays. This preserves transfer edges that would otherwise be sampled
+   twice at rest, then abruptly sharpened by the first perspective frame. */
+@container (max-width:510px) {
+  .hp-projection[data-hinged] .hp-leaf > .hp-face {
+    transform: translateZ(0);
+  }
+}
+
+/* Keep the thumbscrew on the same pixel grid at fractional screen scales.
+   Limit the composited area to the 270 × 158 patch around the fastener. */
+.hp-projection[data-hinged] .hp-keeper {
+  inset: 87.6899696% auto auto 37.5%;
+  width: 25%;
+  height: 12.006079%;
+  transform: translateZ(0);
+}
+
+/* The axis through the two fixed pins lies 51.84 drawing units below
+   the plate. A 4.25 degree stroke on a 17.5 degree inclined plane gives
+   y' = cos(17.5 - 4.25) / cos(17.5),  z' = -sin(4.25) / cos(17.5).
+   Decompose this into a hinge rotation and the initial perspective correction.
+   No changes to layout, touch area or text shaping during a stroke. */
+.hp-body .hp-projection[data-hinged] {
+  top: 29.094828%;
+  overflow: clip;
+  perspective: 763cqw;
+  perspective-origin: 50% 10.486322%;
+  --stroke:132ms cubic-bezier(.16,.71,.25,1);
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] {
+  --stroke:67ms cubic-bezier(.28,.11,.52,1);
+}
+.hp-body[data-compact] .hp-projection[data-hinged] .hp-leaf {
+  /* Sample the moving surface twice before projective filtering.
+     Limit it to x=40..1040 and y=552..1782. The lens does not change
+     during the stroke, so the guide cannot reverse before the stop. */
+  inset: -8.662614% auto auto -42.592593%;
+  width: 185.185185%;
+  height: 186.930091%;
+  transform-origin: 50% 10.243902%;
+  transform: translateY(0) rotateX(0deg) scaleY(1) scale(0.5);
+  transition: transform var(--stroke);
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] .hp-leaf {
+  transform: translateY(0.3724cqw) rotateX(-4.45deg) scaleY(1.024) scale(0.5);
+}
+.hp-projection[data-hinged] :is([data-layer='apron'], [data-layer='bushing']) {
+  transition: transform var(--stroke);
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] [data-layer='apron'] {
+  transform: translateY(-7px);
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] [data-layer='bushing'] {
+  transform: translateY(-7px);
+}
+.hp-projection[data-hinged] :is([data-layer='raking'], [data-layer='seat'], [data-layer='screw-shadow']) {
+  transition: opacity var(--stroke);
+}
+.hp-projection[data-hinged] [data-layer='raking'] {
+  opacity: 0.042;
+}
+.hp-projection[data-hinged] [data-layer='screw-shadow'] {
+  opacity: 0.71;
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] [data-layer='raking'] {
+  opacity: 1;
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] [data-layer='seat'] {
+  opacity: 0.59;
+}
+.hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] [data-layer='screw-shadow'] {
+  opacity: 0.46;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body .hp-projection[data-hinged],
+  .hp-body:has(.hp-pad.depressed) .hp-projection[data-hinged] {
+    --stroke:0s linear;
+  }
+}

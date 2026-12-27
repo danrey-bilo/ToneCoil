@@ -7,7 +7,8 @@ export interface EditorTransport {
 }
 
 type Session = {
-  model(value: Model): void;
+  // A burst of slot edits shares its last complete board snapshot.
+  model(value: Model, snapshot: Model): void;
   incompatible(received: number): void;
   live?(value: Live): void;
   opened?(value: string): void;
@@ -23,20 +24,20 @@ export function createEditor(transport?: EditorTransport) {
   }
 
   function open(handlers: Session) {
-    let model = empty;
+    let model = empty, board = empty;
     const releases = [on('model', snapshot => {
       if (snapshot.apiVersion !== apiVersion) {
         handlers.incompatible(snapshot.apiVersion);
         return;
       }
-      model = applySnapshot(model, snapshot);
-      handlers.model(model);
+      board = model = applySnapshot(model, snapshot);
+      handlers.model(model, board);
     })];
     releases.push(on('slotParameters', edit => {
       const next = applyParameters(model, edit);
       if (next === model) return;
       model = next;
-      handlers.model(model);
+      handlers.model(model, board);
     }));
     if (handlers.live) releases.push(on('live', handlers.live));
     if (handlers.opened) releases.push(on('opened', handlers.opened));

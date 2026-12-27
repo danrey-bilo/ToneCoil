@@ -1,4 +1,5 @@
 #pragma once
+#include <tonecoil/dsp/StereoCircuit.h>
 #include "audio_scratch.h"
 #include "host_context.h"
 #include "satch_octave_data.h"
@@ -11,4 +12,6 @@ namespace reyfx {class alignas(32) SatchOctaveMono:public NumericStorage<SatchOc
  void reset(){OriginalHostFloatScope fp;relink();satch_octave_native::SatchOctave_27eb510(address());}
  void restore(const std::vector<uint32_t>&a){OriginalHostFloatScope fp;if(a.size()!=SatchOctaveLayout::stateWords)throw std::invalid_argument("Satch Octave state length");SatchOctaveMono q;q.prepare(satch_octave_native::hfFloat(a[1]));if(a[0]!=0||a[2]!=1024||a[3]>1||a[7]>1||a[140]>1)throw std::invalid_argument("Satch Octave header");for(unsigned i:{4u,5u,6u})if(!std::isfinite(satch_octave_native::hfFloat(a[i]))||satch_octave_native::hfFloat(a[i])<0||satch_octave_native::hfFloat(a[i])>1)throw std::invalid_argument("Satch Octave target");const auto b=q.snapshot();for(unsigned i=0;i<2001;++i)if(a[8366+i]!=b[8366+i])throw std::invalid_argument("Satch Octave immutable curve");for(unsigned i=0;i<1001;++i)if(a[10435+i]!=b[10435+i])throw std::invalid_argument("Satch Octave immutable curve");q.loadCanonical(a.data());if(q.snapshot()!=a)throw std::invalid_argument("Satch Octave canonical state");*this=std::move(q);relink();}
  void mono(const float*input,float*output,unsigned n){if(n>1024)throw std::invalid_argument("SatchOctave span");OriginalHostFloatScope fp;relink();satch_octave_native::SatchOctave_27eb550(address(),const_cast<float*>(input),output,n);}
-};class SatchOctaveRaw {public:std::array<SatchOctaveMono,2>channels;void prepare(float r){for(auto&c:channels)c.prepare(r);}void rawSet(unsigned c,unsigned i,float v){channels.at(c).set(i,v);}void mono(unsigned c,const float*in,float*out,unsigned n){channels.at(c).mono(in,out,n);}void reset(){for(auto&c:channels)c.reset();}void process(float*a,unsigned n){for(unsigned start=0;start<n;start+=1024){const unsigned k=std::min(1024u,n-start);for(unsigned c=0;c<2;++c){reyfx_opt::AudioScratch in(k),out(k);for(unsigned i=0;i<k;++i)in[i]=a[(start+i)*2+c];mono(c,in.data(),out.data(),k);for(unsigned i=0;i<k;++i)a[(start+i)*2+c]=out[i];}}}};}
+};
+using SatchOctaveRaw = tonecoil::dsp::StereoCircuit<SatchOctaveMono>;
+}

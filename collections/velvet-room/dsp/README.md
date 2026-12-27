@@ -11,10 +11,6 @@ cmake --build "$out"
 Get-FileHash -Algorithm SHA256 -Path "$out/*.wasm"
 ```
 
-The build writes the following files to the output directory. Their hashes match the programs in the bundled modules. Rebuilding leaves those packages untouched.
-
-| File | SHA-256 |
-| --- | --- |
-| jazz-combo.wasm | `6950a4dbe7ecaf1465a3f4cff872e5a264dc595fd0371e826581de942d169989` |
+The build writes `jazz-combo.wasm`. Compare the SHA-256 output with the [reviewed Studio processors](../../../tools/studio_processors.json). For full verification, staging and embedding, see [Studio Optimized](../../../docs/development.md#studio-optimized). Rebuilding leaves the original packages untouched.
 
 The bundled decompressor retains the [zlib license](third_party/zlib/LICENSE) and [JUCE modifications](third_party/zlib/JUCE_CHANGES.txt).

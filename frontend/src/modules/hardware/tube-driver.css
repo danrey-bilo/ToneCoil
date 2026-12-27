@@ -1,0 +1,34 @@
+.hp-face .driver-credit {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+/* One small sheet, three well-separated cells per colour. The epoxy
+   reflection has exactly the same shape when the die goes dark. */
+[data-hardware-id='tube-driver'] .hp-lens[data-mount='diode'] {
+  container-type: inline-size;
+  background: none;
+  box-shadow: none;
+  --led-y:100%;
+}
+[data-hardware-id='tube-driver'] .hp-lens[data-color='green'] {
+  --led-y:0%;
+  --gem:6 219 85;
+}
+[data-hardware-id='tube-driver'] .hp-lens .hp-bloom {
+  inset: -63%;
+  background: radial-gradient(closest-side,rgb(var(--gem) / .55),rgb(var(--gem)/.16) 52%,transparent 99%);
+}
+[data-hardware-id='tube-driver'] .hp-lens .hp-glass {
+  inset: 2.5% 2.5% 2.5%;
+  overflow: hidden;
+  background: var(--driver-led) left var(--led-y) / 300% 200% no-repeat;
+  box-shadow:
+    3.9cqw 6.3cqw 8cqw #4e291ca6,
+    7cqw 8cqw 16cqw #68443240;
+}
+[data-hardware-id='tube-driver'] .hp-glass [data-layer='filament'] {
+  background: var(--driver-led) center var(--led-y) / 300% 200% no-repeat;
+}
+[data-hardware-id='tube-driver'] .hp-glass [data-layer='reflection'] {
+  background: var(--driver-led) right var(--led-y) / 300% 200% no-repeat;
+}

@@ -1,6 +1,6 @@
 <ToneCoil schema="13" routing="explicit">
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="88d927a0-e399-4a1d-ac68-0699eee85f02" version="1.0.0" revision="41e59a03e9b1d71e14eca0ac576272c7f7c1a1f71c5cea313bb4b8a0ac2c0e10">
+  <Effect id="88d927a0-e399-4a1d-ac68-0699eee85f02" version="1.0.3" revision="3a836c23c12cfbcd4cc7361f1b9081a33e048f87b2b61d536782a34762854158">
     <Choice key="Channel_GermanGain" index="1" />
     <Choice key="OpenFocused_GermanGain" index="1" />
     <Choice key="LoHiGain_GermanGain" index="0" />
@@ -26,7 +26,7 @@
     <Control key="DepthPunch_GermanGain" value="3.75" />
     <Control key="Master_GermanGain" value="2.5" />
   </Effect>
-  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.0" revision="0c4b6a2b132c3ad38f8fcba5e3b56f7daa513b5ae612fb44cd45d84680fe2c6d">
+  <Effect id="b679a441-726c-5dcb-b839-a02b2ccf9b21" version="1.0.3" revision="eb8c22cf8c6822dc8f89795a86ba62b3185c2f398813e15129c9cd77825e7c81">
     <Choice key="cab.profile" index="23" />
   </Effect>
 </ToneCoil>

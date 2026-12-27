@@ -1,0 +1,521 @@
+{
+  "id": "1e170e52-9ff7-40ff-995f-fab2cdef7cf5",
+  "name": "Peavey 5150",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Ch1_PreGain_Peavey5150Satriani",
+      "name": "Ch1 PreGain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 9
+    },
+    {
+      "key": "Ch1_Low_Peavey5150Satriani",
+      "name": "Ch1 Low",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.85
+    },
+    {
+      "key": "Ch1_Mid_Peavey5150Satriani",
+      "name": "Ch1 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.9
+    },
+    {
+      "key": "Ch1_High_Peavey5150Satriani",
+      "name": "Ch1 High",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.6
+    },
+    {
+      "key": "Ch1_PostGain_Peavey5150Satriani",
+      "name": "Ch1 PostGain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 8.1
+    },
+    {
+      "key": "Ch2_PreGain_Peavey5150Satriani",
+      "name": "Ch2 PreGain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 4.4
+    },
+    {
+      "key": "Ch2_Low_Peavey5150Satriani",
+      "name": "Ch2 Low",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.7
+    },
+    {
+      "key": "Ch2_Mid_Peavey5150Satriani",
+      "name": "Ch2 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5
+    },
+    {
+      "key": "Ch2_High_Peavey5150Satriani",
+      "name": "Ch2 High",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.7
+    },
+    {
+      "key": "Ch2_PostGain_Peavey5150Satriani",
+      "name": "Ch2 PostGain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 3.7
+    },
+    {
+      "key": "Resonance_Peavey5150Satriani",
+      "name": "Resonance",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    },
+    {
+      "key": "Presence_Peavey5150Satriani",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.5
+    },
+    {
+      "key": "Channel_Peavey5150Satriani",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Ch 1",
+        "Ch 2"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch1_Bright_Peavey5150Satriani",
+      "name": "Ch1 Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch1_Crunch_Peavey5150Satriani",
+      "name": "Ch1 Crunch",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Crimson Flight",
+  "panel": {
+    "schema": 1,
+    "accent": "#df865a",
+    "sections": [
+      {
+        "title": {
+          "en": "Rhythm",
+          "ru": "Ритм"
+        },
+        "controls": [
+          "Ch1_PreGain_Peavey5150Satriani",
+          "Ch1_Low_Peavey5150Satriani",
+          "Ch1_Mid_Peavey5150Satriani",
+          "Ch1_High_Peavey5150Satriani",
+          "Ch1_PostGain_Peavey5150Satriani",
+          "Ch1_Bright_Peavey5150Satriani",
+          "Ch1_Crunch_Peavey5150Satriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "Lead",
+          "ru": "Соло"
+        },
+        "controls": [
+          "Ch2_PreGain_Peavey5150Satriani",
+          "Ch2_Low_Peavey5150Satriani",
+          "Ch2_Mid_Peavey5150Satriani",
+          "Ch2_High_Peavey5150Satriani",
+          "Ch2_PostGain_Peavey5150Satriani"
+        ]
+      },
+      {
+        "title": {
+          "en": "Power amp & channel",
+          "ru": "Оконечник и канал"
+        },
+        "controls": [
+          "Resonance_Peavey5150Satriani",
+          "Presence_Peavey5150Satriani",
+          "Channel_Peavey5150Satriani"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Channel_Peavey5150Satriani": [
+          121,
+          769
+        ],
+        "Ch1_Bright_Peavey5150Satriani": [
+          237,
+          746
+        ],
+        "Ch1_Crunch_Peavey5150Satriani": [
+          237,
+          794
+        ],
+        "Ch1_PreGain_Peavey5150Satriani": [
+          199,
+          770
+        ],
+        "Ch2_PreGain_Peavey5150Satriani": [
+          316,
+          770
+        ],
+        "Ch1_Low_Peavey5150Satriani": [
+          379,
+          770
+        ],
+        "Ch1_Mid_Peavey5150Satriani": [
+          439,
+          770
+        ],
+        "Ch1_High_Peavey5150Satriani": [
+          498,
+          770
+        ],
+        "Ch1_PostGain_Peavey5150Satriani": [
+          561,
+          770
+        ],
+        "Ch2_PostGain_Peavey5150Satriani": [
+          622,
+          770
+        ],
+        "Resonance_Peavey5150Satriani": [
+          683,
+          770
+        ],
+        "Presence_Peavey5150Satriani": [
+          743,
+          770
+        ]
+      },
+      "power": [
+        906,
+        773
+      ],
+      "sprites": {
+        "photoControls": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "lamp.Channel_Peavey5150Satriani.0": [
+          148,
+          696,
+          31,
+          73
+        ],
+        "lit.Channel_Peavey5150Satriani.0": [
+          1,
+          1,
+          31,
+          73
+        ],
+        "lamp.Channel_Peavey5150Satriani.1": [
+          265,
+          696,
+          31,
+          73
+        ],
+        "lit.Channel_Peavey5150Satriani.1": [
+          33,
+          1,
+          31,
+          73
+        ],
+        "pilotOn": [
+          33,
+          1,
+          31,
+          73
+        ],
+        "pilotOff": [
+          65,
+          1,
+          31,
+          73
+        ],
+        "off.Channel_Peavey5150Satriani": [
+          97,
+          1,
+          27,
+          73
+        ],
+        "on.Channel_Peavey5150Satriani": [
+          125,
+          1,
+          27,
+          73
+        ],
+        "off.Ch1_Bright_Peavey5150Satriani": [
+          97,
+          1,
+          27,
+          73
+        ],
+        "on.Ch1_Bright_Peavey5150Satriani": [
+          125,
+          1,
+          27,
+          73
+        ],
+        "off.Ch1_Crunch_Peavey5150Satriani": [
+          97,
+          1,
+          27,
+          73
+        ],
+        "on.Ch1_Crunch_Peavey5150Satriani": [
+          125,
+          1,
+          27,
+          73
+        ],
+        "powerOff": [
+          153,
+          1,
+          39,
+          125
+        ],
+        "powerOn": [
+          193,
+          1,
+          39,
+          125
+        ],
+        "dial.Ch1_PreGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch1_PreGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch2_PreGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch2_PreGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch1_Low_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch1_Low_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch1_Mid_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch1_Mid_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch1_High_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch1_High_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch1_PostGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch1_PostGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Ch2_PostGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Ch2_PostGain_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Resonance_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Resonance_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial.Presence_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "dial280.Presence_Peavey5150Satriani": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "grille": [
+          0,
+          0,
+          1000,
+          640
+        ],
+        "grilleOn": [
+          0,
+          171,
+          1000,
+          320
+        ],
+        "bind.1.8.14.1": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "bind.2.9.14.1": [
+          233,
+          1,
+          63,
+          166
+        ],
+        "bind.3.10.14.1": [
+          233,
+          1,
+          63,
+          166
+        ]
+      },
+      "indicators": [
+        [
+          820,
+          732
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "tile": {
+      "width": 242,
+      "height": 91
+    }
+  },
+  "tile": {
+    "width": 242,
+    "height": 91
+  },
+  "accent": "#df865a",
+  "instance": "6"
+}

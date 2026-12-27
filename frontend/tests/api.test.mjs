@@ -68,3 +68,38 @@ test('a session listens only to model changes, live meters and preset navigation
   close();
   assert.equal(events.size, 0);
 });
+
+test('parameter bursts retain one complete board and advance the live command version', () => {
+  const events = new Map(), edits = [];
+  const session = createEditor({
+    listen(event, receive) {
+      events.set(event, receive);
+      return () => events.delete(event);
+    },
+    command() {}
+  });
+  const close = session.open({
+    model: (live, board) => edits.push([live, board]), incompatible: assert.fail
+  });
+  const first = { ...empty, generation: '7', selected: '9', chain: [{ instance: '9', fields: [] }] };
+  events.get('model')(first);
+  const edit = count => events.get('slotParameters')({
+    instance: '9', generation: '7', presetEdits: String(count), dirty: true,
+    fields: [{ key: 'gain', value: count }]
+  });
+  edit(1);
+  edit(2);
+  edit(1);
+  assert.equal(edits.length, 3);
+  assert.equal(edits[0][0], edits[0][1]);
+  assert.equal(edits[2][1], edits[0][0]);
+  assert.equal(edits[2][0].presetEdits, '2');
+  assert.equal(edits[2][0].chain[0].fields[0].value, 2);
+  events.get('model')({ ...edits[2][0], language: 'de' });
+  assert.equal(edits[3][0], edits[3][1]);
+  assert.notEqual(edits[3][1], edits[2][1]);
+  edit(3);
+  assert.equal(edits[4][1].language, 'de');
+  assert.equal(edits[4][1], edits[3][0]);
+  close();
+});

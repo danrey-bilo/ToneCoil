@@ -130,7 +130,7 @@ export const Tuner = memo(function Tuner({ muted, silent, tr }: { muted: boolean
           </div>
           <div className="tune-measurements">
             <output className="pitch-readout" aria-label={tr('tuner.measuredFrequency')}
-              aria-live="off">{valid ? frequency.toFixed(1) : '—'} Hz</output>
+              aria-live="off">{valid ? frequency.toFixed(1).replace('.', tr('preference.decimalSeparator')) : '—'} {tr('unit.hertz')}</output>
             <output className="tune-cents" aria-label={tr('tuner.pitchDeviationInCents')}
               aria-live="off">{signedCents} ct</output>
           </div>

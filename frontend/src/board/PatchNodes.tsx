@@ -2,7 +2,7 @@ import { createContext, useContext, memo, useEffect, type CSSProperties } from '
 import { Handle, Position, EdgeLabelRenderer, useUpdateNodeInternals,
   type Node, type NodeProps, type Edge, type EdgeProps } from '@xyflow/react';
 import { type Translate } from '../api';
-import { pathColors, stereoOffset, terminalRadius, type Route, type makeRoom } from './boardLayout';
+import { cardInset, cardStopsDash, contactDash, pathColors, stereoOffset, terminalRadius, type Route, type makeRoom } from './boardLayout';
 import { ChannelFork } from './ChannelFork';
 import { endpointName, laneName, letter } from './routing';
 import { familyName } from '../modules/families';
@@ -107,7 +107,8 @@ export const PatchUnit = memo(function PatchUnit({ id, data }: NodeProps<Unit>) 
               <i key={port} style={{ top: (port + 1) * 100 / ((slot.width ?? 2) + 1) + '%', color: pathColors[port] }}>{portName(port)}</i>)}</span>}
           </> : <>
             {pedal ? <AudioTile className="patch-product" kind={pedal} device={slot}/> :
-              art ? <DeviceImage className="patch-product" src={art} thumbnail={slot.thumbnail}/> :
+              art ? <DeviceImage id={slot.id} className="patch-product" src={art} thumbnail={slot.thumbnail}
+                boardValues={slot.boardValues} bypassed={slot.bypassed} instance={slot.instance}/> :
               <span className="patch-family">{familyName(slot.family, tr)}</span>}
             {slot.lane !== 0 && <span className="patch-side" style={{ color: pathColors[slot.lane - 1] }}>{laneName(slot.lane)}</span>}
             <strong>{slot.label}</strong>
@@ -150,16 +151,20 @@ export const PatchWire = memo(function PatchWire(props: EdgeProps<Wire>) {
     return cableBend(x1 + turn, y1, trackY, radius) + cableBend(x2 - turn, trackY, y2, radius);
   };
   let d = 'M ' + (left - route.sourceInset) + ' ' + sourceY;
+  let landings = '';
   if (inserting && gap) {
     const sideY = gap.wires.length === 2 ? gap.y + (branch === 0 ? -1 : 1) * stereoOffset : gap.y;
     const start = gap.middle - gap.size.width / 2, end = gap.middle + gap.size.width / 2;
-    const inset = gap.module.iconUrl && gap.module.tile ? gap.size.width / 16 : 0;
+    const inset = cardInset(gap.module, gap.size);
+    if (cable.lane === 2 && cardStopsDash(gap.module)) landings += contactDash(start + inset, sideY);
     d += bends(left, sourceY, start, sideY) + ' H ' + (start + inset)
       + ' M ' + (end - inset) + ' ' + sideY + bends(end, sideY, right, targetY);
   } else {
     d += bends(left, sourceY, right, targetY);
   }
   d += ' H ' + (right + route.targetInset);
+  if (route.dashLanding) landings += contactDash(right + route.targetInset, targetY);
+  d += landings;
   return (
     <>
       <path className="react-flow__edge-path" data-wire={props.id} d={d} aria-hidden="true"
@@ -173,7 +178,8 @@ export const PatchWire = memo(function PatchWire(props: EdgeProps<Wire>) {
             transform: 'translate(-50%, -50%) translate(' + gap.middle + 'px, ' + gap.y + 'px)' } as CSSProperties}>
           {preview.conversion ? <ChannelFork conversion={preview.conversion}/> : <>
             {pedal ? <AudioTile className="patch-product" kind={pedal} device={preview}/> :
-              preview.iconUrl && <DeviceImage className="patch-product" src={preview.iconUrl} thumbnail={preview.thumbnail}/>}
+              preview.iconUrl && <DeviceImage id={preview.id} className="patch-product" src={preview.iconUrl} thumbnail={preview.thumbnail}
+                boardValues={preview.boardValues} bypassed={preview.bypassed} instance={preview.instance}/>}
             <strong>{tileLabel(preview)}</strong>
           </>}
         </div>

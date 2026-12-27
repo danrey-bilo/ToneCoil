@@ -7,6 +7,9 @@ namespace tonecoil::i18n
 {
 bool knownLanguage(const juce::String& locale);
 juce::String defaultLanguage();
+juce::String deviceLabel(const juce::String& original, const juce::String& locale);
+juce::String deviceDescription(const juce::String& id, const juce::String& locale, const juce::String& fallback);
+void addSectionLanguages(juce::var& panel);
 juce::String translate(const juce::String& id, const juce::String& locale);
 juce::String localizeDiagnostic(juce::String message, const juce::String& locale);
 struct Diagnostic

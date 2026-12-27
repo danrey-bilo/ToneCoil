@@ -1,0 +1,718 @@
+{
+  "id": "185e9cde-535b-42ab-abd1-4fbdb52d4808",
+  "name": "Diezel VH4",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Ch1Gain_Diezel",
+      "name": "Ch1 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.95481
+    },
+    {
+      "key": "Ch1Volume_Diezel",
+      "name": "Ch1 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 10
+    },
+    {
+      "key": "Ch1Treble_Diezel",
+      "name": "Ch1 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.95
+    },
+    {
+      "key": "Ch1Mid_Diezel",
+      "name": "Ch1 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.10442
+    },
+    {
+      "key": "Ch1Bass_Diezel",
+      "name": "Ch1 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.82397
+    },
+    {
+      "key": "Ch2Gain_Diezel",
+      "name": "Ch2 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.07
+    },
+    {
+      "key": "Ch2Volume_Diezel",
+      "name": "Ch2 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 8.69
+    },
+    {
+      "key": "Ch2Treble_Diezel",
+      "name": "Ch2 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 2.24
+    },
+    {
+      "key": "Ch2Mid_Diezel",
+      "name": "Ch2 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.08
+    },
+    {
+      "key": "Ch2Bass_Diezel",
+      "name": "Ch2 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 8.05
+    },
+    {
+      "key": "Ch3Gain_Diezel",
+      "name": "Ch3 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.86
+    },
+    {
+      "key": "Ch3Volume_Diezel",
+      "name": "Ch3 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.23
+    },
+    {
+      "key": "Ch3Treble_Diezel",
+      "name": "Ch3 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.54
+    },
+    {
+      "key": "Ch3Mid_Diezel",
+      "name": "Ch3 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.76
+    },
+    {
+      "key": "Ch3Bass_Diezel",
+      "name": "Ch3 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.95
+    },
+    {
+      "key": "Ch4Gain_Diezel",
+      "name": "Ch4 Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.24
+    },
+    {
+      "key": "Ch4Volume_Diezel",
+      "name": "Ch4 Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.91
+    },
+    {
+      "key": "Ch4Treble_Diezel",
+      "name": "Ch4 Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.58
+    },
+    {
+      "key": "Ch4Mid_Diezel",
+      "name": "Ch4 Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.76
+    },
+    {
+      "key": "Ch4Bass_Diezel",
+      "name": "Ch4 Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.03
+    },
+    {
+      "key": "Deep_Diezel",
+      "name": "Deep",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.8
+    },
+    {
+      "key": "Presence_Diezel",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.1
+    },
+    {
+      "key": "Volume_Diezel",
+      "name": "Volume",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.1
+    },
+    {
+      "key": "Ch1Bright_Diezel",
+      "name": "Ch1 Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch2Bright_Diezel",
+      "name": "Ch2 Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch3Bright_Diezel",
+      "name": "Ch3 Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Ch4Bright_Diezel",
+      "name": "Ch4 Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "ChannelSwitch_Diezel",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Ch1",
+        "Ch2",
+        "Ch3",
+        "Ch4"
+      ],
+      "value": 2
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.3",
+  "collection": "Iron Horizon",
+  "panel": {
+    "schema": 1,
+    "accent": "#de9f82",
+    "tile": {
+      "width": 244,
+      "height": 118
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Ch1Gain_Diezel",
+          "Ch1Volume_Diezel",
+          "Ch1Treble_Diezel",
+          "Ch1Mid_Diezel",
+          "Ch1Bass_Diezel",
+          "Ch2Gain_Diezel",
+          "Ch2Volume_Diezel",
+          "Ch2Treble_Diezel",
+          "Ch2Mid_Diezel",
+          "Ch2Bass_Diezel",
+          "Ch3Gain_Diezel",
+          "Ch3Volume_Diezel",
+          "Ch3Treble_Diezel",
+          "Ch3Mid_Diezel",
+          "Ch3Bass_Diezel",
+          "Ch4Gain_Diezel",
+          "Ch4Volume_Diezel",
+          "Ch4Treble_Diezel",
+          "Ch4Mid_Diezel",
+          "Ch4Bass_Diezel",
+          "Volume_Diezel",
+          "Presence_Diezel",
+          "Deep_Diezel",
+          "Ch1Bright_Diezel",
+          "Ch2Bright_Diezel",
+          "Ch3Bright_Diezel",
+          "Ch4Bright_Diezel",
+          "ChannelSwitch_Diezel"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Ch1Gain_Diezel": [
+          279,
+          644
+        ],
+        "Ch1Volume_Diezel": [
+          242,
+          687
+        ],
+        "Ch1Treble_Diezel": [
+          205,
+          733
+        ],
+        "Ch1Mid_Diezel": [
+          169,
+          777
+        ],
+        "Ch1Bass_Diezel": [
+          131,
+          821
+        ],
+        "Ch2Gain_Diezel": [
+          403,
+          644
+        ],
+        "Ch2Volume_Diezel": [
+          366,
+          687
+        ],
+        "Ch2Treble_Diezel": [
+          329,
+          733
+        ],
+        "Ch2Mid_Diezel": [
+          293,
+          777
+        ],
+        "Ch2Bass_Diezel": [
+          256,
+          821
+        ],
+        "Ch3Gain_Diezel": [
+          528,
+          644
+        ],
+        "Ch3Volume_Diezel": [
+          491,
+          687
+        ],
+        "Ch3Treble_Diezel": [
+          454,
+          733
+        ],
+        "Ch3Mid_Diezel": [
+          417,
+          777
+        ],
+        "Ch3Bass_Diezel": [
+          380,
+          821
+        ],
+        "Ch4Gain_Diezel": [
+          652,
+          644
+        ],
+        "Ch4Volume_Diezel": [
+          615,
+          687
+        ],
+        "Ch4Treble_Diezel": [
+          578,
+          733
+        ],
+        "Ch4Mid_Diezel": [
+          542,
+          777
+        ],
+        "Ch4Bass_Diezel": [
+          505,
+          821
+        ],
+        "Volume_Diezel": [
+          818,
+          641
+        ],
+        "Presence_Diezel": [
+          747,
+          733
+        ],
+        "Deep_Diezel": [
+          676,
+          825
+        ],
+        "Ch1Bright_Diezel": [
+          246,
+          607
+        ],
+        "Ch2Bright_Diezel": [
+          371,
+          607
+        ],
+        "Ch3Bright_Diezel": [
+          495,
+          607
+        ],
+        "Ch4Bright_Diezel": [
+          620,
+          607
+        ],
+        "ChannelSwitch_Diezel": [
+          316,
+          607
+        ]
+      },
+      "power": [
+        872,
+        651
+      ],
+      "sprites": {
+        "dial.Ch1Gain_Diezel": [
+          4,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch1Volume_Diezel": [
+          50,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch1Treble_Diezel": [
+          95,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch1Mid_Diezel": [
+          141,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch1Bass_Diezel": [
+          187,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch2Gain_Diezel": [
+          232,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch2Volume_Diezel": [
+          278,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch2Treble_Diezel": [
+          324,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch2Mid_Diezel": [
+          369,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch2Bass_Diezel": [
+          415,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch3Gain_Diezel": [
+          461,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch3Volume_Diezel": [
+          506,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch3Treble_Diezel": [
+          552,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch3Mid_Diezel": [
+          598,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch3Bass_Diezel": [
+          643,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch4Gain_Diezel": [
+          689,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch4Volume_Diezel": [
+          735,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch4Treble_Diezel": [
+          780,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch4Mid_Diezel": [
+          826,
+          8,
+          39,
+          82
+        ],
+        "dial.Ch4Bass_Diezel": [
+          872,
+          8,
+          39,
+          82
+        ],
+        "dial.Volume_Diezel": [
+          917,
+          8,
+          39,
+          82
+        ],
+        "dial.Presence_Diezel": [
+          4,
+          103,
+          39,
+          82
+        ],
+        "dial.Deep_Diezel": [
+          50,
+          103,
+          39,
+          82
+        ],
+        "on.Ch1Bright_Diezel": [
+          95,
+          103,
+          25,
+          59
+        ],
+        "off.Ch1Bright_Diezel": [
+          127,
+          103,
+          25,
+          59
+        ],
+        "on.Ch2Bright_Diezel": [
+          158,
+          103,
+          25,
+          59
+        ],
+        "off.Ch2Bright_Diezel": [
+          190,
+          103,
+          25,
+          59
+        ],
+        "on.Ch3Bright_Diezel": [
+          221,
+          103,
+          25,
+          59
+        ],
+        "off.Ch3Bright_Diezel": [
+          253,
+          103,
+          25,
+          59
+        ],
+        "on.Ch4Bright_Diezel": [
+          284,
+          103,
+          25,
+          59
+        ],
+        "off.Ch4Bright_Diezel": [
+          316,
+          103,
+          25,
+          59
+        ],
+        "active.0.ChannelSwitch_Diezel": [
+          347,
+          103,
+          20,
+          43
+        ],
+        "active.1.ChannelSwitch_Diezel": [
+          374,
+          103,
+          20,
+          43
+        ],
+        "active.2.ChannelSwitch_Diezel": [
+          401,
+          103,
+          20,
+          43
+        ],
+        "active.3.ChannelSwitch_Diezel": [
+          428,
+          103,
+          20,
+          43
+        ],
+        "powerOn": [
+          454,
+          103,
+          44,
+          85
+        ],
+        "powerOff": [
+          505,
+          103,
+          44,
+          85
+        ],
+        "option.0.ChannelSwitch_Diezel": [
+          306,
+          585,
+          20,
+          43
+        ],
+        "option.1.ChannelSwitch_Diezel": [
+          430,
+          585,
+          20,
+          43
+        ],
+        "option.2.ChannelSwitch_Diezel": [
+          554,
+          585,
+          20,
+          43
+        ],
+        "option.3.ChannelSwitch_Diezel": [
+          679,
+          585,
+          20,
+          43
+        ]
+      }
+    }
+  },
+  "tile": {
+    "width": 244,
+    "height": 118
+  },
+  "accent": "#de9f82",
+  "instance": "17"
+}

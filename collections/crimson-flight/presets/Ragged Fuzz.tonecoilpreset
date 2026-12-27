@@ -1,5 +1,5 @@
 <ToneCoil schema="13" routing="explicit">
-  <Effect id="84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2" version="1.0.0" revision="963849142af774f65040ec4ed16f86ccca0b84ab63f69a54aa1625caea072636">
+  <Effect id="84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2" version="1.0.3" revision="8e9f395531bec038b82e28c0c38dc7c6c3fef32abdb50b733b2f3f72083bcb52">
     <Choice key="Fat" index="1" />
     <Choice key="OctaveUp" index="0" />
     <Control key="Dist" value="3.01563" />
@@ -7,7 +7,7 @@
     <Control key="Tone" value="2.42" />
   </Effect>
   <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
-  <Effect id="57c43635-a976-46e0-a5c1-ef843bbba616" version="1.0.0" revision="3e329f9f7407c7879df33b06cfc8704c10ce9d61497a02e517db49da4959c16b">
+  <Effect id="57c43635-a976-46e0-a5c1-ef843bbba616" version="1.0.3" revision="07b9813f5aa179fdef7fbf12d819de67fa3fd17fc69899dcdd009417f8e0e710">
     <Choice key="Mode_MarshallJVMSatriani" index="0" />
     <Choice key="Clean_Mode_MarshallJVMSatriani" index="0" />
     <Choice key="Crunch_Mode_MarshallJVMSatriani" index="2" />
@@ -62,7 +62,7 @@
     <Control key="Master2_Reso_MarshallJVMSatriani" value="5.0" />
     <Control key="Master2_Presence_MarshallJVMSatriani" value="5.0" />
   </Effect>
-  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.0" revision="4f19792944864a56c1645ed39115a27c92c8cc6e226ede1e54e9af6541e79200">
+  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.3" revision="a2c98f2b1361ec67b2465d8f7fb1cd6c4821492a0401b31d4547b1ee7320e6f9">
     <Choice key="cab.profile" index="21" />
   </Effect>
 </ToneCoil>

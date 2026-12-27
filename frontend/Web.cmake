@@ -25,15 +25,17 @@ else()
         COMMAND "${CMAKE_COMMAND}" -E rm -rf "${web_build}/src"
         COMMAND "${CMAKE_COMMAND}" -E copy_directory "${web_source}/src" "${web_build}/src"
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${web_source}/index.html" "${web_source}/build.mjs" "${web_source}/validate-catalog.mjs" "${web_source}/tsconfig.json" "${web_build}"
-        COMMAND "${TONECOIL_NPM}" run build
+        COMMAND "${CMAKE_COMMAND}" -E env "TONECOIL_STUDIO_PREVIEW=$<IF:$<BOOL:${TONECOIL_STUDIO_PREVIEW}>,ON,OFF>" "${TONECOIL_NPM}" run build
         DEPENDS "${web_deps_stamp}" ${web_sources} "${web_source}/index.html" "${web_source}/build.mjs" "${web_source}/validate-catalog.mjs" "${web_source}/tsconfig.json"
         WORKING_DIRECTORY "${web_build}" VERBATIM)
 endif()
 set(iron_art "${PROJECT_SOURCE_DIR}/collections/iron-horizon/artwork")
 juce_add_binary_data(ToneCoilWeb HEADER_NAME ToneCoilWeb.h NAMESPACE ToneCoilWeb
-    SOURCES ${web_assets} "${iron_art}/vh4Dial.webp" "${iron_art}/powerballDial.webp")
+    SOURCES ${web_assets} "${iron_art}/vh4Dial.webp" "${iron_art}/powerballDial.webp"
+            "${web_source}/src/modules/stompbox.webp" "${web_source}/src/modules/toggle.webp")
 set_target_properties(ToneCoilWeb PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 juce_add_binary_data(ToneCoilTranslations HEADER_NAME ToneCoilTranslations.h NAMESPACE ToneCoilTranslations
-    SOURCES "${web_source}/src/i18n/catalog.json" "${web_source}/src/i18n/legacy_diagnostics.json")
+    SOURCES "${web_source}/src/i18n/catalog.json" "${web_source}/src/i18n/devices.json"
+            "${web_source}/src/i18n/legacy_diagnostics.json")
 set_target_properties(ToneCoilTranslations PROPERTIES POSITION_INDEPENDENT_CODE ON)

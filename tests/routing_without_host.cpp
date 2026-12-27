@@ -284,6 +284,22 @@ int main()
         return 1;
     }
 
+    // The dry path must stay sample-aligned during sleep and when the wet path resumes.
+    bypass.prepare(2, 3);
+    float dryLeft[]{1.f, 2.f, 3.f, 4.f, 5.f}, dryRight[]{6.f, 7.f, 8.f, 9.f, 10.f};
+    float* pair[]{dryLeft, dryRight};
+    float dryScratch[10]{};
+    if (!bypass.process(pair, 2, 2, dryScratch, [] { return true; })) return 1;
+    pair[0] += 2;
+    pair[1] += 2;
+    if (!bypass.passDry(pair, 2, 3) || dryLeft[2] != 0.f || dryLeft[3] != 1.f || dryLeft[4] != 2.f
+        || dryRight[2] != 0.f || dryRight[3] != 6.f || dryRight[4] != 7.f
+        || !bypass.process(pair, 2, 3, dryScratch, [] { return true; })
+        || dryScratch[0] != 3.f || dryScratch[2] != 5.f || dryScratch[3] != 8.f || dryScratch[5] != 10.f) {
+        std::cerr << "Sleeping slot lost its dry delay history\n";
+        return 1;
+    }
+
     const SessionChain chain{{.id = converter::splitId}, {.id = "test-effect", .instance = 1}};
     const signal::RoutingView routing{
         .chain = chain,
