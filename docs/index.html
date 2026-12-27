@@ -1,67 +1,278 @@
 <!doctype html>
+<!-- © 2026 ToneCoil™ · Balochi Daniel -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ToneCoil is an offline guitar rig for Windows, macOS and Linux. Explore five collections of amps, cabinets and effects.">
-  <title>ToneCoil — Guitar amps and effects</title>
-  <link rel="icon" href="icon.png">
+  <meta name="theme-color" content="#101010">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Balochi Daniel">
+  <meta name="copyright" content="© 2026 ToneCoil™ · Balochi Daniel">
+  <meta name="description" content="A free desktop guitar amp simulator and NAM player. Try 31 amps, cabinets and effects in 53 presets. Play offline on Windows, macOS and Linux.">
+  <title>ToneCoil™ — Free guitar processor and NAM player</title>
+  <link rel="canonical" href="https://tonecoil.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tonecoil.com/">
+  <meta property="og:title" content="ToneCoil™ — Guitar processor and NAM player">
+  <meta property="og:description" content="31 modules and 53 presets. Standalone, VST3 and AU. Play offline for free.">
+  <meta property="og:image" content="https://tonecoil.com/assets/amplifier.webp">
+  <meta property="og:image:alt" content="Close-up of the brass controls on a guitar amplifier.">
+  <link rel="icon" href="assets/mark.png">
+  <link rel="preload" href="assets/amplifier.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ToneCoil",
+    "url": "https://tonecoil.com/",
+    "image": "https://tonecoil.com/icon.png",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Guitar amplifier simulator and NAM player",
+    "operatingSystem": ["Windows", "macOS", "Linux"],
+    "softwareVersion": "0.9.5",
+    "dateModified": "2026-12-27",
+    "author": {"@type": "Person", "name": "Balochi Daniel"},
+    "copyrightYear": "2026",
+    "inLanguage": ["en", "ru", "uk", "fr", "de"],
+    "license": "https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/LICENSE",
+    "releaseNotes": "https://github.com/danrey-bilo/ToneCoil/releases/tag/v0.9.5",
+    "downloadUrl": "https://github.com/danrey-bilo/ToneCoil/releases/latest",
+    "sameAs": ["https://github.com/danrey-bilo/ToneCoil", "https://www.youtube.com/@ToneCoil", "https://www.reddit.com/r/tonecoil/"],
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script defer src="locales.js"></script>
+  <script defer src="catalog.js"></script>
+
+  <script defer src="site.js"></script>
 </head>
-<body>
-  <header>
-    <div class="wrap bar">
-      <div class="brand"><img src="icon.png" alt="" width="42" height="42">ToneCoil</div>
-      <nav aria-label="On this page">
-        <a href="#library">Collections</a>
-        <a href="#license">License</a>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4q0 1 1 1h14q1 0 1-1v-4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 3.7 12A5.6 5.6 0 1 1 12 4.9 5.6 5.6 0 1 1 20.3 12Z"/></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.3 4.5-5.3 14.5 0 19 5.3-4.5 5.3-14.5 0-19Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5.5h18m-18 6.5h18M3 18.5h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 48 24"><path d="M2 11v2M6.4 8v8m4.4-12v16m4.4-13v10m4.4-15v20M24 7v10m4.4-12v14m4.4-10v6m4.4-11v16m4.4-12v8m4.4-5v2" stroke-width="2.3"/></symbol>
+
+
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-amp" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 13h20M6 16h.1m3.3 0h.1m3.3 0h.1m5 0h.1M7.5 9h9M6 20v.5m12-.5v.5"/></symbol>
+    <symbol id="i-combo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M7 6h.1m3.3 0h.1M17 6h.1"/><circle cx="12" cy="15" r="3.7"/></symbol>
+    <symbol id="i-cabinet" viewBox="0 0 24 24"><rect x="3" y="2.5" width="18" height="19" rx="2"/><circle cx="8.5" cy="8" r="2.3"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/><circle cx="15.5" cy="16" r="2.3"/></symbol>
+    <symbol id="i-pedal" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.2"/><path d="M3 9v3m18-3v3M9 6h.2M12 8.5h.2M15 6h.2M8 13h8v6H8z"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.78-.25.78-.56v-2.16c-3.23.7-3.9-1.36-3.9-1.36-.53-1.34-1.3-1.69-1.3-1.69-1.06-.73.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.78 2.71 1.27 3.37.97.1-.75.4-1.27.73-1.56-2.57-.29-5.27-1.28-5.27-5.72 0-1.27.45-2.3 1.18-3.1-.12-.3-.51-1.47.12-3.06 0 0 .98-.31 3.19 1.18a11.2 11.2 0 0 1 5.81 0c2.21-1.5 3.18-1.18 3.18-1.18.64 1.59.25 2.76.13 3.06a4.49 4.49 0 0 1 1.18 3.1c0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.79.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 4.4 10 3v8.25H1Zm10.5-1.6L23 1v10.25H11.5ZM1 12.75h9V21l-9-1.4Zm10.5 0H23V23l-11.5-1.8Z"/></symbol>
+    <symbol id="i-macos" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.3.8c.16 1.4-.54 2.83-1.4 3.83-.95 1.1-2.35 1.9-3.72 1.78-.17-1.34.53-2.8 1.4-3.78C14.55 1.54 16.15.8 17.3.8Zm3.49 7.86a5.06 5.06 0 0 0-2.44 4.3 4.98 4.98 0 0 0 3.01 4.58 12.23 12.23 0 0 1-1.53 3.14c-1 1.46-2.04 2.93-3.68 2.97-1.62.03-2.14-.96-4-.96-1.84 0-2.45.92-3.99.99-1.56.07-2.76-1.59-3.78-3.05C2.3 17.6.7 12.12 2.85 8.83A5.75 5.75 0 0 1 7.7 5.96c1.51-.02 2.95 1 3.89 1 .94 0 2.7-1.23 4.55-1.05.77.03 2.95.31 4.65 2.75Z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12.1.4C8.5.4 7.6 3.3 7.7 6.5c0 2.1-.7 3.5-1.9 5.3-1.5 2-2.4 4.6-2 6.7l-2.3 2.3q-.6.7.7 1.2l5.7 1c1 .2 1.7-.5 2-1.3a8 8 0 0 0 4.3 0c.3.8 1 1.5 2 1.3l5.7-1q1.3-.5.7-1.2l-2.3-2.3c.4-2.1-.5-4.7-2-6.7-1.2-1.8-1.9-3.2-1.9-5.3.1-3.2-.8-6.1-4.3-6.1ZM9.7 9.7l2.4 1.3 2.3-1.3c.6 1.8 3.1 4.1 3 7l-3.3 3.4h-4L6.7 17c0-3.2 2.4-5.5 3-7.3ZM9 6.1c0-2.5 2.2-2.5 2.2 0v.8l-1.9.4Zm3.9 0c0-2.5 2.4-2.5 2.4 0L15 7.3l-2.1-.4Zm-3.3 2.2 2.5-.9 2.5.9-2.5 1.5Z"/></symbol>
+  </svg>
+  <a class="skip" href="#library" data-t="skip">Skip to modules</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a href="#top" class="brand"><span class="logo"><img src="assets/mark.png" alt="" width="58" height="58"></span>ToneCoil</a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#library" data-t="modules">Modules</a>
+        <a href="#studio" data-t="studio">Interface</a>
+        <a href="#releases" data-t="releases">Releases</a>
+        <a href="https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/docs/guide.md" data-guide target="_blank" rel="noopener"><span data-t="guide">Guide</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
       </nav>
+      <div class="nav-tools">
+        <a class="github" href="https://github.com/danrey-bilo/ToneCoil" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon github" aria-hidden="true"><use href="#i-github"></use></svg><span>GitHub</span></a>
+        <div class="language">
+          <button id="language" aria-controls="languages" aria-expanded="false" data-label="language"><svg class="icon world" aria-hidden="true"><use href="#i-world"></use></svg><span>EN</span><svg class="icon down" aria-hidden="true"><use href="#i-down"></use></svg></button>
+          <div class="pop" id="languages" hidden>
+            <a lang="en" href="?lang=en">English</a>
+            <a lang="ru" href="?lang=ru">Русский</a>
+            <a lang="uk" href="?lang=uk">Українська</a>
+            <a lang="de" href="?lang=de">Deutsch</a>
+            <a lang="fr" href="?lang=fr">Français</a>
+          </div>
+        </div>
+        <a class="support" href="https://donatello.to/tonecoil" target="_blank" rel="noreferrer" data-label="donate"><svg class="icon heart" aria-hidden="true"><use href="#i-heart"></use></svg><span data-t="donate">Support</span></a>
+        <button id="menu" class="icon-btn" data-label="menu" aria-controls="navigation" aria-expanded="false"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="headline">
-      <img class="guitar" src="goldtop.jpg" alt="">
       <div class="wrap">
-        <p class="platform">Windows · macOS · Linux</p>
-        <h1 id="headline">Plug in.<br>Play offline.</h1>
-        <p class="intro">A standalone guitar rig and VST3 plug-in with amps, cabinets and effects built in. No account or subscription.</p>
+        <a class="version" href="#releases"><svg class="icon sound" aria-hidden="true"><use href="#i-sound"></use></svg><span data-t="version">Version</span> 0.9.5</a>
+        <h1 id="headline">ToneCoil<sup>™</sup></h1>
+        <p class="lead"><span data-t="intro">A guitar processor and NAM player for your computer.</span> <span data-t="intro2">Play standalone or in your DAW with VST3 or AU.</span></p>
         <div class="actions">
-          <a class="download" href="https://github.com/danrey-bilo/ToneCoil/releases" aria-describedby="release">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-            Download free
-          </a>
-          <a href="https://donatello.to/tonecoil" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5Z"/></svg>
-            Donate
-          </a>
+          <a href="https://github.com/danrey-bilo/ToneCoil/releases/tag/v0.9.5" class="button primary" data-download><svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg><span data-t="download">Download free</span></a>
+          <a class="button secondary" id="browse" href="#library"><svg class="icon all" aria-hidden="true"><use href="#i-all"></use></svg><span data-t="explore">Explore modules</span></a>
         </div>
-        <p id="release">Windows installer or portable ZIP · macOS for Apple Silicon · Ubuntu 24.04</p>
+        <div class="platforms" aria-label="Windows, macOS, Linux">
+          <span><svg class="icon windows" aria-hidden="true"><use href="#i-windows"></use></svg>Windows</span>
+          <span><svg class="icon macos" aria-hidden="true"><use href="#i-macos"></use></svg>macOS</span>
+          <span><svg class="icon linux" aria-hidden="true"><use href="#i-linux"></use></svg>Linux</span>
+        </div>
       </div>
     </section>
 
-    <section id="library" class="wrap" aria-labelledby="library-title">
-      <div class="bar">
-        <h2 id="library-title">Factory collections</h2>
-        <p>ToneCoil 0.9.5 · 31 devices · 53 presets</p>
+    <section class="wrap library" id="library" aria-labelledby="library-title">
+      <div class="library-bar">
+        <h2 id="library-title"><span data-t="modules">Modules</span><span id="count" aria-live="polite">31</span></h2>
+        <div id="kinds" role="group" data-label="category">
+          <button data-kind="all" aria-pressed="true"><svg class="icon all" aria-hidden="true"><use href="#i-all"></use></svg><span data-t="all">All</span></button>
+          <button data-kind="amp" aria-pressed="false"><svg class="icon amp" aria-hidden="true"><use href="#i-amp"></use></svg><span data-t="amps">Amps</span></button>
+          <button data-kind="combo" aria-pressed="false"><svg class="icon combo" aria-hidden="true"><use href="#i-combo"></use></svg><span data-t="combos">Combos</span></button>
+          <button data-kind="cabinet" aria-pressed="false"><svg class="icon cabinet" aria-hidden="true"><use href="#i-cabinet"></use></svg><span data-t="cabs">Cabinets</span></button>
+          <button data-kind="pedal" aria-pressed="false"><svg class="icon pedal" aria-hidden="true"><use href="#i-pedal"></use></svg><span data-t="pedals">Effects</span></button>
+        </div>
+        <div class="filter-tools">
+          <button id="find" class="icon-btn" aria-controls="refine" aria-expanded="false" data-label="search"><svg class="icon find" aria-hidden="true"><use href="#i-find"></use></svg></button>
+          <button id="filter" class="icon-btn" data-label="filter" aria-controls="collections" aria-expanded="false"><svg class="icon tune" aria-hidden="true"><use href="#i-tune"></use></svg></button>
+          <div class="pop" id="collections" hidden></div>
+        </div>
       </div>
-      <ul>
-        <li><h3>Tweed Custom</h3><p>Four combo amps with built-in cabinets and six effects.</p></li>
-        <li><h3>Sunset Drive</h3><p>Two combos and a distortion pedal for blues and rock.</p></li>
-        <li><h3>Iron Horizon</h3><p>Four amp heads, two cabinets and a shimmering reverb.</p></li>
-        <li><h3>Velvet Room</h3><p>Clean chords and wide stereo chorus from one jazz combo.</p></li>
-        <li><h3>Crimson Flight</h3><p>Three amps, three cabinets and four pedals for riffs and leads.</p></li>
-      </ul>
+      <div id="refine" hidden>
+        <label><svg class="icon find" aria-hidden="true"><use href="#i-find"></use></svg><input id="query" type="search" autocomplete="off" spellcheck="false" data-label="search"></label>
+        <button class="icon-btn" id="close-search" data-label="close"><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div id="selection" hidden>
+        <button id="chosen"><span></span><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+        <button class="accent-text" data-reset data-t="reset">Reset</button>
+      </div>
+      <div id="grid"></div>
+      <p class="empty" hidden><span data-t="noMatches">No modules found.</span> <button data-reset data-t="reset" class="accent-text">Reset</button></p>
+      <button class="more" id="more" aria-controls="grid" aria-expanded="false" hidden><span></span><svg class="icon down" aria-hidden="true"><use href="#i-down"></use></svg></button>
+      <noscript><p>31 modules and 53 presets are included. <a href="https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/docs/collections.md">View the collections</a>.</p></noscript>
+    </section>
+
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="wrap app-tour">
+        <div class="tour-copy">
+          <p class="eyebrow">Standalone · VST3 · AU</p>
+          <h2 id="studio-title" data-t="studioTitle">Your signal chain</h2>
+          <p class="section-copy" data-t="studioCopy">Start with one of 53 presets. Move pedals, try a different amp or add your own NAM models and cabinet impulses.</p>
+          <div class="view-switch" role="group" data-label="studio">
+            <button data-shot="board" aria-pressed="true" data-t="board">Pedalboard</button>
+            <button data-shot="mixer" aria-pressed="false" data-t="mics">Microphones</button>
+          </div>
+          <a class="link" data-guide href="https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/docs/guide.md" target="_blank" rel="noopener"><span data-t="fullGuide">Player’s guide</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
+        <button id="shot" data-label="zoom">
+          <img alt="" loading="lazy" decoding="async">
+          <span><svg class="icon magnify" aria-hidden="true"><use href="#i-magnify"></use></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="wrap history" id="releases" aria-labelledby="news-title">
+      <div class="section-heading">
+        <h2 id="news-title" data-t="releases">Releases</h2>
+        <a class="link" href="https://github.com/danrey-bilo/ToneCoil/releases" target="_blank" rel="noopener"><span data-t="allVersions">All releases</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+      </div>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/tag/v0.9.5" class="release" target="_blank" rel="noopener">
+        <strong>0.9.5 <small data-t="latest">Latest</small></strong><time datetime="2026-12-27">27 Dec 2026</time>
+        <span data-t="news5">Tweed Custom adds 10 modules and 15 presets. Updated graphics, lower CPU use and three new languages.</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg>
+      </a>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/tag/v0.9.4" class="release" target="_blank" rel="noopener">
+        <strong>0.9.4</strong><time datetime="2026-12-21">21 Dec 2026</time>
+        <span data-t="news4">NAM and IR pedals with automatic level matching. A new library organized by category.</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg>
+      </a>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/tag/v0.9.3" class="release" target="_blank" rel="noopener">
+        <strong>0.9.3</strong><time datetime="2026-12-19">19 Dec 2026</time>
+        <span data-t="news3">Four collections with 21 modules and 38 presets. Play offline without an account.</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg>
+      </a>
     </section>
   </main>
 
   <footer id="license">
-    <div class="wrap bar">
-      <p>Free for personal use. You can release and sell your music.<br>
-      Contact <a href="mailto:tonecoilofficial@gmail.com">Balochi Daniel</a> for permission to redistribute ToneCoil.</p>
-      <a class="donate" href="https://donatello.to/tonecoil" rel="noreferrer"><img src="images/donate.svg" width="116" height="36" alt="Donate to ToneCoil on Donatello"></a>
-      <p>© 2026 ToneCoil<br>Photo by <a href="https://unsplash.com/photos/closeup-photography-of-electric-guitar-OwMIhcZu_X8" rel="noreferrer">Mikkel Bech</a></p>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#top"><span class="logo"><img src="assets/mark.png" width="56" height="56" alt=""></span>ToneCoil<sup>™</sup></a>
+        <div class="socials">
+          <a href="https://github.com/danrey-bilo/ToneCoil" target="_blank" rel="noopener">GitHub<svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://www.youtube.com/@ToneCoil" target="_blank" rel="noreferrer">YouTube<svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://www.reddit.com/r/tonecoil/" target="_blank" rel="noreferrer">Reddit<svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="mailto:tonecoilofficial@gmail.com" data-t="contact">Contact</a>
+        </div>
+        <a class="support" href="https://donatello.to/tonecoil" target="_blank" rel="noreferrer"><svg class="icon heart" aria-hidden="true"><use href="#i-heart"></use></svg><span data-t="donate">Support</span></a>
+      </div>
+      <div class="footer-end">
+        <p>© 2026 ToneCoil™ · Balochi Daniel</p>
+        <p data-t="rights">Free for personal use. You can release and sell your music.</p>
+        <a href="https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/LICENSE" target="_blank" rel="noopener" data-t="license">License</a>
+        <button id="credits" data-t="credits">Credits</button>
+      </div>
     </div>
   </footer>
+
+  <dialog id="downloads" aria-labelledby="download-title">
+    <button class="dismiss icon-btn" data-close data-label="close"><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <p class="eyebrow">ToneCoil™ 0.9.5</p>
+    <h2 id="download-title" data-t="selectOS">Choose a download</h2>
+    <p class="dialog-copy" data-t="included">The standalone app and VST3 are included. macOS also includes AU.</p>
+    <div class="builds">
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/download/v0.9.5/ToneCoil-0.9.5-Windows-x64-Setup.exe"><svg class="icon windows" aria-hidden="true"><use href="#i-windows"></use></svg><strong>Windows x64<small><span data-t="installer">Installer</span> · EXE</small></strong><span>629 MiB</span><svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/download/v0.9.5/ToneCoil-0.9.5-Windows-x64-Portable.zip"><svg class="icon windows" aria-hidden="true"><use href="#i-windows"></use></svg><strong>Windows x64<small>Portable · ZIP</small></strong><span>706 MiB</span><svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/download/v0.9.5/ToneCoil-0.9.5-macos-arm64.pkg"><svg class="icon macos" aria-hidden="true"><use href="#i-macos"></use></svg><strong>macOS 13+<small>Apple Silicon · PKG</small></strong><span>1083 MiB</span><svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+      <a href="https://github.com/danrey-bilo/ToneCoil/releases/download/v0.9.5/ToneCoil-0.9.5-Linux-x86_64.deb"><svg class="icon linux" aria-hidden="true"><use href="#i-linux"></use></svg><strong>Ubuntu 24.04 x64<small>Linux · DEB</small></strong><span>641 MiB</span><svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+    </div>
+    <p class="fineprint" data-t="requirements">Windows requires WebView2. The Windows installer is unsigned. The macOS package has no Developer ID signature or notarization.</p>
+    <div class="dialog-links">
+      <a class="link" data-guide href="https://github.com/danrey-bilo/ToneCoil/blob/v0.9.5/docs/guide.md" target="_blank" rel="noopener"><span data-t="fullGuide">Player’s guide</span><svg class="icon external" aria-hidden="true"><use href="#i-external"></use></svg></a>
+      <a class="link" href="https://github.com/danrey-bilo/ToneCoil/releases/download/v0.9.5/SHA256SUMS.txt">SHA-256<svg class="icon download" aria-hidden="true"><use href="#i-download"></use></svg></a>
+    </div>
+  </dialog>
+  <dialog id="showcase" aria-labelledby="detail-title">
+    <div class="detail-bar">
+      <div class="eyebrow" id="detail-caption"></div>
+      <div class="detail-buttons">
+        <button id="back" class="icon-btn" data-label="back"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <span id="position"></span>
+        <button id="forward" class="icon-btn" data-label="next"><svg class="icon next" aria-hidden="true"><use href="#i-next"></use></svg></button>
+      </div>
+      <button class="icon-btn" data-close data-label="close"><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="gear-view">
+      <button id="big-photo" data-label="zoom"><img alt=""><span><svg class="icon magnify" aria-hidden="true"><use href="#i-magnify"></use></svg></span></button>
+      <div id="faces" class="view-switch" role="group" data-label="studio">
+        <button data-face="" data-t="body">Cabinet</button>
+        <button data-face="-panel" data-t="panel">Controls</button>
+      </div>
+    </div>
+    <div class="detail-body">
+      <h2 id="detail-title"></h2>
+      <p class="meta" id="description"></p>
+      <div class="preset-choice">
+        <h3 id="chain-label" data-t="chain">Preset modules</h3>
+        <label class="picker">
+          <span id="track-name"></span><svg class="icon down" aria-hidden="true"><use href="#i-down"></use></svg>
+          <select id="track" data-label="presets"></select>
+        </label>
+      </div>
+      <div id="routing" aria-labelledby="chain-label" role="group"></div>
+    </div>
+  </dialog>
+  <dialog id="lightbox" data-label="zoom">
+    <button class="dismiss icon-btn" data-close data-label="close"><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div role="button" tabindex="0" aria-pressed="false" data-label="zoom"><img alt=""></div>
+  </dialog>
+  <dialog id="about" aria-labelledby="credit-title">
+    <button class="dismiss icon-btn" data-close data-label="close"><svg class="icon x" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <p class="eyebrow">© 2026 Balochi Daniel</p>
+    <h2 id="credit-title" data-t="credits">Credits</h2>
+    <p data-t="project">ToneCoil™ is a desktop guitar processor by Balochi Daniel. Please contact the author before redistributing the software.</p>
+    <p data-t="marks">Names and logos on the modules belong to their respective owners. They identify the equipment modeled in ToneCoil.</p>
+    <div class="dialog-links">
+      <a class="link" href="assets/fonts/LICENSE.txt" target="_blank" rel="noopener">Manrope · OFL</a>
+    </div>
+  </dialog>
 </body>
 </html>

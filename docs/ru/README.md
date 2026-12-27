@@ -45,3 +45,5 @@ ToneCoil бесплатен для [личного использования](.
 <p align="center">
   <a href="https://donatello.to/tonecoil"><img src="../images/donate.svg" alt="Поддержать ToneCoil на Donatello" width="116" height="36"></a>
 </p>
+
+<p align="center">© 2026 <a href="https://tonecoil.com/">ToneCoil™</a> · Balochi Daniel</p>

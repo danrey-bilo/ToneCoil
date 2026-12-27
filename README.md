@@ -45,3 +45,5 @@ Free for [personal use](LICENSE). You can release and sell your music.
 <p align="center">
   <a href="https://donatello.to/tonecoil"><img src="docs/images/donate.svg" alt="Donate to ToneCoil on Donatello" width="116" height="36"></a>
 </p>
+
+<p align="center">© 2026 <a href="https://tonecoil.com/">ToneCoil™</a> · Balochi Daniel</p>
