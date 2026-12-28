@@ -1,0 +1,155 @@
+/* One lighting rig and one UV registration across the stack. */
+.hp-body[data-study] .hp-face { filter: drop-shadow(0 1.32cqw 1.66cqw #0009); }
+.hp-body[data-study] .hp-track { background: none; }
+.hp-body[data-study] .hp-track::before { content: none; }
+.hp-body button.hp-lamp-choice,
+.hp-body button.hp-lamp-choice:is(:hover, :focus, :active) {
+  position: absolute;
+  z-index: 2;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  /* Clip the actual hit test to subpixel bounds between adjacent legends. */
+  clip-path: inset(2% 0);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hp-body button.hp-lamp-choice:focus-visible:not([data-pointer-focus])::after {
+  content: '';
+  position: absolute;
+  inset: 7% 4%;
+  border-radius: 0.35em;
+  border: 1.5px solid #ffbc73;
+  pointer-events: none;
+}
+.hp-body[data-study] [data-warm] { transition: opacity 310ms ease-out; }
+.hp-body[data-study] [data-warm="false"] { opacity: 0; }
+.hp-body[data-study] .hp-control[data-pointer-focus]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id="california-tweed"] {
+  --sole: 93.25%;
+  --foot: 11.72%;
+  --zoom-contact: 46;
+}
+/* The heel tip is farther from the axis than the hub. Include the
+   complete sweep in the hit area, leaving room for the shadow. */
+.hp-body .hp-dial[data-dial="ctw-knob"] .hp-part { inset: -32%; }
+.hp-body[data-hardware-id="california-tweed"] .hp-shaft .hp-part[data-part="mark-power"] {
+  width: 156%;
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-lamps .hp-lens {
+  --gem:255 116 5;
+  background: transparent;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-lamps .hp-glass {
+  background: transparent;
+  box-shadow: none;
+  inset: 0;
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-lamps [data-layer="reflection"] {
+  background:
+    radial-gradient(ellipse 10% 12% at 29% 21%,#fff8df 5%,#fffadddc 33%,#ffedd063 65%,transparent),
+    radial-gradient(ellipse 12% 9% at 38% 17%,#fff9ce7a,transparent);
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-lamps [data-layer="filament"] {
+  background:
+    radial-gradient(ellipse at 51% 54%,#fffbe6 4%,#ffe8a8 13%,#ffb024 24%,#ff7206da 38%,#ff59075e 62%,transparent 73%),
+    repeating-conic-gradient(from 6deg,#ffbf4354 0deg,#ff400114 16deg 30deg);
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-face text,
+.hp-body[data-hardware-id="triple-crown"] .hp-face text,
+.hp-body[data-hardware-id="mark-v"] .hp-face text {
+  font-family: Arial, 'Liberation Sans', sans-serif;
+  text-rendering: geometricPrecision;
+  font-weight: 700;
+}
+.hp-body[data-hardware-id="california-tweed"] .hp-face .hp-ctw-sub { font-style: italic; }
+.hp-body[data-hardware-id="california-tweed"] .hp-face .hp-ctw-logo,
+.hp-body[data-hardware-id="mark-v"] .hp-face .hp-mv-model {
+  font-family: 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+}
+.hp-body[data-hardware-id="mark-v"] .hp-face .hp-mv-logo { font-weight: 900; }
+.hp-body[data-hardware-id="triple-crown"] {
+  --sole: 92.4%;
+  --foot: 8.6%;
+}
+.hp-body[data-hardware-id="triple-crown"] .hp-face .hp-tc-script {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+}
+.hp-body[data-hardware-id="triple-crown"] .hp-face .hp-tc-brand {
+  font-weight: 900;
+}
+.hp-body[data-hardware-id="triple-crown"] .hp-shaft .hp-part[data-part="tc-power"] {
+  width: 113%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-study] [data-warm] { transition: none; }
+}
+
+/* The bat is narrower than its contact area. Preserve the mounting diameter. */
+.hp-body[data-hardware-id="triple-crown"][data-side="front"] .hp-shaft .hp-part[data-part="mark-toggle"] {
+  width: 98.5%;
+}
+.hp-body[data-hardware-id="triple-crown"][data-side="rear"] .hp-shaft .hp-part[data-part="mark-toggle"] {
+  width: 116.8%;
+}
+.hp-body[data-hardware-id="mark-v"] .hp-shaft .hp-part[data-part="mark-toggle"] {
+  width: 146%;
+}
+.hp-body[data-hardware-id="mark-v"] .hp-shaft .hp-part[data-part="mark-power"] {
+  width: 163%;
+}
+.hp-body[data-hardware-id="mark-v"] .hp-slider-photo {
+  position: absolute;
+  width: 177%;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(.8cqw calc(2.1cqw + var(--hp-throw) * 2.8cqw) 2.6cqw #0807065e);
+}
+
+/* FULL / VARIAC shares the lever casting. Only the power switch
+   can open or close the supply to the channel and pilot lamps. */
+.hp-body[data-study] .hp-lamps [data-wired] :is(.hp-bloom, [data-layer="filament"]) {
+  transition: none;
+}
+.hp-body[data-study]:has(.equipment-power :is([data-part="mark-power"][data-contact="true"], [data-part="tc-power"][data-contact="false"]))
+  .hp-lamps [data-wired="true"] :is(.hp-bloom, [data-layer="filament"]) {
+  opacity: 1;
+}
+.hp-body[data-study]:has(.equipment-power :is([data-part="mark-power"][data-contact="false"], [data-part="tc-power"][data-contact="true"]))
+  .hp-lamps [data-wired] :is(.hp-bloom, [data-layer="filament"]) {
+  opacity: 0;
+}
+
+/* The TS9 atlas spans 384 units about an 88-unit skirt. Keep the
+   extra shadow margin out of the hit area. */
+.hp-body[data-hardware-id="ibanez-ts9"] .hp-dial {
+  inset:-59.0909%;
+  overflow:clip;
+}
+.hp-body[data-hardware-id="ibanez-ts9"] .hp-dial .hp-part { inset:0; }
+.hp-body[data-hardware-id="ibanez-ts9"] [data-warm] { transition:opacity 43ms ease-out; }
+.hp-body[data-hardware-id="ibanez-ts9"] .hp-face { filter:none; }
+/* A 1.82 mm corner on a 47.83 × 29.96 mm zinc pad. */
+.hp-body[data-hardware-id="ibanez-ts9"] .hp-pad { border-radius:3.805% / 6.075%; }
+.hp-body[data-hardware-id="ibanez-ts9"] svg[data-tread] { pointer-events:none; }
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-hardware-id="ibanez-ts9"] [data-warm] { transition:none; }
+}

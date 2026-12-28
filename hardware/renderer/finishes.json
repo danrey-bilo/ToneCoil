@@ -48,7 +48,11 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "hearth": {
     "side": 320,
@@ -77,7 +81,11 @@
     "shadow": 0.95,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "jet": {
     "side": 320,
@@ -95,7 +103,11 @@
     "shadow": 0.94,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "dielectric": {
     "side": 320,
@@ -138,7 +150,7 @@
     "tint": [
       0.91,
       0.99,
-      1.0
+      1
     ]
   },
   "cream": {
@@ -157,14 +169,22 @@
     "shadow": 0.79,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "inner": {
     "side": 256,
     "shadow": 0.543,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "shimmer-mode": {
     "columns": 3,
@@ -172,7 +192,11 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "shimmer-bypass": {
     "columns": 3,
@@ -180,21 +204,33 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "shimmer-knob": {
     "side": 352,
     "shadow": 0.97,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "octave-bar": {
     "side": 352,
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "octave-voice": {
     "columns": 5,
@@ -202,7 +238,11 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "octave-bypass": {
     "columns": 3,
@@ -210,7 +250,11 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "octave-up": {
     "columns": 3,
@@ -218,14 +262,22 @@
     "shadow": 0.96,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "driver-cap": {
     "side": 352,
     "shadow": 0.81,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "driver-foot": {
     "columns": 3,
@@ -233,21 +285,33 @@
     "shadow": 0.81,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "compact-dist": {
     "side": 320,
     "shadow": 0.589,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "compact-mt": {
     "side": 320,
     "shadow": 0.642,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "vintage": {
     "side": 416,
@@ -457,7 +521,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "british12": {
     "side": 768,
@@ -479,7 +547,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "heavy12": {
     "side": 768,
@@ -508,36 +580,108 @@
     ]
   },
   "mesa-v30-nw": {
-    "side": 1152, "columns": 1, "samples": 32, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 32,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mesa-v30-se": {
-    "side": 1152, "columns": 1, "samples": 32, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 32,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mesa-v30-ne": {
-    "side": 1152, "columns": 1, "samples": 32, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 32,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mesa-v30-sw": {
-    "side": 1152, "columns": 1, "samples": 32, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 32,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "fane12-nw": {
-    "side": 1152, "columns": 1, "samples": 28, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 28,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "fane12-se": {
-    "side": 1152, "columns": 1, "samples": 28, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 28,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "fane12-ne": {
-    "side": 1152, "columns": 1, "samples": 28, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 28,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "fane12-sw": {
-    "side": 1152, "columns": 1, "samples": 28, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 1152,
+    "columns": 1,
+    "samples": 28,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "green12-nw": {
     "side": 1152,
@@ -682,40 +826,121 @@
     "columns": 5
   },
   "jet-toggle": {
-    "side": 384, "columns": 5, "samples": 32, "shadow": 0.96,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 384,
+    "columns": 5,
+    "samples": 32,
+    "shadow": 0.96,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "jet-input": {
-    "side": 384, "columns": 5, "samples": 32, "shadow": 0.96,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 384,
+    "columns": 5,
+    "samples": 32,
+    "shadow": 0.96,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "hi-toggle": {
-    "side": 384, "columns": 5, "samples": 32, "shadow": 0.96,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 384,
+    "columns": 5,
+    "samples": 32,
+    "shadow": 0.96,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "hi-input": {
-    "side": 384, "columns": 5, "samples": 32, "shadow": 0.96,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 384,
+    "columns": 5,
+    "samples": 32,
+    "shadow": 0.96,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "v3-toggle": {
-    "side": 256, "columns": 5, "samples": 32, "shadow": 0.95,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 256,
+    "columns": 5,
+    "samples": 32,
+    "shadow": 0.95,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "v3-power": {
-    "side": 256, "columns": 5, "samples": 26, "shadow": 0.94,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 256,
+    "columns": 5,
+    "samples": 26,
+    "shadow": 0.94,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "power-amber": {
-    "side": 320, "columns": 5, "samples": 26, "shadow": 0.94,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 320,
+    "columns": 5,
+    "samples": 26,
+    "shadow": 0.94,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "v3-socket": {
-    "side": 288, "columns": 3, "samples": 32, "shadow": 1,
-    "index": 1, "highlight": 1, "tint": [1, 1, 1]
+    "side": 288,
+    "columns": 3,
+    "samples": 32,
+    "shadow": 1,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "v3-slide": {
-    "side": 256, "columns": 1, "samples": 32, "shadow": 0.97,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 256,
+    "columns": 1,
+    "samples": 32,
+    "shadow": 0.97,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "bar": {
     "side": 320,
@@ -769,8 +994,17 @@
     ]
   },
   "power-key": {
-    "side": 208, "columns": 3, "samples": 26, "shadow": 0.94,
-    "index": 1, "highlight": 1, "tint": [1,1,1]
+    "side": 208,
+    "columns": 3,
+    "samples": 26,
+    "shadow": 0.94,
+    "index": 1,
+    "highlight": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "key-ivory": {
     "side": 208,
@@ -792,7 +1026,11 @@
     "shadow": 0.9,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "pv-power": {
     "side": 256,
@@ -801,7 +1039,11 @@
     "shadow": 0.95,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "jvm-power": {
     "side": 288,
@@ -810,7 +1052,11 @@
     "shadow": 0.89,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "key-mode": {
     "side": 240,
@@ -832,7 +1078,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "pv-screw": {
     "side": 192,
@@ -841,7 +1091,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "phillips": {
     "side": 208,
@@ -850,7 +1104,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mains": {
     "side": 512,
@@ -859,7 +1117,11 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mark-toggle": {
     "side": 320,
@@ -868,7 +1130,11 @@
     "shadow": 1.09,
     "index": 1,
     "highlight": 1.06,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mark-power": {
     "side": 288,
@@ -877,7 +1143,24 @@
     "shadow": 1.07,
     "index": 1,
     "highlight": 1.06,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
+  },
+  "tc-power": {
+    "side": 288,
+    "columns": 5,
+    "samples": 40,
+    "shadow": 1.07,
+    "index": 1,
+    "highlight": 1.06,
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "mark-fader": {
     "side": 384,
@@ -886,28 +1169,44 @@
     "shadow": 1,
     "index": 1,
     "highlight": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "compact-grip": {
     "side": 352,
     "shadow": 0.85,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "compact-od": {
     "side": 352,
     "shadow": 0.794,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "compact-level": {
     "side": 288,
     "shadow": 0.756,
     "highlight": 1,
     "index": 1,
-    "tint": [1, 1, 1]
+    "tint": [
+      1,
+      1,
+      1
+    ]
   },
   "key-glass": {
     "side": 208,
@@ -921,5 +1220,89 @@
       1,
       1
     ]
+  },
+  "mv-dial": {
+    "side": 320,
+    "shadow": 1,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 42
+  },
+  "mv-selector": {
+    "side": 288,
+    "shadow": 1,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 42
+  },
+  "tc-knob": {
+    "side": 320,
+    "shadow": 1,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 44
+  },
+  "ctw-knob": {
+    "side": 384,
+    "shadow": 0.635,
+    "highlight": 1.04,
+    "index": 1,
+    "tint": [
+      1.024,
+      1.052,
+      1.108
+    ],
+    "samples": 48
+  },
+  "ts-drive": {
+    "side": 416,
+    "shadow": 0.697,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 44
+  },
+  "ts-level": {
+    "side": 416,
+    "shadow": 0.697,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 44
+  },
+  "ts-tone": {
+    "side": 352,
+    "shadow": 0.697,
+    "highlight": 1,
+    "index": 1,
+    "tint": [
+      1,
+      1,
+      1
+    ],
+    "samples": 44
   }
 }

@@ -11,6 +11,8 @@ import subprocess
 from check_catalog import COLLECTIONS, read_index
 
 CABINETS = {
+    "california-drive": ("california-tweed-112", "road-king-212", "rectifier-traditional-412",
+                         "road-king-vintage-412"),
     "crimson-flight": ("satch-60", "satch-green", "v3m-212"),
     "iron-horizon": ("hiwatt-cab", "mesa-cab"),
     "sunset-drive": ("mark-iii", "super-sonic"),

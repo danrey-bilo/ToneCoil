@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "mark-iic-plus",
+    "id": "6e5c01fe-e1be-4e91-8657-74718ac8cb6e",
+    "name": "Mesa/Boogie Mark IIC+",
+    "category": "amp",
+    "version": "1.0.2",
+    "sha256": "ba42c847af97b9d4000b191e02458f8da7aac127983274a07164011852991ec2"
+  },
+  {
+    "slug": "mark-v",
+    "id": "d31154a9-8b5f-4abf-b079-d2e728d2c564",
+    "name": "Mesa/Boogie Mark V",
+    "category": "amp",
+    "version": "1.0.2",
+    "sha256": "71c8d1d5f6876155cd52e130d81d147f208b36afad0a6b9dfbec647395acf28a"
+  },
+  {
+    "slug": "triple-crown",
+    "id": "2ed4e896-6cf4-40ee-bc12-15f0c4d38b65",
+    "name": "Mesa/Boogie Triple Crown TC-100",
+    "category": "amp",
+    "version": "1.0.2",
+    "sha256": "6d78db69344b6c9a254775e9270910e44b75015b86f85886bb69ab08f5476b4d"
+  },
+  {
+    "slug": "california-tweed",
+    "id": "d9aa41f9-4e51-4719-929c-251d07f2f276",
+    "name": "Mesa/Boogie California Tweed 6V6 4:Forty",
+    "category": "amp",
+    "version": "1.0.2",
+    "sha256": "cdf0883ec1d5418b5594f6a7eadff73def972e0a860aca46e40087494bed89b9"
+  },
+  {
+    "slug": "california-tweed-112",
+    "id": "d8ed1280-2df7-55e0-92a0-6210efe7ccf4",
+    "name": "Mesa/Boogie California Tweed 1×12",
+    "category": "cabinet",
+    "version": "1.0.2",
+    "sha256": "3d92c80d45831c27ca8fa1aad9821bd6499984d1c1a2016f5c9182b7ff11284d"
+  },
+  {
+    "slug": "road-king-212",
+    "id": "545e40cf-a7e5-5271-9d4b-04982f7bde22",
+    "name": "Mesa/Boogie Road King 2×12",
+    "category": "cabinet",
+    "version": "1.0.2",
+    "sha256": "eb97a363b9001accd072ae78ff6860831724dee6ece341be3e456810aac21196"
+  },
+  {
+    "slug": "rectifier-traditional-412",
+    "id": "9bfc2e91-1b54-5308-97af-94e4b3dd5ecf",
+    "name": "Mesa/Boogie Rectifier Traditional Slant 4×12",
+    "category": "cabinet",
+    "version": "1.0.2",
+    "sha256": "9c4d4942e2b7cf9bf5cc67e816a264b33fa716cab6aa2f10534f2692b4555551"
+  },
+  {
+    "slug": "road-king-vintage-412",
+    "id": "a1dd6217-0084-5c91-9a8a-7aebc830d19f",
+    "name": "Mesa/Boogie Road King Vintage 4×12",
+    "category": "cabinet",
+    "version": "1.0.2",
+    "sha256": "3b699814a75447c8a3e3f2c5048cfd70dfb421767c2eeca483f9c8de3116ed8c"
+  },
+  {
+    "slug": "ibanez-ts9",
+    "id": "fa1de2e2-102b-4edf-b3b5-23ceaeddedf0",
+    "name": "Ibanez Tube Screamer TS9",
+    "category": "overdrive",
+    "version": "1.0.2",
+    "sha256": "100b2a47a2fbd47f6069c7d743d3c6db14f4b3f9ef50034670e90fbdec8541a0"
+  }
+]

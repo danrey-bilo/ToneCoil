@@ -1,10 +1,11 @@
+import { cabinetStudies } from './cabinetStudies';
 import type { EquipmentRect } from '../../api';
 import { cabinets } from './registry';
 
 // Front coordinates are per thousand of the complete artwork. An outer frame
 // radius is always a fraction of WIDTH. Do not copy DSP ellipses into the art.
 export type Driver = [x:number, y:number, radius:number];
-type Voice = 'gt12'|'weber8'|'alnico12'|'legend15'|'silver12'|'fane12-nw'|'mesa-v30-nw'|'heavy12'|'shadow12'|'vintage30'|'british12'|'ceramic12'|'green12-nw'|'speaker';
+type Voice = 'gt12'|'weber8'|'alnico12'|'legend15'|'silver12'|'fane12-nw'|'mesa-v30-nw'|'heavy12'|'shadow12'|'vintage30'|'british12'|'ceramic12'|'green12-nw'|'speaker'|'blackbird-100'|'c90-v30'|'v30-traditional'|'rk-vintage';
 export type Baffle = {
   slug:string; ratio:number; cloth:EquipmentRect; badges:EquipmentRect[];
   drivers:Driver[]; voice:Voice; inches:number; opacity:number; edge:number; photo?:string;
@@ -43,6 +44,8 @@ face('satch-green',greenY/greenX,[72.568,77.35,853.27,837.32],[[390,429,218,74]]
 // Apply the tilt to holes and microphone travel only. The driver textures
 // were rendered with the complete three-dimensional geometry in position.
 export function driverForeshortening(face:Baffle,index:number){
+  const slope = cabinetStudies[face.slug]?.foreshortening?.[index];
+  if(slope!==undefined)return slope;
   if(index!==0&&index!==2)return 1;
   if(face.slug==='mesa-cab')return Math.cos(Math.PI/15);
   return face.slug==='satch-green'?upperSlope:1;
@@ -85,6 +88,11 @@ tweed('champ',2516/2352,[63,239,862,618],[350,128,305,94],[[503,545,286]],'weber
 tweed('deluxe',3000/2528,[50,186,888,694],[386,84,232,83],[[426,527,293]],'alnico12',12);
 tweed('twin',3000/2536,[42,158,911,738],[394,59,226,79],[[290,401,232],[713,652,232]],'alnico12',12);
 tweed('pro',1299/1211,[58,128,883,740],[379,45,226,75],[[432,539,325]],'legend15',15);
+
+for (const [slug, placement] of Object.entries(cabinetStudies)) {
+  const {ratio,cloth,badges,drivers,voice,inches,opacity,edge}=placement;
+  fronts.set(slug,{slug,ratio,cloth,badges,drivers,voice:voice as Voice,inches,opacity,edge});
+}
 
 export function baffleFor(id:string) {
   const name=cabinets.get(id);

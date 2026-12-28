@@ -1,0 +1,198 @@
+.proof.cabinet-preview {
+  --rail: 72px;
+  --rim: clamp(14px, 2.4vw, 46px);
+  font-family: 'Segoe UI',sans-serif;
+}
+.cabinet-preview .proofbar {
+  display: grid;
+  padding: 0 var(--rim);
+  grid-template: 'brand side profile tools' 1fr / minmax(0,1fr) max-content minmax(180px,16vw) max-content;
+  gap: clamp(8px,1.3vw,26px);
+}
+.cabinet-preview .proof-title { grid-area:brand; display:flex; min-width:0; }
+.cabinet-preview .proof-title > div { min-width:0; }
+.cabinet-preview .proof-title :is(h1,p) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cabinet-preview .proof-title p { text-transform:uppercase; }
+.cabinet-preview .compare { grid-area:side; }
+.cabinet-preview .compare button { min-width:83px; padding-inline:13px; }
+.cabinet-preview .proof-tools { grid-area:tools; }
+.cabinet-preview .proof-tools button {
+  padding:0;
+  width:38px;
+  min-height:38px;
+}
+.cabinet-preview .proof-tools [data-tool='B'][aria-pressed='true'] {
+  color:#90e6ca;
+  background:#243531;
+  border-color:#417565;
+}
+.cabinet-preview .proof-tools [data-tool='B'][aria-pressed='false'] {
+  color:#ddd;
+  background:#25272a;
+}
+.cabinet-preview .cab-profile { grid-area:profile; min-width:0; }
+.cabinet-preview select {
+  color-scheme:dark;
+  width:100%;
+  min-width:0;
+  background:#101316;
+  border:1px solid #444a50;
+  border-radius:8px;
+  height:38px;
+  color:#eee9e2;
+  padding: 0 6px;
+  font:500 14px/1.2 'Segoe UI',sans-serif;
+  text-overflow:ellipsis;
+  cursor:pointer;
+}
+.cabinet-preview select:disabled { opacity:.43; cursor:default; }
+.cabinet-preview select:focus-visible { outline:2px solid #ffbd7b; }
+.cabinet-preview .proof-stage {
+  background:radial-gradient(ellipse at 48% 44%,#292c2d 0%,#181b1e 54%,#0b0d0f 98%);
+}
+.cabinet-preview .proof-stage>.equipment-viewport>.equipment-body {
+  width:var(--magnified-width,min(96vw,calc((var(--space) - 32px) * var(--art-ratio)),2150px));
+}
+.cabinet-preview .equipment-viewport[data-magnified='true'] {
+  height:auto;
+  max-height:var(--cab-height,var(--space));
+  max-width:var(--room,96vw);
+}
+.cabinet-preview .proof-stage>.equipment-viewport[data-magnified='true'] { max-width:96vw; }
+.cabinet-preview .proof-stage>.equipment-viewport>.equipment-body[data-side='rear'] {
+  position:relative;
+  aspect-ratio:var(--art-ratio);
+}
+.cabinet-preview .proof-help { max-width:calc(100vw - 20px); }
+.cabinet-preview .proof-help h2 { margin-right:12px; }
+@media (max-width:1080px) {
+  .cabinet-preview .proofbar { gap:8px; --rim:13px; }
+  .cabinet-preview .proof-title h1 { font-size:17px; }
+  .cabinet-preview .proof-title p { font-size:9px; letter-spacing:.6px; }
+  .cabinet-preview .proof-title img { width:32px; height:32px; }
+  .cabinet-preview .compare button { padding:0 7px; min-width:66px; }
+  .cabinet-preview .proof-tools button { width:34px; min-height:35px; }
+  .cabinet-preview .proof-tools { gap:4px; }
+}
+@media (max-width:895px) {
+  .proof.cabinet-preview { --rail:101px; }
+  .cabinet-preview .proofbar {
+    grid-template:'brand tools' 1fr 'profile side' 1fr / minmax(0,1fr) auto;
+    gap:4px 8px; padding:6px 12px;
+  }
+  .cabinet-preview .proofbar .compare { justify-self:end; padding:2px; grid-area:side; }
+  .cabinet-preview .compare button { min-height:32px; min-width:93px; }
+  .cabinet-preview .cab-profile { max-width:365px; }
+  .cabinet-preview .proof-title p { display:none; }
+}
+@media (max-width:590px) {
+  .cabinet-preview .proofbar {
+    grid-template:'brand side' 1fr 'profile tools' 1fr / minmax(0,1fr) auto;
+    gap:4px 7px; padding:6px 8px;
+  }
+  .cabinet-preview .proofbar .proof-title { grid-column:1/-1; margin-right:151px; }
+  .cabinet-preview .proof-title h1 { font-size:15px; white-space:normal; text-wrap:balance; }
+  .cabinet-preview .proofbar .compare button { min-width:63px; font-size:13px; }
+  .cabinet-preview .proofbar .proof-tools button { width:32px; min-width:0; padding:0; }
+  .cabinet-preview .proof-title img { width:25px; height:25px; }
+  .cabinet-preview select { font-size:12px; height:35px; padding:0 2px; }
+}
+@media (max-width:407px) {
+  .cabinet-preview .proof-title img { display:none; }
+  .cabinet-preview .proofbar .proof-tools { gap:3px; }
+  .cabinet-preview .proofbar .proof-tools button { width:29px; }
+  .cabinet-preview .proof-title h1 { font-size:14px; white-space:normal; }
+}
+@media (max-height:505px) and (min-width:476px) {
+  .proof.cabinet-preview { --rail:51px; }
+  .cabinet-preview .proofbar {
+    grid-template:'side profile tools' 1fr / auto minmax(120px,1fr) auto;
+    gap:8px; padding:4px 10px;
+  }
+  .cabinet-preview .proof-title { display:none; }
+  .cabinet-preview .proofbar .compare { grid-area:side; padding:2px; }
+  .cabinet-preview .proofbar .compare button { min-width:62px; min-height:31px; }
+}
+
+/* Space the graduations from the physical length of the rail. The two
+   numeric readouts keep their full precision even in compact windows. */
+.cabinet-preview .mic-scale { container: graduation / size; }
+@container graduation (height < 180px) {
+  .mic-mark:is([data-db='-9'],[data-db='-18'],[data-db='-36'],[data-db='-60']), .mic-sub { display:none; }
+}
+@container graduation (height < 148px) {
+  .mic-mark:is([data-db='3'],[data-db='-3']) { display:none; }
+}
+@container graduation (height < 93px) {
+  .mic-mark:is([data-db='-6'],[data-db='-24']) { display:none; }
+}
+@container graduation (height < 73px) {
+  .mic-mark[data-db='6'] { display:none; }
+}
+@container graduation (height < 43px) {
+  .mic-mark[data-db='-12'] { display:none; }
+}
+
+/* A lead hanging below an enlarged horizontal cabinet must run to the
+   window or behind the console, including when there is no vertical pan. */
+.cabinet-preview .mic-stage > .equipment-viewport[data-magnified='true'] {
+  display:flex;
+  align-items:safe center;
+  height:var(--cab-height);
+  scrollbar-width:none;
+}
+.cabinet-preview .mic-stage > .equipment-viewport[data-magnified='true'] > .equipment-body {
+  flex:none;
+  margin-inline:auto;
+}
+@media (max-width:850px) and (orientation:portrait),
+       (max-width:557px) and (min-height:402px),
+       (max-width:475px) {
+  .cabinet-preview .mic-stage[data-mixer='true']:has(> .equipment-viewport[data-magnified='true']) {
+    --gap:0px;
+  }
+}
+@media (max-height:505px) and (min-width:476px) and (max-width:535px) {
+  .cabinet-preview .proofbar {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:4px;
+    padding-inline:5px;
+  }
+  .cabinet-preview .proofbar .proof-tools { gap:3px; }
+  .cabinet-preview .proofbar .proof-tools button { width:29px; }
+}
+
+/* The scale stays fixed while the moving connector changes the extent
+   of its shadow. Pan only over the cabinet, never over the lead canvas. */
+.cabinet-preview .mic-stage .equipment-viewport[data-magnified='true'] .equipment-body {
+  overflow:clip visible;
+}
+.cabinet-preview .mic-stage .equipment-viewport[data-magnified='true'] .hp-lead {
+  overflow-clip-margin:var(--under-cabinet,0px);
+}
+
+@media (max-width:475px) and (max-height:430px),
+       (max-width:557px) and (min-height:402px) and (max-height:430px) {
+  .cabinet-preview .mic-stage[data-mixer='true'] { --desk:103px; --gap:6px; }
+  .cabinet-preview .mic-desk { --top:0; padding-block:5px; }
+  .cabinet-preview .mic-desk h2 { display:none; }
+  .cabinet-preview .mic-bank { grid-row:2; }
+}
+@media (min-width:404px) and (max-width:475px) and (max-height:430px) {
+  .proof.cabinet-preview { --rail:50px; }
+  .cabinet-preview .proof-title { display:none; }
+  .cabinet-preview .proofbar {
+    grid-template:'side profile tools' 1fr / auto minmax(0,1fr) auto;
+    gap:4px;
+    padding:4px 5px;
+  }
+  .cabinet-preview .proofbar .compare button { min-width:56px; padding-inline:4px; }
+  .cabinet-preview .proofbar .proof-tools { gap:3px; }
+  .cabinet-preview .proofbar .proof-tools button { width:27px; padding:0; }
+}
+
+/* This cabinet has a floor pass projected by the two studio cameras.
+   A viewport-fixed shadow would move away from the contact points. */
+.cabinet-preview[data-id='road-king-vintage-412'] .proof-stage::before {
+  content: none;
+}

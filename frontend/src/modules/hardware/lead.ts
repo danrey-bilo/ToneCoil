@@ -1,3 +1,4 @@
+import { cabinetStudies, isCabinetStudy } from './cabinetStudies';
 // Coordinates use one thousandth of the cabinet width on both axes.
 // The cable is constrained by its plug at the top and free below the frame.
 // Solve a smooth heading along the jacket instead of fitting a single cubic
@@ -68,6 +69,8 @@ const stands:Record<string,Stand>={
   'satch-green':{width:179,left:.217,right:.255,side:75,foot:20,axial:true,sweep:18,bore:4.08,guide:109,flag:true}
 };
 
+for (const [slug,placement] of Object.entries(cabinetStudies)) stands[slug]=placement.stand;
+
 export function axialStand(model?:string) { return !!model && !!stands[model]?.axial; }
 
 export function attachLead(model:string,slug:string,x:number,y:number,axis:number,sign:number,depth:number):LeadPose|undefined{
@@ -90,7 +93,7 @@ export function attachLead(model:string,slug:string,x:number,y:number,axis:numbe
   const low=Math.acos(clamp(roomX/reach,0,1));
   const nominal=pi*(sign<0?stand.left:stand.right);
   let aim:number;
-  if(model==='hiwatt-cab'||model==='mesa-cab'||model==='jazz-combo'){
+  if(isCabinetStudy(model)||model==='hiwatt-cab'||model==='mesa-cab'||model==='jazz-combo'){
     // A long upright mic can approach both the foot and side at once.
     // asin has an infinite slope at full reach. Its tangent at 65% reach
     // stays below the physical stop while keeping angular speed bounded.

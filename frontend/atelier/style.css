@@ -426,6 +426,24 @@ main#root {
 .mat > .equipment-viewport > .equipment-body {
   --magnified-width:calc(min(94cqw, 89cqh * var(--art-ratio)) * var(--zoom));
 }
+.mat > .mic-stage > .equipment-viewport > .equipment-body {
+  --magnified-width:calc(min(max(240px, 94cqw - var(--desk) - var(--gap)), 89cqh * var(--art-ratio)) * var(--zoom));
+}
+.mat > .mic-stage:has(.hp-cabinet-study) {
+  --space:max(370px, 94cqh);
+  --room:94cqw;
+}
+@media (max-width:850px) and (orientation:portrait),
+       (max-width:557px) and (min-height:402px),
+       (max-width:475px) {
+  .mat > .mic-stage:has(.hp-cabinet-study) > .equipment-viewport > .equipment-body {
+    --magnified-width:calc(min(94cqw, max(180px, 91cqh - var(--desk) - var(--gap)) * var(--art-ratio)) * var(--zoom));
+  }
+}
+.mat .cabinet-on-bench {
+  position:relative;
+  max-width:none;
+}
 .mat .tw-panel {
   --tw-size:calc(min(93cqw, 90cqh * var(--tw-ratio)) * var(--zoom));
   max-width: none;

@@ -75,6 +75,17 @@ if(WIN32 AND NOT JUCE_WEBVIEW2_PACKAGE_LOCATION)
     set(JUCE_WEBVIEW2_PACKAGE_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/webview2-sdk")
 endif()
 option(TONECOIL_STUDIO_PREVIEW "Use isolated Studio standalone settings and startup preset" OFF)
+option(TONECOIL_2027_PREVIEW "Build California Drive with its own app profile and plug-in ID" OFF)
+if(TONECOIL_2027_PREVIEW)
+    set(TONECOIL_STUDIO_PREVIEW ON)
+    set(tonecoil_name "ToneCoil 2027")
+    set(tonecoil_bundle com.tonecoil.audio.preview2027)
+    set(tonecoil_code Tc27)
+else()
+    set(tonecoil_name "ToneCoil")
+    set(tonecoil_bundle com.tonecoil.audio)
+    set(tonecoil_code TcFx)
+endif()
 include(frontend/Web.cmake)
 
 juce_add_plugin(ToneCoil
@@ -82,10 +93,10 @@ juce_add_plugin(ToneCoil
     NEEDS_WEB_BROWSER TRUE
     COMPANY_NAME ToneCoil
     COMPANY_WEBSITE "https://danrey-bilo.github.io/ToneCoil/"
-    BUNDLE_ID com.tonecoil.audio
+    BUNDLE_ID ${tonecoil_bundle}
     PLUGIN_MANUFACTURER_CODE TnCl
-    PLUGIN_CODE TcFx
-    PRODUCT_NAME "ToneCoil"
+    PLUGIN_CODE ${tonecoil_code}
+    PRODUCT_NAME "${tonecoil_name}"
     ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Config/ToneCoilIcon.png"
     FORMATS ${tonecoil_formats}
     IS_SYNTH FALSE
@@ -156,7 +167,9 @@ target_compile_definitions(ToneCoil_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_ST
 
 if(TONECOIL_STUDIO_PREVIEW)
     target_compile_definitions(ToneCoil PUBLIC TONECOIL_STUDIO_PREVIEW=1)
-    if(TONECOIL_STUDIO_MIC_LIBRARY)
+    if(TONECOIL_2027_PREVIEW)
+        target_compile_definitions(ToneCoil PUBLIC TONECOIL_2027_PREVIEW=1)
+    elseif(TONECOIL_STUDIO_MIC_LIBRARY)
         set_target_properties(ToneCoil_Standalone PROPERTIES OUTPUT_NAME "ToneCoil-Studio-Optimized")
     else()
         set_target_properties(ToneCoil_Standalone PROPERTIES OUTPUT_NAME "ToneCoil-Studio-Test")

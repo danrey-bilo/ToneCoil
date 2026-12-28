@@ -9,7 +9,7 @@ from check_catalog import COLLECTIONS
 
 def bank_for(collection, slug):
     dsp = COLLECTIONS / collection / 'dsp'
-    if collection == 'crimson-flight':
+    if collection in ('california-drive', 'crimson-flight'):
         return dsp / 'banks/cabs' / (slug + '.cab')
     if collection == 'iron-horizon':
         return dsp / 'cabs/banks' / (slug + '.cab')

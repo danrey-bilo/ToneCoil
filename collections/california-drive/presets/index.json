@@ -1,0 +1,75 @@
+[
+  {
+    "name": "ACDZ",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412"
+    ]
+  },
+  {
+    "name": "LolliPop",
+    "chain": [
+      "split",
+      "california-tweed",
+      "california-tweed-112"
+    ]
+  },
+  {
+    "name": "Mark 2 Crunch",
+    "chain": [
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412"
+    ]
+  },
+  {
+    "name": "Mark 2 Scream",
+    "chain": [
+      "ibanez-ts9",
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412"
+    ]
+  },
+  {
+    "name": "Mark2 Crunch",
+    "chain": [
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412"
+    ]
+  },
+  {
+    "name": "Triple Crunch",
+    "chain": [
+      "split",
+      "triple-crown",
+      "road-king-212"
+    ]
+  },
+  {
+    "name": "Triple Strum",
+    "chain": [
+      "split",
+      "triple-crown",
+      "road-king-vintage-412"
+    ]
+  },
+  {
+    "name": "Triple Trick",
+    "chain": [
+      "split",
+      "triple-crown",
+      "road-king-vintage-412"
+    ]
+  },
+  {
+    "name": "VXV",
+    "chain": [
+      "split",
+      "mark-v",
+      "road-king-212"
+    ]
+  }
+]

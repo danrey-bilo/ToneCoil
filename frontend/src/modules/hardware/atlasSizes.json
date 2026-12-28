@@ -46,5 +46,8 @@
   "foot": 208,
   "skirted": 272,
   "compact-grip": 260,
-  "compact-od": 260
+  "compact-od": 260,
+  "ts-drive": 320,
+  "ts-level": 320,
+  "ts-tone": 272
 }

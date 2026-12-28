@@ -1,3 +1,4 @@
+import { cabinetStudies, isCabinetStudy } from './hardware/cabinetStudies';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { send, type EquipmentPresentation, type EquipmentRect, type Field, type Slot, type Translate } from '../api';
@@ -60,7 +61,7 @@ function stopAudition(audition: Audition) {
   audition.last = undefined;
 }
 
-export function chooserOptions(effectiveIndex: number, captures: Capture[], position: Position, sprites: Cabinet['sprites'], tr: Translate, preferred?: number) {
+export function chooserOptions(effectiveIndex: number, captures: Capture[], position: Position, sprites: Cabinet['sprites'], tr: Translate, preferred?: number, recallProfileMic = false) {
   const available = new Map<string, Capture>();
   const distance = (point: Capture) => (point.x - position.x) ** 2 + (point.y - position.y) ** 2;
   for (const capture of captures) {
@@ -72,6 +73,14 @@ export function chooserOptions(effectiveIndex: number, captures: Capture[], posi
     if (!previous || capture.index === effectiveIndex ||
       (previous.index !== effectiveIndex && (tied || distance(capture) < distance(previous))))
       available.set(capture.name, capture);
+  }
+  // A capsule may be recorded on both sides of a divided cabinet.
+  // Switching back to the profile's capsule should restore its own take.
+  // Keep the current selection and any manually placed coordinates intact.
+  if (recallProfileMic) {
+    const original = captures.find(capture => capture.index === preferred);
+    if (original && available.get(original.name)?.index !== effectiveIndex)
+      available.set(original.name, original);
   }
   const options: MicrophoneOption[] = Array.from(available.values(), capture => ({
     value: capture.index, label: capture.name, selected: capture.index === effectiveIndex,
@@ -159,8 +168,9 @@ function Microphone({ area, rect, face, menu, setMenu, slot, field, profileCaptu
   const rig = face && capture ? rigGeometry(face,rect,letter,capture.name,projected,reverse) : undefined;
   const add = face && !capture;
   const label = face ? tr('tweed.microphone')+' '+letter : field.name;
-  const preferred = face?.slug === 'satch-60' || face?.slug === 'satch-green' || face?.slug === 'hiwatt-cab' || face?.slug === 'mesa-cab' || face?.slug === 'jazz-combo' ? profileCapture : undefined;
-  const options = () => chooserOptions(effectiveIndex, captures, position, spriteSheet ? sprites : undefined, tr, preferred)
+  const preferred = isCabinetStudy(face?.slug) || face?.slug === 'satch-60' || face?.slug === 'satch-green' || face?.slug === 'hiwatt-cab' || face?.slug === 'mesa-cab' || face?.slug === 'jazz-combo' ? profileCapture : undefined;
+  const recallProfileMic = face && cabinetStudies[face.slug]?.recallProfileMic;
+  const options = () => chooserOptions(effectiveIndex, captures, position, spriteSheet ? sprites : undefined, tr, preferred, recallProfileMic)
     .map(option => {
       const photo = face && microphonePhoto(option.label);
       return photo ? { ...option, photo, image: undefined } : option;

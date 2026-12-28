@@ -1,0 +1,35 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="fa1de2e2-102b-4edf-b3b5-23ceaeddedf0" version="1.0.2" revision="34ca348c825be273b0c427cbab925112dece985d85736ed862a92721d23802a3">
+    <Control key="Drive" value="2.39401" />
+    <Control key="Tone" value="6.03301" />
+    <Control key="Level" value="5.45547" />
+  </Effect>
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="6e5c01fe-e1be-4e91-8657-74718ac8cb6e" version="1.0.2" revision="c1b974a0ab105cd0185cf45bcc0a4a4a2a76e607ece46220b50c74e823516e2a">
+    <Choice key="Bright1_MesaMarkIICPlus" index="0" />
+    <Choice key="TrebleShift_MesaMarkIICPlus" index="0" />
+    <Choice key="BassShift_MesaMarkIICPlus" index="1" />
+    <Choice key="Deep_MesaMarkIICPlus" index="0" />
+    <Choice key="Lead_MesaMarkIICPlus" index="0" />
+    <Choice key="Bright2_MesaMarkIICPlus" index="0" />
+    <Choice key="Eq_MesaMarkIICPlus" index="1" />
+    <Choice key="Class_MesaMarkIICPlus" index="1" />
+    <Control key="Volume_MesaMarkIICPlus" value="5.68167" />
+    <Control key="Treble_MesaMarkIICPlus" value="6.62423" />
+    <Control key="Bass_MesaMarkIICPlus" value="4.19661" />
+    <Control key="Middle_MesaMarkIICPlus" value="3.75075" />
+    <Control key="Master_MesaMarkIICPlus" value="7.26791" />
+    <Control key="LeadDrive_MesaMarkIICPlus" value="5.68626" />
+    <Control key="LeadMaster_MesaMarkIICPlus" value="7.14768" />
+    <Control key="Band80Hz_MesaMarkIICPlus" value="4.98838" />
+    <Control key="Band240Hz_MesaMarkIICPlus" value="5.16394" />
+    <Control key="Band750Hz_MesaMarkIICPlus" value="6.63842" />
+    <Control key="Band2200Hz_MesaMarkIICPlus" value="4.83306" />
+    <Control key="Band6600Hz_MesaMarkIICPlus" value="5.22905" />
+    <Control key="Presence_MesaMarkIICPlus" value="8.12234" />
+    <Control key="Reverb_MesaMarkIICPlus" value="1.95023" />
+  </Effect>
+  <Effect id="9bfc2e91-1b54-5308-97af-94e4b3dd5ecf" version="1.0.2" revision="3e8b7075e153798dd1f006e52c9caf7662ffab943d80335b422e8157955138d3">
+    <Choice key="cab.profile" index="15" />
+  </Effect>
+</ToneCoil>

@@ -25,25 +25,25 @@
 /* Ivory screen ink and a polished blue lens. The centres of the two
    unmodified jewel exposures in the package are (412,39) and (668,39)
    on a 1448x720 sheet. Only a 20x22 sample is admitted through the bezel. */
-.hp-body[data-hardware-id='mark-iii'] {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) {
   --mark-font:Arial,'Liberation Sans',sans-serif;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-face [data-layer='print'] text:not(.hp-slant),
-.hp-body[data-hardware-id='mark-iii'] .hp-skirt {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-face [data-layer='print'] text:not(.hp-slant),
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-skirt {
   font-family: var(--mark-font);
   font-weight: 700;
 }
-/* Seven independent latching buttons. The complete 88 by 30 label area
+/* Independent latching buttons. The complete 88 by 30 label area
    is the click target. The key travels inside a stationary 23-unit bezel.
    Nothing from this mechanism is anchored to the shaft below it. */
-.hp-body[data-hardware-id='mark-iii'] .hp-push {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push {
   z-index: 5;
   border-radius: 12% / 28%;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push:focus-visible {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push:focus-visible {
   outline: none;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push:focus-visible::after {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push:focus-visible::after {
   content: '';
   position: absolute;
   inset: 13% 1.4% 23% 32%;
@@ -51,7 +51,7 @@
   border-radius: 4px;
   pointer-events: none;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-shell {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-shell {
   inset: auto;
   width: 26.1364%;
   aspect-ratio: 1;
@@ -72,19 +72,19 @@
   );
   box-shadow: 1cqw 2cqw 2.5cqw #040302b5;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-lip {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-lip {
   inset: 6.5%;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-button-travel {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-button-travel {
   inset: -21%;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-button-face .hp-lens:only-child {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-button-face .hp-lens:only-child {
   right: 5%;
   width: 90%;
   background: #716457;
   box-shadow: 0 2cqw 1cqw #f7e8d2a3;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-shell .hp-glass {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-shell .hp-glass {
   inset: 3%;
   background: radial-gradient(
     circle at 42% 34%,
@@ -95,22 +95,22 @@
     #392e21 100%
   );
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-shell .hp-bloom {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-shell .hp-bloom {
   inset: -83%;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-shell [data-layer='filament'] {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-shell [data-layer='filament'] {
   background: radial-gradient(circle at 45% 44%, #fff5b7 0%, #ffce60 25%, #ec9226 50%, #a45414 72%, #64300b);
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push-shell [data-layer='reflection'] {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push-shell [data-layer='reflection'] {
   background:
     radial-gradient(ellipse at 29% 19%, #fffe 0%, #fff9 4%, #fff1 23%, transparent 35%),
     radial-gradient(ellipse at 73% 80%, #fff4, transparent 11%),
     linear-gradient(133deg, #fff3, transparent 36%);
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-push:hover .hp-push-shell {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-push:hover .hp-push-shell {
   filter: brightness(1.13);
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-skirt text {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-skirt text {
   fill: #e2d9c6;
 }
 .hp-body[data-hardware-id='mark-iii'] .hp-lens[data-color='blue'] {
@@ -152,7 +152,7 @@
   background: linear-gradient(141deg, #fff8eb33, transparent 36%);
 }
 
-.hp-body[data-hardware-id='mark-iii'] .hp-slider-photo {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-slider-photo {
   position: absolute;
   width: 152%;
   max-width: none;
@@ -166,17 +166,17 @@
 
 /* Tighten the keyboard focus box within the physical switch footprint,
    including after an Escape cancellation and at the smallest scale. */
-.hp-body[data-hardware-id='mark-iii'] .hp-lever:focus-visible {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-lever:focus-visible {
   outline-width: 1.5px;
   outline-offset: -1.5px;
 }
-.hp-body[data-hardware-id='mark-iii'] .hp-lever:is([data-gripped='true'], :active):focus-visible {
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus']) .hp-lever:is([data-gripped='true'], :active):focus-visible {
   outline: none;
 }
 
 /* The blue pilot follows the mechanical contact. The two sides of the
    threshold are explicit so a cancelled drag cannot flash the lamp. */
-.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic']):has(
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus'], [data-hardware-id='super-sonic']):has(
     [data-part='mark-power'][data-contact='true']
   )
   .hp-lamps
@@ -185,7 +185,7 @@
   opacity: 1;
   transition-duration: 22ms;
 }
-.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic']):has(
+.hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus'], [data-hardware-id='super-sonic']):has(
     [data-part='mark-power'][data-contact='false']
   )
   .hp-lamps
@@ -195,7 +195,7 @@
   transition-duration: 45ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='super-sonic'])
+  .hp-body:is([data-hardware-id='mark-iii'], [data-hardware-id='mark-iic-plus'], [data-hardware-id='super-sonic'])
     .hp-lamps
     .hp-lens
     :is(.hp-bloom, [data-layer='filament']) {

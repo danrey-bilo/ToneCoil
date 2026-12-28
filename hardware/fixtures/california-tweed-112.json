@@ -1,0 +1,409 @@
+{
+  "id": "d8ed1280-2df7-55e0-92a0-6210efe7ccf4",
+  "name": "Mesa/Boogie California Tweed 1×12",
+  "family": "Cab",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "mic.a.x",
+      "name": "Микрофон A · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Микрофон A · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Микрофон B · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Микрофон B · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "cab.profile",
+      "name": "Профиль кабинета",
+      "kind": "choice",
+      "items": [
+        "10291 A · Cali Sunshine",
+        "10292 A · Cali1",
+        "10293 A · CaliAtom",
+        "10296 A · Crunchy Sparks",
+        "10295 B · Clean Center & The Dirty Sides",
+        "10295 C · Clean Center & The Dirty Sides",
+        "10302 A · JimiinCali",
+        "10304 A · JustCali",
+        "10306 A · LolliPop",
+        "10307 A · Magic",
+        "10325 A · Velvet",
+        "10317 B · The Three Brothers"
+      ],
+      "value": 8
+    },
+    {
+      "key": "mic.a",
+      "name": "Микрофон A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10291A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10291A",
+        "Dynamic 57 · X -0.12552626 Y 0.29431535 D 0.00429511 A 0 Sp 0 · 10292A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10292A",
+        "Condenser 414 · X -0.026809997 Y 0.7493513 D 0.45196 A 0 Sp 0 · 10293A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10293A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10296A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10296A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10295B",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10295B",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10295C",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10295C",
+        "Dynamic 57 · X -0.23022458 Y 0.2891763 D 0.326451 A 0 Sp 0 · 10302A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10302A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10304A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10304A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10306A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10306A",
+        "Dynamic 57 · X -0.23022458 Y 0.2891763 D 0.326451 A 0 Sp 0 · 10307A",
+        "Condenser 87 · X 0.12531426 Y 0.55657456 D 0.276295 A 0 Sp 0 · 10307A",
+        "Condenser 414 · X -0.026809997 Y 0.7493513 D 0.45196 A 0 Sp 0 · 10325A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10325A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10317B",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10317B"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Микрофон B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10291A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10291A",
+        "Dynamic 57 · X -0.12552626 Y 0.29431535 D 0.00429511 A 0 Sp 0 · 10292A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10292A",
+        "Condenser 414 · X -0.026809997 Y 0.7493513 D 0.45196 A 0 Sp 0 · 10293A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10293A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10296A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10296A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10295B",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10295B",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10295C",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10295C",
+        "Dynamic 57 · X -0.23022458 Y 0.2891763 D 0.326451 A 0 Sp 0 · 10302A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10302A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10304A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10304A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10306A",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10306A",
+        "Dynamic 57 · X -0.23022458 Y 0.2891763 D 0.326451 A 0 Sp 0 · 10307A",
+        "Condenser 87 · X 0.12531426 Y 0.55657456 D 0.276295 A 0 Sp 0 · 10307A",
+        "Condenser 414 · X -0.026809997 Y 0.7493513 D 0.45196 A 0 Sp 0 · 10325A",
+        "Condenser 87 · X 0.44631565 Y 0.51505302 D 0.131415 A 0 Sp 0 · 10325A",
+        "Dynamic 57 · X -0.007131203 Y -0.19932032 D 0 A 0 Sp 0 · 10317B",
+        "Condenser 87 · X 0.08735036 Y 0.38796084 D 0.131415 A 0 Sp 0 · 10317B"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Комната",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Large Studio · Condenser 87 · 10291A",
+        "Hall · Condenser 87 · 10292A",
+        "Large Studio · Condenser 87 · 10293A",
+        "Hall · Condenser 87 · 10296A",
+        "Large Studio · Condenser 87 · 10295B",
+        "Large Studio · Condenser 87 · 10295C",
+        "Subway · Condenser 87 · 10302A",
+        "Hall · Condenser 87 · 10304A",
+        "Bathroom · Condenser 87 · 10306A",
+        "Subway · Condenser 87 · 10307A",
+        "Large Studio · Condenser 87 · 10325A",
+        "Large Studio · Condenser 87 · 10317B"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Состояние при запуске",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "instance": "105",
+  "tile": {
+    "width": 221,
+    "height": 156
+  },
+  "accent": "#deb37a",
+  "panel": {
+    "schema": 1,
+    "accent": "#deb37a",
+    "tile": {
+      "width": 221,
+      "height": 156
+    },
+    "equipment": {
+      "kind": "cabinet",
+      "area": [
+        60,
+        123,
+        880,
+        777
+      ],
+      "speakerCircles": [
+        [
+          235,
+          34,
+          530,
+          932
+        ],
+        [
+          235,
+          34,
+          530,
+          932
+        ]
+      ],
+      "profileKey": "cab.profile",
+      "micKeys": [
+        "mic.a",
+        "mic.b"
+      ],
+      "profileMics": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          24,
+          25
+        ]
+      ],
+      "profileMicDb10": [
+        [
+          -60,
+          -60
+        ],
+        [
+          0,
+          -10
+        ],
+        [
+          -7,
+          -64
+        ],
+        [
+          -60,
+          -60
+        ],
+        [
+          -60,
+          -60
+        ],
+        [
+          -60,
+          -60
+        ],
+        [
+          -60,
+          -33
+        ],
+        [
+          -60,
+          -60
+        ],
+        [
+          -60,
+          -60
+        ],
+        [
+          -60,
+          -33
+        ],
+        [
+          9,
+          -41
+        ],
+        [
+          -60,
+          -60
+        ]
+      ]
+    },
+    "labels": {
+      "cab.profile": {
+        "ru": "Профиль кабинета",
+        "en": "Cabinet profile"
+      },
+      "mic.a": {
+        "ru": "Микрофон A",
+        "en": "Microphone A"
+      },
+      "mic.b": {
+        "ru": "Микрофон B",
+        "en": "Microphone B"
+      },
+      "room.capture": {
+        "ru": "Комната",
+        "en": "Room"
+      },
+      "capture.start": {
+        "ru": "Состояние при запуске"
+      },
+      "mic.a.x": {
+        "ru": "Микрофон A · X",
+        "en": "Microphone A · X"
+      },
+      "mic.a.y": {
+        "ru": "Микрофон A · Y",
+        "en": "Microphone A · Y"
+      },
+      "mic.b.x": {
+        "ru": "Микрофон B · X",
+        "en": "Microphone B · X"
+      },
+      "mic.b.y": {
+        "ru": "Микрофон B · Y",
+        "en": "Microphone B · Y"
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Microphones & room",
+          "ru": "Микрофоны и комната"
+        },
+        "controls": [
+          "cab.profile",
+          "mic.a",
+          "mic.b",
+          "room.capture"
+        ]
+      },
+      {
+        "title": {
+          "en": "Startup",
+          "ru": "Запуск"
+        },
+        "controls": [
+          "capture.start"
+        ]
+      },
+      {
+        "title": {
+          "en": "Capsule position",
+          "ru": "Положение капсюлей"
+        },
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ]
+      }
+    ]
+  }
+}

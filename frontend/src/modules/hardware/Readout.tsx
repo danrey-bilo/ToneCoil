@@ -16,11 +16,14 @@ export function PanelReadout() {
   // focus, but draw the ring only when the player returns to the keyboard.
   // One delegated pair covers conventional, coaxial and shadow DOM controls.
   useLayoutEffect(() => {
-    const area=sink?.current?.closest<HTMLElement>('.equipment-dialog,.work-area');
+    const area=sink?.current?.closest<HTMLElement>('.equipment-dialog,.work-area,[data-panel-host]');
     if (!area) return;
     let active: HTMLButtonElement | undefined;
     function clear() {
-      if (active) delete active.dataset.gripped;
+      if (active) {
+        delete active.dataset.gripped;
+        delete active.dataset.pointerFocus;
+      }
       active=undefined;
     }
     function press(event:PointerEvent) {
@@ -30,6 +33,9 @@ export function PanelReadout() {
       if (button instanceof HTMLButtonElement && button.matches('.hp-control,.control,.parameter-dial')) {
         active=button;
         active.dataset.gripped='true';
+        // Lever travel also owns data-gripped. Its release must not
+        // change the input modality of an already focused switch.
+        active.dataset.pointerFocus='true';
       }
     }
     function keyboard(event:KeyboardEvent) {
@@ -56,7 +62,8 @@ export function usePanelHint(view: string) {
   useLayoutEffect(() => clear, [clear, view]);
   return useCallback((label: string) => {
     const target = sink?.current;
-    if (!target || !label) return;
+    if (!target) return;
+    if (!label) { clear(); return; }
     if (target.textContent !== label) target.textContent = label;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(clear, 1850);

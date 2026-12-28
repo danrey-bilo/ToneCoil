@@ -12,6 +12,7 @@ const bundle = await build({
       export { parseTags, matchesPreset } from './pages/presetPreferences';
       export { parameterGroups } from './modules/ModuleParameters';
       export { snapControl } from './modules/controlValue';
+      export { chooserOptions } from './modules/CabinetMicrophones';
       export { translator } from './i18n';
       export { filterModules, ModuleBrowser, LibraryShelf, recentImport } from './modules/ModuleBrowser';
       export { AudioPanel, AudioTile } from './modules/AudioPedal';
@@ -46,7 +47,7 @@ const source = Buffer.from(bundle.outputFiles[0].contents).toString('base64');
 const {
   applySnapshot, empty, EquipmentPanel, parameterGroups, ModuleInspector, ModuleBrowser, LibraryShelf, filterModules, translator,
   AudioSettings, Levels, createLiveFeed, healthMessages, parseTags, matchesPreset, applyParameters, PresetDialogs,
-  Settings, SignalHealth, showDawBackupHint, equipmentFor, tileFaces, DeviceImage, factoryCards, snapControl, AudioPanel, AudioTile, recentImport
+  Settings, SignalHealth, showDawBackupHint, equipmentFor, tileFaces, DeviceImage, factoryCards, snapControl, chooserOptions, AudioPanel, AudioTile, recentImport
 } = await import('data:text/javascript;base64,' + source);
 const tr = translator('en');
 function stream(frame) {
@@ -332,7 +333,7 @@ function inspector(module) {
 test('factory thumbnails and inspector photos always show the same current design', () => {
   const vendor = { ...slot, iconUrl: 'original-icon.webp', photoUrl: 'original-photo.webp' };
   assert.match(inspector(vendor), /original-photo\.webp/);
-  assert.ok(Object.keys(factoryCards).length >= 31);
+  assert.equal(Object.keys(factoryCards).length,40);
   for (const [id, slug] of Object.entries(factoryCards)) {
     const src = '/factory/hardware/cards/' + slug + '.webp';
     const tile = renderToStaticMarkup(createElement(DeviceImage, { id, src: vendor.iconUrl }));
@@ -972,6 +973,21 @@ test('combos show microphone faders only on the speaker side and preserve silent
   assert.match(panel,/Громкость микрофонов/);
   assert.match(panel,/data-parameter="mic.a.db"[^>]+aria-valuetext="−∞ дБ"/);
   assert.match(panel,/data-parameter="mic.b.db"[^>]+aria-valuetext="0,0 дБ"/);
+});
+
+test('returning to a profile mic can recall its own take on a divided cabinet', () => {
+  const sources = [
+    { index:2, name:'Condenser 87', x:.23, y:.23 },
+    { index:3, name:'Condenser 414', x:.78, y:.67 },
+    { index:4, name:'Condenser 414', x:.22, y:.09 }
+  ];
+  const find = (active, recall) => chooserOptions(active, sources, {x:.26,y:.19}, undefined, tr, 3, recall)
+    .find(item => item.label === 'Condenser 414');
+  assert.equal(find(2, false).value, 4);
+  assert.equal(find(2, true).value, 3);
+  assert.equal(find(1, true).value, 3);
+  assert.equal(find(4, true).value, 4);
+  assert.ok(find(4, true).selected);
 });
 
 test('cabinet profiles support plain names and measured captures at package-defined keys', () => {

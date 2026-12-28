@@ -1,0 +1,1219 @@
+{
+  "mark-v": {
+    "width": 1600,
+    "height": 800,
+    "sheetHeight": 704,
+    "controls": {
+      "Ch1_CleanFatTweed_MesaMarkV": {
+        "point": [
+          200.78125,
+          203.125
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch1_EqOnOff_MesaMarkV": {
+        "point": [
+          200.78125,
+          261.71875
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 3,
+        "count": 2
+      },
+      "Ch1_Watt_MesaMarkV": {
+        "point": [
+          200.78125,
+          321.09375
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch1_Gain_MesaMarkV": {
+        "point": [
+          248.4375,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 7.5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -6.353999999999999
+      },
+      "Ch1_Master_MesaMarkV": {
+        "point": [
+          317.1875,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 2.849839925765991,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -5.561999999999999
+      },
+      "Ch1_Presence_MesaMarkV": {
+        "point": [
+          385.9375,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -4.77
+      },
+      "Ch1_Treble_MesaMarkV": {
+        "point": [
+          248.4375,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 6.639999866485596,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -6.353999999999999
+      },
+      "Ch1_Mid_MesaMarkV": {
+        "point": [
+          317.1875,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -5.561999999999999
+      },
+      "Ch1_Bass_MesaMarkV": {
+        "point": [
+          385.9375,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 6.940000057220459,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -4.77
+      },
+      "Ch1_NormalBold_MesaMarkV": {
+        "point": [
+          285.15625,
+          261.71875
+        ],
+        "size": 70,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 5,
+        "count": 2
+      },
+      "SlidersPreset1_MesaMarkV": {
+        "point": [
+          964.84375,
+          199.21875
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 7,
+        "count": 2
+      },
+      "PresetDepth1_MesaMarkV": {
+        "point": [
+          1299.21875,
+          192.96875
+        ],
+        "size": 79.625,
+        "initial": 5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 5
+      },
+      "Ch2_EdgeCrunchMark1_MesaMarkV": {
+        "point": [
+          456.25,
+          203.125
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch2_EqOnOff_MesaMarkV": {
+        "point": [
+          456.25,
+          261.71875
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 3,
+        "count": 2
+      },
+      "Ch2_Watt_MesaMarkV": {
+        "point": [
+          456.25,
+          321.09375
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch2_Gain_MesaMarkV": {
+        "point": [
+          503.90625,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 6.989999771118164,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -3.4109999999999996
+      },
+      "Ch2_Master_MesaMarkV": {
+        "point": [
+          572.65625,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 6.059999942779541,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -2.6189999999999998
+      },
+      "Ch2_Presence_MesaMarkV": {
+        "point": [
+          641.40625,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 4.590000152587891,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -1.827
+      },
+      "Ch2_Treble_MesaMarkV": {
+        "point": [
+          503.90625,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 4.480000019073486,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -3.4109999999999996
+      },
+      "Ch2_Mid_MesaMarkV": {
+        "point": [
+          572.65625,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 5.539999961853027,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -2.6189999999999998
+      },
+      "Ch2_Bass_MesaMarkV": {
+        "point": [
+          641.40625,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 4.679999828338623,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -1.827
+      },
+      "Ch2_NormalThick_MesaMarkV": {
+        "point": [
+          540.625,
+          261.71875
+        ],
+        "size": 70,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 5,
+        "count": 2
+      },
+      "SlidersPreset2_MesaMarkV": {
+        "point": [
+          964.84375,
+          261.71875
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 7,
+        "count": 2
+      },
+      "PresetDepth2_MesaMarkV": {
+        "point": [
+          1299.21875,
+          261.71875
+        ],
+        "size": 79.625,
+        "initial": 5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 5
+      },
+      "Ch3_MK2MK4Extreme_MesaMarkV": {
+        "point": [
+          711.71875,
+          203.125
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch3_EqOnOff_MesaMarkV": {
+        "point": [
+          711.71875,
+          261.71875
+        ],
+        "size": 54,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 3,
+        "count": 2
+      },
+      "Ch3_Watt_MesaMarkV": {
+        "point": [
+          711.71875,
+          321.09375
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "frame": 0,
+        "count": 3
+      },
+      "Ch3_Gain_MesaMarkV": {
+        "point": [
+          759.375,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 8.640000343322754,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -0.46799999999999997
+      },
+      "Ch3_Master_MesaMarkV": {
+        "point": [
+          828.125,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 7.639999866485596,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 0.32399999999999995
+      },
+      "Ch3_Presence_MesaMarkV": {
+        "point": [
+          896.875,
+          203.90625
+        ],
+        "size": 117,
+        "initial": 6.902660369873047,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.1159999999999999
+      },
+      "Ch3_Treble_MesaMarkV": {
+        "point": [
+          759.375,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 6.597499847412109,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -0.46799999999999997
+      },
+      "Ch3_Mid_MesaMarkV": {
+        "point": [
+          828.125,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 3.3399999141693115,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 0.32399999999999995
+      },
+      "Ch3_Bass_MesaMarkV": {
+        "point": [
+          896.875,
+          321.09375
+        ],
+        "size": 117,
+        "initial": 4.059999942779541,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.1159999999999999
+      },
+      "Ch3_NormalBright_MesaMarkV": {
+        "point": [
+          796.09375,
+          261.71875
+        ],
+        "size": 70,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 5,
+        "count": 2
+      },
+      "SlidersPreset3_MesaMarkV": {
+        "point": [
+          964.84375,
+          324.21875
+        ],
+        "size": 54,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 7,
+        "count": 2
+      },
+      "PresetDepth3_MesaMarkV": {
+        "point": [
+          1299.21875,
+          330.46875
+        ],
+        "size": 79.625,
+        "initial": 5,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 5
+      },
+      "Eq80Hz_MesaMarkV": {
+        "point": [
+          1021.875,
+          257.03125
+        ],
+        "size": 86,
+        "initial": 1.123329997062683,
+        "min": -10,
+        "max": 10,
+        "frame": 9,
+        "count": 1,
+        "travel": 110
+      },
+      "Eq240Hz_MesaMarkV": {
+        "point": [
+          1075,
+          257.03125
+        ],
+        "size": 86,
+        "initial": 0,
+        "min": -10,
+        "max": 10,
+        "frame": 9,
+        "count": 1,
+        "travel": 110
+      },
+      "Eq750Hz_MesaMarkV": {
+        "point": [
+          1128.125,
+          257.03125
+        ],
+        "size": 86,
+        "initial": -1.4570300579071045,
+        "min": -10,
+        "max": 10,
+        "frame": 9,
+        "count": 1,
+        "travel": 110
+      },
+      "Eq2200Hz_MesaMarkV": {
+        "point": [
+          1181.25,
+          257.03125
+        ],
+        "size": 86,
+        "initial": -0.10000000149011612,
+        "min": -10,
+        "max": 10,
+        "frame": 9,
+        "count": 1,
+        "travel": 110
+      },
+      "Eq6600Hz_MesaMarkV": {
+        "point": [
+          1234.375,
+          257.03125
+        ],
+        "size": 86,
+        "initial": 0.8024600148200989,
+        "min": -10,
+        "max": 10,
+        "frame": 9,
+        "count": 1,
+        "travel": 110
+      },
+      "Output_MesaMarkV": {
+        "point": [
+          1375.78125,
+          213.28125
+        ],
+        "size": 117,
+        "initial": 4.318270206451416,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 6.5
+      },
+      "Solo_MesaMarkV": {
+        "point": [
+          1375.78125,
+          313.28125
+        ],
+        "size": 117,
+        "initial": 6.975940704345703,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 6.5
+      },
+      "@power": {
+        "point": [
+          1453.90625,
+          217.1875
+        ],
+        "size": 84,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 10,
+        "count": 2
+      },
+      "FullTweed_MesaMarkV": {
+        "point": [
+          1453.90625,
+          305.46875
+        ],
+        "size": 84,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 12,
+        "count": 2
+      },
+      "lamp-0": {
+        "point": [
+          380.46875,
+          261.71875
+        ],
+        "size": 64,
+        "frame": 14,
+        "when": {
+          "Channel_MesaMarkV": 0
+        }
+      },
+      "lamp-1": {
+        "point": [
+          635.9375,
+          261.71875
+        ],
+        "size": 64,
+        "frame": 16,
+        "when": {
+          "Channel_MesaMarkV": 1
+        }
+      },
+      "lamp-2": {
+        "point": [
+          891.40625,
+          261.71875
+        ],
+        "size": 64,
+        "frame": 18,
+        "when": {
+          "Channel_MesaMarkV": 2
+        }
+      },
+      "lamp-3": {
+        "point": [
+          1419.53125,
+          179.6875
+        ],
+        "size": 62,
+        "frame": 20,
+        "when": {}
+      }
+    }
+  },
+  "triple-crown": {
+    "width": 1600,
+    "height": 800,
+    "sheetHeight": 704,
+    "controls": {
+      "@power": {
+        "point": [
+          300,
+          551.5625
+        ],
+        "size": 110,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 0,
+        "count": 2
+      },
+      "Solo_MesaTripleCrown": {
+        "point": [
+          404.6875,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 7.737969875335693,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -5.2
+      },
+      "Output_MesaTripleCrown": {
+        "point": [
+          404.6875,
+          596.09375
+        ],
+        "size": 104,
+        "initial": 7.423749923706055,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -5
+      },
+      "Ch1_Presence_MesaTripleCrown": {
+        "point": [
+          534.375,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 5.6003098487854,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -3.0599999999999996
+      },
+      "Ch1_Bass_MesaTripleCrown": {
+        "point": [
+          534.375,
+          609.375
+        ],
+        "size": 104,
+        "initial": 6.865940093994141,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -3.0599999999999996
+      },
+      "Ch1_Master_MesaTripleCrown": {
+        "point": [
+          614.84375,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 4.502130031585693,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -2.133
+      },
+      "Ch1_Mid_MesaTripleCrown": {
+        "point": [
+          614.84375,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.740779876708984,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -2.133
+      },
+      "Ch1_Gain_MesaTripleCrown": {
+        "point": [
+          678.90625,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 4.956719875335693,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -1.3949999999999998
+      },
+      "Ch1_Treble_MesaTripleCrown": {
+        "point": [
+          678.90625,
+          609.375
+        ],
+        "size": 104,
+        "initial": 4.66657018661499,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -1.3949999999999998
+      },
+      "Ch1_NormalTight_MesaTripleCrown": {
+        "point": [
+          570.3125,
+          558.59375
+        ],
+        "size": 64,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 2,
+        "count": 2
+      },
+      "Ch1_MultiSoak_MesaTripleCrown": {
+        "point": [
+          481.25,
+          574.21875
+        ],
+        "size": 87.75,
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "angle": 126.5625,
+        "datum": 0,
+        "lightOffset": -3.618
+      },
+      "Ch2_Presence_MesaTripleCrown": {
+        "point": [
+          807.03125,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 6.626090049743652,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 0.08099999999999999
+      },
+      "Ch2_Bass_MesaTripleCrown": {
+        "point": [
+          807.03125,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.78125,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 0.08099999999999999
+      },
+      "Ch2_Master_MesaTripleCrown": {
+        "point": [
+          887.5,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 4.665929794311523,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.008
+      },
+      "Ch2_Mid_MesaTripleCrown": {
+        "point": [
+          887.5,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.341869354248047,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.008
+      },
+      "Ch2_Gain_MesaTripleCrown": {
+        "point": [
+          951.5625,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 3.1528801918029785,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.7459999999999998
+      },
+      "Ch2_Treble_MesaTripleCrown": {
+        "point": [
+          951.5625,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.824689865112305,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 1.7459999999999998
+      },
+      "Ch2_NormalTight_MesaTripleCrown": {
+        "point": [
+          842.96875,
+          558.59375
+        ],
+        "size": 64,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 2,
+        "count": 2
+      },
+      "Ch2_MultiSoak_MesaTripleCrown": {
+        "point": [
+          753.90625,
+          574.21875
+        ],
+        "size": 87.75,
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "angle": 126.5625,
+        "datum": 0,
+        "lightOffset": -0.477
+      },
+      "Ch3_Presence_MesaTripleCrown": {
+        "point": [
+          1079.6875,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 6.680930137634277,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 3.222
+      },
+      "Ch3_Bass_MesaTripleCrown": {
+        "point": [
+          1079.6875,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.411250114440918,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 3.222
+      },
+      "Ch3_Master_MesaTripleCrown": {
+        "point": [
+          1160.15625,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 4.340939998626709,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 4.149
+      },
+      "Ch3_Mid_MesaTripleCrown": {
+        "point": [
+          1160.15625,
+          609.375
+        ],
+        "size": 104,
+        "initial": 4.023749828338623,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 4.149
+      },
+      "Ch3_Gain_MesaTripleCrown": {
+        "point": [
+          1224.21875,
+          507.8125
+        ],
+        "size": 104,
+        "initial": 7.279210090637207,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 4.887
+      },
+      "Ch3_Treble_MesaTripleCrown": {
+        "point": [
+          1224.21875,
+          609.375
+        ],
+        "size": 104,
+        "initial": 5.941880226135254,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 4.887
+      },
+      "Ch3_NormalDrive_MesaTripleCrown": {
+        "point": [
+          1115.625,
+          558.59375
+        ],
+        "size": 64,
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "frame": 2,
+        "count": 2
+      },
+      "Ch3_MultiSoak_MesaTripleCrown": {
+        "point": [
+          1026.5625,
+          574.21875
+        ],
+        "size": 87.75,
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "angle": 126.5625,
+        "datum": 0,
+        "lightOffset": 2.6639999999999997
+      },
+      "Channel_MesaTripleCrown": {
+        "point": [
+          1310.15625,
+          510.9375
+        ],
+        "size": 70,
+        "initial": 2,
+        "min": 0,
+        "max": 2,
+        "frame": 4,
+        "count": 3
+      },
+      "lamp-0": {
+        "point": [
+          350.78125,
+          506.25
+        ],
+        "size": 56,
+        "frame": 7,
+        "when": {
+          "SoloOn_MesaTripleCrown": 1
+        }
+      },
+      "lamp-1": {
+        "point": [
+          350.78125,
+          596.875
+        ],
+        "size": 56,
+        "frame": 9,
+        "when": {
+          "ReverbOn_MesaTripleCrown": 1
+        }
+      },
+      "lamp-2": {
+        "point": [
+          692.1875,
+          558.59375
+        ],
+        "size": 52,
+        "frame": 11,
+        "when": {
+          "Channel_MesaTripleCrown": 2
+        }
+      },
+      "lamp-3": {
+        "point": [
+          964.84375,
+          558.59375
+        ],
+        "size": 52,
+        "frame": 13,
+        "when": {
+          "Channel_MesaTripleCrown": 1
+        }
+      },
+      "lamp-4": {
+        "point": [
+          1237.5,
+          558.59375
+        ],
+        "size": 52,
+        "frame": 15,
+        "when": {
+          "Channel_MesaTripleCrown": 0
+        }
+      }
+    }
+  },
+  "california-tweed": {
+    "width": 1600,
+    "height": 800,
+    "sheetHeight": 576,
+    "controls": {
+      "Gain_CaliforniaTweed": {
+        "point": [
+          372.65625,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 5.260000228881836,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -3.138
+      },
+      "Treble_CaliforniaTweed": {
+        "point": [
+          492.1875,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 6.159999847412109,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -2.22
+      },
+      "Mid_CaliforniaTweed": {
+        "point": [
+          611.71875,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 6.300000190734863,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -1.302
+      },
+      "Bass_CaliforniaTweed": {
+        "point": [
+          731.25,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 2.3499999046325684,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": -0.384
+      },
+      "Presence_CaliforniaTweed": {
+        "point": [
+          850.78125,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 6.670000076293945,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 0.534
+      },
+      "Master_CaliforniaTweed": {
+        "point": [
+          1045.3125,
+          243.75
+        ],
+        "size": 137.094,
+        "initial": 8.949999809265137,
+        "min": 0,
+        "max": 10,
+        "angle": 270,
+        "datum": 0,
+        "lightOffset": 2.028
+      },
+      "MultiWatt": {
+        "point": [
+          1142.96875,
+          249.21875
+        ],
+        "size": 125.562,
+        "initial": 4,
+        "min": 0,
+        "max": 4,
+        "angle": 120,
+        "datum": 0,
+        "lightOffset": 3.1
+      },
+      "@power": {
+        "point": [
+          1307.03125,
+          234.375
+        ],
+        "size": 108,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 0,
+        "count": 2
+      },
+      "lamp-0": {
+        "point": [
+          1237.8125,
+          240.70313
+        ],
+        "size": 132,
+        "frame": 2,
+        "when": {}
+      }
+    }
+  },
+  "ibanez-ts9": {
+    "width": 825,
+    "height": 1360,
+    "sheetHeight": 1600,
+    "controls": {
+      "Drive": {
+        "point": [
+          213.79166,
+          218.1474
+        ],
+        "size": 405.641,
+        "initial": 9.375,
+        "min": 0,
+        "max": 10,
+        "angle": 300,
+        "datum": 0,
+        "lightOffset": 0
+      },
+      "Level": {
+        "point": [
+          611.20834,
+          218.1474
+        ],
+        "size": 405.641,
+        "initial": 6.328125,
+        "min": 0,
+        "max": 10,
+        "angle": 300,
+        "datum": 0,
+        "lightOffset": 0,
+        "frame": 16
+      },
+      "Tone": {
+        "point": [
+          412.5,
+          358.29621
+        ],
+        "size": 344.547,
+        "initial": 10,
+        "min": 0,
+        "max": 10,
+        "angle": 300,
+        "datum": 0,
+        "lightOffset": 0,
+        "frame": 32
+      },
+      "@power": {
+        "point": [
+          412.5,
+          120.52734
+        ],
+        "size": 212,
+        "initial": 1,
+        "min": 0,
+        "max": 1,
+        "frame": 128,
+        "count": 2
+      }
+    }
+  }
+}

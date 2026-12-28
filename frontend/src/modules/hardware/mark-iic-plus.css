@@ -1,0 +1,71 @@
+/* A short Mark II-C chassis. The aperture and the chrome jewel are part
+   of the 3D assembly. Only the emission varies with the power contact. */
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-face {
+  --mark-font: Arial, 'Liberation Sans', sans-serif;
+  filter: drop-shadow(0 1.3cqw 1.7cqw #0009);
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-skirt {
+  text-rendering: geometricPrecision;
+  opacity: .962;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-face .hp-mesa-brand {
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -.21px;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-track {
+  background: none;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-track::before {
+  content: none;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-push .hp-push-shell {
+  width: 25.6%;
+  left: 3.8%;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-push-shell .hp-glass {
+  border-radius: 50%;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-lamps .hp-lens {
+  border-radius: 50%;
+  --gem: 32 91 255;
+  background: transparent;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-lamps .hp-glass {
+  inset: 0;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-lamps [data-layer='reflection'] {
+  background: transparent;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-lamps [data-layer='filament'] {
+  background:
+    radial-gradient(ellipse at 49% 49%, #f5ffff 0 5%, #b2f6ff 12%, #46cbff 25%, #1973fdde 44%, #3057ff60 66%, transparent 77%),
+    repeating-conic-gradient(from 6deg, #7eddff70 0deg, #1875ff0a 14deg 30deg);
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-lamps .hp-bloom {
+  inset: -164%;
+  background: radial-gradient(circle, #2c83ffba 0%, #1263ff6b 14%, #1667ff28 35%, transparent 69%);
+}
+.hp-body[data-hardware-id='mark-iic-plus'] [data-layer='heaters'] {
+  opacity: .9;
+  transition: opacity 310ms ease-out;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] [data-warm='false'] {
+  opacity: 0;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-control[data-pointer-focus]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.hp-body[data-hardware-id='mark-iic-plus'] .hp-push[data-pointer-focus]:focus-visible::after {
+  content: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-body[data-hardware-id='mark-iic-plus'] [data-layer='heaters'] {
+    transition: none;
+  }
+}

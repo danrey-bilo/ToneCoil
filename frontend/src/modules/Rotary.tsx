@@ -16,6 +16,7 @@ type Appearance = {
   className: string;
   style?: CSSProperties;
   trim?: number;
+  cancelOnEscape?: boolean;
   reverse?: boolean;
   disabled?: boolean;
   show?(value: string): void;
@@ -37,6 +38,7 @@ export function Rotary({ slot, field, point, frame, motion, sweep, update, tr, f
   const position = (n: number) => reversed ? min + max - n : n;
   const [draft, setDraft] = useState<number>();
   const button = useRef<HTMLButtonElement>(null);
+  const resetting = useRef(false);
   const value = position(field.value);
   const describe = (v: number) => choices ? choices[position(v)] : format?.(v) ??
     [numericText(v, tr), field.kind === 'control' ? unitText(field.unit, tr) : ''].filter(Boolean).join(' ');
@@ -44,6 +46,7 @@ export function Rotary({ slot, field, point, frame, motion, sweep, update, tr, f
   const amount = span ? clamp(((draft ?? value) - min) / span, 0, 1) : .5;
   const range: Range = {
     min, max, value, step, tick: choices ? 1 : undefined, cycle: !!choices, trim: appearance?.trim,
+    cancelOnEscape:appearance?.cancelOnEscape,
     arc: motion==='fader' || appearance?.trim ? undefined : sweep ?? 270
   };
   const binding = useRef({ range, describe, update, position, appearance });
@@ -60,17 +63,28 @@ export function Rotary({ slot, field, point, frame, motion, sweep, update, tr, f
         update(position(next));
       },
       describe() {
+        resetting.current = false;
         const { range, appearance, describe } = binding.current;
         appearance?.show?.(field.name + ' · ' + describe(range.value));
       },
       reset() {
         setDraft(undefined);
+        // A reset may recall a preset instead of the field's minimum.
+        // Wait for the host to confirm the new value before displaying it.
+        resetting.current = true;
+        binding.current.appearance?.show?.('');
         binding.current.update(null);
       },
       finish() { setDraft(undefined); }
     });
   }, [field.key, field.name, slot.instance]);
   const text = describe(value);
+  useLayoutEffect(() => {
+    if (!resetting.current) return;
+    resetting.current = false;
+    if (button.current === document.activeElement)
+      binding.current.appearance?.show?.(field.name + ' · ' + text);
+  }, [value, field.name, text]);
   return <button type="button" ref={button} className={appearance?.className ??
       (point ? 'equipment-anchor equipment-dial' : 'parameter-dial')} data-parameter={field.key}
     data-photo={Boolean(frame || appearance)} data-motion={motion} data-detents={Boolean(choices)}

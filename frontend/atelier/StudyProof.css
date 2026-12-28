@@ -1,0 +1,77 @@
+/* Locate the contact shadow at the actual soles. The body outline and
+   the blank margin above the handle vary with each physical cabinet. */
+.mi-bar:not(:has(.mi-sides)) {
+  grid-template-columns: minmax(0,1fr) max-content;
+}
+@media (max-width:421px) {
+  .mi-bar:not(:has(.mi-sides)) :is(.mi-title,.mi-tools) {
+    grid-column:1 / -1;
+    justify-self:center;
+  }
+}
+.proof[data-reference=false] .equipment-body[data-study] {
+  isolation:isolate;
+}
+.proof[data-reference=false] .equipment-body[data-study]::before {
+  inset:calc(var(--sole, 92.4%) - 8%) 0 auto;
+  height:16%;
+  background:
+    radial-gradient(ellipse 4.7% 7.5% at var(--foot, 10.55%) 49%, #020201 38%, #040302da 65%, transparent 100%),
+    radial-gradient(ellipse 4.7% 7.5% at calc(100% - var(--foot, 10.55%)) 49%, #020201 38%, #040302da 65%, transparent 100%),
+    radial-gradient(ellipse 53% 48% at 50% 43%, #000e 2%, #000a 48%, transparent 96%);
+}
+
+/* The pedal lies on the table. The rubber pad touches the surface
+   along the full perimeter instead of two feet at the bottom. */
+.proof[data-id="ibanez-ts9"] .equipment-viewport > .equipment-body[data-study] {
+  width:var(--magnified-width,min(96vw,calc((var(--space) - 16px) * var(--art-ratio)),2048px));
+}
+.proof[data-id="ibanez-ts9"][data-reference=false] .equipment-body[data-study]::before {
+  /* The upper casting is narrower than the foot. Keep the shadow
+     carrier inside the narrowest contour, including at fractional DPI. */
+  inset:5.7% 10.9% 3.6% 10.9%;
+  height:auto;
+  border-radius:6% / 3.64%;
+  background:none;
+  box-shadow:0 .9cqw 1.6cqw .78cqw #000c,1.3cqw 2.2cqw 3.5cqw .7cqw #000b,2.4cqw 4cqw 8cqw #0007;
+}
+.proof[data-id="ibanez-ts9"][data-reference=true] .equipment-body {
+  box-shadow:none;
+  filter:drop-shadow(0 10px 24px #000b);
+}
+.proof[data-id="ibanez-ts9"] .ts-hq {
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.proof[data-id="ibanez-ts9"] .mi-tools button[aria-pressed=true] {
+  border-color:#a8e67955;
+  color:#c8ffa1;
+  background:#233121;
+}
+.proof[data-id="ibanez-ts9"] .mi-help {max-height:calc(var(--space) - 22px);overflow:auto;}
+/* There is no rear selector on this pedal. Leave the selected preset
+   readable even when the header moves to two rows. */
+.proof[data-id="ibanez-ts9"] .mi-preset {
+  width:191px;
+  padding-inline:10px 8px;
+  justify-content:space-between;
+}
+.proof[data-id="ibanez-ts9"] .mi-preset :is(span,svg:last-of-type) {display:block;}
+@media (max-width:668px) {
+  .proof[data-id="ibanez-ts9"] .mi-preset {
+    width:min(191px,calc(100vw - 290px));
+    gap:4px;
+    padding-inline:7px 5px;
+  }
+  .proof[data-id="ibanez-ts9"] .mi-preset span {font-size:12px;}
+}
+@media (max-width:421px) {
+  .proof[data-id="ibanez-ts9"] .mi-preset {width:min(191px,calc(100vw - 164px));}
+}
+@media (max-width:315px), (min-width:422px) and (max-width:442px) {
+  .proof[data-id="ibanez-ts9"] .mi-preset > svg:first-child {display:none;}
+}
+@media (max-width:300px) {
+  .proof[data-id="ibanez-ts9"] .mi-preset {gap:2px; padding-inline:4px 1px;}
+}

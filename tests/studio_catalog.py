@@ -34,8 +34,9 @@ def package(path, module, expected_hash):
 
 
 def microphone_profiles(name, slug, panel, earlier, versions):
-    require(earlier["base"] == versions[0][1], f"Wrong source revision for {slug}")
-    require([earlier["version"], earlier["revision"]] in versions, f"Missing level upgrade for {slug}")
+    if earlier is not None:
+        require(earlier["base"] == versions[0][1], f"Wrong source revision for {slug}")
+        require([earlier["version"], earlier["revision"]] in versions, f"Missing level upgrade for {slug}")
     expected = json.loads(add_levels(name, slug, panel))
     require(json.loads(panel) == expected, f"Wrong microphone levels for {slug}")
     view = expected["equipment"]
@@ -90,7 +91,11 @@ def check(studio):
             if slug in UNCHANGED:
                 require((original / file).read_bytes() == (dest / file).read_bytes(), f"Repacked {slug}")
                 continue
-            versions = list(released[uid])
+            # California Drive debuts with the two level controls already in its ABI.
+            debut = name == "california-drive"
+            if debut:
+                require(uid not in released, f"Unexpected factory predecessor for {slug}")
+            versions = [] if debut else list(released[uid])
             if dest != original:
                 _, revision = check_module(original / file, module, module_public_key(original / file))
                 if revision != current:
@@ -99,17 +104,21 @@ def check(studio):
                     require(json.loads(archive.read("payload/panel.json")) == json.loads(displayed),
                             f"Wrong Studio panel for {slug}")
             if slug in CABINETS[name]:
-                require(previous[slug]["id"] == uid, f"Wrong predecessor for {slug}")
-                profiles += microphone_profiles(name, slug, displayed, previous[slug], versions)
+                earlier = None if debut else previous[slug]
+                if earlier is not None:
+                    require(earlier["id"] == uid, f"Wrong predecessor for {slug}")
+                profiles += microphone_profiles(name, slug, displayed, earlier, versions)
             require(all(old != current for _, old in versions), f"Old revision for {slug}")
-            known[uid] = versions
+            if versions:
+                known[uid] = versions
         for preset in patches:
             filename = "presets/" + preset["name"] + ".tonecoilpreset"
             require(session(original / filename) == session(dest / filename),
                     f"Changed sound or routing in {filename}")
     require(owners.keys() == descriptions.keys(), "Device description index has stale entries")
     require(slugs == references.keys(), "Processor reference does not match the catalog")
-    require(previous.keys() == {s for names in CABINETS.values() for s in names}, "Stale microphone revision list")
+    upgraded = {s for name, slugs in CABINETS.items() if name != "california-drive" for s in slugs}
+    require(previous.keys() == upgraded, "Stale microphone revision list")
     require(known == predecessor_revisions(studio), "Unexpected or missing preset migrations")
     print(f"Checked {sum(map(len, known.values()))} eligible upgrades and {profiles} microphone profiles")
     print(f"Matched {len(owners)} devices, {presets} presets and translated descriptions")

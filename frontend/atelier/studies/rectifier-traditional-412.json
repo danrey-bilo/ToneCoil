@@ -1,0 +1,80 @@
+{
+  "brand": "MESA/Boogie",
+  "title": "Rectifier Traditional Slant 4×12",
+  "subtitle": "TRADITIONAL SLANT · 4×12",
+  "accent": "#bec4c9",
+  "shell": "tr41-front-shell",
+  "edge": 970,
+  "foreshortening": [
+    0.98853,
+    0.995586,
+    0.98853,
+    0.995586
+  ],
+  "stand": {
+    "width": 181,
+    "left": 0.225,
+    "right": 0.245,
+    "side": 106,
+    "foot": 20,
+    "axial": true,
+    "sweep": 18,
+    "bore": 4.08,
+    "guide": 131,
+    "flag": true
+  },
+  "baffleBacking": [
+    158,
+    179,
+    1732,
+    1692
+  ],
+  "slug": "rectifier-traditional-412",
+  "folder": "Rectifier-Traditional-Slant-4x12",
+  "cabinet": true,
+  "mics": [
+    "dynamic-57",
+    "condenser-414",
+    "ribbon-121",
+    "condenser-87"
+  ],
+  "stock": [
+    "axial-dynamic-57"
+  ],
+  "anchor": 14,
+  "profiles": [
+    "10035 A · Frogman Ty",
+    "10037 A · James N' Kirk",
+    "10040 A · JP Dream Clean",
+    "10301 A · IT",
+    "10319 A · Triple Drive",
+    "10327 A · ZZDown",
+    "10347 A · Triple Gain",
+    "10284 A · ACDZ",
+    "10286 A · Black",
+    "10287 A · Bold",
+    "10289 A · Burp",
+    "10297 A · DropFun",
+    "10298 A · Elastic",
+    "10300 B · Hard Stereo",
+    "10308 A · Mark 2 Crunch",
+    "10310 A · Mark 2 Scream",
+    "10309 A · Mark 2 Lead",
+    "10314 A · Mark2 Crunch",
+    "10321 A · Triple Fantasy",
+    "10322 A · Triple Rage",
+    "10317 C · The Three Brothers",
+    "10333 A · Dual Cab",
+    "10333 B · Dual Cab",
+    "10334 A · Dual Rectifier",
+    "10334 B · Dual Rectifier",
+    "10336 A · High Gain Rhythm",
+    "10341 A · Pull Me Under",
+    "10340 B · Mark III Strumming",
+    "10344 A · The Pretender Arp",
+    "10345 A · Total Rig",
+    "10345 B · Total Rig",
+    "10345 C · Total Rig"
+  ],
+  "speaker": "4 × Celestion Vintage 30"
+}

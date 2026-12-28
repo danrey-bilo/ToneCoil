@@ -8,6 +8,7 @@ export type Detents = {
   top: number;
   horizontal?: boolean;
   linear?: boolean;
+  touchRelease?: boolean;
 };
 
 export function detentKey({value,count,top}: Detents, key: string) {
@@ -40,7 +41,7 @@ type Lever = {
 // A cancelled drag must never latch a channel, even if the pointer returns to
 // the button and Chromium dispatches a compatibility click after pointerup.
 export function bindLever(button: HTMLButtonElement, binding: Lever) {
-  let drag: { id:number; x:number; y:number; span:number; start:Detents; next?:number; pose?:number } | undefined;
+  let drag: { id:number; x:number; y:number; span:number; start:Detents; next?:number; pose?:number; slipped?:boolean } | undefined;
   let suppressClick = false;
   const off: (() => void)[] = [];
   function on<K extends keyof HTMLElementEventMap>(type: K, callback: (event: HTMLElementEventMap[K]) => void) {
@@ -79,6 +80,8 @@ export function bindLever(button: HTMLButtonElement, binding: Lever) {
     }
     const delta = start.horizontal ? e.clientX - drag.x : drag.y - e.clientY;
     // Preview the very same travel used to choose the nearest mechanical stop.
+    if (start.touchRelease && Math.abs(start.horizontal ? e.clientY-drag.y : e.clientX-drag.x) > 7)
+      drag.slipped=true;
     drag.next=detentDrag(start,delta,drag.next!==undefined,drag.span);
     if (drag.next===undefined && Math.abs(delta)<1.5 && drag.pose===undefined) return;
     const pose=leverTravel(delta,drag.span,start.value,start.count,start.top,start.linear);
@@ -91,11 +94,16 @@ export function bindLever(button: HTMLButtonElement, binding: Lever) {
     if (!drag || drag.id !== e.pointerId) return;
     move(e);
     if (!drag) return;
-    const {next,pose} = drag;
+    const {next,pose,start,slipped} = drag;
     drag = undefined;
     if (next !== undefined) {
       suppressClick = true;
       commit(next);
+    } else if (start.touchRelease && e.pointerType==='touch') {
+      // A touch after panning may end without a browser-generated click.
+      // Commit the tap here and consume the compatibility click, if any.
+      suppressClick = true;
+      if (!slipped) cycle();
     }
     if (pose!==undefined) binding.preview();
   });
@@ -117,13 +125,16 @@ export function bindLever(button: HTMLButtonElement, binding: Lever) {
     e.stopPropagation();
     if (!drag) commit(next);
   });
+  function cycle() {
+    const {value,count,top} = binding.read();
+    commit((value + (top ? -1 : 1) + count) % count);
+  }
   on('click', e => {
     if (suppressClick && e.detail) {
       suppressClick = false;
       return;
     }
-    const {value,count,top} = binding.read();
-    commit((value + (top ? -1 : 1) + count) % count);
+    cycle();
   });
   return () => {
     for (const stop of off) stop();

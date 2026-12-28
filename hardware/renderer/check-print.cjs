@@ -80,7 +80,12 @@ async function main(){
  }finally{await browser.close();}
  fs.mkdirSync(path.dirname(report),{recursive:true});
  fs.writeFileSync(report,JSON.stringify(results,null,2)+'\n');
- assert.equal(ids.length,28);
+ const reviewed=['mark-iic-plus',...Object.keys(require('../../frontend/src/modules/hardware/studyLayers.json'))].sort();
+ const draft=ids.filter(id=>reviewed.includes(id.split('/')[0]));
+ assert.equal(ids.length-draft.length,28);
+ const expected=reviewed.flatMap(id=>require('../fixtures/'+id+'.json').panel.sections
+   .map((_,i)=>id+(i?'/rear':'/front')));
+ assert.deepEqual(draft,expected);
  assert.deepEqual(errors,[]);
  assert.ok(results.every(t=>t.labels>0));
  const defects=results.flatMap(t=>t.close.map(pair=>({id:t.id,...pair})));

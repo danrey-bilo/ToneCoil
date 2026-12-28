@@ -6,8 +6,8 @@
 namespace studio {
 enum class Model {
     Vintage, Honey, Alloy, Ebony, Precision, Bronze, Crown, Rail, Paddle, Spear, Hearth, Jazz, JcDial,
-    Jet, Dielectric, Ribbed, Speed, Ocean, Cream, Band, Inner, Radio, Skirted, Bar, CompactGrip, CompactLevel, CompactOD, CompactMT, CompactDist, DriverCap, OctaveBar, ShimmerKnob, PowerSpear, VhDial, Lever, Mini, Cross, Foot, DriverFoot, OctaveVoice, OctaveBypass, OctaveUp, ShimmerMode, ShimmerBypass, Jack, Fader,
-    Speaker, Weber8, Legend15, Silver12, Vintage30, British12, Heavy12, Shadow12, Alnico12, Ceramic12, GreenNW, GreenNE, GreenSW, GreenSE, FaneNW, FaneSE, FaneNE, FaneSW, Mesa30NW, Mesa30SE, Mesa30NE, Mesa30SW, Din5, Mains, Phillips, PvScrew, Rocker, Ruby, MarkToggle, MarkPower, MarkFader, JvmPower, PvPower, V3Toggle, V3Power, V3Slide,
+    Jet, Dielectric, Ribbed, Speed, Ocean, Cream, Band, Inner, Radio, Skirted, Bar, CompactGrip, CompactLevel, CompactOD, CompactMT, CompactDist, DriverCap, OctaveBar, ShimmerKnob, PowerSpear, VhDial, MarkVKnob, MarkVSelector, TcKnob, CaliforniaKnob, TsDrive, TsLevel, TsTone, Lever, Mini, Cross, Foot, DriverFoot, OctaveVoice, OctaveBypass, OctaveUp, ShimmerMode, ShimmerBypass, Jack, Fader,
+    Speaker, Weber8, Legend15, Silver12, Vintage30, British12, Heavy12, Shadow12, Alnico12, Ceramic12, GreenNW, GreenNE, GreenSW, GreenSE, FaneNW, FaneSE, FaneNE, FaneSW, Mesa30NW, Mesa30SE, Mesa30NE, Mesa30SW, Din5, Mains, Phillips, PvScrew, Rocker, Ruby, MarkToggle, MarkPower, TcPower, MarkFader, JvmPower, PvPower, V3Toggle, V3Power, V3Slide,
     HiToggle, HiInput, JetToggle, JetInput, PowerAmber, KeyMetal, KeyIvory, KeyMode, KeyGlass, PvKey, V3Socket, PowerKey
 };
 inline bool shimmerPlunger(Model model){
@@ -17,7 +17,7 @@ inline bool octavePlunger(Model model){
     return model==Model::OctaveBypass || model==Model::OctaveUp;
 }
 inline bool markLever(Model model) {
-    return model==Model::MarkToggle || model==Model::MarkPower;
+    return model==Model::MarkToggle || model==Model::MarkPower || model==Model::TcPower;
 }
 inline bool jetLever(Model model) {
     return model==Model::JetToggle || model==Model::JetInput;
@@ -26,8 +26,8 @@ inline bool hiLever(Model model) {
     return model==Model::HiToggle || model==Model::HiInput || jetLever(model);
 }
 inline Model modelByName(const std::string& id) {
-    const std::string ids[]={"vintage","honey","alloy","ebony","precision","bronze","crown","rail","paddle","spear","hearth","jazz","jc-dial","jet","dielectric","ribbed","speed","ocean","cream","band","inner","radio","skirted","bar","compact-grip","compact-level","compact-od","compact-mt","compact-dist","driver-cap","octave-bar","shimmer-knob","power-spear","vh-dial","lever","mini","cross","foot","driver-foot","octave-voice","octave-bypass","octave-up","shimmer-mode","shimmer-bypass","jack","fader","speaker",
-        "weber8","legend15","silver12","vintage30","british12","heavy12","shadow12","alnico12","ceramic12","green12-nw","green12-ne","green12-sw","green12-se","fane12-nw","fane12-se","fane12-ne","fane12-sw","mesa-v30-nw","mesa-v30-se","mesa-v30-ne","mesa-v30-sw","din5","mains","phillips","pv-screw","rocker","ruby","mark-toggle","mark-power","mark-fader","jvm-power","pv-power","v3-toggle","v3-power","v3-slide","hi-toggle","hi-input","jet-toggle","jet-input","power-amber","key-metal","key-ivory","key-mode","key-glass","pv-key","v3-socket","power-key"};
+    const std::string ids[]={"vintage","honey","alloy","ebony","precision","bronze","crown","rail","paddle","spear","hearth","jazz","jc-dial","jet","dielectric","ribbed","speed","ocean","cream","band","inner","radio","skirted","bar","compact-grip","compact-level","compact-od","compact-mt","compact-dist","driver-cap","octave-bar","shimmer-knob","power-spear","vh-dial","mv-dial","mv-selector","tc-knob","ctw-knob","ts-drive","ts-level","ts-tone","lever","mini","cross","foot","driver-foot","octave-voice","octave-bypass","octave-up","shimmer-mode","shimmer-bypass","jack","fader","speaker",
+        "weber8","legend15","silver12","vintage30","british12","heavy12","shadow12","alnico12","ceramic12","green12-nw","green12-ne","green12-sw","green12-se","fane12-nw","fane12-se","fane12-ne","fane12-sw","mesa-v30-nw","mesa-v30-se","mesa-v30-ne","mesa-v30-sw","din5","mains","phillips","pv-screw","rocker","ruby","mark-toggle","mark-power","tc-power","mark-fader","jvm-power","pv-power","v3-toggle","v3-power","v3-slide","hi-toggle","hi-input","jet-toggle","jet-input","power-amber","key-metal","key-ivory","key-mode","key-glass","pv-key","v3-socket","power-key"};
     for (int i=0;i<int(std::size(ids));i++) if(id==ids[i]) return Model(i);
     throw std::invalid_argument("Unknown hardware model " + id);
 }
@@ -163,6 +163,10 @@ inline void knurled(Scene& scene,Model model) {
 #include "jc-dial.h"
 #include "power-spear.h"
 #include "vh-dial.h"
+#include "mark-v.h"
+#include "triple-crown.h"
+#include "california.h"
+#include "ts9.h"
 #include "power-amber.h"
 #include "power-key.h"
 #include "fittings.h"
@@ -184,9 +188,13 @@ inline void makeModel(Scene& scene,Model model,float pose=0) {
         case Model::Band: case Model::Inner: case Model::CompactMT: case Model::CompactDist: eqKnob(scene,model); break;
         case Model::CompactGrip: case Model::CompactOD: case Model::CompactLevel: compactDial(scene,model==Model::CompactLevel); break;
         case Model::Vintage: chickenHead(scene); break;
+        case Model::CaliforniaKnob: california::dial(scene); break;
+        case Model::TsDrive: case Model::TsLevel: case Model::TsTone:
+            ts9::knob(scene,model); break;
         case Model::Alloy: case Model::Ebony: case Model::Bronze: scallop(scene,model); break;
         case Model::Honey: case Model::Precision: knurled(scene,model); break;
         case Model::Mini: case Model::Lever: flipSwitch(scene,model==Model::Mini,pose); break;
+        case Model::TcPower: markToggle(scene,pose,true,true); break;
         case Model::MarkToggle: case Model::MarkPower:
             markToggle(scene,pose,model==Model::MarkPower); break;
         case Model::MarkFader: markFader(scene); break;
@@ -199,6 +207,9 @@ inline void makeModel(Scene& scene,Model model,float pose=0) {
         case Model::JcDial: jc120::dial(scene); break;
         case Model::PowerSpear: powerball::dial(scene); break;
         case Model::VhDial: vh4::dial(scene); break;
+        case Model::TcKnob: tripleCrown::dial(scene); break;
+        case Model::MarkVKnob: markFive::dial(scene,false); break;
+        case Model::MarkVSelector: markFive::dial(scene,true); break;
         case Model::PowerAmber: powerball::rocker(scene,pose); break;
         case Model::PowerKey: powerball::push(scene,pose); break;
         case Model::Rail: pv::pointer(scene); break;

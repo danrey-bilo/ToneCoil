@@ -306,6 +306,15 @@ async function peavey({page,device,dir,info:{width,height}}){
 }
 
 async function boardLayers(name,options){
+  const study=path.resolve(__dirname,'../../frontend/atelier/studies',name+'.json');
+  if(fs.existsSync(study) && !JSON.parse(fs.readFileSync(study,'utf8')).cabinet){
+    fs.mkdirSync(states,{recursive:true});
+    return require('./study-card.cjs').studyCard({...options,dir:states,name},{extract,tile});
+  }
+  if(name==='mark-iic-plus'){
+    fs.mkdirSync(states,{recursive:true});
+    return require('./mark-iic-card.cjs').markIIC({...options,dir:states},{extract,tile});
+  }
   if(name==='jazz-combo'){
     fs.mkdirSync(states,{recursive:true});
     return require('./jazz-card.cjs').jazz({...options,dir:states},{extract,tile});

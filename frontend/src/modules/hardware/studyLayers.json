@@ -1,0 +1,2676 @@
+{
+  "mark-v": {
+    "front": [
+      {
+        "file": "mv-front-grille",
+        "layer": "weave",
+        "x": 121,
+        "y": 463,
+        "w": 1806,
+        "h": 368
+      },
+      {
+        "file": "mv-front-grille-by-grille-bolts",
+        "layer": "occlusion",
+        "x": 142,
+        "y": 477,
+        "w": 98,
+        "h": 318,
+        "caster": "eyelets",
+        "receiver": "weave"
+      },
+      {
+        "file": "mv-front-grille-by-grille-bolts-slice1",
+        "layer": "occlusion",
+        "x": 1806,
+        "y": 480,
+        "w": 101,
+        "h": 309,
+        "caster": "eyelets",
+        "receiver": "weave"
+      },
+      {
+        "file": "mv-front-grille-by-badge",
+        "layer": "badge-shadow",
+        "x": 231,
+        "y": 479,
+        "w": 449,
+        "h": 188,
+        "caster": "badge",
+        "receiver": "weave"
+      },
+      {
+        "file": "mv-front-grille-bolts",
+        "layer": "eyelets",
+        "x": 168,
+        "y": 501,
+        "w": 48,
+        "h": 278
+      },
+      {
+        "file": "mv-front-grille-bolts-slice1",
+        "layer": "eyelets",
+        "x": 1832,
+        "y": 501,
+        "w": 48,
+        "h": 277
+      },
+      {
+        "file": "mv-front-badge",
+        "layer": "badge",
+        "x": 273,
+        "y": 503,
+        "w": 366,
+        "h": 125
+      },
+      {
+        "file": "mv-front-badge-by-wordmark",
+        "layer": "occlusion",
+        "x": 275,
+        "y": 506,
+        "w": 346,
+        "h": 120,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "mv-front-wordmark",
+        "layer": "badge-ink",
+        "x": 300,
+        "y": 518,
+        "w": 314,
+        "h": 98
+      },
+      {
+        "file": "mv-front-fascia",
+        "layer": "enamel",
+        "x": 121,
+        "y": 209,
+        "w": 1806,
+        "h": 267
+      },
+      {
+        "file": "mv-front-fascia-by-jack",
+        "layer": "occlusion",
+        "x": 122,
+        "y": 303,
+        "w": 82,
+        "h": 80,
+        "caster": "socket",
+        "receiver": "enamel"
+      },
+      {
+        "file": "mv-front-fascia-by-lead",
+        "layer": "cable-shadow",
+        "x": 122,
+        "y": 310,
+        "w": 91,
+        "h": 150,
+        "caster": "input-lead",
+        "receiver": "enamel"
+      },
+      {
+        "file": "mv-front-insets",
+        "layer": "insets",
+        "x": 209,
+        "y": 215,
+        "w": 1704,
+        "h": 242
+      },
+      {
+        "file": "mv-front-insets-by-eq",
+        "layer": "occlusion",
+        "x": 1269,
+        "y": 222,
+        "w": 350,
+        "h": 212,
+        "caster": "equalizer-slots",
+        "receiver": "insets"
+      },
+      {
+        "file": "mv-front-insets-by-panel-screws",
+        "layer": "occlusion",
+        "x": 521,
+        "y": 217,
+        "w": 1391,
+        "h": 23,
+        "caster": "panel-screws",
+        "receiver": "insets"
+      },
+      {
+        "file": "mv-front-insets-by-panel-screws-slice1",
+        "layer": "occlusion",
+        "x": 522,
+        "y": 435,
+        "w": 1390,
+        "h": 21,
+        "caster": "panel-screws",
+        "receiver": "insets"
+      },
+      {
+        "file": "mv-front-panel-screws",
+        "layer": "panel-screws",
+        "x": 150,
+        "y": 210,
+        "w": 1764,
+        "h": 26
+      },
+      {
+        "file": "mv-front-panel-screws-slice1",
+        "layer": "panel-screws",
+        "x": 150,
+        "y": 436,
+        "w": 1764,
+        "h": 26
+      },
+      {
+        "file": "mv-front-eq",
+        "layer": "equalizer-slots",
+        "x": 1270,
+        "y": 226,
+        "w": 348,
+        "h": 207
+      },
+      {
+        "file": "mv-front-feet",
+        "layer": "feet",
+        "x": 147,
+        "y": 882,
+        "w": 138,
+        "h": 66
+      },
+      {
+        "file": "mv-front-feet-slice1",
+        "layer": "feet",
+        "x": 1763,
+        "y": 882,
+        "w": 138,
+        "h": 66
+      },
+      {
+        "file": "mv-front-shell",
+        "layer": "enclosure",
+        "x": 50,
+        "y": 96,
+        "w": 1948,
+        "h": 801
+      },
+      {
+        "file": "mv-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 60,
+        "y": 152,
+        "w": 64,
+        "h": 61,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 784,
+        "w": 108,
+        "h": 112,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1924,
+        "y": 151,
+        "w": 62,
+        "h": 62,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1889,
+        "y": 783,
+        "w": 108,
+        "h": 113,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-straps",
+        "layer": "occlusion",
+        "x": 174,
+        "y": 104,
+        "w": 63,
+        "h": 43,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-straps-slice1",
+        "layer": "occlusion",
+        "x": 1803,
+        "y": 103,
+        "w": 72,
+        "h": 48,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 667,
+        "y": 110,
+        "w": 720,
+        "h": 41,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-shell-by-lead",
+        "layer": "cable-shadow",
+        "x": 51,
+        "y": 291,
+        "w": 125,
+        "h": 541,
+        "caster": "input-lead",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-front-joins",
+        "layer": "corners",
+        "x": 58,
+        "y": 148,
+        "w": 68,
+        "h": 66
+      },
+      {
+        "file": "mv-front-joins-slice1",
+        "layer": "corners",
+        "x": 44,
+        "y": 792,
+        "w": 112,
+        "h": 110
+      },
+      {
+        "file": "mv-front-joins-slice2",
+        "layer": "corners",
+        "x": 1922,
+        "y": 148,
+        "w": 68,
+        "h": 66
+      },
+      {
+        "file": "mv-front-joins-slice3",
+        "layer": "corners",
+        "x": 1892,
+        "y": 792,
+        "w": 111,
+        "h": 110
+      },
+      {
+        "file": "mv-front-straps",
+        "layer": "straps",
+        "x": 180,
+        "y": 93,
+        "w": 54,
+        "h": 45
+      },
+      {
+        "file": "mv-front-straps-slice1",
+        "layer": "straps",
+        "x": 1814,
+        "y": 93,
+        "w": 54,
+        "h": 45
+      },
+      {
+        "file": "mv-front-handle",
+        "layer": "handle",
+        "x": 704,
+        "y": 20,
+        "w": 639,
+        "h": 103
+      },
+      {
+        "file": "mv-front-jack",
+        "layer": "socket",
+        "x": 136,
+        "y": 302,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "file": "mv-front-jack-by-lead",
+        "layer": "cable-shadow",
+        "x": 137,
+        "y": 303,
+        "w": 61,
+        "h": 62,
+        "caster": "input-lead",
+        "receiver": "socket"
+      },
+      {
+        "file": "mv-front-lead",
+        "layer": "input-lead",
+        "x": 17,
+        "y": 306,
+        "w": 181,
+        "h": 547,
+        "top": true
+      }
+    ],
+    "rear": [
+      {
+        "file": "mv-rear-bay",
+        "layer": "bay",
+        "x": 118,
+        "y": 374,
+        "w": 1812,
+        "h": 485
+      },
+      {
+        "file": "mv-rear-transformers",
+        "layer": "transformer",
+        "x": 205,
+        "y": 448,
+        "w": 282,
+        "h": 271
+      },
+      {
+        "file": "mv-rear-transformers-slice1",
+        "layer": "transformer",
+        "x": 1501,
+        "y": 448,
+        "w": 300,
+        "h": 264
+      },
+      {
+        "file": "mv-rear-rectifier",
+        "layer": "rectifier-valve",
+        "x": 550,
+        "y": 448,
+        "w": 156,
+        "h": 323
+      },
+      {
+        "file": "mv-rear-rectifier-heat",
+        "layer": "heaters",
+        "x": 552,
+        "y": 454,
+        "w": 152,
+        "h": 283,
+        "warm": true,
+        "caster": "heaters",
+        "receiver": "rectifier-valve"
+      },
+      {
+        "file": "mv-rear-rectifier-print",
+        "layer": "tube-ink",
+        "x": 609,
+        "y": 568,
+        "w": 44,
+        "h": 29,
+        "caster": "tube-ink",
+        "receiver": "rectifier-valve"
+      },
+      {
+        "file": "mv-rear-valves",
+        "layer": "output-valves",
+        "x": 745,
+        "y": 448,
+        "w": 702,
+        "h": 307,
+        "variant": 1
+      },
+      {
+        "file": "mv-rear-heat",
+        "layer": "heaters",
+        "x": 747,
+        "y": 449,
+        "w": 695,
+        "h": 284,
+        "warm": true,
+        "variant": 1,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-glassprint",
+        "layer": "tube-ink",
+        "x": 778,
+        "y": 563,
+        "w": 636,
+        "h": 35,
+        "variant": 1,
+        "caster": "tube-ink",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-el34-valves",
+        "layer": "output-valves",
+        "x": 746,
+        "y": 448,
+        "w": 699,
+        "h": 316,
+        "variant": 0
+      },
+      {
+        "file": "mv-rear-el34-heat",
+        "layer": "heaters",
+        "x": 753,
+        "y": 449,
+        "w": 680,
+        "h": 296,
+        "warm": true,
+        "variant": 0,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-el34-glassprint",
+        "layer": "tube-ink",
+        "x": 784,
+        "y": 565,
+        "w": 624,
+        "h": 35,
+        "variant": 0,
+        "caster": "tube-ink",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-guard",
+        "layer": "guard",
+        "x": 505,
+        "y": 436,
+        "w": 978,
+        "h": 350
+      },
+      {
+        "file": "mv-rear-rectifier-scatter",
+        "layer": "heaters",
+        "x": 545,
+        "y": 491,
+        "w": 166,
+        "h": 266,
+        "warm": true,
+        "caster": "guard",
+        "receiver": "rectifier-valve"
+      },
+      {
+        "file": "mv-rear-scatter",
+        "layer": "heaters",
+        "x": 747,
+        "y": 491,
+        "w": 697,
+        "h": 266,
+        "warm": true,
+        "variant": 1,
+        "caster": "guard",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-el34-scatter",
+        "layer": "heaters",
+        "x": 748,
+        "y": 491,
+        "w": 696,
+        "h": 271,
+        "warm": true,
+        "variant": 0,
+        "caster": "guard",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "mv-rear-rearplate",
+        "layer": "chassis",
+        "x": 121,
+        "y": 209,
+        "w": 1806,
+        "h": 243
+      },
+      {
+        "file": "mv-rear-rearplate-by-fuse",
+        "layer": "occlusion",
+        "x": 215,
+        "y": 314,
+        "w": 108,
+        "h": 103,
+        "caster": "fuse",
+        "receiver": "chassis"
+      },
+      {
+        "file": "mv-rear-rearplate-by-guard",
+        "layer": "occlusion",
+        "x": 523,
+        "y": 448,
+        "w": 949,
+        "h": 3,
+        "caster": "guard",
+        "receiver": "chassis"
+      },
+      {
+        "file": "mv-rear-fuse",
+        "layer": "fuse",
+        "x": 236,
+        "y": 316,
+        "w": 78,
+        "h": 79
+      },
+      {
+        "file": "mv-rear-feet",
+        "layer": "feet",
+        "x": 147,
+        "y": 882,
+        "w": 138,
+        "h": 66
+      },
+      {
+        "file": "mv-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1763,
+        "y": 882,
+        "w": 138,
+        "h": 66
+      },
+      {
+        "file": "mv-rear-shell",
+        "layer": "enclosure",
+        "x": 50,
+        "y": 96,
+        "w": 1948,
+        "h": 801
+      },
+      {
+        "file": "mv-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 134,
+        "w": 110,
+        "h": 115,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 784,
+        "w": 116,
+        "h": 112,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1873,
+        "y": 130,
+        "w": 124,
+        "h": 119,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1888,
+        "y": 792,
+        "w": 109,
+        "h": 104,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-straps",
+        "layer": "occlusion",
+        "x": 174,
+        "y": 104,
+        "w": 63,
+        "h": 43,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-straps-slice1",
+        "layer": "occlusion",
+        "x": 1797,
+        "y": 103,
+        "w": 84,
+        "h": 48,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 668,
+        "y": 107,
+        "w": 724,
+        "h": 42,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "mv-rear-joins",
+        "layer": "corners",
+        "x": 45,
+        "y": 129,
+        "w": 111,
+        "h": 116
+      },
+      {
+        "file": "mv-rear-joins-slice1",
+        "layer": "corners",
+        "x": 44,
+        "y": 792,
+        "w": 112,
+        "h": 110
+      },
+      {
+        "file": "mv-rear-joins-slice2",
+        "layer": "corners",
+        "x": 1892,
+        "y": 129,
+        "w": 112,
+        "h": 116
+      },
+      {
+        "file": "mv-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1892,
+        "y": 792,
+        "w": 112,
+        "h": 110
+      },
+      {
+        "file": "mv-rear-straps",
+        "layer": "straps",
+        "x": 180,
+        "y": 93,
+        "w": 54,
+        "h": 45
+      },
+      {
+        "file": "mv-rear-straps-slice1",
+        "layer": "straps",
+        "x": 1814,
+        "y": 93,
+        "w": 54,
+        "h": 45
+      },
+      {
+        "file": "mv-rear-handle",
+        "layer": "handle",
+        "x": 704,
+        "y": 17,
+        "w": 639,
+        "h": 102
+      }
+    ]
+  },
+  "triple-crown": {
+    "front": [
+      {
+        "file": "tc100-front-feet",
+        "layer": "feet",
+        "x": 122,
+        "y": 884,
+        "w": 108,
+        "h": 64
+      },
+      {
+        "file": "tc100-front-feet-slice1",
+        "layer": "feet",
+        "x": 1818,
+        "y": 884,
+        "w": 108,
+        "h": 65
+      },
+      {
+        "file": "tc100-front-shell",
+        "layer": "enclosure",
+        "x": 50,
+        "y": 102,
+        "w": 1948,
+        "h": 795
+      },
+      {
+        "file": "tc100-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 103,
+        "w": 117,
+        "h": 174,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 784,
+        "w": 151,
+        "h": 112,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1866,
+        "y": 103,
+        "w": 131,
+        "h": 145,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1889,
+        "y": 788,
+        "w": 108,
+        "h": 108,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-straps",
+        "layer": "occlusion",
+        "x": 873,
+        "y": 116,
+        "w": 303,
+        "h": 34,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 646,
+        "y": 113,
+        "w": 763,
+        "h": 38,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-shell-by-lead",
+        "layer": "cable-shadow",
+        "x": 1830,
+        "y": 707,
+        "w": 167,
+        "h": 174,
+        "caster": "input-lead",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-front-fascia",
+        "layer": "enamel",
+        "x": 304,
+        "y": 603,
+        "w": 1440,
+        "h": 223
+      },
+      {
+        "file": "tc100-front-fascia-by-jack",
+        "layer": "occlusion",
+        "x": 1643,
+        "y": 694,
+        "w": 80,
+        "h": 70,
+        "caster": "socket",
+        "receiver": "enamel"
+      },
+      {
+        "file": "tc100-front-fascia-by-lead",
+        "layer": "cable-shadow",
+        "x": 1606,
+        "y": 696,
+        "w": 137,
+        "h": 128,
+        "caster": "input-lead",
+        "receiver": "enamel"
+      },
+      {
+        "file": "tc100-front-jack",
+        "layer": "socket",
+        "x": 1650,
+        "y": 696,
+        "w": 54,
+        "h": 55
+      },
+      {
+        "file": "tc100-front-jack-by-lead",
+        "layer": "cable-shadow",
+        "x": 1651,
+        "y": 697,
+        "w": 52,
+        "h": 53,
+        "caster": "input-lead",
+        "receiver": "socket"
+      },
+      {
+        "file": "tc100-front-deck",
+        "layer": "deck",
+        "x": 121,
+        "y": 209,
+        "w": 1806,
+        "h": 245
+      },
+      {
+        "file": "tc100-front-deck-by-badge",
+        "layer": "badge-shadow",
+        "x": 776,
+        "y": 364,
+        "w": 499,
+        "h": 72,
+        "caster": "badge",
+        "receiver": "deck"
+      },
+      {
+        "file": "tc100-front-band",
+        "layer": "band",
+        "x": 121,
+        "y": 429,
+        "w": 1806,
+        "h": 397
+      },
+      {
+        "file": "tc100-front-band-by-badge",
+        "layer": "badge-shadow",
+        "x": 773,
+        "y": 434,
+        "w": 502,
+        "h": 130,
+        "caster": "badge",
+        "receiver": "band"
+      },
+      {
+        "file": "tc100-front-band-by-lead",
+        "layer": "cable-shadow",
+        "x": 1741,
+        "y": 662,
+        "w": 185,
+        "h": 163,
+        "caster": "input-lead",
+        "receiver": "band"
+      },
+      {
+        "file": "tc100-front-badge",
+        "layer": "badge",
+        "x": 797,
+        "y": 373,
+        "w": 454,
+        "h": 135
+      },
+      {
+        "file": "tc100-front-badge-by-wordmark",
+        "layer": "occlusion",
+        "x": 816,
+        "y": 374,
+        "w": 433,
+        "h": 114,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "tc100-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 803,
+        "y": 422,
+        "w": 445,
+        "h": 25,
+        "caster": "studs",
+        "receiver": "badge"
+      },
+      {
+        "file": "tc100-front-wordmark",
+        "layer": "badge-ink",
+        "x": 841,
+        "y": 391,
+        "w": 379,
+        "h": 96
+      },
+      {
+        "file": "tc100-front-studs",
+        "layer": "studs",
+        "x": 806,
+        "y": 423,
+        "w": 436,
+        "h": 20
+      },
+      {
+        "file": "tc100-front-joins",
+        "layer": "corners",
+        "x": 44,
+        "y": 96,
+        "w": 112,
+        "h": 149
+      },
+      {
+        "file": "tc100-front-joins-slice1",
+        "layer": "corners",
+        "x": 44,
+        "y": 755,
+        "w": 112,
+        "h": 147
+      },
+      {
+        "file": "tc100-front-joins-slice2",
+        "layer": "corners",
+        "x": 1892,
+        "y": 96,
+        "w": 112,
+        "h": 149
+      },
+      {
+        "file": "tc100-front-joins-slice3",
+        "layer": "corners",
+        "x": 1892,
+        "y": 755,
+        "w": 112,
+        "h": 147
+      },
+      {
+        "file": "tc100-front-joins-by-lead",
+        "layer": "cable-shadow",
+        "x": 1893,
+        "y": 795,
+        "w": 110,
+        "h": 82,
+        "caster": "input-lead",
+        "receiver": "corners"
+      },
+      {
+        "file": "tc100-front-straps",
+        "layer": "straps",
+        "x": 874,
+        "y": 111,
+        "w": 300,
+        "h": 18
+      },
+      {
+        "file": "tc100-front-straps-by-handle",
+        "layer": "handle-shadow",
+        "x": 875,
+        "y": 111,
+        "w": 298,
+        "h": 16,
+        "caster": "handle",
+        "receiver": "straps"
+      },
+      {
+        "file": "tc100-front-handle",
+        "layer": "handle",
+        "x": 680,
+        "y": 27,
+        "w": 688,
+        "h": 97
+      },
+      {
+        "file": "tc100-front-lead",
+        "layer": "input-lead",
+        "x": 1646,
+        "y": 693,
+        "w": 392,
+        "h": 136,
+        "top": true
+      }
+    ],
+    "rear": [
+      {
+        "file": "tc100-rear-feet",
+        "layer": "feet",
+        "x": 122,
+        "y": 884,
+        "w": 108,
+        "h": 64
+      },
+      {
+        "file": "tc100-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1818,
+        "y": 884,
+        "w": 108,
+        "h": 65
+      },
+      {
+        "file": "tc100-rear-shell",
+        "layer": "enclosure",
+        "x": 50,
+        "y": 102,
+        "w": 1948,
+        "h": 795
+      },
+      {
+        "file": "tc100-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 103,
+        "w": 117,
+        "h": 154,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 51,
+        "y": 785,
+        "w": 155,
+        "h": 111,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1871,
+        "y": 103,
+        "w": 126,
+        "h": 147,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1888,
+        "y": 790,
+        "w": 109,
+        "h": 106,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-shell-by-straps",
+        "layer": "occlusion",
+        "x": 873,
+        "y": 116,
+        "w": 303,
+        "h": 33,
+        "caster": "straps",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 647,
+        "y": 112,
+        "w": 762,
+        "h": 39,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tc100-rear-bay",
+        "layer": "bay",
+        "x": 121,
+        "y": 209,
+        "w": 1806,
+        "h": 297
+      },
+      {
+        "file": "tc100-rear-bay-by-tube-wires",
+        "layer": "cable-shadow",
+        "x": 158,
+        "y": 318,
+        "w": 57,
+        "h": 186,
+        "caster": "tube-wires",
+        "receiver": "bay"
+      },
+      {
+        "file": "tc100-rear-bay-by-tube-wires-slice1",
+        "layer": "cable-shadow",
+        "x": 1687,
+        "y": 312,
+        "w": 196,
+        "h": 192,
+        "caster": "tube-wires",
+        "receiver": "bay"
+      },
+      {
+        "file": "tc100-rear-transformers",
+        "layer": "transformer",
+        "x": 282,
+        "y": 211,
+        "w": 320,
+        "h": 294
+      },
+      {
+        "file": "tc100-rear-transformers-slice1",
+        "layer": "transformer",
+        "x": 1387,
+        "y": 211,
+        "w": 320,
+        "h": 294
+      },
+      {
+        "file": "tc100-rear-transformers-by-tube-wires",
+        "layer": "cable-shadow",
+        "x": 284,
+        "y": 294,
+        "w": 89,
+        "h": 210,
+        "caster": "tube-wires",
+        "receiver": "transformer"
+      },
+      {
+        "file": "tc100-rear-transformers-by-tube-wires-slice1",
+        "layer": "cable-shadow",
+        "x": 1687,
+        "y": 282,
+        "w": 19,
+        "h": 222,
+        "caster": "tube-wires",
+        "receiver": "transformer"
+      },
+      {
+        "file": "tc100-rear-transformers-by-coil-ink",
+        "layer": "occlusion",
+        "x": 367,
+        "y": 339,
+        "w": 131,
+        "h": 96,
+        "caster": "coil-ink",
+        "receiver": "transformer"
+      },
+      {
+        "file": "tc100-rear-transformers-by-coil-ink-slice1",
+        "layer": "occlusion",
+        "x": 1515,
+        "y": 364,
+        "w": 182,
+        "h": 89,
+        "caster": "coil-ink",
+        "receiver": "transformer"
+      },
+      {
+        "file": "tc100-rear-coil-ink",
+        "layer": "coil-ink",
+        "x": 370,
+        "y": 365,
+        "w": 127,
+        "h": 67
+      },
+      {
+        "file": "tc100-rear-coil-ink-slice1",
+        "layer": "coil-ink",
+        "x": 1492,
+        "y": 365,
+        "w": 127,
+        "h": 67
+      },
+      {
+        "file": "tc100-rear-tube-wires",
+        "layer": "tube-wires",
+        "x": 158,
+        "y": 325,
+        "w": 191,
+        "h": 180
+      },
+      {
+        "file": "tc100-rear-tube-wires-slice1",
+        "layer": "tube-wires",
+        "x": 1714,
+        "y": 303,
+        "w": 168,
+        "h": 202
+      },
+      {
+        "file": "tc100-rear-valves",
+        "layer": "output-valves",
+        "x": 620,
+        "y": 263,
+        "w": 680,
+        "h": 242,
+        "variant": 0
+      },
+      {
+        "file": "tc100-rear-valves-slice1",
+        "layer": "output-valves",
+        "x": 590,
+        "y": 598,
+        "w": 740,
+        "h": 9,
+        "variant": 0
+      },
+      {
+        "file": "tc100-rear-valves-by-heat",
+        "layer": "heaters",
+        "x": 628,
+        "y": 311,
+        "w": 654,
+        "h": 54,
+        "warm": true,
+        "variant": 0,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "tc100-rear-valves-by-heat-slice1",
+        "layer": "heaters",
+        "x": 634,
+        "y": 477,
+        "w": 584,
+        "h": 27,
+        "warm": true,
+        "variant": 0,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "tc100-rear-glassprint",
+        "layer": "tube-ink",
+        "x": 646,
+        "y": 376,
+        "w": 629,
+        "h": 49,
+        "variant": 0
+      },
+      {
+        "file": "tc100-rear-six-valves",
+        "layer": "output-valves",
+        "x": 614,
+        "y": 280,
+        "w": 692,
+        "h": 225,
+        "variant": 1
+      },
+      {
+        "file": "tc100-rear-six-valves-slice1",
+        "layer": "output-valves",
+        "x": 590,
+        "y": 598,
+        "w": 740,
+        "h": 9,
+        "variant": 1
+      },
+      {
+        "file": "tc100-rear-six-valves-by-six-heat",
+        "layer": "heaters",
+        "x": 615,
+        "y": 336,
+        "w": 676,
+        "h": 168,
+        "warm": true,
+        "variant": 1,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "tc100-rear-six-glassprint",
+        "layer": "tube-ink",
+        "x": 635,
+        "y": 389,
+        "w": 652,
+        "h": 49,
+        "variant": 1
+      },
+      {
+        "file": "tc100-rear-rearplate",
+        "layer": "chassis",
+        "x": 261,
+        "y": 598,
+        "w": 1527,
+        "h": 228
+      },
+      {
+        "file": "tc100-rear-rearplate-by-fuse",
+        "layer": "occlusion",
+        "x": 1625,
+        "y": 683,
+        "w": 137,
+        "h": 114,
+        "caster": "fuse",
+        "receiver": "chassis"
+      },
+      {
+        "file": "tc100-rear-rearplate-by-connections",
+        "layer": "occlusion",
+        "x": 317,
+        "y": 664,
+        "w": 780,
+        "h": 160,
+        "caster": "connections",
+        "receiver": "chassis"
+      },
+      {
+        "file": "tc100-rear-rearplate-by-trim",
+        "layer": "occlusion",
+        "x": 281,
+        "y": 648,
+        "w": 27,
+        "h": 158,
+        "caster": "trim",
+        "receiver": "chassis"
+      },
+      {
+        "file": "tc100-rear-rearplate-by-trim-slice1",
+        "layer": "occlusion",
+        "x": 1739,
+        "y": 649,
+        "w": 29,
+        "h": 163,
+        "caster": "trim",
+        "receiver": "chassis"
+      },
+      {
+        "file": "tc100-rear-connections",
+        "layer": "connections",
+        "x": 321,
+        "y": 671,
+        "w": 762,
+        "h": 134
+      },
+      {
+        "file": "tc100-rear-fuse",
+        "layer": "fuse",
+        "x": 1645,
+        "y": 693,
+        "w": 78,
+        "h": 79
+      },
+      {
+        "file": "tc100-rear-trim",
+        "layer": "trim",
+        "x": 285,
+        "y": 652,
+        "w": 22,
+        "h": 158
+      },
+      {
+        "file": "tc100-rear-trim-slice1",
+        "layer": "trim",
+        "x": 1741,
+        "y": 652,
+        "w": 22,
+        "h": 158
+      },
+      {
+        "file": "tc100-rear-band",
+        "layer": "band",
+        "x": 121,
+        "y": 501,
+        "w": 1806,
+        "h": 325
+      },
+      {
+        "file": "tc100-rear-band-by-wood-bolts",
+        "layer": "occlusion",
+        "x": 157,
+        "y": 538,
+        "w": 40,
+        "h": 264,
+        "caster": "wood-bolts",
+        "receiver": "band"
+      },
+      {
+        "file": "tc100-rear-band-by-wood-bolts-slice1",
+        "layer": "occlusion",
+        "x": 1846,
+        "y": 539,
+        "w": 46,
+        "h": 264,
+        "caster": "wood-bolts",
+        "receiver": "band"
+      },
+      {
+        "file": "tc100-rear-wood-bolts",
+        "layer": "wood-bolts",
+        "x": 161,
+        "y": 542,
+        "w": 34,
+        "h": 258
+      },
+      {
+        "file": "tc100-rear-wood-bolts-slice1",
+        "layer": "wood-bolts",
+        "x": 1853,
+        "y": 542,
+        "w": 34,
+        "h": 258
+      },
+      {
+        "file": "tc100-rear-joins",
+        "layer": "corners",
+        "x": 44,
+        "y": 96,
+        "w": 112,
+        "h": 149
+      },
+      {
+        "file": "tc100-rear-joins-slice1",
+        "layer": "corners",
+        "x": 44,
+        "y": 755,
+        "w": 112,
+        "h": 147
+      },
+      {
+        "file": "tc100-rear-joins-slice2",
+        "layer": "corners",
+        "x": 1892,
+        "y": 96,
+        "w": 112,
+        "h": 149
+      },
+      {
+        "file": "tc100-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1892,
+        "y": 755,
+        "w": 112,
+        "h": 147
+      },
+      {
+        "file": "tc100-rear-straps",
+        "layer": "straps",
+        "x": 874,
+        "y": 111,
+        "w": 300,
+        "h": 18
+      },
+      {
+        "file": "tc100-rear-straps-by-handle",
+        "layer": "handle-shadow",
+        "x": 875,
+        "y": 111,
+        "w": 298,
+        "h": 16,
+        "caster": "handle",
+        "receiver": "straps"
+      },
+      {
+        "file": "tc100-rear-handle",
+        "layer": "handle",
+        "x": 680,
+        "y": 26,
+        "w": 688,
+        "h": 97
+      }
+    ]
+  },
+  "california-tweed": {
+    "front": [
+      {
+        "file": "ctw-front-feet",
+        "layer": "feet",
+        "x": 189,
+        "y": 875,
+        "w": 122,
+        "h": 75
+      },
+      {
+        "file": "ctw-front-feet-slice1",
+        "layer": "feet",
+        "x": 1737,
+        "y": 875,
+        "w": 122,
+        "h": 75
+      },
+      {
+        "file": "ctw-front-shell",
+        "layer": "enclosure",
+        "x": 67,
+        "y": 85,
+        "w": 1914,
+        "h": 822
+      },
+      {
+        "file": "ctw-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 68,
+        "y": 86,
+        "w": 157,
+        "h": 207,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 73,
+        "y": 790,
+        "w": 154,
+        "h": 116,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1823,
+        "y": 86,
+        "w": 157,
+        "h": 175,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1849,
+        "y": 784,
+        "w": 126,
+        "h": 122,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-straps",
+        "layer": "occlusion",
+        "x": 335,
+        "y": 93,
+        "w": 73,
+        "h": 50,
+        "caster": "mounts",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-straps-slice1",
+        "layer": "occlusion",
+        "x": 1640,
+        "y": 95,
+        "w": 74,
+        "h": 48,
+        "caster": "mounts",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 653,
+        "y": 102,
+        "w": 764,
+        "h": 25,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-piping",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 106,
+        "y": 184,
+        "w": 1847,
+        "h": 690,
+        "caster": "gold-cord",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-shell-by-lead",
+        "density": 1,
+        "layer": "cable-shadow",
+        "x": 70,
+        "y": 275,
+        "w": 76,
+        "h": 532,
+        "caster": "input-lead",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-front-deck",
+        "layer": "relief",
+        "x": 125,
+        "y": 172,
+        "w": 1798,
+        "h": 359
+      },
+      {
+        "file": "ctw-front-deck-by-piping",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 126,
+        "y": 209,
+        "w": 1796,
+        "h": 321,
+        "caster": "gold-cord",
+        "receiver": "relief"
+      },
+      {
+        "file": "ctw-front-deck-by-lead",
+        "density": 1,
+        "layer": "cable-shadow",
+        "x": 133,
+        "y": 251,
+        "w": 396,
+        "h": 279,
+        "caster": "input-lead",
+        "receiver": "relief"
+      },
+      {
+        "file": "ctw-front-fascia",
+        "layer": "enamel",
+        "x": 309,
+        "y": 208,
+        "w": 1444,
+        "h": 214
+      },
+      {
+        "file": "ctw-front-fascia-by-bezel",
+        "layer": "occlusion",
+        "x": 1520,
+        "y": 270,
+        "w": 140,
+        "h": 93,
+        "caster": "lamp-socket",
+        "receiver": "enamel"
+      },
+      {
+        "file": "ctw-front-fascia-by-jack",
+        "layer": "occlusion",
+        "x": 312,
+        "y": 218,
+        "w": 123,
+        "h": 157,
+        "caster": "socket",
+        "receiver": "enamel"
+      },
+      {
+        "file": "ctw-front-fascia-by-lead",
+        "density": 1,
+        "layer": "cable-shadow",
+        "x": 312,
+        "y": 223,
+        "w": 165,
+        "h": 187,
+        "caster": "input-lead",
+        "receiver": "enamel"
+      },
+      {
+        "file": "ctw-front-print",
+        "layer": "screen-ink",
+        "x": 319,
+        "y": 212,
+        "w": 1410,
+        "h": 7
+      },
+      {
+        "file": "ctw-front-print-slice1",
+        "layer": "screen-ink",
+        "x": 330,
+        "y": 277,
+        "w": 1388,
+        "h": 127
+      },
+      {
+        "file": "ctw-front-bezel",
+        "layer": "lamp-socket",
+        "x": 1549,
+        "y": 270,
+        "w": 68,
+        "h": 69
+      },
+      {
+        "file": "ctw-front-lens",
+        "layer": "amber-lens",
+        "x": 1561,
+        "y": 284,
+        "w": 45,
+        "h": 45
+      },
+      {
+        "file": "ctw-front-jack",
+        "layer": "socket",
+        "x": 348,
+        "y": 275,
+        "w": 63,
+        "h": 64
+      },
+      {
+        "file": "ctw-front-jack-by-lead",
+        "layer": "cable-shadow",
+        "x": 349,
+        "y": 276,
+        "w": 62,
+        "h": 62,
+        "caster": "input-lead",
+        "receiver": "socket"
+      },
+      {
+        "file": "ctw-front-band",
+        "layer": "jute",
+        "x": 129,
+        "y": 521,
+        "w": 1790,
+        "h": 330
+      },
+      {
+        "file": "ctw-front-band-by-piping",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 130,
+        "y": 526,
+        "w": 1789,
+        "h": 320,
+        "caster": "gold-cord",
+        "receiver": "jute"
+      },
+      {
+        "file": "ctw-front-band-by-badge",
+        "density": 1,
+        "layer": "badge-shadow",
+        "x": 145,
+        "y": 527,
+        "w": 512,
+        "h": 252,
+        "caster": "badge",
+        "receiver": "jute"
+      },
+      {
+        "file": "ctw-front-piping",
+        "layer": "gold-cord",
+        "x": 125,
+        "y": 208,
+        "w": 1798,
+        "h": 642
+      },
+      {
+        "file": "ctw-front-piping-by-lead",
+        "layer": "cable-shadow",
+        "x": 126,
+        "y": 285,
+        "w": 105,
+        "h": 304,
+        "caster": "input-lead",
+        "receiver": "gold-cord"
+      },
+      {
+        "file": "ctw-front-badge",
+        "layer": "badge",
+        "x": 197,
+        "y": 557,
+        "w": 357,
+        "h": 132
+      },
+      {
+        "file": "ctw-front-badge-by-wordmark",
+        "layer": "occlusion",
+        "x": 198,
+        "y": 558,
+        "w": 355,
+        "h": 130,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "ctw-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 200,
+        "y": 595,
+        "w": 352,
+        "h": 48,
+        "caster": "studs",
+        "receiver": "badge"
+      },
+      {
+        "file": "ctw-front-wordmark",
+        "layer": "badge-ink",
+        "x": 224,
+        "y": 585,
+        "w": 295,
+        "h": 88
+      },
+      {
+        "file": "ctw-front-studs",
+        "layer": "studs",
+        "x": 205,
+        "y": 615,
+        "w": 339,
+        "h": 20
+      },
+      {
+        "file": "ctw-front-joins",
+        "layer": "corners",
+        "x": 61,
+        "y": 80,
+        "w": 163,
+        "h": 176
+      },
+      {
+        "file": "ctw-front-joins-slice1",
+        "layer": "corners",
+        "x": 66,
+        "y": 801,
+        "w": 113,
+        "h": 111
+      },
+      {
+        "file": "ctw-front-joins-slice2",
+        "layer": "corners",
+        "x": 1824,
+        "y": 80,
+        "w": 163,
+        "h": 176
+      },
+      {
+        "file": "ctw-front-joins-slice3",
+        "layer": "corners",
+        "x": 1869,
+        "y": 801,
+        "w": 113,
+        "h": 111
+      },
+      {
+        "file": "ctw-front-straps",
+        "layer": "mounts",
+        "x": 335,
+        "y": 90,
+        "w": 72,
+        "h": 52
+      },
+      {
+        "file": "ctw-front-straps-slice1",
+        "layer": "mounts",
+        "x": 1641,
+        "y": 90,
+        "w": 72,
+        "h": 52
+      },
+      {
+        "file": "ctw-front-handle",
+        "layer": "handle",
+        "x": 702,
+        "y": 50,
+        "w": 644,
+        "h": 73
+      },
+      {
+        "file": "ctw-front-lead",
+        "layer": "input-lead",
+        "x": 20,
+        "y": 273,
+        "w": 395,
+        "h": 412,
+        "top": true
+      }
+    ],
+    "rear": [
+      {
+        "file": "ctw-rear-feet",
+        "layer": "feet",
+        "x": 189,
+        "y": 875,
+        "w": 122,
+        "h": 75
+      },
+      {
+        "file": "ctw-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1737,
+        "y": 875,
+        "w": 122,
+        "h": 75
+      },
+      {
+        "file": "ctw-rear-shell",
+        "layer": "enclosure",
+        "x": 67,
+        "y": 85,
+        "w": 1914,
+        "h": 822
+      },
+      {
+        "file": "ctw-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 68,
+        "y": 86,
+        "w": 157,
+        "h": 205,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 73,
+        "y": 738,
+        "w": 150,
+        "h": 168,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1823,
+        "y": 86,
+        "w": 157,
+        "h": 177,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1854,
+        "y": 794,
+        "w": 121,
+        "h": 112,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-straps",
+        "layer": "occlusion",
+        "x": 335,
+        "y": 95,
+        "w": 72,
+        "h": 48,
+        "caster": "mounts",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-straps-slice1",
+        "layer": "occlusion",
+        "x": 1640,
+        "y": 93,
+        "w": 78,
+        "h": 53,
+        "caster": "mounts",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-shell-by-handle",
+        "layer": "handle-shadow",
+        "x": 654,
+        "y": 102,
+        "w": 762,
+        "h": 32,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ctw-rear-bay",
+        "layer": "valve-bay",
+        "x": 131,
+        "y": 529,
+        "w": 1786,
+        "h": 332
+      },
+      {
+        "file": "ctw-rear-bay-by-transformers",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 480,
+        "y": 531,
+        "w": 289,
+        "h": 103,
+        "caster": "transformer",
+        "receiver": "valve-bay"
+      },
+      {
+        "file": "ctw-rear-bay-by-tank",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 388,
+        "y": 615,
+        "w": 1242,
+        "h": 232,
+        "caster": "spring-pan",
+        "receiver": "valve-bay"
+      },
+      {
+        "file": "ctw-rear-bay-by-valves",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 579,
+        "y": 530,
+        "w": 898,
+        "h": 193,
+        "caster": "output-valves",
+        "receiver": "valve-bay"
+      },
+      {
+        "file": "ctw-rear-bay-by-harness",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 689,
+        "y": 531,
+        "w": 205,
+        "h": 94,
+        "caster": "tube-wires",
+        "receiver": "valve-bay"
+      },
+      {
+        "file": "ctw-rear-bay-by-harness-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 499,
+        "y": 825,
+        "w": 1023,
+        "h": 22,
+        "caster": "tube-wires",
+        "receiver": "valve-bay"
+      },
+      {
+        "file": "ctw-rear-tank",
+        "layer": "spring-pan",
+        "x": 454,
+        "y": 709,
+        "w": 1140,
+        "h": 124
+      },
+      {
+        "file": "ctw-rear-tank-by-harness",
+        "layer": "occlusion",
+        "x": 517,
+        "y": 716,
+        "w": 988,
+        "h": 115,
+        "caster": "tube-wires",
+        "receiver": "spring-pan"
+      },
+      {
+        "file": "ctw-rear-harness",
+        "layer": "tube-wires",
+        "x": 536,
+        "y": 401,
+        "w": 945,
+        "h": 428
+      },
+      {
+        "file": "ctw-rear-transformers",
+        "layer": "transformer",
+        "x": 430,
+        "y": 394,
+        "w": 269,
+        "h": 207
+      },
+      {
+        "file": "ctw-rear-transformers-slice1",
+        "layer": "transformer",
+        "x": 1442,
+        "y": 412,
+        "w": 182,
+        "h": 152
+      },
+      {
+        "file": "ctw-rear-valves",
+        "layer": "output-valves",
+        "x": 684,
+        "y": 419,
+        "w": 680,
+        "h": 241
+      },
+      {
+        "file": "ctw-rear-heat",
+        "layer": "heaters",
+        "x": 688,
+        "y": 512,
+        "w": 671,
+        "h": 147,
+        "warm": true,
+        "caster": "heaters",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "ctw-rear-glassprint",
+        "layer": "tube-ink",
+        "x": 717,
+        "y": 536,
+        "w": 609,
+        "h": 33,
+        "caster": "tube-ink",
+        "receiver": "output-valves"
+      },
+      {
+        "file": "ctw-rear-rearplate",
+        "layer": "chassis",
+        "x": 293,
+        "y": 163,
+        "w": 1462,
+        "h": 286
+      },
+      {
+        "file": "ctw-rear-rearplate-by-fuse",
+        "layer": "occlusion",
+        "x": 417,
+        "y": 210,
+        "w": 160,
+        "h": 161,
+        "caster": "fuse",
+        "receiver": "chassis"
+      },
+      {
+        "file": "ctw-rear-rearplate-by-jacks",
+        "layer": "occlusion",
+        "x": 617,
+        "y": 231,
+        "w": 345,
+        "h": 129,
+        "caster": "jack-plate",
+        "receiver": "chassis"
+      },
+      {
+        "file": "ctw-rear-rearplate-by-jacks-slice1",
+        "layer": "occlusion",
+        "x": 1243,
+        "y": 231,
+        "w": 362,
+        "h": 125,
+        "caster": "jack-plate",
+        "receiver": "chassis"
+      },
+      {
+        "file": "ctw-rear-fuse",
+        "layer": "fuse",
+        "x": 460,
+        "y": 274,
+        "w": 65,
+        "h": 65
+      },
+      {
+        "file": "ctw-rear-jacks",
+        "layer": "jack-plate",
+        "x": 651,
+        "y": 275,
+        "w": 885,
+        "h": 63
+      },
+      {
+        "file": "ctw-rear-rearboard",
+        "layer": "rear-panel",
+        "x": 124,
+        "y": 163,
+        "w": 1801,
+        "h": 370
+      },
+      {
+        "file": "ctw-rear-rearboard-by-rear-screws",
+        "layer": "occlusion",
+        "x": 126,
+        "y": 209,
+        "w": 85,
+        "h": 282,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ctw-rear-rearboard-by-rear-screws-slice1",
+        "layer": "occlusion",
+        "x": 1857,
+        "y": 209,
+        "w": 65,
+        "h": 286,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ctw-rear-rear-screws",
+        "layer": "rear-screws",
+        "x": 148,
+        "y": 232,
+        "w": 34,
+        "h": 251
+      },
+      {
+        "file": "ctw-rear-rear-screws-slice1",
+        "layer": "rear-screws",
+        "x": 1866,
+        "y": 232,
+        "w": 34,
+        "h": 251
+      },
+      {
+        "file": "ctw-rear-joins",
+        "layer": "corners",
+        "x": 61,
+        "y": 80,
+        "w": 163,
+        "h": 176
+      },
+      {
+        "file": "ctw-rear-joins-slice1",
+        "layer": "corners",
+        "x": 66,
+        "y": 801,
+        "w": 113,
+        "h": 111
+      },
+      {
+        "file": "ctw-rear-joins-slice2",
+        "layer": "corners",
+        "x": 1824,
+        "y": 80,
+        "w": 163,
+        "h": 176
+      },
+      {
+        "file": "ctw-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1869,
+        "y": 801,
+        "w": 113,
+        "h": 111
+      },
+      {
+        "file": "ctw-rear-straps",
+        "layer": "mounts",
+        "x": 335,
+        "y": 90,
+        "w": 72,
+        "h": 52
+      },
+      {
+        "file": "ctw-rear-straps-slice1",
+        "layer": "mounts",
+        "x": 1641,
+        "y": 90,
+        "w": 72,
+        "h": 52
+      },
+      {
+        "file": "ctw-rear-handle",
+        "layer": "handle",
+        "x": 702,
+        "y": 50,
+        "w": 644,
+        "h": 73
+      }
+    ]
+  },
+  "ibanez-ts9": {
+    "front": [
+      {
+        "file": "ts9-front-dc",
+        "layer": "dc-socket",
+        "x": 603,
+        "y": 69,
+        "w": 151,
+        "h": 60,
+        "sizes": [
+          38,
+          66,
+          113,
+          189
+        ]
+      },
+      {
+        "file": "ts9-front-output",
+        "layer": "ts-out",
+        "x": 39,
+        "y": 884,
+        "w": 77,
+        "h": 238,
+        "sizes": [
+          19,
+          34,
+          58,
+          96
+        ]
+      },
+      {
+        "file": "ts9-front-input",
+        "layer": "ts-in",
+        "x": 1164,
+        "y": 888,
+        "w": 77,
+        "h": 230,
+        "sizes": [
+          19,
+          34,
+          58,
+          96
+        ]
+      },
+      {
+        "file": "ts9-front-shell",
+        "layer": "enclosure",
+        "x": 112,
+        "y": 81,
+        "w": 1056,
+        "h": 1980,
+        "sizes": [
+          264,
+          462,
+          792,
+          1320
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-ports",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 113,
+        "y": 922,
+        "w": 6,
+        "h": 200,
+        "caster": "ts-out",
+        "receiver": "enclosure",
+        "sizes": [
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-ports-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1159,
+        "y": 796,
+        "w": 8,
+        "h": 315,
+        "caster": "ts-in",
+        "receiver": "enclosure",
+        "sizes": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-bezel",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 113,
+        "y": 900,
+        "w": 1054,
+        "h": 1132,
+        "caster": "pedal-trim",
+        "receiver": "enclosure",
+        "sizes": [
+          264,
+          461,
+          791
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-lens",
+        "layer": "occlusion",
+        "x": 572,
+        "y": 121,
+        "w": 138,
+        "h": 151,
+        "caster": "ts-diode",
+        "receiver": "enclosure",
+        "sizes": [
+          35,
+          60,
+          104,
+          173
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-reflection",
+        "density": 1,
+        "layer": "shoulder-return",
+        "x": 159,
+        "y": 721,
+        "w": 962,
+        "h": 156,
+        "caster": "knob",
+        "receiver": "enclosure",
+        "sizes": [
+          241,
+          421,
+          722
+        ]
+      },
+      {
+        "file": "ts9-front-shell-by-lit",
+        "layer": "led-spill",
+        "x": 470,
+        "y": 82,
+        "w": 340,
+        "h": 255,
+        "warm": true,
+        "caster": "ts-light",
+        "receiver": "enclosure",
+        "sizes": [
+          85,
+          149,
+          255,
+          425
+        ]
+      },
+      {
+        "file": "ts9-front-scales",
+        "layer": "scales",
+        "x": 146,
+        "y": 154,
+        "w": 988,
+        "h": 536,
+        "sizes": [
+          247,
+          432,
+          741,
+          1235
+        ]
+      },
+      {
+        "file": "ts9-front-legends",
+        "layer": "print",
+        "x": 583,
+        "y": 343,
+        "w": 114,
+        "h": 38,
+        "sizes": [
+          29,
+          50,
+          86,
+          143
+        ]
+      },
+      {
+        "file": "ts9-front-legends-slice1",
+        "layer": "print",
+        "x": 277,
+        "y": 508,
+        "w": 728,
+        "h": 38,
+        "sizes": [
+          182,
+          319,
+          546,
+          910
+        ]
+      },
+      {
+        "file": "ts9-front-lens",
+        "layer": "ts-diode",
+        "x": 595,
+        "y": 142,
+        "w": 90,
+        "h": 91,
+        "sizes": [
+          23,
+          39,
+          68,
+          113
+        ]
+      },
+      {
+        "file": "ts9-front-lit",
+        "layer": "ts-light",
+        "x": 595,
+        "y": 142,
+        "w": 90,
+        "h": 91,
+        "warm": true,
+        "sizes": [
+          23,
+          39,
+          68,
+          113
+        ]
+      },
+      {
+        "file": "ts9-front-seat",
+        "layer": "key-well",
+        "x": 239,
+        "y": 1427,
+        "w": 802,
+        "h": 505,
+        "sizes": [
+          201,
+          351,
+          602,
+          1003
+        ]
+      },
+      {
+        "file": "ts9-front-bezel",
+        "layer": "pedal-trim",
+        "x": 171,
+        "y": 953,
+        "w": 937,
+        "h": 1021,
+        "sizes": [
+          234,
+          410,
+          703,
+          1171
+        ]
+      },
+      {
+        "file": "ts9-front-bezel-by-nameplate",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 190,
+        "y": 972,
+        "w": 900,
+        "h": 461,
+        "caster": "badge",
+        "receiver": "pedal-trim",
+        "sizes": [
+          225,
+          394,
+          675
+        ]
+      },
+      {
+        "file": "ts9-front-pins",
+        "layer": "fulcrum",
+        "x": 171,
+        "y": 1386,
+        "w": 938,
+        "h": 245,
+        "sizes": [
+          235,
+          410,
+          704,
+          1173
+        ]
+      },
+      {
+        "file": "ts9-front-nameplate",
+        "layer": "badge",
+        "x": 224,
+        "y": 1016,
+        "w": 832,
+        "h": 378,
+        "sizes": [
+          208,
+          364,
+          624,
+          1040
+        ]
+      },
+      {
+        "file": "ts9-front-brand",
+        "layer": "badge-ink",
+        "x": 379,
+        "y": 1064,
+        "w": 522,
+        "h": 124,
+        "sizes": [
+          131,
+          228,
+          392,
+          653
+        ]
+      },
+      {
+        "file": "ts9-front-ident",
+        "layer": "model-ink",
+        "x": 365,
+        "y": 1206,
+        "w": 550,
+        "h": 146,
+        "sizes": [
+          138,
+          241,
+          413,
+          688
+        ]
+      },
+      {
+        "file": "ts9-front-directions",
+        "layer": "io-print",
+        "x": 237,
+        "y": 1032,
+        "w": 76,
+        "h": 65,
+        "sizes": [
+          19,
+          33,
+          57,
+          95
+        ]
+      },
+      {
+        "file": "ts9-front-directions-slice1",
+        "layer": "io-print",
+        "x": 967,
+        "y": 1032,
+        "w": 77,
+        "h": 64,
+        "sizes": [
+          19,
+          34,
+          58,
+          96
+        ]
+      },
+      {
+        "file": "ts9-front-bounce",
+        "layer": "well-return",
+        "x": 128,
+        "y": 1360,
+        "w": 1024,
+        "h": 752,
+        "cells": 3,
+        "sizes": [
+          256,
+          448
+        ],
+        "density": 0.75
+      },
+      {
+        "file": "ts9-front-button",
+        "layer": "zinc-pad",
+        "x": 208,
+        "y": 1392,
+        "w": 864,
+        "h": 592,
+        "cells": 3,
+        "sizes": [
+          216,
+          378,
+          648
+        ],
+        "density": 1.5
+      },
+      {
+        "file": "ts9-front-ribs",
+        "layer": "pad-treads",
+        "x": 208,
+        "y": 1392,
+        "w": 864,
+        "h": 592,
+        "cells": 3,
+        "sizes": [
+          216,
+          378,
+          648
+        ],
+        "density": 1.5
+      }
+    ]
+  }
+}

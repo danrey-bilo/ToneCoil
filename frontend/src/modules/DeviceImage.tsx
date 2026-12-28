@@ -1,6 +1,10 @@
+import { isCabinetStudy } from './hardware/cabinetStudies';
+import './hardware/cabinet-card.css';
 import { memo, useState, type CSSProperties } from 'react';
 import { JetCard } from './hardware/JetCard';
 import { PowerballCard } from './hardware/PowerballCard';
+import { hasStudyCard, StudyCard } from './hardware/StudyCard';
+import { MarkIICCard } from './hardware/MarkIICCard';
 import { VH4Card } from './hardware/VH4Card';
 import { JazzCard } from './hardware/JazzCard';
 import { HiampCard } from './hardware/HiampCard';
@@ -24,6 +28,12 @@ export const DeviceImage = memo(function DeviceImage({ id, src, thumbnail, class
   const card = art?.slug;
   if (card === 'jazz-combo' && boardValues && unavailable !== id) {
     return <JazzCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card && hasStudyCard(card) && boardValues && unavailable !== id) {
+    return <StudyCard name={card} className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card === 'mark-iic-plus' && boardValues && unavailable !== id) {
+    return <MarkIICCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
   }
   if (card === 'vh4' && boardValues && unavailable !== id) {
     return <VH4Card className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
@@ -53,7 +63,7 @@ export const DeviceImage = memo(function DeviceImage({ id, src, thumbnail, class
     return <OctaveCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
   }
   if (art)
-    return <img className={className} data-card={art.slug} src={art.src}
+    return <img className={className} data-card={art.slug} data-cabinet-study={isCabinetStudy(art.slug)||undefined} src={art.src}
       alt="" loading={instance ? 'eager' : 'lazy'} decoding="async" draggable={false}/>;
   return <PackageImage instance={instance} src={src} thumbnail={thumbnail} className={className}/>;
 });

@@ -190,7 +190,7 @@ void checkFactory()
         require(device.revision.length() == 64 && !ids.contains(device.id), "Incorrect identity");
         ids.add(device.id);
     }
-    require(devices.size() == 31, "Incomplete factory catalog");
+    require(devices.size() == 40, "Incomplete factory catalog");
     require(PackageLibrary::artworkFor("/factory/tweed-custom/hardware/vintage.webp").size > 0,
             "Missing Tweed rotary artwork");
     require(PackageLibrary::artworkFor("/factory/hardware/parts/crown.webp").size > 0,
@@ -201,7 +201,7 @@ void checkFactory()
     checkProgramCache(library, devices);
     const auto root = library.presetDirectory();
     const auto index = presetCatalog::available(root, ids, {});
-    require(index.files.size() == 53, "Incomplete preset catalog");
+    require(index.files.size() == 62, "Incomplete preset catalog");
     {
         juce::WaitableEvent complete;
         presetCatalog::Scanner scanner([&] { complete.signal(); });

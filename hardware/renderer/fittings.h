@@ -58,7 +58,7 @@ inline void flipSwitch(Scene& scene,bool mini,float fraction,bool horizontal=fal
 // Heavy two-position nickel toggle on the Mark III. The thin retaining
 // washer only peeks out at the flats. Two rolled threads separate the
 // chamfered nut from the bright mouth of the bushing.
-inline void markToggle(Scene& scene,float fraction,bool mains) {
+inline void markToggle(Scene& scene,float fraction,bool mains,bool horizontal=false) {
     washer(scene,mains?104.5f:100.5f,6.1f,M::Steel);
     hexNut(scene,112.3f,6.7f,mains?28.35f:25.9f,66.1f,M::Nickel,mains?.461f:.136f);
     turned(scene,M::Ring,{{51,12},{64.7f,12},{65.1f,32},{63.1f,33.8f},
@@ -71,9 +71,10 @@ inline void markToggle(Scene& scene,float fraction,bool mains) {
     turned(scene,M::Gasket,{{0,30},{41,30},{41,38},{38,41},{33,44},{25,46},{16,47},{0,47}});
     // The pivot stays in the socket throughout the throw. Camera parallax
     // and a slight cant are independent of handle rotation.
-    const float a=mains ? mix(-.652f,.554f,fraction) : mix(-.668f,.518f,fraction);
+    const float a=horizontal ? mix(-.582f,.582f,fraction) : mains ? mix(-.652f,.554f,fraction) : mix(-.668f,.518f,fraction);
     const auto pivot=[=](V p){
         const V q=p.pitch(a);
+        if(horizontal) return V{q.y,-q.x-.049f*q.z,q.z+36};
         return V{q.x+(mains?.06f:.029f)*q.z,q.y,q.z+36};
     };
     lathe(scene,mains?M::Chrome:M::Polished,{{0,-6},{20.5f,-6},{22,1},{22.55f,13},

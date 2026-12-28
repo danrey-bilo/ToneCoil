@@ -1,0 +1,283 @@
+{
+  "id": "a1dd6217-0084-5c91-9a8a-7aebc830d19f",
+  "name": "Mesa/Boogie Road King Vintage 4×12",
+  "family": "Cab",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "mic.a.x",
+      "name": "Микрофон A · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.a.y",
+      "name": "Микрофон A · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.x",
+      "name": "Микрофон B · X",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "mic.b.y",
+      "name": "Микрофон B · Y",
+      "kind": "control",
+      "unit": "",
+      "min": -1,
+      "max": 1,
+      "step": 0,
+      "value": -1
+    },
+    {
+      "key": "cab.profile",
+      "name": "Профиль кабинета",
+      "kind": "choice",
+      "items": [
+        "10320 A · Triple Edgy",
+        "10324 A · Triple Trick",
+        "10323 A · Triple Strum"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.a",
+      "name": "Микрофон A",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 87 · X -0.5544564 Y 0.5586452 D 0.273002 A 0 Sp 0 · 10320A",
+        "Condenser 414 · X -0.4340752 Y 0.6665068 D 0.131415 A 0 Sp 3 · 10320A",
+        "Condenser 414 · X -0.5457144 Y 0.8085716 D 0.00429511 A 0 Sp 0 · 10324A",
+        "Condenser 87 · X -0.2714284 Y 0.82 D 0.131415 A 0 Sp 1 · 10324A",
+        "Condenser 414 · X -0.5785044 Y 0.648286 D 0.413031 A 0 Sp 2 · 10323A",
+        "Condenser 87 · X -0.2714284 Y 0.82 D 0.131415 A 0 Sp 1 · 10323A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "mic.b",
+      "name": "Микрофон B",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Condenser 87 · X 0.4455436 Y -0.4413548 D 0.273002 A 0 Sp 0 · 10320A",
+        "Condenser 414 · X 0.5659248 Y -0.3334932 D 0.131415 A 0 Sp 3 · 10320A",
+        "Condenser 414 · X 0.4542856 Y -0.1914284 D 0.00429511 A 0 Sp 0 · 10324A",
+        "Condenser 87 · X 0.7285716 Y -0.18 D 0.131415 A 0 Sp 1 · 10324A",
+        "Condenser 414 · X 0.4214956 Y -0.351714 D 0.413031 A 0 Sp 2 · 10323A",
+        "Condenser 87 · X 0.7285716 Y -0.18 D 0.131415 A 0 Sp 1 · 10323A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "room.capture",
+      "name": "Комната",
+      "kind": "choice",
+      "items": [
+        "From profile",
+        "Off",
+        "Mid Studio · Condenser 87 · 10320A",
+        "Small Studio · Condenser 87 · 10324A",
+        "Garage · Condenser 87 · 10323A"
+      ],
+      "value": 0
+    },
+    {
+      "key": "capture.start",
+      "name": "Состояние при запуске",
+      "kind": "choice",
+      "items": [
+        "Captured startup",
+        "After original silent warm-up"
+      ],
+      "value": 1
+    },
+    {
+      "key": "mic.a.db",
+      "name": "Микрофон A · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    },
+    {
+      "key": "mic.b.db",
+      "name": "Микрофон B · Уровень",
+      "kind": "control",
+      "unit": "dB",
+      "min": -62,
+      "max": 6,
+      "step": 0.1,
+      "value": -62
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "instance": "108",
+  "tile": {
+    "width": 146,
+    "height": 170
+  },
+  "accent": "#deb177",
+  "panel": {
+    "schema": 1,
+    "accent": "#deb177",
+    "tile": {
+      "width": 146,
+      "height": 170
+    },
+    "equipment": {
+      "kind": "cabinet",
+      "area": [
+        71,
+        76,
+        858,
+        740
+      ],
+      "speakerCircles": [
+        [
+          50,
+          50,
+          400,
+          400
+        ],
+        [
+          550,
+          550,
+          400,
+          400
+        ]
+      ],
+      "profileKey": "cab.profile",
+      "micKeys": [
+        "mic.a",
+        "mic.b"
+      ],
+      "profileMics": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "profileMicDb10": [
+        [
+          0,
+          -10
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          31,
+          30
+        ]
+      ]
+    },
+    "labels": {
+      "cab.profile": {
+        "ru": "Профиль кабинета",
+        "en": "Cabinet profile"
+      },
+      "mic.a": {
+        "ru": "Микрофон A",
+        "en": "Microphone A"
+      },
+      "mic.b": {
+        "ru": "Микрофон B",
+        "en": "Microphone B"
+      },
+      "room.capture": {
+        "ru": "Комната",
+        "en": "Room"
+      },
+      "capture.start": {
+        "ru": "Состояние при запуске"
+      },
+      "mic.a.x": {
+        "ru": "Микрофон A · X",
+        "en": "Microphone A · X"
+      },
+      "mic.a.y": {
+        "ru": "Микрофон A · Y",
+        "en": "Microphone A · Y"
+      },
+      "mic.b.x": {
+        "ru": "Микрофон B · X",
+        "en": "Microphone B · X"
+      },
+      "mic.b.y": {
+        "ru": "Микрофон B · Y",
+        "en": "Microphone B · Y"
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Microphones & room",
+          "ru": "Микрофоны и комната"
+        },
+        "controls": [
+          "cab.profile",
+          "mic.a",
+          "mic.b",
+          "room.capture"
+        ]
+      },
+      {
+        "title": {
+          "en": "Startup",
+          "ru": "Запуск"
+        },
+        "controls": [
+          "capture.start"
+        ]
+      },
+      {
+        "title": {
+          "en": "Capsule position",
+          "ru": "Положение капсюлей"
+        },
+        "controls": [
+          "mic.a.x",
+          "mic.a.y",
+          "mic.b.x",
+          "mic.b.y"
+        ]
+      }
+    ]
+  }
+}

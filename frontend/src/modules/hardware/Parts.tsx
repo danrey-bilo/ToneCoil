@@ -65,12 +65,13 @@ export function Lens({ active, color, mounting = 'diode', style, wired }: {
 // A silk-screened skirt is mechanically locked to its shaft. The 12 o'clock
 // reference is the white line printed on the fixed chassis. Use the same
 // animated DOM transform as the cap so both agree even mid-gesture.
-function Skirt({ arc }: { arc: number }) {
+function Skirt({ arc, zero }: { arc: number; zero?: boolean }) {
+  const ticks = zero ? 10 : 9;
   return <svg viewBox="-192 -192 384 384" data-layer="skirt" className="hp-skirt">
-    {Array.from({length:10},(_,i)=>
-      <g key={i} transform={'rotate('+arc*(.5-i/9)+')'}>
-        <text y="-66.8" textAnchor="middle" fill="#efe9db" fontSize="23" textLength={i===9?24:12.9} lengthAdjust="spacingAndGlyphs">{i+1}</text>
-        {i<9 && <path transform={'rotate('+(-arc/18)+')'} d="M0 -79v5" strokeWidth="1.75" stroke="#cec5b3"/>}
+    {Array.from({length:ticks+1},(_,i)=>
+      <g key={i} transform={'rotate('+arc*(.5-i/ticks)+')'}>
+        <text y="-66.8" textAnchor="middle" fill="#efe9db" fontSize="23" textLength={i===ticks?24:12.9} lengthAdjust="spacingAndGlyphs">{zero?i:i+1}</text>
+        {i<ticks && <path transform={'rotate('+(-arc/(2*ticks))+')'} d="M0 -79v5" strokeWidth="1.75" stroke="#cec5b3"/>}
       </g>)}
   </svg>;
 }
@@ -88,7 +89,7 @@ export const DialImage = memo(function DialImage({ spec, amount, dragging, selec
   return <span className="hp-dial" data-dial={spec.dial}
     data-angle={degrees.toFixed(3)} data-light-offset={spec.lightOffset} data-datum={spec.datum} data-layer="knob" aria-hidden="true">
     <PartView id={spec.dial!} angle={degrees} lightOffset={spec.lightOffset} duration={dragging?0:undefined} selector={selector}>
-      {spec.dial==='skirted' && <Skirt arc={spec.arc??270}/>}
+      {spec.dial==='skirted' && <Skirt arc={spec.arc??270} zero={spec.skirtZero}/>}
     </PartView>
   </span>;
 });

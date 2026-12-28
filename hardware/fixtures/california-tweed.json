@@ -1,0 +1,194 @@
+{
+  "id": "d9aa41f9-4e51-4719-929c-251d07f2f276",
+  "name": "Mesa/Boogie California Tweed 6V6 4:Forty",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Gain_CaliforniaTweed",
+      "name": "Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.260000228881836
+    },
+    {
+      "key": "Treble_CaliforniaTweed",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.159999847412109
+    },
+    {
+      "key": "Mid_CaliforniaTweed",
+      "name": "Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.300000190734863
+    },
+    {
+      "key": "Bass_CaliforniaTweed",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 2.3499999046325684
+    },
+    {
+      "key": "Presence_CaliforniaTweed",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.670000076293945
+    },
+    {
+      "key": "Reverb_CaliforniaTweed",
+      "name": "Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 1.840000033378601
+    },
+    {
+      "key": "MultiWatt",
+      "name": "Multi-Watt",
+      "kind": "choice",
+      "items": [
+        "2 W",
+        "10 W",
+        "20 W",
+        "30 W",
+        "40 W"
+      ],
+      "value": 4
+    },
+    {
+      "key": "Master_CaliforniaTweed",
+      "name": "Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 8.949999809265137
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "accent": "#e5b678",
+  "tile": {
+    "width": 244,
+    "height": 122
+  },
+  "instance": 10306,
+  "panel": {
+    "accent": "#e5b678",
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Gain_CaliforniaTweed": [
+          233,
+          152
+        ],
+        "Treble_CaliforniaTweed": [
+          308,
+          152
+        ],
+        "Mid_CaliforniaTweed": [
+          382,
+          152
+        ],
+        "Bass_CaliforniaTweed": [
+          457,
+          152
+        ],
+        "Presence_CaliforniaTweed": [
+          532,
+          152
+        ],
+        "Master_CaliforniaTweed": [
+          653,
+          152
+        ],
+        "MultiWatt": [
+          714,
+          156
+        ],
+        "Reverb_CaliforniaTweed": [
+          531,
+          649
+        ]
+      },
+      "power": [
+        817,
+        146
+      ],
+      "flip": {
+        "back": [
+          896,
+          0,
+          82,
+          29
+        ],
+        "front": [
+          896,
+          500,
+          82,
+          29
+        ]
+      }
+    },
+    "labels": {},
+    "schema": 1,
+    "tile": {
+      "width": 244,
+      "height": 122
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Front",
+          "ru": "Лицевая панель"
+        },
+        "controls": [
+          "Gain_CaliforniaTweed",
+          "Treble_CaliforniaTweed",
+          "Mid_CaliforniaTweed",
+          "Bass_CaliforniaTweed",
+          "Presence_CaliforniaTweed",
+          "Master_CaliforniaTweed",
+          "MultiWatt"
+        ]
+      },
+      {
+        "title": {
+          "en": "Rear",
+          "ru": "Задняя панель"
+        },
+        "controls": [
+          "Reverb_CaliforniaTweed"
+        ]
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { cabinetStudies } from './cabinetStudies';
 import type { Slot } from '../../api';
 import type { Design } from './design';
 import { withChanges } from './layout';
@@ -13,6 +14,11 @@ import jca100h from './panels/jca100h';
 import powerball from './panels/powerball';
 import shimmer from './panels/shimmer';
 import vh4 from './panels/vh4';
+import markV from './panels/mark-v';
+import tripleCrown from './panels/triple-crown';
+import californiaTweed from './panels/california-tweed';
+import ts9 from './panels/ibanez-ts9';
+import markIIC from './panels/mark-iic-plus';
 import markIii from './panels/mark-iii';
 import metalZone from './panels/metal-zone';
 import superSonic from './panels/super-sonic';
@@ -34,6 +40,11 @@ export const instruments = new Map<string, Design>([
   ['88d927a0-e399-4a1d-ac68-0699eee85f02', powerball],
   ['1520c0ae-a27f-4b36-a73f-942f9cd3e262', shimmer],
   ['185e9cde-535b-42ab-abd1-4fbdb52d4808', vh4],
+  ['d31154a9-8b5f-4abf-b079-d2e728d2c564', markV],
+  ['2ed4e896-6cf4-40ee-bc12-15f0c4d38b65', tripleCrown],
+  ['d9aa41f9-4e51-4719-929c-251d07f2f276', californiaTweed],
+  ['fa1de2e2-102b-4edf-b3b5-23ceaeddedf0', ts9],
+  ['6e5c01fe-e1be-4e91-8657-74718ac8cb6e', markIIC],
   ['4af9d89a-c06b-4c8f-b137-af72bc58fded', markIii],
   ['1910832b-2b47-46ff-b14c-46ec168e50e6', metalZone],
   ['f4b89ab3-8ca6-44ee-b90b-a570040c8a3d', superSonic],
@@ -54,6 +65,8 @@ export const cabinets = new Map<string,string>([
   ['4c9e667b-932a-42e3-a5d8-a9d9374c9959', 'twin'],
   ['0e5b27bd-927f-42ba-976a-7ac7a368c20b', 'jazz-combo'],
 ]);
+
+for (const [slug, placement] of Object.entries(cabinetStudies)) cabinets.set(placement.id,slug);
 
 export function drawingFor(slot: Slot | undefined) {
   if (!slot) return undefined;

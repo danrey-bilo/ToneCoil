@@ -1,0 +1,42 @@
+{
+  "brand": "MESA/Boogie",
+  "title": "Road King 2×12",
+  "subtitle": "HORIZONTAL · DUAL CABINET",
+  "accent": "#bec4c9",
+  "shell": "rk21-front-shell",
+  "edge": 959,
+  "stand": {
+    "width": 181,
+    "left": 0.206,
+    "right": 0.232,
+    "side": 66,
+    "foot": 14,
+    "axial": true,
+    "sweep": 16,
+    "bore": 3.37,
+    "guide": 65,
+    "flag": true
+  },
+  "slug": "road-king-212",
+  "folder": "Road-King-2x12",
+  "cabinet": true,
+  "mics": [
+    "dynamic-57",
+    "condenser-87"
+  ],
+  "stock": [
+    "axial-dynamic-57"
+  ],
+  "anchor": 5,
+  "profiles": [
+    "10303 A · Juicy",
+    "10313 A · Mark's Other Side",
+    "10295 A · Clean Center & The Dirty Sides",
+    "10311 A · Mark V Almost Clean",
+    "10316 A · R&R",
+    "10318 A · Triple Crunch",
+    "10326 A · VXV",
+    "10317 A · The Three Brothers"
+  ],
+  "speaker": "Celestion C90 + Vintage 30"
+}

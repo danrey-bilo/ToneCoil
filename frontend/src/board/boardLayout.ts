@@ -46,7 +46,10 @@ export function cardInset(effect: Effect, size: Pick<Box,'width'|'height'>) {
   // A calibrated stereo pair uses the same overlap on both sides.
   // On wide heads the generic padding pushes the whole first dash
   // under the shell. Its following space may then reach the edge.
-  const measured=padding + card.margin * scale + 6;
+  // A lead curving around the side wall can cross the dash before the
+  // wall itself. Keep both intersections within the same opaque dash.
+  const overlap = 'overlap' in card ? card.overlap : 6;
+  const measured=padding + card.margin * scale + overlap;
   return Math.min(size.width / 2, cardStopsDash(effect)?measured:Math.max(fallback,measured));
 }
 

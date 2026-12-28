@@ -5,6 +5,8 @@ import { CompactCasting, CompactTread, hasCompactCasting } from './CompactHardwa
 import { TubeDriver } from './TubeDriver';
 import { JVMHead } from './JVMHead';
 import { JazzHead } from './JazzHead';
+import { hasStudy, StudyHead } from './StudyHead';
+import { MarkIICHead } from './MarkIICHead';
 import { VH4Head } from './VH4Head';
 import { PowerballHead } from './PowerballHead';
 import { JetHead } from './JetHead';
@@ -145,9 +147,9 @@ function Fixture({ fixture: { type, x, y, d }, prefix, carvin }: { fixture: Page
   </g>;
 }
 
-type FaceProps = { embedded?:boolean; powered?:boolean; design: Design; page: Page; art: string; fail(): void };
+type FaceProps = { valveSet?:number; embedded?:boolean; powered?:boolean; design: Design; page: Page; art: string; fail(): void };
 
-export const Faceplate = memo(function Faceplate({ embedded, design, page, art, powered, fail }: FaceProps) {
+export const Faceplate = memo(function Faceplate({ valveSet, embedded, design, page, art, powered, fail }: FaceProps) {
   const prefix='hp'+useId().replace(/[^a-zA-Z0-9]/g,'')+'-';
   const url=(key:string) => 'url(#'+prefix+key+')';
   const { width, height }=design;
@@ -175,6 +177,8 @@ export const Faceplate = memo(function Faceplate({ embedded, design, page, art, 
     </defs>}
     {design.slug==='tube-driver' ? <TubeDriver page={page} prefix={prefix} fail={fail}/> :
      design.slug==='jazz-combo' ? <JazzHead embedded={embedded} fail={fail}/> :
+     hasStudy(design.slug) ? <StudyHead slug={design.slug} valveSet={valveSet} offset={design.pages.length>1 && crop[1]>=height/2 ? height/2 : 0} powered={!!powered} fail={fail}/> :
+     design.slug==='mark-iic-plus' ? <MarkIICHead rear={crop[1]>=960} powered={!!powered} fail={fail}/> :
      design.slug==='vh4' ? <VH4Head fail={fail}/> :
      design.slug==='powerball' ? <PowerballHead lit={!!powered} fail={fail}/> :
      design.slug==='jca100h' ? <JetHead prefix={prefix} fail={fail}/> :
@@ -214,6 +218,8 @@ export const Faceplate = memo(function Faceplate({ embedded, design, page, art, 
     </g>}
     {design.slug!=='tube-driver' && design.slug!=='ultimate-octave' && design.slug!=='shimmer' && <Artwork prefix={prefix} page={still} design={design} art={art}/>}
     {design.slug==='super-sonic' && <SonicScript/>}
+    {hasStudy(design.slug) && <StudyHead slug={design.slug} valveSet={valveSet} offset={design.pages.length>1 && crop[1]>=height/2 ? height/2 : 0} top powered={!!powered} fail={fail}/>}
+    {design.slug==='mark-iic-plus' && <MarkIICHead rear={crop[1]>=960} leads powered={!!powered} fail={fail}/>}
   </svg>
   {design.slug==='mark-iii' && crop[1]>0 && <MarkOutput prefix={prefix} art={art}/>}
   {moving && hasCompactCasting(design.slug) &&

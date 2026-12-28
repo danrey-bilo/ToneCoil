@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useCallback, useState, type CSSProperties, type SyntheticEvent, type PointerEvent } from 'react';
 import { needsModuleRelease, send, type EquipmentPoint, type EquipmentPart, type EquipmentPresentation, type EquipmentRect, type Field, type Slot, type Translate } from '../api';
 import { Rotary } from './Rotary';
 import { useFieldEdit } from './useFieldEdit';
@@ -14,6 +14,7 @@ import { drawingFor, instruments } from './hardware/registry';
 import { Instrument } from './hardware/Instrument';
 import { CabinetArt } from './hardware/CabinetArt';
 import { baffleFor } from './hardware/baffles';
+import { isCabinetStudy } from './hardware/cabinetStudies';
 import './equipment.css';
 
 export function equipmentFor(slot: Slot | undefined) {
@@ -166,6 +167,27 @@ type PanelProps = {
   selectors?: Map<string, number>;
 };
 
+// Explicit focus keeps arrow controls available after a captured drag.
+// Chromium can inherit the previous keyboard ring on that same focus call.
+function microphoneFocus(event: SyntheticEvent<HTMLDivElement>) {
+  if (!(event.target instanceof Element)) return;
+  const control = event.target.closest('.mic-fader, .hp-rig');
+  if (!control) return;
+  if (event.type === 'keydown' && control.matches("[data-moving], [data-dragging='true']")) return;
+  control.toggleAttribute('data-pointer-focus', event.type === 'pointerdown');
+}
+
+const microphoneFocusEvents = {
+  // Emulated mouse hover may linger on the last strip after a touchscreen
+  // gesture. Use the actual pointing device on hybrid displays.
+  onPointerOverCapture: (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.toggleAttribute('data-touch', event.pointerType === 'touch');
+  },
+  onPointerDownCapture: microphoneFocus,
+  onKeyDownCapture: microphoneFocus,
+  onBlurCapture: microphoneFocus
+};
+
 function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generation, tr, magnified, levelsHidden, selectors, drawing: override }: PanelProps & {
   equipment: EquipmentPart; art?: string; spriteSheet?: string; cropTop?: number;
 }) {
@@ -173,6 +195,7 @@ function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generat
   const [menu, setMenu] = useState<MicPicker>();
   const [failedArt, setFailedArt] = useState<string>();
   const [ratio, setRatio] = useState(equipment.kind === 'amp' ? 4 : 4 / 3);
+  const failCabinet=useCallback(()=>setFailedArt(art),[art]);
   if (!art || failedArt === art) return <div className="equipment-retry">
     <p role="alert">{tr('equipment.artworkUnavailable')}</p>
     {art && <button type="button" onClick={() => setFailedArt(undefined)}>{tr('common.retry')}</button>}
@@ -193,7 +216,7 @@ function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generat
       } as CSSProperties}>
       <div className="equipment-frame" style={{ height: 100 / visible + '%', top: -100 * top / visible + '%' }}>
         {baffle && equipment.kind==='cabinet' ?
-          <CabinetArt face={baffle} art={art} fail={()=>setFailedArt(art)}/> :
+          <CabinetArt face={baffle} art={art} fail={failCabinet}/> :
           <img src={art} alt={slot.name} draggable={false} onError={() => setFailedArt(art)}
           onLoad={event => {
             const { naturalWidth, naturalHeight } = event.currentTarget;
@@ -227,7 +250,8 @@ function EquipmentFace({ slot, equipment, art, spriteSheet, cropTop = 0, generat
       fitOnResize={!!baffle}>{body}</EquipmentViewport>;
   }
   if (equipment.kind !== 'cabinet' || !hasMicrophoneLevels(slot,equipment)) return viewport;
-  return <div className="mic-stage" data-mixer={!levelsHidden}>
+  return <div className="mic-stage" data-mixer={!levelsHidden}
+    {...(isCabinetStudy(baffle?.slug) ? microphoneFocusEvents : {})}>
     {viewport}
     <MicrophoneLevels slot={slot} design={equipment} generation={generation} tr={tr} hidden={levelsHidden}
       menu={menu} setMenu={setMenu}/>

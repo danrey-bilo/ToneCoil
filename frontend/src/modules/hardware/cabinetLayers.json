@@ -1,0 +1,3617 @@
+{
+  "california-tweed-112": {
+    "front": [
+      {
+        "file": "ct12-front-feet",
+        "layer": "feet",
+        "x": 214,
+        "y": 1336,
+        "w": 119,
+        "h": 47
+      },
+      {
+        "file": "ct12-front-feet-slice1",
+        "layer": "feet",
+        "x": 1715,
+        "y": 1336,
+        "w": 120,
+        "h": 47
+      },
+      {
+        "file": "ct12-front-shell",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 63,
+        "y": 63,
+        "w": 1922,
+        "h": 1277
+      },
+      {
+        "file": "ct12-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 63,
+        "y": 64,
+        "w": 167,
+        "h": 248,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 77,
+        "y": 1231,
+        "w": 142,
+        "h": 108,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1818,
+        "y": 64,
+        "w": 167,
+        "h": 183,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1852,
+        "y": 1226,
+        "w": 119,
+        "h": 113,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-handle",
+        "density": 1,
+        "layer": "handle-shadow",
+        "x": 593,
+        "y": 91,
+        "w": 872,
+        "h": 43,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-band",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "grille-shadow",
+        "x": 77,
+        "y": 157,
+        "w": 1889,
+        "h": 1165,
+        "caster": "weave",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-shell-by-piping",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 107,
+        "y": 163,
+        "w": 1845,
+        "h": 1163,
+        "caster": "piping",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-front-board",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "baffle-grain",
+        "x": 122,
+        "y": 189,
+        "w": 1801,
+        "h": 1098
+      },
+      {
+        "file": "ct12-front-driver",
+        "sizes": [
+          694,
+          1256
+        ],
+        "driver": 0,
+        "layer": "cones",
+        "x": 423,
+        "y": 122,
+        "w": 1202,
+        "h": 1202
+      },
+      {
+        "file": "ct12-front-band",
+        "sizes": [
+          420,
+          586,
+          778,
+          1024,
+          1368,
+          1856,
+          2540
+        ],
+        "layer": "weave",
+        "x": 122,
+        "y": 189,
+        "w": 1807,
+        "h": 1098
+      },
+      {
+        "file": "ct12-front-band-by-piping",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 123,
+        "y": 198,
+        "w": 1802,
+        "h": 1083,
+        "caster": "piping",
+        "receiver": "weave"
+      },
+      {
+        "file": "ct12-front-band-by-badge",
+        "density": 1,
+        "layer": "badge-shadow",
+        "x": 141,
+        "y": 198,
+        "w": 509,
+        "h": 295,
+        "caster": "badge",
+        "receiver": "weave"
+      },
+      {
+        "file": "ct12-front-piping",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "piping",
+        "x": 121,
+        "y": 197,
+        "w": 1807,
+        "h": 1089
+      },
+      {
+        "file": "ct12-front-badge",
+        "layer": "badge",
+        "x": 193,
+        "y": 251,
+        "w": 360,
+        "h": 134
+      },
+      {
+        "file": "ct12-front-badge-by-wordmark",
+        "layer": "occlusion",
+        "x": 194,
+        "y": 252,
+        "w": 358,
+        "h": 132,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "ct12-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 197,
+        "y": 289,
+        "w": 350,
+        "h": 51,
+        "caster": "badge-fasteners",
+        "receiver": "badge"
+      },
+      {
+        "file": "ct12-front-wordmark",
+        "layer": "badge-ink",
+        "x": 221,
+        "y": 280,
+        "w": 297,
+        "h": 88
+      },
+      {
+        "file": "ct12-front-studs",
+        "layer": "badge-fasteners",
+        "x": 202,
+        "y": 310,
+        "w": 341,
+        "h": 20
+      },
+      {
+        "file": "ct12-front-joins",
+        "layer": "corners",
+        "x": 57,
+        "y": 56,
+        "w": 171,
+        "h": 188
+      },
+      {
+        "file": "ct12-front-joins-slice1",
+        "layer": "corners",
+        "x": 71,
+        "y": 1235,
+        "w": 111,
+        "h": 110
+      },
+      {
+        "file": "ct12-front-joins-slice2",
+        "layer": "corners",
+        "x": 1820,
+        "y": 56,
+        "w": 171,
+        "h": 188
+      },
+      {
+        "file": "ct12-front-joins-slice3",
+        "layer": "corners",
+        "x": 1866,
+        "y": 1235,
+        "w": 111,
+        "h": 110
+      },
+      {
+        "file": "ct12-front-handle",
+        "layer": "handle",
+        "x": 609,
+        "y": 62,
+        "w": 830,
+        "h": 47
+      }
+    ],
+    "rear": [
+      {
+        "file": "ct12-rear-feet",
+        "layer": "feet",
+        "x": 214,
+        "y": 1316,
+        "w": 119,
+        "h": 67
+      },
+      {
+        "file": "ct12-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1715,
+        "y": 1336,
+        "w": 120,
+        "h": 47
+      },
+      {
+        "file": "ct12-rear-shell",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 63,
+        "y": 63,
+        "w": 1922,
+        "h": 1277
+      },
+      {
+        "file": "ct12-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 63,
+        "y": 64,
+        "w": 166,
+        "h": 248,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 77,
+        "y": 1231,
+        "w": 109,
+        "h": 108,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 1819,
+        "y": 64,
+        "w": 166,
+        "h": 183,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1856,
+        "y": 1226,
+        "w": 115,
+        "h": 113,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-rear-shell-by-handle",
+        "density": 1,
+        "layer": "handle-shadow",
+        "x": 593,
+        "y": 88,
+        "w": 873,
+        "h": 28,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "ct12-rear-inner",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-interior",
+        "x": 121,
+        "y": 111,
+        "w": 1806,
+        "h": 1161
+      },
+      {
+        "file": "ct12-rear-inner-by-basket",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 189,
+        "y": 198,
+        "w": 1520,
+        "h": 829,
+        "caster": "basket",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "ct12-rear-inner-by-basket-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1780,
+        "y": 201,
+        "w": 78,
+        "h": 472,
+        "caster": "basket",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "ct12-rear-inner-by-back",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 133,
+        "y": 202,
+        "w": 1782,
+        "h": 1069,
+        "caster": "rear-panel",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "ct12-rear-basket",
+        "sizes": [
+          694,
+          1256
+        ],
+        "layer": "basket",
+        "x": 548,
+        "y": 261,
+        "w": 952,
+        "h": 852
+      },
+      {
+        "file": "ct12-rear-basket-by-motor",
+        "sizes": [
+          626
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 553,
+        "y": 302,
+        "w": 939,
+        "h": 758,
+        "caster": "magnet",
+        "receiver": "basket"
+      },
+      {
+        "file": "ct12-rear-motor",
+        "layer": "magnet",
+        "x": 766,
+        "y": 420,
+        "w": 516,
+        "h": 512
+      },
+      {
+        "file": "ct12-rear-motor-by-label",
+        "layer": "occlusion",
+        "x": 905,
+        "y": 636,
+        "w": 234,
+        "h": 185,
+        "caster": "manufacturer",
+        "receiver": "magnet"
+      },
+      {
+        "file": "ct12-rear-label",
+        "layer": "manufacturer",
+        "x": 949,
+        "y": 641,
+        "w": 150,
+        "h": 149
+      },
+      {
+        "file": "ct12-rear-leads",
+        "layer": "speaker-wires",
+        "x": 361,
+        "y": 614,
+        "w": 408,
+        "h": 231
+      },
+      {
+        "file": "ct12-rear-back",
+        "sizes": [
+          694,
+          1256
+        ],
+        "layer": "rear-panel",
+        "x": 129,
+        "y": 761,
+        "w": 1790,
+        "h": 519
+      },
+      {
+        "file": "ct12-rear-back-by-dish",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 813,
+        "y": 841,
+        "w": 422,
+        "h": 418,
+        "caster": "jack-cup",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-back-by-rearbolts",
+        "layer": "occlusion",
+        "x": 131,
+        "y": 830,
+        "w": 63,
+        "h": 68,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-back-by-rearbolts-slice1",
+        "layer": "occlusion",
+        "x": 1852,
+        "y": 820,
+        "w": 65,
+        "h": 116,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-back-by-rearbolts-slice2",
+        "layer": "occlusion",
+        "x": 135,
+        "y": 1127,
+        "w": 135,
+        "h": 152,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-back-by-rearbolts-slice3",
+        "layer": "occlusion",
+        "x": 689,
+        "y": 1172,
+        "w": 641,
+        "h": 107,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-back-by-rearbolts-slice4",
+        "layer": "occlusion",
+        "x": 1736,
+        "y": 1061,
+        "w": 177,
+        "h": 218,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "ct12-rear-rearbolts",
+        "layer": "rear-screws",
+        "x": 152,
+        "y": 848,
+        "w": 29,
+        "h": 28
+      },
+      {
+        "file": "ct12-rear-rearbolts-slice1",
+        "layer": "rear-screws",
+        "x": 1866,
+        "y": 848,
+        "w": 29,
+        "h": 29
+      },
+      {
+        "file": "ct12-rear-rearbolts-slice2",
+        "layer": "rear-screws",
+        "x": 156,
+        "y": 1167,
+        "w": 613,
+        "h": 93
+      },
+      {
+        "file": "ct12-rear-rearbolts-slice3",
+        "layer": "rear-screws",
+        "x": 1279,
+        "y": 1231,
+        "w": 29,
+        "h": 29
+      },
+      {
+        "file": "ct12-rear-rearbolts-slice4",
+        "layer": "rear-screws",
+        "x": 1784,
+        "y": 1167,
+        "w": 107,
+        "h": 93
+      },
+      {
+        "file": "ct12-rear-dish",
+        "layer": "jack-cup",
+        "x": 838,
+        "y": 859,
+        "w": 372,
+        "h": 336
+      },
+      {
+        "file": "ct12-rear-dish-by-wireterm",
+        "layer": "occlusion",
+        "x": 887,
+        "y": 914,
+        "w": 270,
+        "h": 263,
+        "caster": "jack-plate",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "ct12-rear-wireterm",
+        "layer": "jack-plate",
+        "x": 919,
+        "y": 969,
+        "w": 211,
+        "h": 206
+      },
+      {
+        "file": "ct12-rear-joins",
+        "layer": "corners",
+        "x": 57,
+        "y": 56,
+        "w": 171,
+        "h": 188
+      },
+      {
+        "file": "ct12-rear-joins-slice1",
+        "layer": "corners",
+        "x": 71,
+        "y": 1235,
+        "w": 111,
+        "h": 110
+      },
+      {
+        "file": "ct12-rear-joins-slice2",
+        "layer": "corners",
+        "x": 1820,
+        "y": 56,
+        "w": 171,
+        "h": 188
+      },
+      {
+        "file": "ct12-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1866,
+        "y": 1235,
+        "w": 111,
+        "h": 110
+      },
+      {
+        "file": "ct12-rear-handle",
+        "layer": "handle",
+        "x": 609,
+        "y": 62,
+        "w": 830,
+        "h": 47
+      }
+    ]
+  },
+  "road-king-212": {
+    "rear": [
+      {
+        "file": "rk21-rear-feet",
+        "layer": "feet",
+        "x": 141,
+        "y": 1165,
+        "w": 94,
+        "h": 41
+      },
+      {
+        "file": "rk21-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1813,
+        "y": 1165,
+        "w": 94,
+        "h": 41
+      },
+      {
+        "file": "rk21-rear-plates",
+        "layer": "caster-rails",
+        "x": 220,
+        "y": 1165,
+        "w": 1608,
+        "h": 21
+      },
+      {
+        "file": "rk21-rear-shell",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 53,
+        "y": 46,
+        "w": 1942,
+        "h": 1123
+      },
+      {
+        "file": "rk21-rear-shell-by-joins",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 54,
+        "y": 47,
+        "w": 144,
+        "h": 198,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-rear-shell-by-joins-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 60,
+        "y": 1069,
+        "w": 202,
+        "h": 99,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-rear-shell-by-joins-slice2",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1849,
+        "y": 47,
+        "w": 145,
+        "h": 147,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-rear-shell-by-joins-slice3",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1891,
+        "y": 1068,
+        "w": 97,
+        "h": 100,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-rear-shell-by-handle",
+        "density": 1,
+        "layer": "handle-shadow",
+        "x": 665,
+        "y": 57,
+        "w": 708,
+        "h": 46,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-rear-inner",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-interior",
+        "x": 125,
+        "y": 92,
+        "w": 1798,
+        "h": 1006
+      },
+      {
+        "file": "rk21-rear-inner-by-basket",
+        "sizes": [
+          626
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1099,
+        "y": 206,
+        "w": 765,
+        "h": 733,
+        "caster": "basket",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rk21-rear-inner-by-back",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1139,
+        "y": 202,
+        "w": 709,
+        "h": 737,
+        "caster": "rear-panel",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rk21-rear-basket",
+        "layer": "basket",
+        "x": 1070,
+        "y": 247,
+        "w": 738,
+        "h": 684
+      },
+      {
+        "file": "rk21-rear-basket-by-motor",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1254,
+        "y": 249,
+        "w": 3,
+        "h": 3,
+        "caster": "magnet",
+        "receiver": "basket"
+      },
+      {
+        "file": "rk21-rear-basket-by-motor-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1139,
+        "y": 379,
+        "w": 588,
+        "h": 499,
+        "caster": "magnet",
+        "receiver": "basket"
+      },
+      {
+        "file": "rk21-rear-motor",
+        "layer": "magnet",
+        "x": 1260,
+        "y": 390,
+        "w": 377,
+        "h": 380
+      },
+      {
+        "file": "rk21-rear-motor-by-label",
+        "layer": "occlusion",
+        "x": 1277,
+        "y": 407,
+        "w": 342,
+        "h": 354,
+        "caster": "manufacturer",
+        "receiver": "magnet"
+      },
+      {
+        "file": "rk21-rear-label",
+        "layer": "manufacturer",
+        "x": 1279,
+        "y": 413,
+        "w": 340,
+        "h": 339
+      },
+      {
+        "file": "rk21-rear-back",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-panel",
+        "x": 128,
+        "y": 165,
+        "w": 1793,
+        "h": 931
+      },
+      {
+        "file": "rk21-rear-back-by-dish",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 376,
+        "y": 336,
+        "w": 440,
+        "h": 384,
+        "caster": "jack-cup",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-back-by-rearbolts",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 132,
+        "y": 172,
+        "w": 151,
+        "h": 919,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-back-by-rearbolts-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 617,
+        "y": 172,
+        "w": 62,
+        "h": 917,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-back-by-rearbolts-slice2",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1004,
+        "y": 173,
+        "w": 52,
+        "h": 916,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-back-by-rearbolts-slice3",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1388,
+        "y": 173,
+        "w": 41,
+        "h": 917,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-back-by-rearbolts-slice4",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1749,
+        "y": 172,
+        "w": 166,
+        "h": 917,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rk21-rear-rearbolts",
+        "layer": "rear-screws",
+        "x": 252,
+        "y": 182,
+        "w": 1544,
+        "h": 23
+      },
+      {
+        "file": "rk21-rear-rearbolts-slice1",
+        "layer": "rear-screws",
+        "x": 143,
+        "y": 297,
+        "w": 1762,
+        "h": 23
+      },
+      {
+        "file": "rk21-rear-rearbolts-slice2",
+        "layer": "rear-screws",
+        "x": 145,
+        "y": 622,
+        "w": 1758,
+        "h": 24
+      },
+      {
+        "file": "rk21-rear-rearbolts-slice3",
+        "layer": "rear-screws",
+        "x": 147,
+        "y": 947,
+        "w": 1754,
+        "h": 23
+      },
+      {
+        "file": "rk21-rear-rearbolts-slice4",
+        "layer": "rear-screws",
+        "x": 257,
+        "y": 1059,
+        "w": 1534,
+        "h": 23
+      },
+      {
+        "file": "rk21-rear-dish",
+        "layer": "jack-cup",
+        "x": 427,
+        "y": 363,
+        "w": 299,
+        "h": 269
+      },
+      {
+        "file": "rk21-rear-dish-by-wireterm",
+        "layer": "occlusion",
+        "x": 439,
+        "y": 374,
+        "w": 269,
+        "h": 242,
+        "caster": "jack-plate",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "rk21-rear-dish-by-legend",
+        "layer": "occlusion",
+        "x": 468,
+        "y": 366,
+        "w": 216,
+        "h": 264,
+        "caster": "jack-legend",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "rk21-rear-legend",
+        "layer": "jack-legend",
+        "x": 485,
+        "y": 373,
+        "w": 182,
+        "h": 252
+      },
+      {
+        "file": "rk21-rear-wireterm",
+        "layer": "jack-plate",
+        "x": 449,
+        "y": 384,
+        "w": 253,
+        "h": 228
+      },
+      {
+        "file": "rk21-rear-joins",
+        "layer": "corners",
+        "x": 48,
+        "y": 41,
+        "w": 150,
+        "h": 148
+      },
+      {
+        "file": "rk21-rear-joins-slice1",
+        "layer": "corners",
+        "x": 54,
+        "y": 1078,
+        "w": 97,
+        "h": 96
+      },
+      {
+        "file": "rk21-rear-joins-slice2",
+        "layer": "corners",
+        "x": 1850,
+        "y": 41,
+        "w": 150,
+        "h": 148
+      },
+      {
+        "file": "rk21-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1897,
+        "y": 1078,
+        "w": 97,
+        "h": 96
+      },
+      {
+        "file": "rk21-rear-handle",
+        "layer": "handle",
+        "x": 695,
+        "y": 40,
+        "w": 658,
+        "h": 36
+      }
+    ],
+    "front": [
+      {
+        "file": "rk21-front-feet",
+        "layer": "feet",
+        "x": 141,
+        "y": 1165,
+        "w": 94,
+        "h": 41
+      },
+      {
+        "file": "rk21-front-feet-slice1",
+        "layer": "feet",
+        "x": 1813,
+        "y": 1165,
+        "w": 94,
+        "h": 41
+      },
+      {
+        "file": "rk21-front-plates",
+        "layer": "caster-rails",
+        "x": 220,
+        "y": 1165,
+        "w": 1608,
+        "h": 21
+      },
+      {
+        "file": "rk21-front-shell",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 53,
+        "y": 46,
+        "w": 1942,
+        "h": 1123
+      },
+      {
+        "file": "rk21-front-shell-by-joins",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 54,
+        "y": 47,
+        "w": 144,
+        "h": 198,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-joins-slice1",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 60,
+        "y": 1040,
+        "w": 194,
+        "h": 128,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-joins-slice2",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1848,
+        "y": 47,
+        "w": 146,
+        "h": 147,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-joins-slice3",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1892,
+        "y": 1069,
+        "w": 96,
+        "h": 99,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-handle",
+        "density": 1,
+        "layer": "handle-shadow",
+        "x": 646,
+        "y": 57,
+        "w": 728,
+        "h": 44,
+        "caster": "handle",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-band",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "grille-shadow",
+        "x": 115,
+        "y": 157,
+        "w": 1816,
+        "h": 957,
+        "caster": "weave",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-shell-by-piping",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 118,
+        "y": 161,
+        "w": 1811,
+        "h": 950,
+        "caster": "piping",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rk21-front-board",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "baffle-grain",
+        "x": 125,
+        "y": 164,
+        "w": 1798,
+        "h": 942
+      },
+      {
+        "file": "rk21-front-driver0",
+        "sizes": [
+          694,
+          1256
+        ],
+        "driver": 0,
+        "layer": "cones",
+        "x": 121,
+        "y": 155,
+        "w": 931,
+        "h": 931
+      },
+      {
+        "file": "rk21-front-driver1",
+        "sizes": [
+          694,
+          1256
+        ],
+        "driver": 1,
+        "layer": "cones",
+        "x": 996,
+        "y": 155,
+        "w": 931,
+        "h": 931
+      },
+      {
+        "file": "rk21-front-support",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "cloth-shadow",
+        "x": 118,
+        "y": 164,
+        "w": 1811,
+        "h": 943
+      },
+      {
+        "file": "rk21-front-band",
+        "sizes": [
+          420,
+          586,
+          778,
+          1024,
+          1368,
+          1856,
+          2540
+        ],
+        "layer": "weave",
+        "x": 142,
+        "y": 181,
+        "w": 1764,
+        "h": 899
+      },
+      {
+        "file": "rk21-front-band-by-piping",
+        "sizes": [
+          626,
+          1056
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 143,
+        "y": 183,
+        "w": 1762,
+        "h": 896,
+        "caster": "piping",
+        "receiver": "weave"
+      },
+      {
+        "file": "rk21-front-band-by-badge",
+        "density": 1,
+        "layer": "badge-shadow",
+        "x": 629,
+        "y": 453,
+        "w": 803,
+        "h": 377,
+        "caster": "badge",
+        "receiver": "weave"
+      },
+      {
+        "file": "rk21-front-piping",
+        "sizes": [
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "piping",
+        "x": 134,
+        "y": 176,
+        "w": 1780,
+        "h": 912
+      },
+      {
+        "file": "rk21-front-badge",
+        "layer": "badge",
+        "x": 704,
+        "y": 545,
+        "w": 646,
+        "h": 188
+      },
+      {
+        "file": "rk21-front-badge-by-wordmark",
+        "layer": "occlusion",
+        "x": 727,
+        "y": 556,
+        "w": 589,
+        "h": 155,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "rk21-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 722,
+        "y": 611,
+        "w": 610,
+        "h": 31,
+        "caster": "badge-fasteners",
+        "receiver": "badge"
+      },
+      {
+        "file": "rk21-front-wordmark",
+        "layer": "badge-ink",
+        "x": 756,
+        "y": 567,
+        "w": 545,
+        "h": 138
+      },
+      {
+        "file": "rk21-front-studs",
+        "layer": "badge-fasteners",
+        "x": 727,
+        "y": 616,
+        "w": 600,
+        "h": 21
+      },
+      {
+        "file": "rk21-front-joins",
+        "layer": "corners",
+        "x": 48,
+        "y": 41,
+        "w": 150,
+        "h": 148
+      },
+      {
+        "file": "rk21-front-joins-slice1",
+        "layer": "corners",
+        "x": 54,
+        "y": 1078,
+        "w": 97,
+        "h": 96
+      },
+      {
+        "file": "rk21-front-joins-slice2",
+        "layer": "corners",
+        "x": 1850,
+        "y": 41,
+        "w": 150,
+        "h": 148
+      },
+      {
+        "file": "rk21-front-joins-slice3",
+        "layer": "corners",
+        "x": 1897,
+        "y": 1078,
+        "w": 97,
+        "h": 96
+      },
+      {
+        "file": "rk21-front-handle",
+        "layer": "handle",
+        "x": 695,
+        "y": 40,
+        "w": 658,
+        "h": 36
+      }
+    ]
+  },
+  "rectifier-traditional-412": {
+    "front": [
+      {
+        "file": "tr41-front-feet",
+        "layer": "feet",
+        "x": 136,
+        "y": 1969,
+        "w": 99,
+        "h": 39
+      },
+      {
+        "file": "tr41-front-feet-slice1",
+        "layer": "feet",
+        "x": 1812,
+        "y": 1969,
+        "w": 100,
+        "h": 39
+      },
+      {
+        "file": "tr41-front-plates",
+        "layer": "caster-rails",
+        "x": 231,
+        "y": 1969,
+        "w": 1586,
+        "h": 22
+      },
+      {
+        "file": "tr41-front-shell",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 57,
+        "y": 58,
+        "w": 1934,
+        "h": 1915
+      },
+      {
+        "file": "tr41-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 63,
+        "y": 59,
+        "w": 104,
+        "h": 116,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 1881,
+        "y": 59,
+        "w": 104,
+        "h": 103,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 61,
+        "y": 1894,
+        "w": 78,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1909,
+        "y": 1894,
+        "w": 78,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-shell-by-band",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "grille-shadow",
+        "x": 110,
+        "y": 125,
+        "w": 1833,
+        "h": 1811,
+        "caster": "weave",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-shell-by-piping",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 122,
+        "y": 142,
+        "w": 1807,
+        "h": 1792,
+        "caster": "piping",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-front-board",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "baffle-grain",
+        "x": 126,
+        "y": 153,
+        "w": 1796,
+        "h": 1754
+      },
+      {
+        "file": "tr41-front-driver0",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 0,
+        "layer": "cones",
+        "x": 121,
+        "y": 130,
+        "w": 930,
+        "h": 930
+      },
+      {
+        "file": "tr41-front-driver1",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 1,
+        "layer": "cones",
+        "x": 996,
+        "y": 998,
+        "w": 932,
+        "h": 932
+      },
+      {
+        "file": "tr41-front-driver2",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 2,
+        "layer": "cones",
+        "x": 997,
+        "y": 130,
+        "w": 930,
+        "h": 930
+      },
+      {
+        "file": "tr41-front-driver3",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 3,
+        "layer": "cones",
+        "x": 120,
+        "y": 998,
+        "w": 932,
+        "h": 932
+      },
+      {
+        "file": "tr41-front-support",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "cloth-shadow",
+        "x": 118,
+        "y": 143,
+        "w": 1810,
+        "h": 1770
+      },
+      {
+        "file": "tr41-front-band",
+        "sizes": [
+          112,
+          156,
+          214,
+          297,
+          355,
+          420,
+          586,
+          778,
+          1024,
+          1368,
+          1856,
+          2540
+        ],
+        "layer": "weave",
+        "x": 144,
+        "y": 165,
+        "w": 1760,
+        "h": 1722
+      },
+      {
+        "file": "tr41-front-band-by-piping",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 146,
+        "y": 167,
+        "w": 1756,
+        "h": 1719,
+        "caster": "piping",
+        "receiver": "weave"
+      },
+      {
+        "file": "tr41-front-band-by-badge",
+        "sizes": [
+          354,
+          489
+        ],
+        "density": 1,
+        "layer": "badge-shadow",
+        "x": 614,
+        "y": 740,
+        "w": 822,
+        "h": 404,
+        "caster": "badge",
+        "receiver": "weave"
+      },
+      {
+        "file": "tr41-front-piping",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "piping",
+        "x": 137,
+        "y": 160,
+        "w": 1774,
+        "h": 1735
+      },
+      {
+        "file": "tr41-front-badge",
+        "sizes": [
+          329,
+          508,
+          778
+        ],
+        "layer": "badge",
+        "x": 699,
+        "y": 853,
+        "w": 649,
+        "h": 189
+      },
+      {
+        "file": "tr41-front-badge-by-wordmark",
+        "sizes": [
+          329,
+          508,
+          778
+        ],
+        "layer": "occlusion",
+        "x": 707,
+        "y": 863,
+        "w": 621,
+        "h": 178,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "tr41-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 710,
+        "y": 893,
+        "w": 61,
+        "h": 61,
+        "caster": "badge-fasteners",
+        "receiver": "badge"
+      },
+      {
+        "file": "tr41-front-badge-by-studs-slice1",
+        "layer": "occlusion",
+        "x": 1303,
+        "y": 922,
+        "w": 35,
+        "h": 30,
+        "caster": "badge-fasteners",
+        "receiver": "badge"
+      },
+      {
+        "file": "tr41-front-wordmark",
+        "sizes": [
+          274,
+          484,
+          718
+        ],
+        "layer": "badge-ink",
+        "x": 751,
+        "y": 873,
+        "w": 549,
+        "h": 139
+      },
+      {
+        "file": "tr41-front-studs",
+        "layer": "badge-fasteners",
+        "x": 722,
+        "y": 924,
+        "w": 604,
+        "h": 20
+      },
+      {
+        "file": "tr41-front-joins",
+        "layer": "corners",
+        "x": 57,
+        "y": 54,
+        "w": 110,
+        "h": 106
+      },
+      {
+        "file": "tr41-front-joins-slice1",
+        "layer": "corners",
+        "x": 1881,
+        "y": 53,
+        "w": 110,
+        "h": 107
+      },
+      {
+        "file": "tr41-front-joins-slice2",
+        "layer": "corners",
+        "x": 54,
+        "y": 1895,
+        "w": 84,
+        "h": 84
+      },
+      {
+        "file": "tr41-front-joins-slice3",
+        "layer": "corners",
+        "x": 1910,
+        "y": 1895,
+        "w": 84,
+        "h": 84
+      }
+    ],
+    "rear": [
+      {
+        "file": "tr41-rear-feet",
+        "layer": "feet",
+        "x": 136,
+        "y": 1969,
+        "w": 99,
+        "h": 39
+      },
+      {
+        "file": "tr41-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1812,
+        "y": 1969,
+        "w": 100,
+        "h": 39
+      },
+      {
+        "file": "tr41-rear-plates",
+        "layer": "caster-rails",
+        "x": 231,
+        "y": 1969,
+        "w": 1586,
+        "h": 22
+      },
+      {
+        "file": "tr41-rear-shell",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 54,
+        "y": 59,
+        "w": 1940,
+        "h": 1914
+      },
+      {
+        "file": "tr41-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 55,
+        "y": 60,
+        "w": 112,
+        "h": 116,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 1881,
+        "y": 60,
+        "w": 112,
+        "h": 124,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 61,
+        "y": 1894,
+        "w": 78,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1909,
+        "y": 1894,
+        "w": 78,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "tr41-rear-back",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-panel",
+        "x": 128,
+        "y": 160,
+        "w": 1792,
+        "h": 1740
+      },
+      {
+        "file": "tr41-rear-back-by-dish",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 847,
+        "y": 521,
+        "w": 421,
+        "h": 442,
+        "caster": "jack-cup",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts",
+        "layer": "occlusion",
+        "x": 132,
+        "y": 349,
+        "w": 51,
+        "h": 58,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice1",
+        "layer": "occlusion",
+        "x": 133,
+        "y": 771,
+        "w": 55,
+        "h": 76,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice2",
+        "layer": "occlusion",
+        "x": 133,
+        "y": 1215,
+        "w": 54,
+        "h": 89,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice3",
+        "layer": "occlusion",
+        "x": 137,
+        "y": 1632,
+        "w": 56,
+        "h": 72,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice4",
+        "layer": "occlusion",
+        "x": 330,
+        "y": 167,
+        "w": 75,
+        "h": 60,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice5",
+        "layer": "occlusion",
+        "x": 336,
+        "y": 1837,
+        "w": 61,
+        "h": 57,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice6",
+        "layer": "occlusion",
+        "x": 772,
+        "y": 166,
+        "w": 73,
+        "h": 61,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice7",
+        "layer": "occlusion",
+        "x": 1206,
+        "y": 168,
+        "w": 74,
+        "h": 51,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice8",
+        "layer": "occlusion",
+        "x": 776,
+        "y": 1817,
+        "w": 64,
+        "h": 79,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice9",
+        "layer": "occlusion",
+        "x": 1216,
+        "y": 1840,
+        "w": 56,
+        "h": 55,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice10",
+        "layer": "occlusion",
+        "x": 1657,
+        "y": 164,
+        "w": 57,
+        "h": 53,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice11",
+        "layer": "occlusion",
+        "x": 1648,
+        "y": 1826,
+        "w": 64,
+        "h": 70,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice12",
+        "layer": "occlusion",
+        "x": 1866,
+        "y": 341,
+        "w": 50,
+        "h": 77,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice13",
+        "layer": "occlusion",
+        "x": 1871,
+        "y": 781,
+        "w": 44,
+        "h": 58,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice14",
+        "layer": "occlusion",
+        "x": 1819,
+        "y": 1112,
+        "w": 95,
+        "h": 166,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-back-by-rearbolts-slice15",
+        "layer": "occlusion",
+        "x": 1857,
+        "y": 1631,
+        "w": 55,
+        "h": 66,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "tr41-rear-rearbolts",
+        "layer": "rear-screws",
+        "x": 351,
+        "y": 179,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice1",
+        "layer": "rear-screws",
+        "x": 794,
+        "y": 179,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice2",
+        "layer": "rear-screws",
+        "x": 1231,
+        "y": 179,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice3",
+        "layer": "rear-screws",
+        "x": 1674,
+        "y": 179,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice4",
+        "layer": "rear-screws",
+        "x": 142,
+        "y": 368,
+        "w": 23,
+        "h": 24
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice5",
+        "layer": "rear-screws",
+        "x": 1883,
+        "y": 368,
+        "w": 23,
+        "h": 24
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice6",
+        "layer": "rear-screws",
+        "x": 143,
+        "y": 797,
+        "w": 24,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice7",
+        "layer": "rear-screws",
+        "x": 1881,
+        "y": 797,
+        "w": 24,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice8",
+        "layer": "rear-screws",
+        "x": 145,
+        "y": 1232,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice9",
+        "layer": "rear-screws",
+        "x": 1880,
+        "y": 1232,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice10",
+        "layer": "rear-screws",
+        "x": 146,
+        "y": 1653,
+        "w": 23,
+        "h": 24
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice11",
+        "layer": "rear-screws",
+        "x": 1879,
+        "y": 1653,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice12",
+        "layer": "rear-screws",
+        "x": 355,
+        "y": 1857,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice13",
+        "layer": "rear-screws",
+        "x": 795,
+        "y": 1857,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice14",
+        "layer": "rear-screws",
+        "x": 1230,
+        "y": 1857,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-rearbolts-slice15",
+        "layer": "rear-screws",
+        "x": 1670,
+        "y": 1857,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "tr41-rear-dish",
+        "sizes": [
+          229
+        ],
+        "layer": "jack-cup",
+        "x": 879,
+        "y": 602,
+        "w": 298,
+        "h": 269
+      },
+      {
+        "file": "tr41-rear-dish-by-wireterm",
+        "sizes": [
+          228
+        ],
+        "layer": "occlusion",
+        "x": 888,
+        "y": 606,
+        "w": 282,
+        "h": 258,
+        "caster": "jack-plate",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "tr41-rear-dish-by-legend",
+        "sizes": [
+          214
+        ],
+        "layer": "occlusion",
+        "x": 904,
+        "y": 634,
+        "w": 257,
+        "h": 235,
+        "caster": "jack-legend",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "tr41-rear-legend",
+        "layer": "jack-legend",
+        "x": 937,
+        "y": 660,
+        "w": 173,
+        "h": 204
+      },
+      {
+        "file": "tr41-rear-wireterm",
+        "layer": "jack-plate",
+        "x": 901,
+        "y": 622,
+        "w": 254,
+        "h": 229
+      },
+      {
+        "file": "tr41-rear-joins",
+        "layer": "corners",
+        "x": 48,
+        "y": 54,
+        "w": 119,
+        "h": 113
+      },
+      {
+        "file": "tr41-rear-joins-slice1",
+        "layer": "corners",
+        "x": 1881,
+        "y": 53,
+        "w": 119,
+        "h": 113
+      },
+      {
+        "file": "tr41-rear-joins-slice2",
+        "layer": "corners",
+        "x": 54,
+        "y": 1895,
+        "w": 84,
+        "h": 84
+      },
+      {
+        "file": "tr41-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1910,
+        "y": 1895,
+        "w": 84,
+        "h": 84
+      }
+    ]
+  },
+  "road-king-vintage-412": {
+    "rear": [
+      {
+        "file": "rv41-rear-floor",
+        "sizes": [
+          312,
+          516,
+          927,
+          1346,
+          1820
+        ],
+        "layer": "caster-contact",
+        "x": 113,
+        "y": 2211,
+        "w": 1822,
+        "h": 155
+      },
+      {
+        "file": "rv41-rear-floor-by-rollers",
+        "sizes": [
+          312,
+          516,
+          927,
+          1346
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 222,
+        "y": 2265,
+        "w": 1626,
+        "h": 98,
+        "caster": "wheel-treads",
+        "receiver": "caster-contact"
+      },
+      {
+        "file": "rv41-rear-feet",
+        "layer": "feet",
+        "x": 135,
+        "y": 2118,
+        "w": 100,
+        "h": 54
+      },
+      {
+        "file": "rv41-rear-feet-slice1",
+        "layer": "feet",
+        "x": 1813,
+        "y": 2118,
+        "w": 100,
+        "h": 54
+      },
+      {
+        "file": "rv41-rear-bogies",
+        "layer": "caster-forks",
+        "x": 279,
+        "y": 2132,
+        "w": 167,
+        "h": 156
+      },
+      {
+        "file": "rv41-rear-bogies-slice1",
+        "layer": "caster-forks",
+        "x": 1604,
+        "y": 2132,
+        "w": 165,
+        "h": 163
+      },
+      {
+        "file": "rv41-rear-bogies-by-rollers",
+        "layer": "occlusion",
+        "x": 290,
+        "y": 2133,
+        "w": 154,
+        "h": 154,
+        "caster": "wheel-treads",
+        "receiver": "caster-forks"
+      },
+      {
+        "file": "rv41-rear-bogies-by-rollers-slice1",
+        "layer": "occlusion",
+        "x": 1604,
+        "y": 2133,
+        "w": 148,
+        "h": 161,
+        "caster": "wheel-treads",
+        "receiver": "caster-forks"
+      },
+      {
+        "file": "rv41-rear-rollers",
+        "layer": "wheel-treads",
+        "x": 313,
+        "y": 2152,
+        "w": 164,
+        "h": 191
+      },
+      {
+        "file": "rv41-rear-rollers-slice1",
+        "layer": "wheel-treads",
+        "x": 1559,
+        "y": 2180,
+        "w": 187,
+        "h": 170
+      },
+      {
+        "file": "rv41-rear-plates",
+        "layer": "caster-rails",
+        "x": 230,
+        "y": 2047,
+        "w": 256,
+        "h": 109
+      },
+      {
+        "file": "rv41-rear-plates-slice1",
+        "layer": "caster-rails",
+        "x": 1562,
+        "y": 2047,
+        "w": 256,
+        "h": 109
+      },
+      {
+        "file": "rv41-rear-plates-by-bogies",
+        "layer": "occlusion",
+        "x": 236,
+        "y": 2079,
+        "w": 243,
+        "h": 76,
+        "caster": "caster-forks",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-rear-plates-by-bogies-slice1",
+        "layer": "occlusion",
+        "x": 1569,
+        "y": 2076,
+        "w": 234,
+        "h": 79,
+        "caster": "caster-forks",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-rear-plates-by-rollers",
+        "layer": "occlusion",
+        "x": 236,
+        "y": 2076,
+        "w": 243,
+        "h": 79,
+        "caster": "wheel-treads",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-rear-plates-by-rollers-slice1",
+        "layer": "occlusion",
+        "x": 1569,
+        "y": 2075,
+        "w": 234,
+        "h": 80,
+        "caster": "wheel-treads",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-rear-shell",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 54,
+        "y": 53,
+        "w": 1940,
+        "h": 2083
+      },
+      {
+        "file": "rv41-rear-shell-by-joins",
+        "layer": "occlusion",
+        "x": 55,
+        "y": 54,
+        "w": 108,
+        "h": 106,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-rear-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 1885,
+        "y": 54,
+        "w": 108,
+        "h": 102,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-rear-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 60,
+        "y": 2058,
+        "w": 77,
+        "h": 77,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-rear-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1895,
+        "y": 2057,
+        "w": 93,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-rear-inner",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-interior",
+        "x": 124,
+        "y": 139,
+        "w": 1801,
+        "h": 1934
+      },
+      {
+        "file": "rv41-rear-inner-by-basket-top",
+        "sizes": [
+          202,
+          377,
+          576
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 999,
+        "y": 140,
+        "w": 921,
+        "h": 902,
+        "caster": "top-basket",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rv41-rear-inner-by-basket-lower",
+        "sizes": [
+          202,
+          377,
+          576
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1005,
+        "y": 1013,
+        "w": 912,
+        "h": 926,
+        "caster": "lower-basket",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rv41-rear-inner-by-back",
+        "sizes": [
+          212,
+          318
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1273,
+        "y": 140,
+        "w": 520,
+        "h": 280,
+        "caster": "rear-panel",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rv41-rear-inner-by-back-slice1",
+        "sizes": [
+          212,
+          318
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1273,
+        "y": 685,
+        "w": 520,
+        "h": 601,
+        "caster": "rear-panel",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rv41-rear-inner-by-back-slice2",
+        "sizes": [
+          212,
+          318
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1273,
+        "y": 1625,
+        "w": 520,
+        "h": 439,
+        "caster": "rear-panel",
+        "receiver": "rear-interior"
+      },
+      {
+        "file": "rv41-rear-basket-top",
+        "sizes": [
+          197,
+          369,
+          596,
+          891
+        ],
+        "layer": "top-basket",
+        "x": 1071,
+        "y": 213,
+        "w": 756,
+        "h": 762
+      },
+      {
+        "file": "rv41-rear-basket-top-by-motor-top",
+        "sizes": [
+          137,
+          221,
+          332
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1119,
+        "y": 250,
+        "w": 707,
+        "h": 718,
+        "caster": "top-magnet",
+        "receiver": "top-basket"
+      },
+      {
+        "file": "rv41-rear-motor-top",
+        "sizes": [
+          121,
+          204,
+          318,
+          548
+        ],
+        "layer": "top-magnet",
+        "x": 1264,
+        "y": 412,
+        "w": 384,
+        "h": 384
+      },
+      {
+        "file": "rv41-rear-motor-top-by-label-top",
+        "sizes": [
+          123,
+          212,
+          351
+        ],
+        "layer": "occlusion",
+        "x": 1268,
+        "y": 413,
+        "w": 379,
+        "h": 382,
+        "caster": "top-print",
+        "receiver": "top-magnet"
+      },
+      {
+        "file": "rv41-rear-label-top",
+        "sizes": [
+          121,
+          204,
+          318,
+          548
+        ],
+        "layer": "top-print",
+        "x": 1283,
+        "y": 432,
+        "w": 346,
+        "h": 345
+      },
+      {
+        "file": "rv41-rear-basket-lower",
+        "sizes": [
+          197,
+          369,
+          596,
+          891
+        ],
+        "layer": "lower-basket",
+        "x": 1071,
+        "y": 1073,
+        "w": 754,
+        "h": 759
+      },
+      {
+        "file": "rv41-rear-basket-lower-by-motor-lower",
+        "sizes": [
+          137,
+          221,
+          332
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 1119,
+        "y": 1113,
+        "w": 705,
+        "h": 717,
+        "caster": "lower-magnet",
+        "receiver": "lower-basket"
+      },
+      {
+        "file": "rv41-rear-motor-lower",
+        "sizes": [
+          121,
+          204,
+          318,
+          548
+        ],
+        "layer": "lower-magnet",
+        "x": 1264,
+        "y": 1277,
+        "w": 382,
+        "h": 384
+      },
+      {
+        "file": "rv41-rear-motor-lower-by-label-lower",
+        "sizes": [
+          123,
+          212,
+          351
+        ],
+        "layer": "occlusion",
+        "x": 1269,
+        "y": 1278,
+        "w": 376,
+        "h": 382,
+        "caster": "lower-print",
+        "receiver": "lower-magnet"
+      },
+      {
+        "file": "rv41-rear-label-lower",
+        "sizes": [
+          121,
+          204,
+          318,
+          548
+        ],
+        "layer": "lower-print",
+        "x": 1283,
+        "y": 1299,
+        "w": 345,
+        "h": 344
+      },
+      {
+        "file": "rv41-rear-back",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "rear-panel",
+        "x": 124,
+        "y": 140,
+        "w": 1347,
+        "h": 1925
+      },
+      {
+        "file": "rv41-rear-back-by-dish",
+        "density": 1,
+        "layer": "occlusion",
+        "x": 412,
+        "y": 637,
+        "w": 329,
+        "h": 310,
+        "caster": "jack-cup",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts",
+        "layer": "occlusion",
+        "x": 137,
+        "y": 271,
+        "w": 32,
+        "h": 31,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice1",
+        "layer": "occlusion",
+        "x": 141,
+        "y": 686,
+        "w": 28,
+        "h": 34,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice2",
+        "layer": "occlusion",
+        "x": 141,
+        "y": 1092,
+        "w": 29,
+        "h": 33,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice3",
+        "layer": "occlusion",
+        "x": 141,
+        "y": 1495,
+        "w": 31,
+        "h": 34,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice4",
+        "layer": "occlusion",
+        "x": 142,
+        "y": 1906,
+        "w": 29,
+        "h": 34,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice5",
+        "layer": "occlusion",
+        "x": 250,
+        "y": 159,
+        "w": 29,
+        "h": 33,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice6",
+        "layer": "occlusion",
+        "x": 249,
+        "y": 2011,
+        "w": 32,
+        "h": 38,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice7",
+        "layer": "occlusion",
+        "x": 626,
+        "y": 159,
+        "w": 31,
+        "h": 32,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice8",
+        "layer": "occlusion",
+        "x": 630,
+        "y": 2017,
+        "w": 27,
+        "h": 35,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice9",
+        "layer": "occlusion",
+        "x": 974,
+        "y": 146,
+        "w": 65,
+        "h": 160,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice10",
+        "layer": "occlusion",
+        "x": 1003,
+        "y": 681,
+        "w": 27,
+        "h": 38,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice11",
+        "layer": "occlusion",
+        "x": 1003,
+        "y": 1090,
+        "w": 28,
+        "h": 37,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice12",
+        "layer": "occlusion",
+        "x": 1004,
+        "y": 1496,
+        "w": 27,
+        "h": 31,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice13",
+        "layer": "occlusion",
+        "x": 1004,
+        "y": 1909,
+        "w": 27,
+        "h": 142,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice14",
+        "layer": "occlusion",
+        "x": 1340,
+        "y": 145,
+        "w": 69,
+        "h": 47,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-back-by-rearbolts-slice15",
+        "layer": "occlusion",
+        "x": 1365,
+        "y": 2017,
+        "w": 29,
+        "h": 31,
+        "caster": "rear-screws",
+        "receiver": "rear-panel"
+      },
+      {
+        "file": "rv41-rear-rearbolts",
+        "layer": "rear-screws",
+        "x": 144,
+        "y": 274,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice1",
+        "layer": "rear-screws",
+        "x": 144,
+        "y": 690,
+        "w": 23,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice2",
+        "layer": "rear-screws",
+        "x": 145,
+        "y": 1095,
+        "w": 23,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice3",
+        "layer": "rear-screws",
+        "x": 146,
+        "y": 1499,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice4",
+        "layer": "rear-screws",
+        "x": 147,
+        "y": 1912,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice5",
+        "layer": "rear-screws",
+        "x": 254,
+        "y": 165,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice6",
+        "layer": "rear-screws",
+        "x": 257,
+        "y": 2020,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice7",
+        "layer": "rear-screws",
+        "x": 630,
+        "y": 165,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice8",
+        "layer": "rear-screws",
+        "x": 631,
+        "y": 2019,
+        "w": 23,
+        "h": 23
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice9",
+        "layer": "rear-screws",
+        "x": 1006,
+        "y": 165,
+        "w": 22,
+        "h": 131
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice10",
+        "layer": "rear-screws",
+        "x": 1006,
+        "y": 690,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice11",
+        "layer": "rear-screws",
+        "x": 1006,
+        "y": 1095,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice12",
+        "layer": "rear-screws",
+        "x": 1006,
+        "y": 1499,
+        "w": 22,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice13",
+        "layer": "rear-screws",
+        "x": 1006,
+        "y": 1912,
+        "w": 22,
+        "h": 130
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice14",
+        "layer": "rear-screws",
+        "x": 1369,
+        "y": 164,
+        "w": 22,
+        "h": 23
+      },
+      {
+        "file": "rv41-rear-rearbolts-slice15",
+        "layer": "rear-screws",
+        "x": 1367,
+        "y": 2020,
+        "w": 23,
+        "h": 22
+      },
+      {
+        "file": "rv41-rear-dish",
+        "sizes": [
+          229
+        ],
+        "layer": "jack-cup",
+        "x": 431,
+        "y": 651,
+        "w": 299,
+        "h": 270
+      },
+      {
+        "file": "rv41-rear-dish-by-wireterm",
+        "sizes": [
+          228
+        ],
+        "layer": "occlusion",
+        "x": 441,
+        "y": 657,
+        "w": 277,
+        "h": 254,
+        "caster": "jack-plate",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "rv41-rear-dish-by-legend",
+        "sizes": [
+          214
+        ],
+        "layer": "occlusion",
+        "x": 472,
+        "y": 691,
+        "w": 217,
+        "h": 228,
+        "caster": "jack-legend",
+        "receiver": "jack-cup"
+      },
+      {
+        "file": "rv41-rear-legend",
+        "layer": "jack-legend",
+        "x": 490,
+        "y": 710,
+        "w": 180,
+        "h": 204
+      },
+      {
+        "file": "rv41-rear-wireterm",
+        "layer": "jack-plate",
+        "x": 453,
+        "y": 671,
+        "w": 255,
+        "h": 231
+      },
+      {
+        "file": "rv41-rear-joins",
+        "layer": "corners",
+        "x": 49,
+        "y": 48,
+        "w": 114,
+        "h": 101
+      },
+      {
+        "file": "rv41-rear-joins-slice1",
+        "layer": "corners",
+        "x": 1885,
+        "y": 48,
+        "w": 114,
+        "h": 101
+      },
+      {
+        "file": "rv41-rear-joins-slice2",
+        "layer": "corners",
+        "x": 53,
+        "y": 2058,
+        "w": 84,
+        "h": 83
+      },
+      {
+        "file": "rv41-rear-joins-slice3",
+        "layer": "corners",
+        "x": 1911,
+        "y": 2058,
+        "w": 84,
+        "h": 83
+      }
+    ],
+    "front": [
+      {
+        "file": "rv41-front-floor",
+        "sizes": [
+          312,
+          516,
+          927,
+          1346,
+          1820
+        ],
+        "layer": "caster-contact",
+        "x": 113,
+        "y": 2220,
+        "w": 1822,
+        "h": 146
+      },
+      {
+        "file": "rv41-front-floor-by-rollers",
+        "sizes": [
+          312,
+          516,
+          927,
+          1346
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 193,
+        "y": 2260,
+        "w": 1637,
+        "h": 99,
+        "caster": "wheel-treads",
+        "receiver": "caster-contact"
+      },
+      {
+        "file": "rv41-front-feet",
+        "layer": "feet",
+        "x": 135,
+        "y": 2118,
+        "w": 100,
+        "h": 54
+      },
+      {
+        "file": "rv41-front-feet-slice1",
+        "layer": "feet",
+        "x": 1813,
+        "y": 2118,
+        "w": 100,
+        "h": 54
+      },
+      {
+        "file": "rv41-front-bogies",
+        "layer": "caster-forks",
+        "x": 279,
+        "y": 2132,
+        "w": 178,
+        "h": 152
+      },
+      {
+        "file": "rv41-front-bogies-slice1",
+        "layer": "caster-forks",
+        "x": 1592,
+        "y": 2132,
+        "w": 177,
+        "h": 154
+      },
+      {
+        "file": "rv41-front-bogies-by-rollers",
+        "layer": "occlusion",
+        "x": 291,
+        "y": 2133,
+        "w": 165,
+        "h": 150,
+        "caster": "wheel-treads",
+        "receiver": "caster-forks"
+      },
+      {
+        "file": "rv41-front-bogies-by-rollers-slice1",
+        "layer": "occlusion",
+        "x": 1593,
+        "y": 2133,
+        "w": 165,
+        "h": 152,
+        "caster": "wheel-treads",
+        "receiver": "caster-forks"
+      },
+      {
+        "file": "rv41-front-rollers",
+        "layer": "wheel-treads",
+        "x": 294,
+        "y": 2135,
+        "w": 208,
+        "h": 206
+      },
+      {
+        "file": "rv41-front-rollers-slice1",
+        "layer": "wheel-treads",
+        "x": 1561,
+        "y": 2148,
+        "w": 176,
+        "h": 194
+      },
+      {
+        "file": "rv41-front-plates",
+        "layer": "caster-rails",
+        "x": 230,
+        "y": 2047,
+        "w": 256,
+        "h": 109
+      },
+      {
+        "file": "rv41-front-plates-slice1",
+        "layer": "caster-rails",
+        "x": 1562,
+        "y": 2047,
+        "w": 256,
+        "h": 109
+      },
+      {
+        "file": "rv41-front-plates-by-bogies",
+        "layer": "occlusion",
+        "x": 246,
+        "y": 2076,
+        "w": 233,
+        "h": 79,
+        "caster": "caster-forks",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-front-plates-by-bogies-slice1",
+        "layer": "occlusion",
+        "x": 1570,
+        "y": 2075,
+        "w": 216,
+        "h": 80,
+        "caster": "caster-forks",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-front-plates-by-rollers",
+        "layer": "occlusion",
+        "x": 244,
+        "y": 2076,
+        "w": 235,
+        "h": 79,
+        "caster": "wheel-treads",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-front-plates-by-rollers-slice1",
+        "layer": "occlusion",
+        "x": 1569,
+        "y": 2075,
+        "w": 234,
+        "h": 80,
+        "caster": "wheel-treads",
+        "receiver": "caster-rails"
+      },
+      {
+        "file": "rv41-front-shell",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "enclosure",
+        "x": 54,
+        "y": 53,
+        "w": 1940,
+        "h": 2083
+      },
+      {
+        "file": "rv41-front-shell-by-joins",
+        "layer": "occlusion",
+        "x": 55,
+        "y": 54,
+        "w": 108,
+        "h": 106,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-shell-by-joins-slice1",
+        "layer": "occlusion",
+        "x": 1884,
+        "y": 54,
+        "w": 109,
+        "h": 96,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-shell-by-joins-slice2",
+        "layer": "occlusion",
+        "x": 60,
+        "y": 2058,
+        "w": 77,
+        "h": 77,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-shell-by-joins-slice3",
+        "layer": "occlusion",
+        "x": 1895,
+        "y": 2057,
+        "w": 93,
+        "h": 78,
+        "caster": "corners",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-shell-by-band",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "grille-shadow",
+        "x": 109,
+        "y": 132,
+        "w": 1832,
+        "h": 1980,
+        "caster": "weave",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-shell-by-piping",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 81,
+        "y": 137,
+        "w": 1887,
+        "h": 1935,
+        "caster": "piping",
+        "receiver": "enclosure"
+      },
+      {
+        "file": "rv41-front-board",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "baffle-grain",
+        "x": 124,
+        "y": 139,
+        "w": 1800,
+        "h": 1925
+      },
+      {
+        "file": "rv41-front-driver0",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 0,
+        "layer": "cones",
+        "x": 119,
+        "y": 157,
+        "w": 932,
+        "h": 932
+      },
+      {
+        "file": "rv41-front-driver1",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 1,
+        "layer": "cones",
+        "x": 997,
+        "y": 1039,
+        "w": 930,
+        "h": 930
+      },
+      {
+        "file": "rv41-front-driver2",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 2,
+        "layer": "cones",
+        "x": 997,
+        "y": 157,
+        "w": 932,
+        "h": 932
+      },
+      {
+        "file": "rv41-front-driver3",
+        "sizes": [
+          282,
+          414,
+          694,
+          1256
+        ],
+        "driver": 3,
+        "layer": "cones",
+        "x": 121,
+        "y": 1039,
+        "w": 930,
+        "h": 930
+      },
+      {
+        "file": "rv41-front-support",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "cloth-shadow",
+        "x": 117,
+        "y": 139,
+        "w": 1815,
+        "h": 1936
+      },
+      {
+        "file": "rv41-front-band",
+        "sizes": [
+          138,
+          175,
+          229,
+          304,
+          378,
+          453,
+          527,
+          596,
+          617,
+          634,
+          704,
+          737,
+          785,
+          841,
+          950,
+          1154,
+          1440,
+          1920,
+          2496
+        ],
+        "oversample": 1.41,
+        "sampleCenters": [
+          92,
+          115,
+          146,
+          193,
+          245,
+          295,
+          340,
+          407,
+          431,
+          445,
+          474,
+          506,
+          537,
+          570,
+          619,
+          743
+        ],
+        "layer": "weave",
+        "x": 141,
+        "y": 156,
+        "w": 1766,
+        "h": 1892
+      },
+      {
+        "file": "rv41-front-band-by-piping",
+        "sizes": [
+          374,
+          626,
+          862,
+          1056,
+          1280
+        ],
+        "density": 1,
+        "layer": "occlusion",
+        "x": 143,
+        "y": 158,
+        "w": 1762,
+        "h": 1889,
+        "caster": "piping",
+        "receiver": "weave"
+      },
+      {
+        "file": "rv41-front-band-by-badge",
+        "sizes": [
+          354,
+          489
+        ],
+        "density": 1,
+        "layer": "badge-shadow",
+        "x": 611,
+        "y": 895,
+        "w": 818,
+        "h": 399,
+        "caster": "badge",
+        "receiver": "weave"
+      },
+      {
+        "file": "rv41-front-piping",
+        "sizes": [
+          388,
+          720,
+          1096,
+          1632,
+          2260
+        ],
+        "layer": "piping",
+        "x": 134,
+        "y": 150,
+        "w": 1780,
+        "h": 1906
+      },
+      {
+        "file": "rv41-front-badge",
+        "sizes": [
+          329,
+          508,
+          778
+        ],
+        "layer": "badge",
+        "x": 699,
+        "y": 994,
+        "w": 650,
+        "h": 189
+      },
+      {
+        "file": "rv41-front-badge-by-wordmark",
+        "sizes": [
+          329,
+          508,
+          778
+        ],
+        "layer": "occlusion",
+        "x": 750,
+        "y": 995,
+        "w": 584,
+        "h": 187,
+        "caster": "badge-ink",
+        "receiver": "badge"
+      },
+      {
+        "file": "rv41-front-badge-by-studs",
+        "layer": "occlusion",
+        "x": 703,
+        "y": 1057,
+        "w": 643,
+        "h": 38,
+        "caster": "badge-fasteners",
+        "receiver": "badge"
+      },
+      {
+        "file": "rv41-front-wordmark",
+        "sizes": [
+          274,
+          484,
+          718
+        ],
+        "layer": "badge-ink",
+        "x": 751,
+        "y": 1016,
+        "w": 549,
+        "h": 139
+      },
+      {
+        "file": "rv41-front-studs",
+        "layer": "badge-fasteners",
+        "x": 722,
+        "y": 1067,
+        "w": 604,
+        "h": 20
+      },
+      {
+        "file": "rv41-front-joins",
+        "layer": "corners",
+        "x": 49,
+        "y": 48,
+        "w": 114,
+        "h": 101
+      },
+      {
+        "file": "rv41-front-joins-slice1",
+        "layer": "corners",
+        "x": 1885,
+        "y": 48,
+        "w": 114,
+        "h": 101
+      },
+      {
+        "file": "rv41-front-joins-slice2",
+        "layer": "corners",
+        "x": 53,
+        "y": 2058,
+        "w": 84,
+        "h": 83
+      },
+      {
+        "file": "rv41-front-joins-slice3",
+        "layer": "corners",
+        "x": 1911,
+        "y": 2058,
+        "w": 84,
+        "h": 83
+      }
+    ]
+  }
+}

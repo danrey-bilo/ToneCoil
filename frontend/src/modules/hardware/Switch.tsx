@@ -5,6 +5,7 @@ import { controlName, switchPositions } from './controlName';
 import { detentKey } from './detents';
 import { useLever } from './useLever';
 import { pressTravel } from './lighting';
+import { bindTread } from './tread';
 import { ToggleImage } from './Parts';
 
 type SwitchProps = {
@@ -47,7 +48,7 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
   const nextDirection = flip ? 1 : -1;
   const top = flip ? 0 : count-1;
   const directional = lever || type==='rocker' || type==='paddle';
-  const stops = {value,count,top,horizontal:spec.horizontal,linear:type==='slide'};
+  const stops = {value,count,top,horizontal:spec.horizontal,linear:type==='slide',touchRelease:spec.touchRelease};
   const hand = useLever(button,directional,stops,change);
   const angle = hand.value/(count-1);
   const active = !disabled && !slot.bypassed && value!==0;
@@ -61,8 +62,9 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
 
   useLayoutEffect(() => {
     const element = button.current;
-    if (element && type==='pad') return pressTravel(element);
-  },[type]);
+    if (element && type==='pad')
+      return spec.filmedTread ? bindTread(element) : pressTravel(element);
+  },[type,spec.filmedTread]);
 
   function change(index: number) {
     if (disabled || index<0 || index>=count) return;
@@ -92,7 +94,8 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
 
   function keyboard(event: KeyboardEvent<HTMLButtonElement>) {
     // Key repeat on Enter must not repeatedly change the bypass state.
-    if ((type==='pad'||type==='foot'||type==='push'||type==='channel') && event.repeat && (event.key==='Enter'||event.key===' ')) {
+    const singlePress=spec.singlePress || type==='pad' || type==='foot' || type==='push' || type==='channel';
+    if (singlePress && event.repeat && (event.key==='Enter'||event.key===' ')) {
       event.preventDefault();
       return;
     }
@@ -106,7 +109,7 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
   return <button type="button" ref={button} disabled={disabled}
     className={'hp-control hp-'+type+(power?' equipment-power':'')}
     data-layer="switch" data-parameter={field?.key} data-option={option}
-    data-gripped={hand.dragging && (spec.lever?.startsWith('jet-')||spec.lever?.startsWith('hi-')||spec.lever?.startsWith('mark-')||spec.lever==='v3-toggle'||!!spec.ribbed||spec.rocker==='v3-power'||spec.rocker==='power-amber') || undefined}
+    data-gripped={hand.dragging && (spec.lever?.startsWith('jet-')||spec.lever?.startsWith('hi-')||spec.lever?.startsWith('mark-')||spec.lever==='tc-power'||spec.lever==='v3-toggle'||!!spec.ribbed||spec.rocker==='v3-power'||spec.rocker==='power-amber') || undefined}
     data-lever={lever?(split?type:'mode'):undefined} data-position={value}
     data-state={source} data-power={power||undefined} style={style}
     aria-label={title} aria-pressed={count===2 ? value===1 : undefined} title={title}

@@ -1,0 +1,113 @@
+{
+  "id": "fa1de2e2-102b-4edf-b3b5-23ceaeddedf0",
+  "name": "Ibanez Tube Screamer TS9",
+  "family": "Overdrive",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Drive",
+      "name": "Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 9.375
+    },
+    {
+      "key": "Tone",
+      "name": "Tone",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 10
+    },
+    {
+      "key": "Level",
+      "name": "Level",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 6.328125
+    },
+    {
+      "key": "Oversample",
+      "name": "Oversample",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "accent": "#85ce52",
+  "tile": {
+    "width": 96,
+    "height": 144
+  },
+  "instance": 10310,
+  "panel": {
+    "accent": "#85ce52",
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Drive": [
+          259,
+          160
+        ],
+        "Level": [
+          741,
+          160
+        ],
+        "Tone": [
+          500,
+          263
+        ]
+      },
+      "power": [
+        500,
+        797
+      ]
+    },
+    "labels": {},
+    "schema": 1,
+    "tile": {
+      "width": 96,
+      "height": 144
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Front",
+          "ru": "Лицевая панель"
+        },
+        "controls": [
+          "Drive",
+          "Tone",
+          "Level"
+        ]
+      },
+      {
+        "title": {
+          "en": "Processing",
+          "ru": "Обработка"
+        },
+        "controls": [
+          "Oversample"
+        ]
+      }
+    ]
+  }
+}

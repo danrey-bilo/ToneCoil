@@ -1,4 +1,10 @@
 {
+  "d9aa41f9-4e51-4719-929c-251d07f2f276": {
+    "width": 600,
+    "height": 300,
+    "margin": 22,
+    "dashLanding": true
+  },
   "b679a441-726c-5dcb-b839-a02b2ccf9b21": {
     "width": 460,
     "height": 500,
@@ -108,5 +114,54 @@
     "width": 600,
     "height": 448,
     "margin": 7
+  },
+  "2ed4e896-6cf4-40ee-bc12-15f0c4d38b65": {
+    "overlap": 2,
+    "width": 600,
+    "height": 300,
+    "margin": 16,
+    "dashLanding": true
+  },
+  "d31154a9-8b5f-4abf-b079-d2e728d2c564": {
+    "width": 600,
+    "height": 300,
+    "margin": 16,
+    "dashLanding": true
+  },
+  "6e5c01fe-e1be-4e91-8657-74718ac8cb6e": {
+    "width": 600,
+    "height": 320,
+    "margin": 14,
+    "dashLanding": true
+  },
+  "d8ed1280-2df7-55e0-92a0-6210efe7ccf4": {
+    "dashLanding": true,
+    "width": 600,
+    "height": 422,
+    "margin": 23
+  },
+  "545e40cf-a7e5-5271-9d4b-04982f7bde22": {
+    "dashLanding": true,
+    "width": 600,
+    "height": 366,
+    "margin": 18
+  },
+  "9bfc2e91-1b54-5308-97af-94e4b3dd5ecf": {
+    "dashLanding": true,
+    "width": 500,
+    "height": 500,
+    "margin": 16
+  },
+  "a1dd6217-0084-5c91-9a8a-7aebc830d19f": {
+    "dashLanding": true,
+    "width": 430,
+    "height": 500,
+    "margin": 14
+  },
+  "fa1de2e2-102b-4edf-b3b5-23ceaeddedf0": {
+    "dashLanding": true,
+    "width": 303,
+    "height": 500,
+    "margin": 30
   }
 }

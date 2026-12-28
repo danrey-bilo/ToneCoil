@@ -91,7 +91,7 @@ void checkFactoryAudio(bool everyCollection)
     const juce::TemporaryFile sandbox;
     PackageLibrary library(sandbox.getFile().getChildFile("Library"));
     const auto devices = library.list();
-    require(devices.size() == 31, "Incomplete library");
+    require(devices.size() == 40, "Incomplete library");
     auto folder = presetCatalog::factoryRoot(library.presetDirectory());
     // Render a previous release with the same graph setup, input and capture order.
     if (const auto* saved = std::getenv("TONECOIL_TEST_PRESET_ROOT")) {
@@ -118,7 +118,7 @@ void checkFactoryAudio(bool everyCollection)
             exercisePreset(processor,item.name,format.first,format.second);
             ++count;
         }
-        require(count==(everyCollection ? 53 : 15),"Incomplete preset catalog");
+        require(count==(everyCollection ? 62 : 15),"Incomplete preset catalog");
         processor.releaseResources();
     }
 }

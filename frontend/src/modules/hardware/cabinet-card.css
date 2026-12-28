@@ -1,0 +1,8 @@
+/* Keep the board wiring underneath the casing, including during bypass. */
+.patch-viewport .patch-unit[data-off=true] .patch-product[data-cabinet-study] {
+  opacity: 1;
+  filter: saturate(.35) brightness(.53) contrast(.91) drop-shadow(0 10px 10px #000b);
+}
+.patch-viewport .patch-unit[data-off=true] .patch-face:hover .patch-product[data-cabinet-study] {
+  filter: saturate(.35) brightness(.64) contrast(.91) drop-shadow(0 10px 10px #000c);
+}

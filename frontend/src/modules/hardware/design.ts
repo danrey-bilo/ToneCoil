@@ -21,6 +21,7 @@ type Transfer = {
 type Bulb = Item & {
   d: number; color: Color; when: Conditions; mounting: 'pilot' | 'diode' | 'slot' | 'jewel';
   otherwise?: Color; independent?: boolean;
+  choice?: { key: string; option: number; area: Box };
 };
 type Glow = { rect: Box; sprite: string; when: Conditions };
 export type KeyType = 'dial' | 'slider' | 'lever' | 'slide' | 'paddle' | 'rocker' |
@@ -30,7 +31,12 @@ export type Control = Item & {
   scale?: DialScale; legend?: string; legendByField?: Record<string, string>; hintOnFocus?: boolean;
   concentric?: 'rim' | 'center';
   option?: number; flip?: boolean; horizontal?: boolean; ribbed?: boolean; rocker?: 'jvm-power' | 'pv-power' | 'v3-power' | 'power-amber'; lightOffset?: number; red?: boolean; plain?: boolean;
-  accent?: Color; face?: 'power-key' | 'ivory' | 'pv-key' | 'dark' | 'silver' | 'glass'; stamp?: string; lever?: 'jet-input' | 'jet-toggle' | 'hi-input' | 'hi-toggle' | 'v3-toggle' | 'mark-toggle' | 'mark-power' | 'octave-voice';
+  accent?: Color; face?: 'power-key' | 'ivory' | 'pv-key' | 'dark' | 'silver' | 'glass'; stamp?: string; lever?: 'jet-input' | 'jet-toggle' | 'hi-input' | 'hi-toggle' | 'v3-toggle' | 'mark-toggle' | 'mark-power' | 'tc-power' | 'octave-voice';
+  skirtZero?: boolean;
+  singlePress?: boolean;
+  filmedTread?: boolean;
+  cancelOnEscape?: boolean;
+  touchRelease?: boolean;
   fader?: 'mark-fader'; foot?: 'driver-foot' | 'octave-bypass' | 'octave-up' | 'shimmer-mode' | 'shimmer-bypass'; states?: readonly string[];
 };
 type ControlStyle = Partial<Omit<Control, 'x' | 'y' | 'key' | 'type' | 'w' | 'h'>>;
@@ -81,6 +87,12 @@ export function instrument(slug: string, width: number, height: number, suffix =
     const lamp = (x: number, y: number, d: number, color: Color, when: Conditions = {},
       mounting: Bulb['mounting'] = 'diode', otherwise?: Color, independent = false) =>
       data.lamps.push({ x, y, d, color, when, mounting, otherwise, independent });
+    // The hit area also covers the printed legend. The indicator and the
+    // shortcut use the same choice on the existing physical selector.
+    const choiceLamp = (x: number, y: number, d: number, color: Color, name: string, option: number, area: Box) => {
+      const key = id(name);
+      data.lamps.push({ x, y, d, color, mounting: 'diode', when: { [key]: option }, choice: { key, option, area } });
+    };
     const glow = (rect: Box, sprite: string, when: Conditions) => data.glows.push({ rect, sprite, when });
     const control = (key: string, type: KeyType, x: number, y: number, w: number, h = w, style: ControlStyle = {}) =>
       data.controls.push({ key:id(key), type, x, y, w, h, ...style });
@@ -96,7 +108,7 @@ export function instrument(slug: string, width: number, height: number, suffix =
         lines:data.lines.length};
       control(POWER,'pad',x+w/2,y+h/2,w,h);
     };
-    return { data, plate, text, line, path, rule, transfer, metal, lamp, glow, control, dial, id, tread };
+    return { data, plate, text, line, path, rule, transfer, metal, lamp, choiceLamp, glow, control, dial, id, tread };
   }
   return { design, page, id };
 }

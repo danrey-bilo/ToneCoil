@@ -6,11 +6,11 @@ import { observePixelDensity } from './pixelDensity';
 import { clamp } from '../../shared/clamp';
 import { rotaryDuration, strokeSample, type Action } from './motion';
 
-export type Dial = 'crown' | 'rail' | 'paddle' | 'spear' | 'vh-dial' | 'jc-dial' | 'power-spear' | 'hearth' | 'jazz' | 'jet' |
+export type Dial = 'crown' | 'rail' | 'paddle' | 'spear' | 'vh-dial' | 'mv-dial' | 'mv-selector' | 'ctw-knob' | 'ts-drive' | 'ts-level' | 'ts-tone' | 'tc-knob' | 'jc-dial' | 'power-spear' | 'hearth' | 'jazz' | 'jet' |
   'dielectric' | 'ribbed' | 'speed' | 'ocean' | 'cream' | 'band' | 'inner' |
   'radio' | 'compact-grip' | 'compact-level' | 'compact-od' | 'compact-mt' | 'compact-dist' | 'driver-cap' | 'octave-bar' | 'shimmer-knob' | 'skirted' | 'bar' | 'vintage' | 'alloy' | 'ebony' | 'precision' | 'bronze' | 'honey';
 export type ButtonCap = 'power-key' | 'pv-key' | 'key-ivory' | 'key-metal' | 'key-mode' | 'key-glass';
-export type Part = Dial | ButtonCap | 'jet-toggle' | 'jet-input' | 'hi-toggle' | 'hi-input' | 'v3-toggle' | 'power-amber' | 'v3-power' | 'lever' | 'mark-toggle' | 'mark-power' | 'mini' | 'cross' | 'foot' | 'driver-foot' | 'octave-bypass' | 'octave-up' | 'shimmer-mode' | 'shimmer-bypass' | 'octave-voice' | 'rocker' | 'ruby' | 'jvm-power' | 'pv-power';
+export type Part = Dial | ButtonCap | 'jet-toggle' | 'jet-input' | 'hi-toggle' | 'hi-input' | 'v3-toggle' | 'power-amber' | 'v3-power' | 'lever' | 'mark-toggle' | 'mark-power' | 'tc-power' | 'mini' | 'cross' | 'foot' | 'driver-foot' | 'octave-bypass' | 'octave-up' | 'shimmer-mode' | 'shimmer-bypass' | 'octave-voice' | 'rocker' | 'ruby' | 'jvm-power' | 'pv-power';
 
 const tweed = new Set<Part>(['vintage', 'alloy', 'ebony', 'precision', 'bronze', 'honey','lever','mini','foot']);
 const motion = typeof matchMedia === 'undefined' ? { matches: true } :
@@ -21,7 +21,7 @@ export function optics(id: Part) {
   const plunger = id === 'foot' || id === 'driver-foot' || id === 'octave-bypass' || id === 'octave-up' ||
     id === 'shimmer-mode' || id === 'shimmer-bypass' || button;
   const rocker = id === 'power-amber' || id === 'v3-power' || id === 'rocker' || id === 'ruby' || id === 'jvm-power' || id === 'pv-power';
-  const discrete = rocker || id === 'jet-toggle' || id === 'jet-input' || id === 'hi-toggle' || id === 'hi-input' || id === 'v3-toggle' || id === 'mark-toggle' || id === 'mark-power' || id === 'lever' || id === 'mini' || id === 'cross' || id === 'octave-voice';
+  const discrete = rocker || id === 'jet-toggle' || id === 'jet-input' || id === 'hi-toggle' || id === 'hi-input' || id === 'v3-toggle' || id === 'mark-toggle' || id === 'mark-power' || id === 'tc-power' || id === 'lever' || id === 'mini' || id === 'cross' || id === 'octave-voice';
   const turns = !discrete && !plunger;
   const fullTurn = turns;
   const columns = turns ? 8 : plunger ? 3 : 5;
@@ -282,7 +282,7 @@ export class LitPart {
 
   set(position: number, duration = 0, mode?: Action) {
     if (this.closed || !Number.isFinite(position)) return;
-    if (duration && this.layout.discrete && (this.canvas.dataset.hardware === 'v3-toggle' || this.canvas.dataset.hardware === 'jet-toggle' || this.canvas.dataset.hardware === 'hi-toggle' || this.canvas.dataset.hardware === 'power-amber' || this.canvas.dataset.hardware === 'v3-power' || this.canvas.dataset.hardware === 'mark-power' || this.canvas.dataset.hardware === 'jvm-power')) {
+    if (duration && this.layout.discrete && (this.canvas.dataset.hardware === 'v3-toggle' || this.canvas.dataset.hardware === 'jet-toggle' || this.canvas.dataset.hardware === 'hi-toggle' || this.canvas.dataset.hardware === 'power-amber' || this.canvas.dataset.hardware === 'v3-power' || this.canvas.dataset.hardware === 'mark-power' || this.canvas.dataset.hardware === 'tc-power' || this.canvas.dataset.hardware === 'jvm-power')) {
       this.requestedContact = position >= .5;
       this.contact(this.value);
     }

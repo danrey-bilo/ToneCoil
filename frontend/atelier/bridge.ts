@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import type { Slot, Field } from '../src/api';
+import { isCabinetStudy } from '../src/modules/hardware/cabinetStudies';
 import type { Finish } from './optics';
 
 declare global {
@@ -19,13 +20,13 @@ function model(kind:'nam'|'ir'):Slot {
   };
 }
 export const library:Record<string,Slot>={...window.ToneCoilArt.slots,nam:model('nam'),ir:model('ir')};
-export const families=['Crimson Flight','Sunset Drive','Iron Horizon','Velvet Room','Tweed Custom','Локальные модели'];
+export const families=['Crimson Flight','Sunset Drive','Iron Horizon','Velvet Room','Tweed Custom','California Drive','Локальные модели'];
 export type Side = 'front'|'rear'|'mics';
 export const labels={front:'Панель',rear:'Задняя панель',mics:'Динамики'};
 export function sides(slug:string):Side[] {
   const eq=library[slug].panel?.equipment;
   const options:Side[]=['front'];
-  if(eq?.kind==='cabinet')return ['mics'];
+  if(eq?.kind==='cabinet')return isCabinetStudy(slug)?['mics','rear']:['mics'];
   if((eq?.kind==='combo'?eq.amp:eq)?.flip)options.push('rear');
   if(eq?.kind==='combo')options.push('mics');
   return options;
@@ -38,6 +39,8 @@ type Command={action:string; instance:string; value:number|boolean|[number,numbe
 export function useSlot(initial:Slot) {
   const [slot,setSlot]=useState(initial);
   useLayoutEffect(()=>{
+    // Swapping the local preset replaces the preview state as one unit.
+    setSlot(initial);
     function echo(event:Event){
       const {action,instance,key,secondKey,value}=(event as CustomEvent<Command>).detail;
       if(instance!==initial.instance)return;

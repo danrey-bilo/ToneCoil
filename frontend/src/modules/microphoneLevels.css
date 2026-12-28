@@ -31,8 +31,10 @@
 .equipment-dialog .mic-stage > .equipment-viewport[data-magnified='false'] {
   flex: none;
 }
-.mic-stage:has([data-strip='A']:is(:hover, :focus-within)) [data-mic='A'] .hp-contact,
-.mic-stage:has([data-strip='B']:is(:hover, :focus-within)) [data-mic='B'] .hp-contact {
+.mic-stage:not([data-touch]):has([data-strip='A']:hover) [data-mic='A'] .hp-contact,
+.mic-stage:not([data-touch]):has([data-strip='B']:hover) [data-mic='B'] .hp-contact,
+.mic-stage:has([data-strip='A'] :is(:focus:not([data-pointer-focus]), [data-moving])) [data-mic='A'] .hp-contact,
+.mic-stage:has([data-strip='B'] :is(:focus:not([data-pointer-focus]), [data-moving])) [data-mic='B'] .hp-contact {
   opacity: 0.9;
 }
 .mic-desk {
@@ -295,6 +297,9 @@
 .mic-fader:focus-visible {
   outline: 1px solid var(--channel);
   outline-offset: -4px;
+}
+.mic-fader[data-pointer-focus]:focus {
+  outline: none;
 }
 .mic-path {
   position: absolute;

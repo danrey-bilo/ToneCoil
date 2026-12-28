@@ -1,0 +1,26 @@
+/* A solid frame and paper sit behind the removable woven cover. */
+.equipment-body .hp-cabinet-study .hp-speakers {
+  opacity: 1;
+}
+.equipment-body:has(.hp-rig:is(:focus-visible,[data-dragging='true'])) .hp-cabinet-study .hp-speakers {
+  opacity: 1;
+}
+.equipment-body:has(.hp-rig[data-dragging='true']) .hp-cabinet-study .hp-cover {
+  opacity: .42;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-cabinet-study .hp-cover { transition: none; }
+}
+
+/* At pocket size the projecting tab would be wider than the microphone.
+   Fold its printed part back against the body and round the cut corners. */
+.equipment-body:has(.hp-cabinet-study) .hp-id-tape[data-folded='true'] {
+  transform: translateY(calc(-50% - var(--hp-up) * 5.9px)) scaleY(var(--hp-up));
+  clip-path: inset(43.25% 8.8% 14% round 2.75px);
+}
+
+/* Contact below each tyre is in the projection. Keep the much softer
+   silhouette inside the margin of the canvas at every zoom factor. */
+.hp-baffle.hp-cabinet-study[data-voice='rk-vintage'] {
+  filter: drop-shadow(.11cqw .38cqw .53cqw rgb(0 0 0 / 42%));
+}

@@ -5,6 +5,12 @@ import { download, saveJson } from './bridge';
 const headings:Record<Light,string>={shadow:'Тень',body:'Корпус',index:'Метка',specular:'Блик'};
 export const partNames:Record<string,string>={
   'power-key':'E645 · Кнопка','jc-dial':'JC-120 · алюминиевый диск','vh-dial':'VH4 · шестигранная ручка','power-spear':'E645 · EPK-5','power-amber':'E645 · POWER',
+  'ctw-knob':'California Tweed · ручка 408660',
+  'ts-drive':'TS9 · DRIVE, большой регулятор слева',
+  'ts-level':'TS9 · LEVEL, большой регулятор справа',
+  'ts-tone':'TS9 · TONE, малый регулятор по центру',
+  'tc-knob':'Triple Crown · ручка 408640','tc-power':'Triple Crown · питание',
+  'mv-dial':'Mark V · ручка с риской','mv-selector':'Mark V · селектор канала',
   crown:'Золотая корона',rail:'5150 · рукоятка со стрелкой',paddle:'Лопатка',spear:'Стрелка',hearth:'Тёмная насечка',
   jazz:'Jazz',jet:'Jet City',dielectric:'Чёрный полимер',ribbed:'Рифлёная',speed:'Скос',
   ocean:'Морская',cream:'Слоновая кость',band:'Внешнее кольцо',inner:'Соосная ручка',

@@ -1,3 +1,5 @@
+import { isCabinetStudy } from './cabinetStudies';
+import { CabinetSurface } from './CabinetSurface';
 import { memo, useId, useLayoutEffect, type CSSProperties } from 'react';
 import type { EquipmentRect } from '../../api';
 import { SonicGrille } from './SonicGrille';
@@ -22,6 +24,7 @@ export const CabinetArt = memo(function CabinetArt({ face, art, fail }: {
 }) {
   useLayoutEffect(loadHardwareFonts,[]);
   const id='cab-'+useId().replace(/[^a-zA-Z0-9]/g,'');
+  if(isCabinetStudy(face.slug))return <CabinetSurface face={face} fail={fail}/>;
   if(face.slug==='super-sonic')return <SonicGrille face={face} art={art} fail={fail}/>;
   if(face.slug==='jazz-combo')return <JazzGrille face={face} fail={fail}/>;
   if(face.slug==='mark-iii')return <MarkIIIGrille face={face} art={art} fail={fail}/>;

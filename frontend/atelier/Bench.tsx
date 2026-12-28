@@ -1,5 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { translator } from '../src/i18n';
+import { CabinetSurface } from '../src/modules/hardware/CabinetSurface';
+import { baffleFor } from '../src/modules/hardware/baffles';
 import { EquipmentPanel } from '../src/modules/EquipmentPanel';
 import { PanelFeedback, PanelReadout } from '../src/modules/hardware/Readout';
 import { AudioPanel } from '../src/modules/AudioPedal';
@@ -41,6 +43,7 @@ export function Bench({slug,side,setSide,changes,update,openPart,message,grid,to
   const entry=view&&asChange(slug,page,selection.group,selection.index);
   const issues=useMemo(()=>inspect(merge(fixed,changes)),[changes]);
   const equipment=slot.panel?.equipment;
+  const rearCabinet=side==='rear' && equipment?.kind==='cabinet' && baffleFor(slot.id);
   function choose(value:Item){select(value);highlight(true);}
   function pick(e:MouseEvent){
     if(!view||!e.altKey||!area.current)return;
@@ -91,7 +94,12 @@ export function Bench({slug,side,setSide,changes,update,openPart,message,grid,to
       <div className="stage" data-grid={grid} ref={area} onClickCapture={pick}
         onPointerDownCapture={e=>{if(view && e.altKey){e.preventDefault();e.stopPropagation();}}}>
         <div className="mat">
-          {equipment?<EquipmentPanel {...panel} drawing={design} equipment={equipment} speaker={side==='mics'}
+          {rearCabinet?
+            <section className="equipment-body cabinet-on-bench" data-side="rear" data-baffle={slug}
+              style={{aspectRatio:rearCabinet.ratio,width:'calc(min(94cqw, 89cqh * '+rearCabinet.ratio+') * var(--zoom))'}}>
+              <CabinetSurface face={rearCabinet} side="rear" fail={()=>message('Не удалось прочитать заднюю панель.')}/>
+            </section>:
+          equipment?<EquipmentPanel {...panel} drawing={design} equipment={equipment} speaker={side==='mics'}
             rear={side==='rear'} selectors={selectors}/>:
             <AudioPanel {...panel} kind={slug==='nam'?'nam':'ir'}
               changeModel={()=>message('Демонстрационная модель. Выбрать собственный файл можно в ToneCoil.')}/>}
@@ -101,6 +109,7 @@ export function Bench({slug,side,setSide,changes,update,openPart,message,grid,to
         <PanelReadout/>
         {issues.length?<span role="alert">{issues[0]}</span>:view?
           <span><kbd>Alt</kbd> + щелчок для выбора · <kbd>Ctrl</kbd> поворот по кругу · <kbd>Shift</kbd> точная настройка</span>:
+          rearCabinet?<span>Проверяйте крепления, проёмы и маркировку. Видимость деталей меняется в списке слоёв.</span>:
           side==='mics'?<span>Тяните микрофон за корпус. Щелчок открывает выбор модели, двойной щелчок возвращает позицию.</span>:
           <span>Тяните вверх или вниз. С <kbd>Ctrl</kbd> крутите по кругу. С <kbd>Shift</kbd> настраивайте точнее.</span>}
         {view && <small>{view.crop[2]} × {view.crop[3]}</small>}

@@ -1,0 +1,48 @@
+{
+  "brand": "MESA/Boogie",
+  "title": "Road King Vintage 4×12",
+  "subtitle": "ROAD KING · VINTAGE",
+  "accent": "#deb177",
+  "shell": "rv41-front-shell",
+  "edge": 900,
+  "foreshortening": [
+    0.9994,
+    0.9972,
+    0.9994,
+    0.9972
+  ],
+  "stand": {
+    "width": 181,
+    "left": 0.225,
+    "right": 0.245,
+    "side": 106,
+    "foot": 20,
+    "axial": true,
+    "sweep": 18,
+    "bore": 4.08,
+    "guide": 131,
+    "flag": true
+  },
+  "baffleBacking": [
+    152,
+    162,
+    1744,
+    1870
+  ],
+  "recallProfileMic": true,
+  "slug": "road-king-vintage-412",
+  "folder": "Road-King-Vintage-4x12",
+  "cabinet": true,
+  "mics": [
+    "condenser-87",
+    "condenser-414"
+  ],
+  "stock": [],
+  "anchor": 0,
+  "profiles": [
+    "10320 A · Triple Edgy",
+    "10324 A · Triple Trick",
+    "10323 A · Triple Strum"
+  ],
+  "speaker": "2 × Celestion MC90 + 2 × Vintage 30"
+}

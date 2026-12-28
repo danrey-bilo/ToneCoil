@@ -13,7 +13,12 @@ function compactStock(slug){
     'thumb','bush','apron','shade','glint','seat'];
   return [...layers.map(name=>slug+'-'+name),'compact-rubber','compact-badge','paint','brush'];
 }
+const newHead=label==='mark-iic-plus';
+const layers=newHead ? JSON.parse(fs.readFileSync(path.join(src,'../src/modules/hardware/markIICLayers.json'),'utf8')) : {};
 const devices={
+ 'mark-iic-plus':{folder:'Mark-IIC-Plus',brand:'MESA/Boogie',title:'Mark IIC+',voice:'Simul-Class',
+   parts:['skirted','key-metal','mark-toggle','mark-power','mark-fader'],
+   stock:['paint','brush',...Object.values(layers).flat().map(pass=>pass.file)]},
  'jazz-combo':{folder:'Jazz-Amp-120-Combo',brand:'Velvet Room',title:'Jazz Amp 120 Combo',voice:'120 W · 2 × 12″',
    parts:['jc-dial','v3-power','v3-socket','v3-toggle','silver12','phillips'],
    stock:['paint','brush','jz-face-metal','jz-face-ink','jz-face-shade','jz-shell','jz-corners','jz-studs','jz-wheels','jz-strap','jz-shoes','jz-weave','jz-weave-mid','jz-weave-small','jz-weave-mini','jz-cap-a','jz-cap-b','axial-dynamic-57','axial-dynamic-421','axial-dynamic-441','axial-condenser-84']},
@@ -79,6 +84,14 @@ const devices={
 };
 const levels=process.argv.includes('--mic-levels');
 if(levels)assert.equal(label,'jazz-combo','The level study uses the Jazz combo fixture');
+const studyFile=path.join(src,'studies',label+'.json');
+const study=fs.existsSync(studyFile)?JSON.parse(fs.readFileSync(studyFile,'utf8')):null;
+if(study){
+  const layerFile=study.cabinet?'cabinetLayers.json':'studyLayers.json';
+  const views=JSON.parse(fs.readFileSync(path.join(src,'../src/modules/hardware',layerFile),'utf8'))[label];
+  const files=Object.values(views).flat().flatMap(pass=>[pass.file,...(pass.sizes||[]).map(width=>pass.file+'-w'+width)]);
+  devices[label]={...study,stock:['paint','brush',...files,...(study.stock||[])]};
+}
 const device=devices[label];
 assert(device,'Choose a reviewed model for an offline comparison');
 const folder=levels?'Jazz-Amp-120-Mic-Levels':device.folder;
@@ -93,8 +106,10 @@ function data(name){
 }
 const slot=JSON.parse(source('../../hardware/fixtures/'+label+'.json'));
 const head=label==='jazz-combo'?'amplifier':'equipment';
-slot.equipmentUrl=data('equipment/'+label+'/'+head+'.webp');
-slot.equipmentSpritesUrl=data('equipment/'+label+'/'+(head==='amplifier'?'amplifier-':'')+'sprites.webp');
+if(!newHead && !study){
+  slot.equipmentUrl=data('equipment/'+label+'/'+head+'.webp');
+  slot.equipmentSpritesUrl=data('equipment/'+label+'/'+(head==='amplifier'?'amplifier-':'')+'sprites.webp');
+}
 if(slot.panel.equipment.kind==='combo'){
   slot.cabinetUrl=data('equipment/'+label+'/cabinet.webp');
   slot.cabinetSpritesUrl=data('equipment/'+label+'/cabinet-sprites.webp');
@@ -140,11 +155,12 @@ for (const folder of ['stock','parts']) {
 }
 if (label==='jazz-combo') addDisplay('stock/jz-shell-head');
 const microphones={};
-for(const folder of ['hardware/mics','tweed-custom/mics'])for(const filename of fs.readdirSync(path.join(base,folder))){
+if (!newHead && (!study || study.cabinet)) for(const folder of ['hardware/mics','tweed-custom/mics'])for(const filename of fs.readdirSync(path.join(base,folder))){
+  if(study?.mics && !study.mics.includes(filename.slice(0,-5)))continue;
   if(filename.endsWith('.webp'))microphones[filename.slice(0,-5)]=data(folder+'/'+filename);
 }
 const bundle=await build({
-  entryPoints:[path.join(src,levels?'micLevels.tsx':'compare.tsx')],bundle:true,format:'iife',target:'es2022',
+  entryPoints:[path.join(src,study?.cabinet?'CabinetProof.tsx':study?'StudyProof.tsx':newHead?'MarkIICProof.tsx':levels?'micLevels.tsx':'compare.tsx')],bundle:true,format:'iife',target:'es2022',
   jsx:'automatic',minify:true,write:false,outfile:path.join(output,'proof.js'),
   define:{'process.env.NODE_ENV':'"production"'},
   loader:{'.woff2':'dataurl','.webp':'dataurl','.svg':'dataurl','.png':'dataurl'},
@@ -206,7 +222,8 @@ assert(!js.includes('window.proofAssets[window.proofAssets['));
 assert(!js.includes('url(window.proofAssets['),'CSS image source stayed in a string');
 const header='window.proofAssets='+JSON.stringify(assets)+';window.proofModel='+JSON.stringify(device)+';'+'window.ToneCoilArt='+JSON.stringify({slots:{[label]:slot},finishes:{}})+
   ';window.proofShell='+JSON.stringify(art)+';window.proofMics='+JSON.stringify(microphones)+';';
-const content=(source('preview.js')+'\n'+header+'\n'+js).replace(/<\/script/gi,'<\\/script');
+const activate=study ? 'window.ToneCoilArt.slots['+JSON.stringify(label)+'].equipmentUrl=window.proofAssets["/factory/hardware/stock/'+study.shell+'.webp"];' : newHead ? "window.ToneCoilArt.slots['mark-iic-plus'].equipmentUrl=window.proofAssets['/factory/hardware/stock/mi2-front-shell.webp'];" : '';
+const content=(source('preview.js')+'\n'+header+activate+'\n'+js).replace(/<\/script/gi,'<\\/script');
 const html='<!doctype html><html lang="ru"><meta charset="utf-8">'+
  '<meta name="viewport" content="width=device-width,initial-scale=1">'+
  '<meta name="color-scheme" content="dark"><title>'+device.brand+' '+device.title+' · ToneCoil</title><style>'+css+

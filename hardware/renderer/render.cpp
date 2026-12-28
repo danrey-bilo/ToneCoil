@@ -84,6 +84,8 @@ struct Ground {
             float r=span*sqrtf(sq((x+.5f)/width-.5f)+sq((y+.5f)/width-.5f));
             float skirt=model==Model::Vintage?88.3f:92.5f;
             if(model==Model::Crown)skirt=85.2f;
+            if(model==Model::CaliforniaKnob)skirt=79.21f;
+            if(ts9::dial(model))skirt=87.8f;
             if(model==Model::Rail)skirt=45.4f;
             if(model==Model::Bar)skirt=101.f;
             if(model==Model::V3Toggle)skirt=100.f;
@@ -133,6 +135,10 @@ inline float screenChannel(float diffuse,float total) {
 inline float profileTilt(Model m) {
     if (m>=Model::Crown && m<Model::Lever) {
         if(m==Model::Rail || m==Model::PowerSpear)return .072f;
+        if(m==Model::TcKnob)return tripleCrown::tilt;
+        if(m==Model::CaliforniaKnob)return california::tilt;
+        if(ts9::dial(m))return ts9::tilt(m);
+        if(m==Model::MarkVKnob||m==Model::MarkVSelector)return markFive::tilt;
         if(m==Model::VhDial)return vh4::tilt;
         if(m==Model::JcDial)return jc120::tilt;
         if(m==Model::Bar)return .196f;
@@ -169,6 +175,10 @@ inline float pivotHeight(Model m) {
     // Scale is engraved on the skirt, not on the centre cap.
     if(m==Model::Crown) return 143.f;
     if(m==Model::PowerSpear) return 31.f;
+    if(m==Model::TcKnob)return 21.3f;
+    if(m==Model::CaliforniaKnob)return 53.8f;
+    if(ts9::dial(m))return 15.97f*ts9::scale(m);
+    if(m==Model::MarkVKnob||m==Model::MarkVSelector)return 31.f;
     if(m==Model::VhDial) return vh4::pivot;
     if(m==Model::JcDial) return jc120::pivot;
     if(m==Model::Skirted) return 14.f;
@@ -221,7 +231,7 @@ public:
         const int w=side;
         // The pedal camera looks a few degrees along the panel. Keep its axis at
         // the inlay. The nearer side of the fluted wall and its cast shadow remain visible.
-        V slope=Orientation(-degrees)({0,lean,0});
+        V slope=Orientation(-degrees)({ts9::offset(model),lean,0});
         V view=(up-slope).normalized();
         #pragma omp parallel for schedule(dynamic,2)
         for(int y=0;y<w;y++)for(int x=0;x<w;x++){
@@ -243,7 +253,7 @@ public:
     }
     std::vector<Pixel> render(float degrees) const {
         Orientation angle(degrees);
-        V delta=Orientation(-degrees)({0,lean*anchor/span,0});
+        V delta=Orientation(-degrees)({ts9::offset(model)*anchor/span,lean*anchor/span,0});
         auto opacity=ground.forAngle(angle,model);
         const int w=side;
         const int area=w*w;
@@ -267,7 +277,7 @@ public:
             // The level knob is tall relative to its diameter. Projection
             // translates the shadow past the atlas cell at a few azimuths.
             // Make the last soft tail vanish inside the *rotated* bounds.
-            if(model==Model::Bar || model==Model::CompactGrip || model==Model::CompactLevel || model==Model::CompactOD ||
+            if(ts9::dial(model) || model==Model::CaliforniaKnob || model==Model::TcKnob || model==Model::MarkVKnob || model==Model::MarkVSelector || model==Model::Bar || model==Model::CompactGrip || model==Model::CompactLevel || model==Model::CompactOD ||
                model==Model::Band || model==Model::Inner || model==Model::CompactMT || model==Model::CompactDist ||
                model==Model::DriverCap || model==Model::ShimmerKnob || model==Model::Crown || model==Model::OctaveBar || model==Model::OctaveVoice || octavePlunger(model) || shimmerPlunger(model)) {
                 const float d=std::hypot((x+.5f)/w-.5f,(y+.5f)/w-.5f);
@@ -318,6 +328,7 @@ int main(int argc,char **argv) {
         std::cout<<std::fixed<<std::setprecision(2)<<argv[1]<<" | "<<count<<" x "<<side<<"px | "<<aa*aa<<" spp"<<std::endl;
         const bool rotary=model<Model::Lever;
         const float spread=model==Model::Bar?.527f:model==Model::PvKey?.47f:model==Model::Rail?.518f:model==Model::Crown?.443f:model==Model::ShimmerKnob?.456f:shimmerPlunger(model)?.628f:
+            ts9::dial(model)?.443f:model==Model::CaliforniaKnob?.541f:model==Model::TcKnob?.493f:model==Model::MarkVKnob?.498f:model==Model::MarkVSelector?.525f:
             model==Model::PowerSpear?.56f:model==Model::VhDial?.463f:model==Model::JcDial?.541f:
             rotary?(model==Model::Vintage?.91f:.81f):.68f;
         Capture capture(model,side,aa,samples,spread,stock);

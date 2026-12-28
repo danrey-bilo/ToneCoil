@@ -28,15 +28,23 @@ export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, c
       pane.style.removeProperty('--magnified-width');
       const body = pane.querySelector('.equipment-body');
       if (!body) return;
-      const targets = Array.from(body.querySelectorAll('button'));
+      const centerSurface = body.hasAttribute('data-baffle') && !!body.querySelector('.hp-cabinet-study');
+      const targets = Array.from(body.querySelectorAll('button')).filter(button=>!centerSurface||button.offsetWidth>0);
+      // Wider dials can accommodate a larger touch target on narrow screens.
+      const target = Number(getComputedStyle(body).getPropertyValue('--zoom-contact')) || 26;
       const smallest = targets.reduce((size, button) => {
         const { width, height } = button.getBoundingClientRect();
         return Math.min(size, width, height);
-      }, 26);
-      const scale = Math.max(1.7, 26 / Math.max(1, smallest));
+      }, target);
+      const scale = Math.max(1.7, target / Math.max(1, smallest));
       pane.style.setProperty('--magnified-width', Math.min(3000, body.clientWidth * scale) + 'px');
       const area = pane.getBoundingClientRect();
       const contacts = [...body.querySelectorAll<HTMLElement>('.hp-rig[data-axial]')];
+      if (centerSurface && targets.length === 0) {
+        pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+        pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
+        return;
+      }
       const touched = contacts.find(item => item.dataset.mic === focusedMic.current);
       const points = (touched ? [touched] : contacts).flatMap(item => {
         const mark = item.querySelector('.hp-contact')?.getBoundingClientRect();
@@ -58,7 +66,7 @@ export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, c
       pane.scrollTop = first ? first.top - area.top + pane.scrollTop - pane.clientHeight / 2 : 0;
     };
     let frame = requestAnimationFrame(fit);
-    if (!fitOnResize || !pane.closest('.equipment-dialog')) return () => cancelAnimationFrame(frame);
+    if (!fitOnResize || !pane.closest('.equipment-dialog,.cabinet-preview')) return () => cancelAnimationFrame(frame);
     // Recompute the size and reveal the same capsule on a portrait/landscape
     // change. Coalesce successive sizes and never poll the idle viewport.
     const resize = () => {

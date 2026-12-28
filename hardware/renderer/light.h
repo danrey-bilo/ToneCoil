@@ -68,11 +68,12 @@ struct Surface {
     V position, normal, direction, pigment, spec=white;
     float rough=.09f, variance=0.f, metal=0, ao=1.f, polish=0.f, lathe=0.f, gloss=1.f, occluded=0;
     V covered{}, ink{};
-    bool inlay=false,hiBat=false,jet=false,powerSpear=false,powerAmber=false,powerKey=false,vhDial=false,jcDial=false;
+    bool inlay=false,hiBat=false,jet=false,powerSpear=false,powerAmber=false,powerKey=false,vhDial=false,jcDial=false,markV=false,witness=false,tcKnob=false,california=false;
     float slope=0.f, travel=0.f, keyAccess=1.f, silk=0.f, grip=0.f;
     bool anodised=false,jvmPower=false,channelKey=false,pointer=false,pvPower=false,bar=false,v3Stem=false,v3Slide=false;
     bool actuator=false,shimmer=false,octave=false,rightOctave=false,blackPanel=false,driver=false,compact=false,ochre=false,graphite=false,eqRing=false,dist=false;
     float inkVisibility=1.f;
+    float tsOffset=0, tsLean=0;
 };
 inline void paint(Surface& s, Model model,Material material,V stock) {
     V p=green::upper(model)?green::facing(s.position,true,true):s.position;
@@ -524,6 +525,78 @@ inline void paint(Surface& s, Model model,Material material,V stock) {
                 }
                 break;
             }
+            case Model::TsDrive: case Model::TsLevel: case Model::TsTone: {
+                s.tsOffset=ts9::offset(model); s.tsLean=ts9::tilt(model);
+                if(material==M::Silver) {
+                    const float units=ts9::scale(model);
+                    float width=units*(model==Model::TsTone?.546f:.584f);
+                    float end=units*(model==Model::TsTone?2.08f:2.41f);
+                    inset=width-std::hypot(u,std::max(0.f,end-v));
+                    blackInk=true;
+                    rough=.111f; wave=.0019f; groove=.970f;
+                    tint={.993f,.965f,.938f};
+                } else {
+                    const bool grip=material==M::Fluted;
+                    base=grip?V{.0073f,.0074f,.0084f}:V{.0049f,.0048f,.0057f};
+                    rough=grip?.136f:.081f; gloss=grip?.61f:.87f;
+                    wave=grip?.013f:.0054f;
+                }
+                break;
+            }
+            case Model::CaliforniaKnob: {
+                s.california=true;
+                const bool lever=material==M::Wing;
+                const float skirt=ramp(5.f,34.f,p.z);
+                base=mix(V{.567f,.403f,.206f},V{.873f,.685f,.391f},skirt);
+                base=base*(1+.013f*grain+.004f*noise(p.x*.62f,p.z));
+                gloss=lever?.97f:.86f;
+                rough=lever?.053f:.072f;
+                wave=lever?.0046f:.0061f;
+                s.slope=.14f;
+                if(lever && p.z>82.f) {
+                    const float cut=std::max({0.f,3.8f-v,v-107.7f});
+                    inset=3.32f-std::hypot(u,cut);
+                    blackInk=true;
+                }
+                break;
+            }
+            case Model::TcKnob: {
+                s.tcKnob=true;
+                const float face=ramp(141.12f,144.4f,p.z);
+                const float stipple=1-ramp(14.5f,18.5f,p.z);
+                base=mix(V{.0043f,.00405f,.00451f},V{.0123f,.01166f,.0128f},face);
+                wave=.0041f+.0096f*stipple;
+                gloss=1.097f-.42f*face-.39f*stipple;
+                rough=.044f+.091f*face+.064f*stipple;
+                s.grip=.225f; s.slope=.24f;
+                // The ivory paint bridges the lip in one continuous channel.
+                if (p.z>10 && material==M::Enamel && v>0) {
+                    const float cut=std::max({0.f,7.24f-v,15.1f-p.z});
+                    inset=std::min({5.24f-u,4.56f-cut,
+                         2.44f-std::hypot(std::max(0.f,u-2.8f),std::max(0.f,cut-2.12f))});
+                }
+                break;
+            }
+            case Model::MarkVKnob: case Model::MarkVSelector: {
+                s.markV=true;
+                const bool fluted=material==M::Enamel;
+                const bool selector=model==Model::MarkVSelector;
+                const bool knurl=selector && p.z<129;
+                base={.0043f,.00405f,.00466f};
+                wave=knurl?.013f:.0031f;
+                gloss=knurl?.53f:fluted?1.05f:.93f;
+                rough=knurl?.16f:fluted?.051f:.066f;
+                s.grip=.236f; s.slope=.24f;
+                if(selector && p.z>139) {
+                    inset=9.31f-std::hypot(u,v-60.56f);
+                    s.witness=true;
+                } else if(!selector && fluted && p.z>124) {
+                    inset=5.75f-std::hypot(u,std::max({0.f,7.64f-v,v-64.6f}));
+                } else if(!selector && !fluted && p.z>15) {
+                    inset=5.84f-std::hypot(u,v-83.11f);
+                }
+                break;
+            }
             case Model::VhDial: {
                 s.vhDial=true;
                 if(material==M::Nickel) {
@@ -795,6 +868,8 @@ inline void paint(Surface& s, Model model,Material material,V stock) {
         if(s.ochre)ink={.86f,.793f,.603f};
         if(s.jet)ink=V{.889f,.874f,.817f}*(.897f+.103f*ramp(69.f,85.f,p.z));
         if(s.powerSpear)ink={.93f,.923f,.89f};
+        if(s.tcKnob)ink=V{.947f,.933f,.893f}*(.566f+.421f*ramp(86.f,145.f,p.z));
+        if(s.markV)ink=s.witness?V{.99f,.837f,.494f}:V{.984f,.927f,.784f};
         if(s.vhDial)ink={.986f,.979f,.948f};
         if(s.jcDial&&!blackInk)ink={.684f,.691f,.699f};
         s.ink=mix(V{.002f,.002f,.002f},ink,ramp(-.17f,.78f,inset))*
@@ -804,6 +879,7 @@ inline void paint(Surface& s, Model model,Material material,V stock) {
     if(groove>0){
         float cut=.55f*sinf(r*5.45f)+.55f*sinf(r*3.22f)+.53f*noise(r*3,7.23f);
         if(s.jcDial)cut*=.55f;
+        if(s.tsLean)cut*=.813f;
         if(s.rightOctave)cut=.55f*sinf(r*4.29f)+.52f*sinf(r*3.93f)+.47f*noise(r*3.2f,19.86f);
         n+=radial*(groove*cut*.022f);
         s.lathe=groove*ramp(.95f,.999f,s.normal.z);
@@ -850,7 +926,7 @@ inline void paint(Surface& s, Model model,Material material,V stock) {
                 gloss*=thread?.909f:.934f;
                 rough+=stem?.014f:.004f;
             }
-            if(model==Model::MarkPower) {
+            if(model==Model::MarkPower || model==Model::TcPower) {
                 gloss*=nut?.95f:.91f;
                 tint=tint*V{1.f,.962f,.9f};
                 rough+=stem?.014f:.006f;
@@ -1014,6 +1090,10 @@ inline LightPasses shade(const Surface& s,Orientation angle) {
     float facing=saturate(s.ochre?.9645f*n.z-.2643f*n.y:(s.compact||s.graphite)?.977f*n.z-.214f*n.y:n.z);
     if(s.bar)facing=saturate(.9813f*n.z-.19234f*n.y);
     if(s.pointer||s.powerSpear)facing=saturate(.99742f*n.z-.07181f*n.y);
+    if(s.tsLean)facing=saturate((n.z-s.tsLean*n.y-s.tsOffset*n.x)/sqrtf(1+sq(s.tsLean)+sq(s.tsOffset)));
+    if(s.california)facing=saturate((n.z-california::tilt*n.y)/sqrtf(1+sq(california::tilt)));
+    if(s.tcKnob)facing=saturate((n.z-tripleCrown::tilt*n.y)/sqrtf(1+sq(tripleCrown::tilt)));
+    if(s.markV)facing=saturate((n.z-markFive::tilt*n.y)/sqrtf(1+sq(markFive::tilt)));
     if(s.vhDial)facing=saturate((n.z-vh4::tilt*n.y)/sqrtf(1+sq(vh4::tilt)));
     if(s.jcDial)facing=saturate((n.z-jc120::tilt*n.y)/sqrtf(1+sq(jc120::tilt)));
     float fresnel=.0405f+(s.pointer?.721f:.92f)*power5(1-facing);
@@ -1032,6 +1112,15 @@ inline LightPasses shade(const Surface& s,Orientation angle) {
         lit+=s.pigment*(s.grip*(.09f+.29f*side)*ramp(-6.f,-39.f,pos.y)*(.24f+.76f*ao));
     }
     V skyPower=studioSky(dir,s.rough,s.metal);
+    if(s.tsLean && s.metal<.5f) {
+        const float side=ramp(.29f,-.59f,dir.z);
+        const float card=lobef((dir.x+.536f)/.22f)+.36f*lobef((dir.x-.573f)/.165f);
+        const float bounce=side*(.059f+.136f*ramp(-80.f,80.f,pos.x));
+        skyPower=skyPower*.83f+V{.147f,.226f,.134f}*bounce+
+            V{.174f,.168f,.161f}*(side*card*(.42f+.58f*ramp(-72.f,55.f,pos.y)));
+    }
+    if(s.tcKnob)skyPower=tripleCrown::reflection(skyPower,dir,pos);
+    if(s.markV)skyPower=markFive::reflection(skyPower,dir,pos);
     if(s.vhDial && s.metal<.5f)skyPower=vh4::reflection(skyPower,dir,pos);
     if(s.jcDial && s.metal<.5f)skyPower=jc120::plastic(skyPower,dir,n,pos);
     if(s.powerSpear) {
@@ -1320,6 +1409,7 @@ inline LightPasses shade(const Surface& s,Orientation angle) {
             }
         }
         if(s.jcDial)radial=jc120::aluminium(spoke,pos);
+        if(s.tsLean)radial=ts9::insert(spoke,p,s.tsOffset);
         skyPower=mix(skyPower,radial,s.lathe);
     }
     V spec=skyPower*s.spec*(mix(fresnel,1.f,s.metal)*s.gloss);
@@ -1342,6 +1432,8 @@ inline LightPasses shade(const Surface& s,Orientation angle) {
     // shadow of the upper cap. Keep its silhouette legible at the stops.
     if(s.eqRing&&s.inlay)index+=s.ink*(.16f*ramp(.69f,-.79f,pos.y/90.f));
     if(s.powerSpear&&s.inlay)index+=s.ink*.18f;
+    if(s.tcKnob && s.inlay)index+=s.ink*(.11f+.117f*facing);
+    if(s.markV&&s.inlay)index+=s.ink*(.19f+.072f*facing);
     if(s.vhDial&&s.inlay)index+=s.ink*(.19f+.095f*facing);
     return {(lit+broad)*visibility,(spec+glint-broad)*visibility,index};
 }

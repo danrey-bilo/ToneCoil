@@ -53,7 +53,7 @@
 .hp-cover {
   transition: opacity 0.19s;
 }
-.equipment-body:has(.hp-rig:focus-visible) .hp-baffle[data-fabric] .hp-cover {
+.equipment-body:has(.hp-rig:focus-visible:not(:where([data-pointer-focus]))) .hp-baffle[data-fabric] .hp-cover {
   opacity: 0.71;
 }
 .equipment-body:has(.hp-rig[data-dragging='true']) .hp-baffle[data-fabric] .hp-cover {
@@ -63,7 +63,7 @@
   opacity: var(--cone-opacity);
   transition: opacity 0.19s;
 }
-.equipment-body:has(.hp-rig:focus-visible) .hp-speakers {
+.equipment-body:has(.hp-rig:focus-visible:not(:where([data-pointer-focus]))) .hp-speakers {
   opacity: 0.34;
 }
 .equipment-body:has(.hp-rig[data-dragging='true']) .hp-speakers {
@@ -86,7 +86,7 @@
   aspect-ratio: 348 / 140;
   -webkit-tap-highlight-color: transparent;
 }
-.equipment-body .hp-rig:is(:hover, :focus-visible, [aria-expanded='true']) {
+.equipment-body .hp-rig:is(:hover, :focus-visible:not(:where([data-pointer-focus])), [aria-expanded='true']) {
   z-index: 4;
 }
 .equipment-body .hp-rig[data-dragging='true'] {
@@ -185,7 +185,7 @@
     inset 0 0 0.42cqw #040407;
 }
 .hp-rig[data-dragging='true'] .hp-contact,
-.hp-rig:focus-visible .hp-contact {
+.hp-rig:focus-visible:not(:where([data-pointer-focus])) .hp-contact {
   opacity: 0.94;
 }
 .equipment-body .hp-add {

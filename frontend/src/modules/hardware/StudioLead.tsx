@@ -41,12 +41,17 @@ export function StudioLead({pose,letter,frame,moving}:{
       lightLead(cable,shadow,v.pose,v.density,v.lag,v.lift,v.extension);
       if(v.lag||v.lift!==v.target)v.frame=requestAnimationFrame(settle);
     }
+    const study=root.closest<HTMLElement>('.cabinet-preview .equipment-viewport');
     function measure(){
       const {width,height,bottom}=root.getBoundingClientRect();
       if(!width)return;
       // In a narrow window the enlarged cabinet may still fit vertically.
       // Let the cord fill the gap without adding an empty pan range.
       const pane=root.closest<HTMLElement>('.equipment-dialog .equipment-viewport[data-magnified=true]');
+      if(study){
+        const space=Math.max(0,(study.getBoundingClientRect().height-height)/2);
+        root.style.setProperty('--under-cabinet',space+'px');
+      }
       if(pane&&root.closest('[data-baffle=satch-60],[data-baffle=satch-green],[data-baffle=hiwatt-cab],[data-baffle=mesa-cab]')){
         // Preserve subpixels through the final compositing step at fractional DPI.
         const space=Math.max(0,(pane.getBoundingClientRect().height-height)/2);
@@ -66,6 +71,7 @@ export function StudioLead({pose,letter,frame,moving}:{
     const stop = observePixelDensity(measure);
     window.addEventListener('resize',measure);
     observer.observe(root);
+    if(study)observer.observe(study);
     return ()=>{
       v.render=undefined;
       v.last=0;

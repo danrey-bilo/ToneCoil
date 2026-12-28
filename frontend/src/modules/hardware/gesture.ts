@@ -4,6 +4,7 @@ import { snapControl } from '../controlValue';
 export type Range = {
   value: number; min: number; max: number; step: number;
   tick?: number; trim?: number; cycle?: boolean; arc?: number;
+  cancelOnEscape?: boolean;
 };
 
 type SliderBinding = {
@@ -61,7 +62,7 @@ export function twistPosition(r:Range, previous:number, degrees:number, fine:boo
 // A single pointer owner for knobs, detented switches and vertical faders.
 // Pointer coordinates stay in viewport pixels even when the artwork is zoomed.
 export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
-  let drag: { id: number; x: number; y: number; last: number; raw: number; height: number; pivot?: Pivot } | undefined;
+  let drag: { id: number; x: number; y: number; last: number; raw: number; height: number; pivot?: Pivot; origin?: number } | undefined;
   let moved = false, firstMoved = false;
   const listeners: (() => void)[] = [];
   function on<K extends keyof HTMLElementEventMap>(type: K, callback: (event: HTMLElementEventMap[K]) => void) {
@@ -82,6 +83,7 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
     const rect = button.getBoundingClientRect();
     const r = binding.read();
     moved = false;
+    const origin = r.cancelOnEscape ? r.value : undefined;
     let raw = r.value;
     if (r.trim && !(e.target as Element).closest('.cap')) {
       const area = 1 - r.trim * 2;
@@ -89,7 +91,8 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
       raw = clamp(r.min + (1 - pos) * (r.max - r.min), r.min, r.max);
       apply(raw);
     }
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientY, raw, height: rect.height };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientY, raw, height: rect.height, origin };
+    if (origin !== undefined) window.addEventListener('blur', cancel);
     if ((e.ctrlKey || e.metaKey) && !r.trim && r.arc) {
       const pivot:Pivot={x:rect.x+rect.width/2,y:rect.y+rect.height/2,
         radius:clamp(Math.min(rect.width,rect.height)*.13,2.4,15)};
@@ -116,15 +119,32 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
     }
     apply(drag.raw, true);
   });
-  function release(e: PointerEvent) {
-    if (!drag || drag.id !== e.pointerId) return;
+  function finish() {
+    if (!drag) return;
+    const {id,origin} = drag;
     drag = undefined;
-    const r = binding.read();
-    if (e.type === 'pointerup' && r.cycle && !moved) cycle(r);
+    if (origin !== undefined) window.removeEventListener('blur', cancel);
     button.classList.remove('held');
     delete button.dataset.circular;
     binding.finish?.();
-    if (button.hasPointerCapture(e.pointerId)) button.releasePointerCapture(e.pointerId);
+    if (button.hasPointerCapture(id)) button.releasePointerCapture(id);
+  }
+  function cancel() {
+    if (drag?.origin === undefined) return;
+    const {origin} = drag;
+    // The value saved by the preset can have more precision than a UI
+    // step. Restore it exactly. A cancelled gesture is never a click.
+    moved = true;
+    binding.change(origin, false, origin);
+    binding.describe?.();
+    finish();
+  }
+  function release(e: PointerEvent) {
+    if (!drag || drag.id !== e.pointerId) return;
+    if (e.type !== 'pointerup' && drag.origin !== undefined) return cancel();
+    const r = binding.read();
+    if (e.type === 'pointerup' && r.cycle && !moved) cycle(r);
+    finish();
   }
   on('pointerup', release);
   on('pointercancel', release);
@@ -141,7 +161,14 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
     apply(r.value - Math.sign(e.deltaY) * increment(r, e.shiftKey));
   });
   on('focus', () => binding.describe?.());
+  on('blur', cancel);
   on('keydown', e => {
+    if (e.key === 'Escape' && drag?.origin !== undefined) {
+      e.preventDefault();
+      e.stopPropagation();
+      cancel();
+      return;
+    }
     if (drag || e.ctrlKey || e.metaKey || e.altKey) return;
     const r = binding.read();
     const next = keyPosition(r, e.key, e.shiftKey);
@@ -156,6 +183,7 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
   });
   return () => {
     for (const stop of listeners) stop();
+    if (drag?.origin !== undefined) window.removeEventListener('blur', cancel);
     if (drag && button.hasPointerCapture(drag.id)) button.releasePointerCapture(drag.id);
     button.classList.remove('held');
     delete button.dataset.circular;

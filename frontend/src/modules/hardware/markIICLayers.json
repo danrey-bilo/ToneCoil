@@ -1,0 +1,222 @@
+{
+  "front": [
+    {
+      "file": "mi2-front-baffle",
+      "layer": "scrim",
+      "x": 107,
+      "y": 372,
+      "w": 1586,
+      "h": 431
+    },
+    {
+      "file": "mi2-front-cane",
+      "layer": "woven-cane",
+      "x": 91,
+      "y": 356,
+      "w": 1619,
+      "h": 460
+    },
+    {
+      "file": "mi2-front-fixings",
+      "layer": "grille-screws",
+      "x": 191,
+      "y": 442,
+      "w": 1418,
+      "h": 291
+    },
+    {
+      "file": "mi2-front-fascia",
+      "layer": "enamel",
+      "x": 110,
+      "y": 159,
+      "w": 1580,
+      "h": 222
+    },
+    {
+      "file": "mi2-front-eq",
+      "layer": "equalizer-slots",
+      "x": 1054,
+      "y": 180,
+      "w": 344,
+      "h": 154
+    },
+    {
+      "file": "mi2-front-lamp",
+      "layer": "jewel",
+      "x": 1594,
+      "y": 237,
+      "w": 58,
+      "h": 57
+    },
+    {
+      "file": "mi2-front-badge",
+      "layer": "badge",
+      "x": 249,
+      "y": 430,
+      "w": 394,
+      "h": 138
+    },
+    {
+      "file": "mi2-front-wordmark",
+      "layer": "badge-ink",
+      "x": 281,
+      "y": 449,
+      "w": 332,
+      "h": 103
+    },
+    {
+      "file": "mi2-front-feet",
+      "layer": "feet",
+      "x": 127,
+      "y": 860,
+      "w": 1546,
+      "h": 71
+    },
+    {
+      "file": "mi2-front-shell",
+      "layer": "walnut",
+      "x": 38,
+      "y": 57,
+      "w": 1724,
+      "h": 815
+    },
+    {
+      "file": "mi2-front-handle",
+      "layer": "strap",
+      "x": 498,
+      "y": 14,
+      "w": 804,
+      "h": 68
+    },
+    {
+      "file": "mi2-front-input",
+      "layer": "input-lead",
+      "x": 5,
+      "y": 222,
+      "w": 199,
+      "h": 561
+    }
+  ],
+  "rear": [
+    {
+      "file": "mi2-rear-bay",
+      "layer": "bay",
+      "x": 106,
+      "y": 132,
+      "w": 1588,
+      "h": 668
+    },
+    {
+      "file": "mi2-rear-transformer",
+      "layer": "transformer",
+      "x": 196,
+      "y": 351,
+      "w": 448,
+      "h": 364
+    },
+    {
+      "file": "mi2-rear-fan",
+      "layer": "fan",
+      "x": 672,
+      "y": 673,
+      "w": 418,
+      "h": 120
+    },
+    {
+      "file": "mi2-rear-inverter",
+      "layer": "driver-valve",
+      "x": 691,
+      "y": 360,
+      "w": 92,
+      "h": 223
+    },
+    {
+      "file": "mi2-rear-valves",
+      "layer": "output-valves",
+      "x": 826,
+      "y": 362,
+      "w": 798,
+      "h": 345
+    },
+    {
+      "file": "mi2-rear-heat",
+      "layer": "heaters",
+      "x": 897,
+      "y": 459,
+      "w": 657,
+      "h": 185
+    },
+    {
+      "file": "mi2-rear-glassprint",
+      "layer": "tube-ink",
+      "x": 867,
+      "y": 536,
+      "w": 720,
+      "h": 40
+    },
+    {
+      "file": "mi2-rear-rearplate",
+      "layer": "chassis",
+      "x": 111,
+      "y": 158,
+      "w": 1578,
+      "h": 548
+    },
+    {
+      "file": "mi2-rear-fuse",
+      "layer": "fuse",
+      "x": 390,
+      "y": 223,
+      "w": 90,
+      "h": 91
+    },
+    {
+      "file": "mi2-rear-radiator",
+      "layer": "heatsink",
+      "x": 1164,
+      "y": 160,
+      "w": 404,
+      "h": 221
+    },
+    {
+      "file": "mi2-rear-feet",
+      "layer": "feet",
+      "x": 127,
+      "y": 860,
+      "w": 1546,
+      "h": 71
+    },
+    {
+      "file": "mi2-rear-shell",
+      "layer": "walnut",
+      "x": 38,
+      "y": 54,
+      "w": 1724,
+      "h": 818
+    },
+    {
+      "file": "mi2-rear-handle",
+      "layer": "strap",
+      "x": 498,
+      "y": 7,
+      "w": 804,
+      "h": 68
+    },
+    {
+      "file": "mi2-rear-mains",
+      "layer": "mains-lead",
+      "x": 2,
+      "y": 236,
+      "w": 253,
+      "h": 559
+    },
+    {
+      "file": "mi2-rear-speaker",
+      "layer": "speaker-pair",
+      "x": 268,
+      "y": 215,
+      "w": 375,
+      "h": 712
+    }
+  ]
+}

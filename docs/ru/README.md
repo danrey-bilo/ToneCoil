@@ -1,5 +1,7 @@
 <h1 align="center"><img src="../icon.png" alt="" width="40" height="40" align="top"> ToneCoil</h1>
 
+**Локальная сборка ToneCoil 2027** · В библиотеке 40 модулей и 62 пресета с учётом [California Drive](../../collections/california-drive/dsp/README.md). При первом запуске [отдельной сборки](studio.md#tonecoil-2027) откроется VXV.
+
 <p align="center">
   Подключите гитару к компьютеру и играйте через усилители и педали.<br>
   <strong>0.9.5 · 31 модуль · 53 пресета</strong> · Работает без интернета · Регистрация не нужна

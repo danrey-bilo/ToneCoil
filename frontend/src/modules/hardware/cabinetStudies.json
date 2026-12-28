@@ -1,0 +1,230 @@
+{
+  "california-tweed-112": {
+    "id": "d8ed1280-2df7-55e0-92a0-6210efe7ccf4",
+    "ratio": 1.4222222222222223,
+    "cloth": [
+      59,
+      136,
+      882,
+      754
+    ],
+    "badges": [
+      [
+        102,
+        177,
+        174,
+        88
+      ]
+    ],
+    "drivers": [
+      [
+        500,
+        502,
+        244.5
+      ]
+    ],
+    "voice": "blackbird-100",
+    "speaker": "Jensen Blackbird 100",
+    "inches": 12,
+    "opacity": 1,
+    "edge": 959,
+    "stand": {
+      "width": 224,
+      "left": 0.211,
+      "right": 0.236,
+      "side": 70,
+      "foot": 20,
+      "axial": true,
+      "sweep": 18,
+      "bore": 4.08,
+      "guide": 74,
+      "flag": true
+    }
+  },
+  "road-king-212": {
+    "id": "545e40cf-a7e5-5271-9d4b-04982f7bde22",
+    "ratio": 1.641025641025641,
+    "cloth": [
+      70,
+      152,
+      860,
+      713
+    ],
+    "badges": [
+      [
+        346,
+        443,
+        313,
+        146
+      ]
+    ],
+    "drivers": [
+      [
+        286.5,
+        497,
+        189.5
+      ],
+      [
+        713.5,
+        497,
+        189.5
+      ]
+    ],
+    "voice": "c90-v30",
+    "speaker": "Celestion C90 + Vintage 30",
+    "inches": 12,
+    "opacity": 1,
+    "edge": 959,
+    "stand": {
+      "width": 181,
+      "left": 0.206,
+      "right": 0.232,
+      "side": 66,
+      "foot": 14,
+      "axial": true,
+      "sweep": 16,
+      "bore": 3.37,
+      "guide": 65,
+      "flag": true
+    }
+  },
+  "rectifier-traditional-412": {
+    "id": "9bfc2e91-1b54-5308-97af-94e4b3dd5ecf",
+    "ratio": 1,
+    "cloth": [
+      70,
+      80,
+      860,
+      836
+    ],
+    "badges": [
+      [
+        343,
+        409,
+        314,
+        91
+      ]
+    ],
+    "drivers": [
+      [
+        286.33,
+        290.5,
+        189.3
+      ],
+      [
+        713.94,
+        714.81,
+        189.62
+      ],
+      [
+        713.67,
+        290.5,
+        189.3
+      ],
+      [
+        286.06,
+        714.81,
+        189.62
+      ]
+    ],
+    "voice": "v30-traditional",
+    "speaker": "4 × Celestion Vintage 30",
+    "inches": 12,
+    "opacity": 1,
+    "edge": 970,
+    "stand": {
+      "width": 181,
+      "left": 0.225,
+      "right": 0.245,
+      "side": 106,
+      "foot": 20,
+      "axial": true,
+      "sweep": 18,
+      "bore": 4.08,
+      "guide": 131,
+      "flag": true
+    },
+    "foreshortening": [
+      0.98853,
+      0.995586,
+      0.98853,
+      0.995586
+    ],
+    "baffleBacking": [
+      158,
+      179,
+      1732,
+      1692
+    ]
+  },
+  "road-king-vintage-412": {
+    "id": "a1dd6217-0084-5c91-9a8a-7aebc830d19f",
+    "ratio": 0.8590604026845637,
+    "cloth": [
+      70,
+      62,
+      860,
+      803
+    ],
+    "badges": [
+      [
+        343,
+        421,
+        314,
+        83
+      ]
+    ],
+    "drivers": [
+      [
+        285.52,
+        261.19,
+        189.6
+      ],
+      [
+        714.01,
+        630.77,
+        189.2
+      ],
+      [
+        714.48,
+        261.19,
+        189.6
+      ],
+      [
+        285.99,
+        630.77,
+        189.2
+      ]
+    ],
+    "voice": "rk-vintage",
+    "speaker": "2 × Celestion MC90 + 2 × Vintage 30",
+    "inches": 12,
+    "opacity": 1,
+    "edge": 900,
+    "stand": {
+      "width": 181,
+      "left": 0.225,
+      "right": 0.245,
+      "side": 106,
+      "foot": 20,
+      "axial": true,
+      "sweep": 18,
+      "bore": 4.08,
+      "guide": 131,
+      "flag": true
+    },
+    "foreshortening": [
+      0.9994,
+      0.9972,
+      0.9994,
+      0.9972
+    ],
+    "baffleBacking": [
+      152,
+      162,
+      1744,
+      1870
+    ],
+    "recallProfileMic": true
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "brand": "MESA/Boogie",
+  "title": "California Tweed 1×12",
+  "subtitle": "OPEN BACK 23",
+  "accent": "#deb37a",
+  "shell": "ct12-front-shell",
+  "edge": 959,
+  "stand": {
+    "width": 224,
+    "left": 0.211,
+    "right": 0.236,
+    "side": 70,
+    "foot": 20,
+    "axial": true,
+    "sweep": 18,
+    "bore": 4.08,
+    "guide": 74,
+    "flag": true
+  },
+  "slug": "california-tweed-112",
+  "folder": "California-Tweed-1x12",
+  "cabinet": true,
+  "mics": [
+    "dynamic-57",
+    "condenser-87",
+    "condenser-414"
+  ],
+  "stock": [
+    "axial-dynamic-57"
+  ],
+  "anchor": 8,
+  "profiles": [
+    "10291 A · Cali Sunshine",
+    "10292 A · Cali1",
+    "10293 A · CaliAtom",
+    "10296 A · Crunchy Sparks",
+    "10295 B · Clean Center & The Dirty Sides",
+    "10295 C · Clean Center & The Dirty Sides",
+    "10302 A · JimiinCali",
+    "10304 A · JustCali",
+    "10306 A · LolliPop",
+    "10307 A · Magic",
+    "10325 A · Velvet",
+    "10317 B · The Three Brothers"
+  ],
+  "speaker": "Jensen Blackbird 100"
+}

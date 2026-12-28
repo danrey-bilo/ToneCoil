@@ -56,7 +56,7 @@ async function check(p,ratio){
       await dial.press(key);await p.waitForTimeout(382);
       moved=await capture.evaluate(c=>c.counts.slice());
       assert(moved.some(n=>n>0),'pointer did not move');
-      if(['od-1','ds-1','metal-zone','tube-driver','ultimate-octave','shimmer','jvm410hjs','sj50','v3m'].includes(instrument))assert.equal(moved.filter(n=>n>0).length,1,'idle neighbour repainted');
+      if(['od-1','ds-1','metal-zone','tube-driver','ultimate-octave','shimmer','jvm410hjs','sj50','v3m','california-tweed','mark-iic-plus','mark-v','triple-crown'].includes(instrument))assert.equal(moved.filter(n=>n>0).length,1,'idle neighbour repainted');
       await stop();await dial.evaluate(e=>e.blur());
     }
     const pad=face.locator('.hp-pad,.hp-foot[data-power=true]');
@@ -64,13 +64,18 @@ async function check(p,ratio){
       await pad.click();await p.waitForTimeout(359);
       await stop();await pad.evaluate(e=>e.blur());
     }
-    await p.keyboard.press('1');await p.waitForTimeout(315);
+    // The short head has no legacy skin. Leaving the front for its
+    // real rear control panel disposes the complete set of front surfaces.
+    const flip=['mark-iic-plus','mark-v','triple-crown'].includes(instrument);
+    await p.keyboard.press(flip?'r':'1');await p.waitForTimeout(315);
+    if(flip)assert.equal(await face.getAttribute('data-side'),'rear');
     const released=await capture.evaluate(c=>c.all.every(e=>!e.isConnected&&e.width===0&&e.height===0));
     assert(released,'Canvas resources retained after switching');
     await capture.dispose();
     views.push({instrument,ratio,zoom,idle,limits,moved,released});
     console.log(JSON.stringify(views.at(-1)));
-    await p.keyboard.press('2');await enter();
+    await p.keyboard.press(flip?'f':'2');await enter();
+    if(flip)assert.equal(await face.getAttribute('data-side'),'front');
     assert.equal(await canvases.count(),count,'missing surfaces after remount');
     assert.equal(await face.locator('canvas[data-failed=true]').count(),0);
   }

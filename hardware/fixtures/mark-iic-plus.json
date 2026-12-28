@@ -1,0 +1,401 @@
+{
+  "id": "6e5c01fe-e1be-4e91-8657-74718ac8cb6e",
+  "name": "Mesa/Boogie Mark IIC+",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Volume_MesaMarkIICPlus",
+      "name": "Volume 1",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.099999904632568
+    },
+    {
+      "key": "Treble_MesaMarkIICPlus",
+      "name": "Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 8.09000015258789
+    },
+    {
+      "key": "Bass_MesaMarkIICPlus",
+      "name": "Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.130000114440918
+    },
+    {
+      "key": "Middle_MesaMarkIICPlus",
+      "name": "Middle",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.659999847412109
+    },
+    {
+      "key": "Master_MesaMarkIICPlus",
+      "name": "Master 1",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.859999656677246
+    },
+    {
+      "key": "LeadDrive_MesaMarkIICPlus",
+      "name": "Lead Drive",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 9.350000381469727
+    },
+    {
+      "key": "LeadMaster_MesaMarkIICPlus",
+      "name": "Lead Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 10
+    },
+    {
+      "key": "Bright1_MesaMarkIICPlus",
+      "name": "Volume 1 · Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "TrebleShift_MesaMarkIICPlus",
+      "name": "Treble · Shift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "BassShift_MesaMarkIICPlus",
+      "name": "Bass · Shift",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Deep_MesaMarkIICPlus",
+      "name": "Master 1 · Deep",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Lead_MesaMarkIICPlus",
+      "name": "Lead",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Bright2_MesaMarkIICPlus",
+      "name": "Lead Master · Bright",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Eq_MesaMarkIICPlus",
+      "name": "Graphic EQ",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Band80Hz_MesaMarkIICPlus",
+      "name": "80 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.399999618530273
+    },
+    {
+      "key": "Band240Hz_MesaMarkIICPlus",
+      "name": "240 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.099999904632568
+    },
+    {
+      "key": "Band750Hz_MesaMarkIICPlus",
+      "name": "750 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.4000000953674316
+    },
+    {
+      "key": "Band2200Hz_MesaMarkIICPlus",
+      "name": "2200 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.099999904632568
+    },
+    {
+      "key": "Band6600Hz_MesaMarkIICPlus",
+      "name": "6600 Hz",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.399999618530273
+    },
+    {
+      "key": "Presence_MesaMarkIICPlus",
+      "name": "Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.010000228881836
+    },
+    {
+      "key": "Reverb_MesaMarkIICPlus",
+      "name": "Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 0
+    },
+    {
+      "key": "Class_MesaMarkIICPlus",
+      "name": "Power stage mode",
+      "kind": "choice",
+      "items": [
+        "Class A",
+        "Simul-Class"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "accent": "#e5b678",
+  "tile": {
+    "width": 244,
+    "height": 130
+  },
+  "instance": 10308,
+  "panel": {
+    "accent": "#e5b678",
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Volume_MesaMarkIICPlus": [
+          142,
+          140
+        ],
+        "Treble_MesaMarkIICPlus": [
+          209,
+          140
+        ],
+        "Bass_MesaMarkIICPlus": [
+          277,
+          140
+        ],
+        "Middle_MesaMarkIICPlus": [
+          344,
+          140
+        ],
+        "Master_MesaMarkIICPlus": [
+          411,
+          140
+        ],
+        "LeadDrive_MesaMarkIICPlus": [
+          478,
+          140
+        ],
+        "LeadMaster_MesaMarkIICPlus": [
+          546,
+          140
+        ],
+        "Bright1_MesaMarkIICPlus": [
+          142,
+          101
+        ],
+        "TrebleShift_MesaMarkIICPlus": [
+          209,
+          101
+        ],
+        "BassShift_MesaMarkIICPlus": [
+          277,
+          101
+        ],
+        "Deep_MesaMarkIICPlus": [
+          411,
+          101
+        ],
+        "Lead_MesaMarkIICPlus": [
+          478,
+          101
+        ],
+        "Bright2_MesaMarkIICPlus": [
+          546,
+          101
+        ],
+        "Eq_MesaMarkIICPlus": [
+          804,
+          138
+        ],
+        "Band80Hz_MesaMarkIICPlus": [
+          607,
+          133
+        ],
+        "Band240Hz_MesaMarkIICPlus": [
+          644,
+          133
+        ],
+        "Band750Hz_MesaMarkIICPlus": [
+          681,
+          133
+        ],
+        "Band2200Hz_MesaMarkIICPlus": [
+          718,
+          133
+        ],
+        "Band6600Hz_MesaMarkIICPlus": [
+          756,
+          133
+        ],
+        "Presence_MesaMarkIICPlus": [
+          473,
+          646
+        ],
+        "Reverb_MesaMarkIICPlus": [
+          576,
+          646
+        ],
+        "Class_MesaMarkIICPlus": [
+          904,
+          641
+        ]
+      },
+      "power": [
+        852,
+        138
+      ],
+      "flip": {
+        "back": [
+          874,
+          0,
+          93,
+          31
+        ],
+        "front": [
+          874,
+          500,
+          93,
+          31
+        ]
+      }
+    },
+    "labels": {},
+    "schema": 1,
+    "tile": {
+      "width": 244,
+      "height": 130
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Front",
+          "ru": "Лицевая панель"
+        },
+        "controls": [
+          "Volume_MesaMarkIICPlus",
+          "Treble_MesaMarkIICPlus",
+          "Bass_MesaMarkIICPlus",
+          "Middle_MesaMarkIICPlus",
+          "Master_MesaMarkIICPlus",
+          "LeadDrive_MesaMarkIICPlus",
+          "LeadMaster_MesaMarkIICPlus",
+          "Bright1_MesaMarkIICPlus",
+          "TrebleShift_MesaMarkIICPlus",
+          "BassShift_MesaMarkIICPlus",
+          "Deep_MesaMarkIICPlus",
+          "Lead_MesaMarkIICPlus",
+          "Bright2_MesaMarkIICPlus",
+          "Band80Hz_MesaMarkIICPlus",
+          "Band240Hz_MesaMarkIICPlus",
+          "Band750Hz_MesaMarkIICPlus",
+          "Band2200Hz_MesaMarkIICPlus",
+          "Band6600Hz_MesaMarkIICPlus",
+          "Eq_MesaMarkIICPlus"
+        ]
+      },
+      {
+        "title": {
+          "en": "Rear",
+          "ru": "Задняя панель"
+        },
+        "controls": [
+          "Presence_MesaMarkIICPlus",
+          "Reverb_MesaMarkIICPlus",
+          "Class_MesaMarkIICPlus"
+        ]
+      }
+    ]
+  }
+}

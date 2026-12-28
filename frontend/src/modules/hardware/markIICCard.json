@@ -1,0 +1,176 @@
+{
+  "width": 1600,
+  "height": 854,
+  "sheetHeight": 576,
+  "throw": 88.17777777777778,
+  "controls": {
+    "Bright1": {
+      "point": [
+        195.46875,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "Volume": {
+      "point": [
+        227.53906,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": -7
+    },
+    "TrebleShift": {
+      "point": [
+        303.03125,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "Treble": {
+      "point": [
+        335.10156,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": -4.5
+    },
+    "BassShift": {
+      "point": [
+        410.57813,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "Bass": {
+      "point": [
+        442.64844,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": -2
+    },
+    "Middle": {
+      "point": [
+        550.21094,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": 0
+    },
+    "Deep": {
+      "point": [
+        625.6875,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "Master": {
+      "point": [
+        657.75781,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": 2
+    },
+    "Lead": {
+      "point": [
+        733.25,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "LeadDrive": {
+      "point": [
+        765.32031,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": 4.5
+    },
+    "Bright2": {
+      "point": [
+        840.79688,
+        171.53125
+      ],
+      "size": 74,
+      "frame": 0
+    },
+    "LeadMaster": {
+      "point": [
+        872.88281,
+        239.10156
+      ],
+      "size": 186.703,
+      "lightOffset": 7
+    },
+    "Band80Hz": {
+      "point": [
+        970.65625,
+        226.65625
+      ],
+      "size": 80,
+      "frame": 6
+    },
+    "Band240Hz": {
+      "point": [
+        1030.21875,
+        226.65625
+      ],
+      "size": 80,
+      "frame": 6
+    },
+    "Band750Hz": {
+      "point": [
+        1089.76563,
+        226.65625
+      ],
+      "size": 80,
+      "frame": 6
+    },
+    "Band2200Hz": {
+      "point": [
+        1149.32813,
+        226.65625
+      ],
+      "size": 80,
+      "frame": 6
+    },
+    "Band6600Hz": {
+      "point": [
+        1208.875,
+        226.65625
+      ],
+      "size": 80,
+      "frame": 6
+    },
+    "Eq": {
+      "point": [
+        1286.21875,
+        235.54688
+      ],
+      "size": 100,
+      "frame": 2
+    },
+    "Power": {
+      "point": [
+        1362.65625,
+        235.53906
+      ],
+      "size": 98,
+      "frame": 4
+    },
+    "Jewel": {
+      "point": [
+        1442.65625,
+        235.98438
+      ],
+      "size": 114,
+      "frame": 7
+    }
+  }
+}

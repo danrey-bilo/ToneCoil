@@ -59,6 +59,9 @@ template <class T> class MappedModule {
             reset();
             for (unsigned i = 0; i < T::count; ++i)
                 set(i, requested[i]);
+        } else if constexpr (requires { T::initializeControls(raw, controls); }) {
+            // Some circuits calibrate coupled controls in an explicit order on startup.
+            T::initializeControls(raw, controls);
         } else
             update();
         reset();

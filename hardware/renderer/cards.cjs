@@ -26,6 +26,9 @@ const studioCSS=`#root,html,body,#root .atelier,#root .work-area,#root .stage,#r
 }
 #root .main-head,#root .sub-head,#root .shelf,#root .properties,
 #root .desk-tools,#root .note,#root .equipment-mic-area,#root .hp-hint,#root .tw-readout {display:none!important;}
+#root .mat > .mic-stage {display:block!important;}
+#root .mat > .mic-stage > :not(.equipment-viewport) {display:none!important;}
+#root .mat > .mic-stage > .equipment-viewport > .equipment-body,
 #root .mat > .equipment-viewport > .equipment-body {--magnified-width:min(1600px,calc(1360px * var(--art-ratio)))!important;}
 #root .mat .tw-panel {--tw-size:min(1600px,calc(1360px * var(--tw-ratio)))!important;width:var(--tw-size);}
 #root .hp-face,#root .hp-baffle,#root .hp-combo,#root .tw-hardware,#root .equipment-body {filter:none!important;}
@@ -70,7 +73,7 @@ async function generate(){
       await page.goto('about:blank');
       await page.goto(url);
       await page.addStyleTag({content:studioCSS});
-      const device=page.locator('.mat>.equipment-viewport>.equipment-body,.mat>.tw-panel');
+      const device=page.locator('.mat>.equipment-viewport>.equipment-body,.mat>.mic-stage>.equipment-viewport>.equipment-body,.mat>.tw-panel');
       await device.waitFor();
       assert.equal(await page.locator('.shelf [aria-current=true]').getAttribute('data-entry'),name);
       if(cabinet)assert.equal(await page.locator('.hp-baffle').count(),1,name);
@@ -118,9 +121,10 @@ async function generate(){
       console.log(name,info.width+'×'+info.height,info.size);
     }
     fs.writeFileSync(contactPath,JSON.stringify(contacts,null,2)+'\n');
-    const ids=path.join(root,'frontend/src/modules/hardware/cards.json');
-    if(models.every(([slug])=>fs.existsSync(path.join(output,slug+'.webp'))))
+    if(models.every(([slug])=>fs.existsSync(path.join(output,slug+'.webp')))) {
+      const ids=path.join(root,'frontend/src/modules/hardware/cards.json');
       fs.writeFileSync(ids,JSON.stringify(registry,null,2)+'\n');
+    }
   } finally {await browser.close();}
 }
 fs.mkdirSync(path.join(workshop,'assets/hardware/cards'),{recursive:true});

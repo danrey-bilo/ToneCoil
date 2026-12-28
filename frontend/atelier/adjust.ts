@@ -7,7 +7,7 @@ export const drawings = new Map(Array.from(instruments.values(), d=>[d.slug,d]))
 export const titles: Record<Group,string> = {
   controls:'Механика',plates:'Панели',print:'Надписи',lamps:'Индикаторы',fittings:'Крепёж и гнёзда'
 };
-export const dials=['crown','rail','paddle','spear','power-spear','vh-dial','jc-dial','hearth','jazz','jet','dielectric','ribbed','speed',
+export const dials=['crown','rail','paddle','spear','power-spear','vh-dial','mv-dial','mv-selector','ctw-knob','ts-drive','ts-level','ts-tone','tc-knob','jc-dial','hearth','jazz','jet','dielectric','ribbed','speed',
   'ocean','cream','radio','compact-grip','compact-level','compact-od','compact-mt','compact-dist','driver-cap','octave-bar','shimmer-knob','skirted','bar','band','inner','vintage','alloy','ebony','precision','bronze','honey'];
 export type Property = {
   key: string; label:string; min?:number; max?:number; step?:number; options?:string[]; color?:boolean; text?:boolean

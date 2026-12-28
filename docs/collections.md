@@ -2,7 +2,7 @@
 
 # Factory devices and presets
 
-The [five factory collections](../collections/) include **31 devices and 53 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and five speaker cabinets provide separate level controls for both microphones.
+The [six factory collections](../collections/) in this branch include **40 devices and 62 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and nine speaker cabinets provide separate level controls for both microphones.
 
 | Collection | Devices | Presets | Try first |
 | --- | ---: | ---: | --- |
@@ -11,11 +11,12 @@ The [five factory collections](../collections/) include **31 devices and 53 pres
 | [Velvet Room](../collections/velvet-room/dsp/README.md) | 1 | 3 | Stereo Jazz Clean 1 |
 | [Crimson Flight](../collections/crimson-flight/dsp/README.md) | 10 | 12 | Thunder Riff |
 | [Tweed Custom](../collections/tweed-custom/dsp/README.md) | 10 | 15 | A Deluxe Clean 2 |
-| **Total** | **31** | **53** | |
+| [California Drive](../collections/california-drive/dsp/README.md) | 9 | 9 | VXV |
+| **Total** | **40** | **62** | |
 
 ## Files and identities
 
-* `dsp/` holds the collection generators, model sources and measurements. Common DSP code lives under [include/tonecoil/dsp](../include/tonecoil/dsp/). The four Tweed combos also use Crimson Flight’s cabinet reader. All five collections are in the same source tree.
+* `dsp/` holds the collection generators, model sources and measurements. Common DSP code lives under [include/tonecoil/dsp](../include/tonecoil/dsp/). The four Tweed Custom combos and the four California Drive cabinets also use Crimson Flight’s cabinet reader.
 * `modules/index.json` maps each slug to a UUID, name, category, version and package digest. Keep UUIDs stable across naming, language and artwork changes. Each `.tcm` contains a manifest, a DSP payload and panel data. Signed modules use `modules/publisher.pub` or a `<slug>.pub` for an individually signed package. A public key and signature must always appear together.
 * `modules/defaults.json` holds a starting state per slug. The `choices` map uses zero-based indices. The `controls` map uses native units. Leave microphone positions unset to inherit a profile. Presets and saved projects retain their own values.
 * `presets/index.json` lists each preset and its chain. A `.tonecoilpreset` file binds each device to a UUID, version and manifest digest. A combo includes its speaker load and cabinet in one slot. Built-in channel conversions do not count as devices.

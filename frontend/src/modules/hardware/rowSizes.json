@@ -18,5 +18,8 @@
   "radio": { "side": 192 },
   "jet": { "side": 208 },
   "paddle": { "side": 192 },
-  "jc-dial": { "side": 208 }
+  "jc-dial": { "side": 208 },
+  "ts-drive": { "side": 320 },
+  "ts-level": { "side": 320 },
+  "ts-tone": { "side": 272 }
 }

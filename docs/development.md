@@ -20,9 +20,21 @@ The first build fetches pinned dependencies and installs the editor packages in 
 
 Find the standalone app and VST3 under `build/ToneCoil_artefacts/Release/`. The build leaves installed plug-ins alone. This version shares its VST3 identity with earlier ToneCoil builds. Keep just one copy in the folders scanned by the DAW.
 
+## ToneCoil 2027
+
+Use the following configuration for a separate Windows preview of [California Drive](../collections/california-drive/dsp/README.md). The app and VST3 use the name **ToneCoil 2027**, bundle ID `com.tonecoil.audio.preview2027` and plug-in code `Tc27`. A new profile opens VXV with input muted and output at −12 dB. Set `TONECOIL_STUDIO_QA=1` for the separate automated test profile `ToneCoil 2027 QA`.
+
+```sh
+cmake -S . -B build-2027 -G Ninja -DCMAKE_BUILD_TYPE=Release -DTONECOIL_BUILD_TESTS=ON -DTONECOIL_2027_PREVIEW=ON
+cmake --build build-2027 --parallel 4
+ctest --test-dir build-2027 --output-on-failure
+```
+
+The standalone executable and VST3 bundle are under `build-2027/ToneCoil_artefacts/Release/`. The preview uses all six collections in this branch.
+
 ## Studio Optimized
 
-The regular build includes the full optimized library and all 12 microphone mixers. Use this optional configuration to try a different processor build without opening a player’s session. The standalone filename, window title and data folder distinguish the preview. Keep its build directory separate.
+The regular build includes the full optimized library and all 16 microphone mixers. Use this optional configuration to try a different processor build without opening a player’s session. The standalone filename, window title and data folder distinguish the preview. Keep its build directory separate.
 
 Start with the tools above, WASI SDK 34 for Preview 1 and Python with `cryptography` 40 or newer. Set `WASI_SDK_PATH` to the extracted SDK directory. Set up a virtual environment if needed. Use the same Python environment for the processor and staging commands.
 
@@ -41,8 +53,9 @@ On Windows open `build-studio/ToneCoil_artefacts/Release/Standalone/ToneCoil-Stu
 
 | Configuration | Catalog | First standalone preset | Windows profile |
 | --- | --- | --- | --- |
-| Standard, both preview options unset | Optimized release packages | Golden Hour | `ToneCoil Offline` |
-| `TONECOIL_STUDIO_PREVIEW=ON` alone | Optimized release packages | Stereo Jazz Clean 1 | `ToneCoil Studio Test` |
+| Standard, preview options unset | Packages in this branch | Golden Hour | `ToneCoil Offline` |
+| `TONECOIL_2027_PREVIEW=ON` | Packages in this branch | VXV | `ToneCoil 2027 Preview` |
+| `TONECOIL_STUDIO_PREVIEW=ON` alone | Packages in this branch | Stereo Jazz Clean 1 | `ToneCoil Studio Test` |
 | Preview with `TONECOIL_STUDIO_MIC_LIBRARY` | Separate development catalog | Stereo Jazz Clean 1 | `ToneCoil Studio Optimized Test` |
 
 The preview defaults to Russian and starts with automatic update checks off. A new standalone session mutes the input. The output starts at −12 dB. Existing sessions retain the saved board, including an empty board. The `TONECOIL_STUDIO_QA=1` switch is reserved for isolated automated preview sessions. The optimized QA profile retains its earlier name `ToneCoil Mic Balance QA` so that previous builds can be measured with the same fixture.
@@ -124,7 +137,7 @@ Before publishing, check the tag against the CMake version and the tested commit
 ## After a change
 
 * **Manuals** — run `python -B tests/documentation.py` to check local links, headings, collection counts and example presets. CTest runs this check on both configurations.
-* **Processor and preset checks** — run CTest against the build you intend to ship. The `studio_catalog` test checks descriptions, wiring, defaults, microphone levels and predecessor records. `studio_audio` renders all 53 presets at three sample rates. To capture the output, point `TONECOIL_TEST_CAPTURE` at an empty directory and run only `ctest --test-dir build -R '^studio_audio$' --output-on-failure`. For a recall comparison, set `TONECOIL_TEST_PRESET_ROOT` to a directory of saved presets grouped by display name, for example `Crimson Flight/Thunder Riff.tonecoilpreset`. Include all five collections. Use the same sample rates, buffer sizes and preset order for both captures.
+* **Processor and preset checks** — run CTest against the build you intend to ship. The `studio_catalog` test checks descriptions, wiring, defaults, microphone levels and predecessor records. `studio_audio` renders all 62 presets at three sample rates. To capture the output, point `TONECOIL_TEST_CAPTURE` at an empty directory and run only `ctest --test-dir build -R '^studio_audio$' --output-on-failure`. For a recall comparison, set `TONECOIL_TEST_PRESET_ROOT` to a directory of saved presets grouped by display name, for example `Crimson Flight/Thunder Riff.tonecoilpreset`. Include all six collections. Use the same sample rates, buffer sizes and preset order for both captures.
 * **Graphics** — see [display sizes](../frontend/README.md#display-sizes) and the [hardware guide](ru/hardware.md). Check the ordinary panel and full zoom in the native window.
 
 * **Editor** — follow the [frontend test instructions](../frontend/README.md#run-and-verify). Check native interactions in the app after the browser tests.

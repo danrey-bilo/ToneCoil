@@ -25,7 +25,9 @@ using StandaloneHost = juce::StandalonePluginHolder;
 
 juce::String applicationName()
 {
-   #if defined(TONECOIL_STUDIO_MIC_LEVELS)
+   #if defined(TONECOIL_2027_PREVIEW)
+    return "ToneCoil 2027 - California Drive";
+   #elif defined(TONECOIL_STUDIO_MIC_LEVELS)
     return "ToneCoil - Studio Optimized (Test)";
    #elif defined(TONECOIL_STUDIO_PREVIEW)
     return "ToneCoil - Studio Test";
@@ -126,7 +128,10 @@ public:
         // A saved empty board is a deliberate choice. Seed only the first standalone session.
         if (!store->containsKey("filterState"))
         {
-           #if defined(TONECOIL_STUDIO_PREVIEW)
+           #if defined(TONECOIL_2027_PREVIEW)
+            processor.loadPreset(presetCatalog::factoryRoot(processor.presetDirectory())
+                .getChildFile("California Drive/VXV.tonecoilpreset"));
+           #elif defined(TONECOIL_STUDIO_PREVIEW)
             processor.loadPreset(presetCatalog::factoryRoot(processor.presetDirectory())
                 .getChildFile("Velvet Room/Stereo Jazz Clean 1.tonecoilpreset"));
            #else

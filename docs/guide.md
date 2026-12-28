@@ -2,6 +2,8 @@
 
 # Playing through ToneCoil
 
+**Local ToneCoil 2027 preview** · [California Drive](../collections/california-drive/dsp/README.md) brings the library to 40 devices and 62 presets. Use the [isolated build](development.md#tonecoil-2027) to open VXV in a separate profile. On first launch the input is muted.
+
 [Get connected](#get-connected) · [Pick a sound](#pick-a-sound) · [Save a preset](#save-a-preset) · [Record in a DAW](#record-in-a-daw) · [No sound?](#no-sound)
 
 ToneCoil 0.9.5 includes 31 devices and 53 presets across five collections. Play through the standalone app or put ToneCoil on a recording track as a VST3 effect.

@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 
 const js = await build({
   stdin: { contents: [
-    'registry','lighting','baffles','lead','detents','gesture','motion','graduation','../equipmentBindings',
+    'registry','lighting','baffles','weave','lead','detents','gesture','motion','graduation','../equipmentBindings',
     '../../../atelier/adjust'
   ].map(name => "export * from './" + name + "';").join('\n'),
     resolveDir: fileURLToPath(new URL('../src/modules/hardware/',import.meta.url)) },
@@ -17,17 +17,32 @@ const read = name => JSON.parse(readFileSync(new URL('../../hardware/'+name+'.js
 const fixture = name => read('fixtures/'+name);
 const near = (x,y) => assert.ok(Math.abs(x-y)<1e-8, x+' differs from '+y);
 const baseline = read('controls');
+const cards = JSON.parse(readFileSync(new URL('../src/modules/hardware/cards.json',import.meta.url)));
 const finishes = read('renderer/finishes');
 
 test('legacy front and rear controls still match the approved panels including bound channel controls',()=>{
-  let total=0;
-  assert.equal(hardware.instruments.size,16);
+  const studies = new Map([
+    ['mark-iic-plus',[20,3]],
+    ['mark-v',[45,10]],
+    ['triple-crown',[28,6]],
+    ['california-tweed',[8,1]],
+    ['ibanez-ts9',[4]],
+  ]);
+  const published=[...hardware.instruments.values()].filter(panel=>!studies.has(panel.slug));
+  const oldViews=Object.entries(baseline).filter(([name])=>!studies.has(name.split('/')[0]));
+  let total=0, extra=0;
+  assert.equal(published.length,16);
+  assert.equal(hardware.instruments.size,16+studies.size);
   for (const [id,design] of hardware.instruments) {
     const {slug}=design;
     const slot=fixture(slug);
     assert.equal(slot.id,id);
     const panel=hardware.drawingFor(slot);
     assert.ok(panel,slug);
+    if (studies.has(slug)) {
+      assert.equal(cards[id],slug);
+      assert.deepEqual(panel.pages.map(page=>page.controls.length),studies.get(slug));
+    }
     const eq=slot.panel.equipment;
     const amp=eq.amp??eq;
     const {bound,fields}=hardware.equipmentBindings(slot,amp.sprites);
@@ -43,7 +58,8 @@ test('legacy front and rear controls still match the approved panels including b
         return [kind,field?.key??key,extra].filter(n=>n!==undefined).join(' ');
       });
       assert.deepEqual(actual.sort(),[...baseline[name]].sort(),name);
-      total+=actual.length;
+      if (studies.has(slug)) extra+=actual.length;
+      else total+=actual.length;
     }
     const altered=structuredClone(slot);
     const e=altered.panel.equipment;
@@ -51,8 +67,162 @@ test('legacy front and rear controls still match the approved panels including b
     assert.equal(hardware.drawingFor(altered),undefined);
   }
   assert.equal(total,235);
-  assert.equal(Object.keys(baseline).length,28);
-  assert.equal(Object.values(baseline).flat().length,311);
+  assert.equal(oldViews.length,28);
+  assert.equal(oldViews.flatMap(([,controls])=>controls).length,311);
+  const sizes=[...studies.values()].flat();
+  assert.equal(extra,sizes.reduce((a,b)=>a+b,0));
+  assert.equal(Object.keys(baseline).length,28+sizes.length);
+  assert.equal(Object.values(baseline).flat().length,311+extra);
+});
+
+test('TS9 keeps the three package ranges, separate host quality and a single sprung pedal',()=>{
+  const slot = fixture('ibanez-ts9');
+  assert.equal(slot.id,'fa1de2e2-102b-4edf-b3b5-23ceaeddedf0');
+  assert.equal(slot.version,'1.0.2');
+  const {pages} = hardware.drawingFor(slot);
+  const controls=pages[0].controls;
+  assert.deepEqual(controls.map(c=>[c.key,c.type]),[
+    ['Drive','dial'],['Level','dial'],['Tone','dial'],['@power','pad']
+  ]);
+  assert.equal(pages[0].hinge,undefined);
+  assert.equal(controls[3].filmedTread,true);
+  const [drive,level,tone]=controls;
+  assert.deepEqual([drive.dial,level.dial,tone.dial],['ts-drive','ts-level','ts-tone']);
+  assert.equal(drive.w,level.w);
+  assert(tone.w<drive.w);
+  assert.equal(drive.y,level.y);
+  assert.equal(drive.x+level.x,2*tone.x);
+  for(const knob of [drive,level,tone]) {
+    assert.equal(knob.arc,300);
+    const field=slot.fields.find(f=>f.key===knob.key);
+    assert.deepEqual([field.min,field.max,field.step],[0,10,.001]);
+    assert.deepEqual(slot.panel.equipment.anchors[knob.key],[Math.round(knob.x/1.28),Math.round(knob.y/2.112)]);
+  }
+  assert.deepEqual(slot.fields.map(f=>[f.key,f.value]),[
+    ['Drive',9.375],['Tone',10],['Level',6.328125],['Oversample',1]
+  ]);
+  assert.equal(slot.panel.equipment.anchors.Oversample,undefined);
+  assert.deepEqual(slot.fields[3].items,['Off','On']);
+});
+
+test('California Tweed separates rear reverb from front master and keeps all five wattage stops',()=>{
+  const slot = fixture('california-tweed');
+  const {pages} = hardware.drawingFor(slot);
+  assert.equal(pages.length,2);
+  const names = ['Gain','Treble','Mid','Bass','Presence','Master'];
+  const keys = [...names.map(n=>n+'_CaliforniaTweed'),'MultiWatt','@power'];
+  const controls = [...pages[0].controls].sort((a,b)=>a.x-b.x);
+  assert.deepEqual(controls.map(c=>c.key),keys);
+  const [reverb] = pages[1].controls;
+  assert.equal(pages[1].controls.length,1);
+  assert.equal(reverb.key,'Reverb_CaliforniaTweed');
+  assert.equal(reverb.dial,'ctw-knob');
+  assert.equal(reverb.arc,270);
+  assert.ok(reverb.y>=1024);
+  assert.equal(controls[5].x,1338);
+  assert.deepEqual(controls.slice(0,6).map(c=>c.arc),names.map(()=>270));
+  assert.equal(slot.fields[7].key,controls[5].key);
+  assert.equal(slot.fields[5].key,reverb.key);
+  assert.deepEqual(slot.panel.sections.map(s=>s.controls),
+    [keys.slice(0,-1),[reverb.key]]);
+  const selector = controls[6];
+  assert.equal(selector.arc,120);
+  assert.equal(selector.dial,'ctw-knob');
+  const field = slot.fields.find(f=>f.key===selector.key);
+  assert.deepEqual(field.items,['2 W','10 W','20 W','30 W','40 W']);
+  assert.equal(field.value,4);
+  assert.equal(controls[7].lever,'mark-power');
+  assert.equal(pages[0].lamps.length,1);
+  assert.equal(pages[0].lamps[0].color,'amber');
+});
+
+test('Triple Crown reads the Clean to HI selector in reverse bank order and keeps the rear levels distinct',()=>{
+  const slot=fixture('triple-crown');
+  const [front,rear]=hardware.drawingFor(slot).pages;
+  const row=(face,name)=>face.controls.filter(c=>c.key.endsWith('_'+name+'_MesaTripleCrown'))
+    .sort((a,b)=>a.x-b.x).map(c=>c.key.slice(0,3));
+  assert.deepEqual(row(front,'Gain'),['Ch1','Ch2','Ch3']);
+  assert.deepEqual(row(rear,'Reverb'),['Ch3','Ch2','Ch1']);
+  assert.deepEqual(front.lamps.slice(2).map(l=>l.when.Channel_MesaTripleCrown),[2,1,0]);
+  assert.deepEqual(front.lamps.slice(0,2).map(l=>l.when),[{SoloOn_MesaTripleCrown:1},{ReverbOn_MesaTripleCrown:1}]);
+  const soak=front.controls.filter(c=>c.key.includes('MultiSoak'));
+  assert.equal(soak.length,3);
+  for(const knob of soak){
+    assert.equal(knob.arc,126.5625);
+    assert.deepEqual(slot.fields.find(f=>f.key===knob.key).items,['3 W','7 W','20 W','50 W','100 W']);
+  }
+  const main=front.controls.find(c=>c.key==='@power');
+  assert.deepEqual([main.lever,main.horizontal,main.flip],['tc-power',true,true]);
+});
+
+test('Mark V has three independent channel banks, bipolar EQ and a rear selector',()=>{
+  const slot=fixture('mark-v');
+  assert.equal(slot.id,'d31154a9-8b5f-4abf-b079-d2e728d2c564');
+  const [front,rear]=hardware.drawingFor(slot).pages;
+  const pots=page=>page.controls.filter(c=>c.type==='dial');
+  assert.equal(pots(front).length,23);
+  assert.equal(pots(rear).length,5);
+  assert.deepEqual(pots(rear).filter(c=>c.dial==='mv-selector').map(c=>c.key),['Channel_MesaMarkV']);
+  const bands=slot.fields.filter(f=>/^Eq\d+Hz_/.test(f.key));
+  assert.equal(bands.length,5);
+  for(const band of bands)assert.deepEqual([band.min,band.max],[-10,10]);
+  assert.deepEqual(front.lamps.slice(0,3).map(l=>l.when.Channel_MesaMarkV),[0,1,2]);
+  assert.equal(front.controls.filter(c=>c.key==='@power').length,1);
+});
+
+test('Mark V channel shortcuts cover each lens and CH legend without touching nearby tone labels',()=>{
+  const [front,rear]=hardware.drawingFor(fixture('mark-v')).pages;
+  const selector=rear.controls.find(c=>c.dial==='mv-selector');
+  const buttons=front.lamps.filter(lamp=>lamp.choice);
+  assert.equal(buttons.length,3);
+  for(const [index,lamp] of buttons.entries()) {
+    const {key,option,area:[left,top,w,h]}=lamp.choice;
+    assert.equal(key,selector.key);
+    assert.equal(option,index);
+    assert.deepEqual(lamp.when,{[key]:index});
+    const inside=(x,y,width,height)=>x-width/2>=left && x+width/2<=left+w &&
+      y-height/2>=top && y+height/2<=top+h;
+    assert.ok(inside(lamp.x,lamp.y,lamp.d,lamp.d));
+    const nearby=front.print.filter(label=>Math.abs(label.x-lamp.x)<w/2);
+    const legends=nearby.filter(label=>label.text==='CH'||label.text===String(index+1));
+    assert.equal(legends.length,2);
+    for(const label of legends) assert.ok(inside(label.x,label.y,label.width,label.size));
+    const tone=nearby.filter(label=>['PRESENCE','BASS'].includes(label.text));
+    assert.equal(tone.length,2);
+    for(const label of tone) assert.ok(label.y+label.size/2<=top || label.y-label.size/2>=top+h);
+  }
+});
+
+test('Mark IIC+ has seven front and two rear skirts, six independent buttons and three two-way levers',()=>{
+  const slot=fixture('mark-iic-plus');
+  assert.equal(slot.id,'6e5c01fe-e1be-4e91-8657-74718ac8cb6e');
+  assert.equal(cards[slot.id],'mark-iic-plus');
+  assert.equal(slot.fields.length,22);
+  const panel=hardware.drawingFor(slot);
+  assert.deepEqual(panel.pages.map(p=>p.controls.length),[20,3]);
+  const [front,rear]=panel.pages;
+  const keys=(page,type)=>page.controls.filter(c=>c.type===type).map(c=>c.key.split('_')[0]);
+  assert.deepEqual(keys(front,'dial'),['Volume','Treble','Bass','Middle','Master','LeadDrive','LeadMaster']);
+  assert.deepEqual(keys(front,'push'),['Bright1','TrebleShift','BassShift','Deep','Lead','Bright2']);
+  assert.deepEqual(keys(front,'slider'),[80,240,750,2200,6600].map(hz=>'Band'+hz+'Hz'));
+  assert.deepEqual(keys(front,'lever'),['Eq','@power']);
+  assert.deepEqual(keys(rear,'dial'),['Presence','Reverb']);
+  assert.deepEqual(keys(rear,'lever'),['Class']);
+  for (const control of panel.pages.flatMap(p=>p.controls)) {
+    const {type,key}=control;
+    const field=slot.fields.find(f=>f.key===key);
+    if(type==='dial'){
+      assert.deepEqual([control.dial,control.arc,control.skirtZero],['skirted',276,true]);
+    }
+    if(type==='dial'||type==='slider') assert.deepEqual([field.min,field.max],[0,10]);
+    if(type==='lever') {
+      assert.equal(!!control.flip,key==='Eq_MesaMarkIICPlus');
+      assert.equal(control.singlePress,true,key+' must ignore key repeat');
+    }
+    if(key==='@power') assert.equal(slot.canBypass,true);
+    else if(field.kind==='choice') assert.deepEqual(field.items,
+      key==='Class_MesaMarkIICPlus'?['Class A','Simul-Class']:['Off','On']);
+  }
 });
 
 test('the scale and the DSP range can differ without moving the stop or quantising the value',()=>{
@@ -83,7 +253,14 @@ test('the scale and the DSP range can differ without moving the stop or quantisi
 });
 
 test('speaker cones stay circular in cabinet space and microphone movement is invertible',()=>{
+  const california=new Map([
+    ['road-king-vintage-412',4],
+    ['rectifier-traditional-412',4],
+    ['road-king-212',2],
+    ['california-tweed-112',1],
+  ]);
   let positions=0,drivers=0,combos=0;
+  let newPositions=0,newDrivers=0,newCount=0;
   for(const [id,slug] of hardware.cabinets){
     const slot=fixture(slug);
     const face=hardware.baffleFor(id);
@@ -91,9 +268,16 @@ test('speaker cones stay circular in cabinet space and microphone movement is in
     assert.equal(face.slug,slug);
     const eq=slot.panel.equipment;
     const {area,speakerCircles}=eq.cabinet??eq;
+    const added=california.has(slug);
+    if(added){
+      assert.equal(cards[id],slug);
+      assert.equal(face.drivers.length,california.get(slug));
+      assert.equal(speakerCircles.length,2);
+      newCount++;
+    }
     combos+=Number(eq.kind==='combo');
     for(const [index,d] of face.drivers.entries()){
-      drivers++;
+      if(added) newDrivers++; else drivers++;
       const box=hardware.driverRect(face,d);
       near(box.width,box.height/face.ratio);
       near(box.x+box.width/2,d[0]);
@@ -118,14 +302,17 @@ test('speaker cones stay circular in cabinet space and microphone movement is in
         const inverse=tr.delta({x:dx,y:dy});
         near(inverse.x,u);
         near(inverse.y,v);
-        positions++;
+        if(added) newPositions++; else positions++;
       }
     }
   }
   assert.equal(positions,8640);
   assert.equal(drivers,27);
   assert.equal(combos,7);
-  assert.equal(hardware.cabinets.size,12);
+  assert.equal(hardware.cabinets.size-newCount,12);
+  assert.equal(newCount,california.size);
+  assert.equal(newPositions,california.size*720);
+  assert.equal(newDrivers,[...california.values()].reduce((sum,n)=>sum+n,0));
 });
 
 test('movement is bounded, follows the finger and resolves to an exact stop',()=>{
@@ -180,6 +367,34 @@ test('a late display frame preserves key travel but never replays a stale stroke
     }
   }
   assert.equal(hardware.strokeSample('pot',1.33,0),1);
+});
+
+test('a power lever accepts a tap after panning even if the browser omits the click', () => {
+  const button = Object.assign(new EventTarget(), {
+    focus() {}, setPointerCapture() {}, hasPointerCapture() { return false; },
+    getBoundingClientRect() { return {width:52, height:68}; }
+  });
+  const state = {value:1, top:1, count:2, touchRelease:true};
+  const changes = [];
+  const release = hardware.bindLever(button, {
+    read:()=>state, preview() {}, change:value=>{ changes.push(value); state.value=value; }
+  });
+  const fire = (type,extra={})=>button.dispatchEvent(Object.assign(new Event(type), {
+    isPrimary:true, pointerType:'touch', pointerId:3, button:0, clientX:32, clientY:44, detail:1, ...extra
+  }));
+  fire('pointerdown'); fire('pointerup');
+  assert.deepEqual(changes,[0]);
+  fire('pointerdown'); fire('pointerup'); fire('click');
+  assert.deepEqual(changes,[0,1]);
+  fire('pointerdown'); fire('pointermove',{clientX:52}); fire('pointerup'); fire('click');
+  fire('pointerdown'); fire('pointercancel'); fire('click');
+  assert.deepEqual(changes,[0,1]);
+  fire('pointerdown'); fire('pointerup',{clientY:73}); fire('click');
+  fire('click',{detail:0});  // Keyboard activation
+  assert.deepEqual(changes,[0,1,0,1]);
+  release();
+  fire('pointerdown'); fire('pointerup'); fire('click');
+  assert.deepEqual(changes,[0,1,0,1]);
 });
 
 test('three-way levers settle on the visible stop at normal and enlarged scale', () => {
@@ -739,4 +954,36 @@ test('Rectifier mic models follow their XLRs and leave clearance throughout the 
     }
   }
   assert.equal(checked,64800);
+});
+
+test('calibrated fabric samples keep full coverage across each resolution boundary',()=>{
+  const data=JSON.parse(readFileSync(new URL('../src/modules/hardware/cabinetLayers.json',import.meta.url)));
+  const cloth=data['road-king-vintage-412'].front.find(p=>p.layer==='weave');
+  const {sampleCenters:centers,oversample,sizes}=cloth;
+  const sample=pixels=>{
+    const i=sizes.findIndex(n=>n>=pixels*oversample);
+    const other=hardware.neighborSample(centers,i,pixels);
+    const fractions=sizes.map(()=>0);
+    if(other) {
+      assert.equal(Math.abs(other.index-i),1);
+      assert.ok(other.weight>0 && other.weight<=1);
+      fractions[other.index]=other.weight;
+    }
+    fractions[i]=1-(other?.weight??0);
+    near(fractions.reduce((a,b)=>a+b),1);
+    return fractions;
+  };
+  for(const [i,n] of centers.entries()){
+    near(sample(n)[i],1);
+    if(!i)continue;
+    const edge=sizes[i-1]/oversample;
+    const before=sample(edge-1e-8),after=sample(edge+1e-8);
+    before.forEach((v,j)=>near(v,after[j]));
+    const middle=sample((centers[i-1]+n)/2);
+    near(middle[i],.5);
+    near(middle[i-1],.5);
+  }
+  for(const source of [-1,centers.length,0]){
+    assert.equal(hardware.neighborSample(centers,source,12),undefined);
+  }
 });

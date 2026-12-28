@@ -1909,6 +1909,672 @@
       "uk": "Яскравість регулятора Volume",
       "de": "Brillanz am Lautstärkeregler",
       "fr": "Brillance du réglage Volume"
+    },
+    "Front": {
+      "ru": "Лицевая панель",
+      "uk": "Передня панель",
+      "de": "Vorderseite",
+      "fr": "Face avant"
+    },
+    "Rear": {
+      "ru": "Задняя панель",
+      "uk": "Задня панель",
+      "de": "Rückseite",
+      "fr": "Face arrière"
+    },
+    "Processing": {
+      "ru": "Обработка",
+      "uk": "Обробка",
+      "de": "Verarbeitung",
+      "fr": "Traitement"
+    },
+    "Oversample": {
+      "ru": "Передискретизация",
+      "uk": "Передискретизація",
+      "de": "Oversampling",
+      "fr": "Suréchantillonnage"
+    },
+    "Bass · Shift": {
+      "ru": "Сдвиг НЧ",
+      "uk": "Зсув НЧ",
+      "de": "Bassbereich verschieben",
+      "fr": "Décalage des graves"
+    },
+    "Treble · Shift": {
+      "ru": "Сдвиг ВЧ",
+      "uk": "Зсув ВЧ",
+      "de": "Höhenbereich verschieben",
+      "fr": "Décalage des aigus"
+    },
+    "Power stage mode": {
+      "ru": "Режим оконечного каскада",
+      "uk": "Режим вихідного каскаду",
+      "de": "Endstufenmodus",
+      "fr": "Mode de l’étage de puissance"
+    },
+    "Bias select": {
+      "ru": "Тип выходных ламп",
+      "uk": "Тип вихідних ламп",
+      "de": "Endröhrentyp",
+      "fr": "Type de lampes de puissance"
+    },
+    "Bias · EL34 / 6L6": {
+      "ru": "Лампы · EL34 / 6L6",
+      "uk": "Лампи · EL34 / 6L6",
+      "de": "Endröhren · EL34 / 6L6",
+      "fr": "Lampes · EL34 / 6L6"
+    },
+    "Channel select": {
+      "ru": "Выбор канала",
+      "uk": "Вибір каналу",
+      "de": "Kanalwahl",
+      "fr": "Sélection du canal"
+    },
+    "Ch 3": {
+      "ru": "Канал 3",
+      "uk": "Канал 3",
+      "de": "Kanal 3",
+      "fr": "Canal 3"
+    },
+    "Lead Drive": {
+      "ru": "Перегруз соло",
+      "uk": "Перевантаження соло",
+      "de": "Lead-Verzerrung",
+      "fr": "Saturation solo"
+    },
+    "Lead Master · Bright": {
+      "ru": "Соло · Яркость",
+      "uk": "Соло · Яскравість",
+      "de": "Lead · Brillanz",
+      "fr": "Solo · Brillance"
+    },
+    "Master 1": {
+      "ru": "Общая громкость 1",
+      "uk": "Загальна гучність 1",
+      "de": "Gesamtlautstärke 1",
+      "fr": "Volume général 1"
+    },
+    "Master 1 · Deep": {
+      "ru": "Master 1 · Подъём НЧ",
+      "uk": "Master 1 · Підсилення НЧ",
+      "de": "Master 1 · Bassanhebung",
+      "fr": "Master 1 · Renfort des graves"
+    },
+    "Volume 1": {
+      "ru": "Громкость 1",
+      "uk": "Гучність 1",
+      "de": "Lautstärke 1",
+      "fr": "Volume 1"
+    },
+    "Volume 1 · Bright": {
+      "ru": "Громкость 1 · Яркость",
+      "uk": "Гучність 1 · Яскравість",
+      "de": "Lautstärke 1 · Brillanz",
+      "fr": "Volume 1 · Brillance"
+    },
+    "Multi-Watt": {
+      "ru": "Мощность",
+      "uk": "Потужність",
+      "de": "Leistung",
+      "fr": "Puissance"
+    },
+    "Solo": {
+      "ru": "Соло",
+      "uk": "Соло",
+      "de": "Solo",
+      "fr": "Solo"
+    },
+    "Solo switch": {
+      "ru": "Включение соло",
+      "uk": "Увімкнення соло",
+      "de": "Solo-Schalter",
+      "fr": "Activation du solo"
+    },
+    "Send level": {
+      "ru": "Уровень посыла",
+      "uk": "Рівень посилу",
+      "de": "Send-Pegel",
+      "fr": "Niveau de départ"
+    },
+    "Diode": {
+      "ru": "Диод",
+      "uk": "Діод",
+      "de": "Diode",
+      "fr": "Diode"
+    },
+    "Tube": {
+      "ru": "Лампа",
+      "uk": "Лампа",
+      "de": "Röhre",
+      "fr": "Lampe"
+    },
+    "Pentode": {
+      "ru": "Пентод",
+      "uk": "Пентод",
+      "de": "Pentode",
+      "fr": "Pentode"
+    },
+    "Triode": {
+      "ru": "Триод",
+      "uk": "Тріод",
+      "de": "Triode",
+      "fr": "Triode"
+    },
+    "Preset": {
+      "ru": "Пресет",
+      "uk": "Пресет",
+      "de": "Preset",
+      "fr": "Préréglage"
+    },
+    "Sliders": {
+      "ru": "Ползунки",
+      "uk": "Повзунки",
+      "de": "Schieberegler",
+      "fr": "Curseurs"
+    },
+    "Full / Variac": {
+      "ru": "Full / Variac",
+      "uk": "Full / Variac",
+      "de": "Full / Variac",
+      "fr": "Full / Variac"
+    },
+    "Tweed": {
+      "ru": "Tweed",
+      "uk": "Tweed",
+      "de": "Tweed",
+      "fr": "Tweed"
+    },
+    "Edge": {
+      "ru": "Edge",
+      "uk": "Edge",
+      "de": "Edge",
+      "fr": "Edge"
+    },
+    "Extreme": {
+      "ru": "Extreme",
+      "uk": "Extreme",
+      "de": "Extreme",
+      "fr": "Extreme"
+    },
+    "6L6": {
+      "ru": "6L6",
+      "uk": "6L6",
+      "de": "6L6",
+      "fr": "6L6"
+    },
+    "Tight": {
+      "ru": "Tight",
+      "uk": "Tight",
+      "de": "Tight",
+      "fr": "Tight"
+    },
+    "MK 4": {
+      "ru": "MK 4",
+      "uk": "MK 4",
+      "de": "MK 4",
+      "fr": "MK 4"
+    },
+    "MK 2": {
+      "ru": "MK 2",
+      "uk": "MK 2",
+      "de": "MK 2",
+      "fr": "MK 2"
+    },
+    "EL34": {
+      "ru": "EL34",
+      "uk": "EL34",
+      "de": "EL34",
+      "fr": "EL34"
+    },
+    "Mark 1": {
+      "ru": "Mark 1",
+      "uk": "Mark 1",
+      "de": "Mark 1",
+      "fr": "Mark 1"
+    },
+    "Bold": {
+      "ru": "Bold",
+      "uk": "Bold",
+      "de": "Bold",
+      "fr": "Bold"
+    },
+    "80 Hz": {
+      "ru": "80\u00a0Гц",
+      "uk": "80\u00a0Гц",
+      "de": "80\u00a0Hz",
+      "fr": "80\u00a0Hz"
+    },
+    "EQ · 80 Hz": {
+      "ru": "EQ · 80\u00a0Гц",
+      "uk": "EQ · 80\u00a0Гц",
+      "de": "EQ · 80\u00a0Hz",
+      "fr": "EQ · 80\u00a0Hz"
+    },
+    "240 Hz": {
+      "ru": "240\u00a0Гц",
+      "uk": "240\u00a0Гц",
+      "de": "240\u00a0Hz",
+      "fr": "240\u00a0Hz"
+    },
+    "EQ · 240 Hz": {
+      "ru": "EQ · 240\u00a0Гц",
+      "uk": "EQ · 240\u00a0Гц",
+      "de": "EQ · 240\u00a0Hz",
+      "fr": "EQ · 240\u00a0Hz"
+    },
+    "750 Hz": {
+      "ru": "750\u00a0Гц",
+      "uk": "750\u00a0Гц",
+      "de": "750\u00a0Hz",
+      "fr": "750\u00a0Hz"
+    },
+    "EQ · 750 Hz": {
+      "ru": "EQ · 750\u00a0Гц",
+      "uk": "EQ · 750\u00a0Гц",
+      "de": "EQ · 750\u00a0Hz",
+      "fr": "EQ · 750\u00a0Hz"
+    },
+    "2200 Hz": {
+      "ru": "2200\u00a0Гц",
+      "uk": "2200\u00a0Гц",
+      "de": "2200\u00a0Hz",
+      "fr": "2200\u00a0Hz"
+    },
+    "EQ · 2200 Hz": {
+      "ru": "EQ · 2200\u00a0Гц",
+      "uk": "EQ · 2200\u00a0Гц",
+      "de": "EQ · 2200\u00a0Hz",
+      "fr": "EQ · 2200\u00a0Hz"
+    },
+    "6600 Hz": {
+      "ru": "6600\u00a0Гц",
+      "uk": "6600\u00a0Гц",
+      "de": "6600\u00a0Hz",
+      "fr": "6600\u00a0Hz"
+    },
+    "EQ · 6600 Hz": {
+      "ru": "EQ · 6600\u00a0Гц",
+      "uk": "EQ · 6600\u00a0Гц",
+      "de": "EQ · 6600\u00a0Hz",
+      "fr": "EQ · 6600\u00a0Hz"
+    },
+    "2 W": {
+      "ru": "2\u00a0Вт",
+      "uk": "2\u00a0Вт",
+      "de": "2\u00a0W",
+      "fr": "2\u00a0W"
+    },
+    "3 W": {
+      "ru": "3\u00a0Вт",
+      "uk": "3\u00a0Вт",
+      "de": "3\u00a0W",
+      "fr": "3\u00a0W"
+    },
+    "10 W": {
+      "ru": "10\u00a0Вт",
+      "uk": "10\u00a0Вт",
+      "de": "10\u00a0W",
+      "fr": "10\u00a0W"
+    },
+    "20 W": {
+      "ru": "20\u00a0Вт",
+      "uk": "20\u00a0Вт",
+      "de": "20\u00a0W",
+      "fr": "20\u00a0W"
+    },
+    "30 W": {
+      "ru": "30\u00a0Вт",
+      "uk": "30\u00a0Вт",
+      "de": "30\u00a0W",
+      "fr": "30\u00a0W"
+    },
+    "40 W": {
+      "ru": "40\u00a0Вт",
+      "uk": "40\u00a0Вт",
+      "de": "40\u00a0W",
+      "fr": "40\u00a0W"
+    },
+    "45 W": {
+      "ru": "45\u00a0Вт",
+      "uk": "45\u00a0Вт",
+      "de": "45\u00a0W",
+      "fr": "45\u00a0W"
+    },
+    "90 W": {
+      "ru": "90\u00a0Вт",
+      "uk": "90\u00a0Вт",
+      "de": "90\u00a0W",
+      "fr": "90\u00a0W"
+    },
+    "100 W": {
+      "ru": "100\u00a0Вт",
+      "uk": "100\u00a0Вт",
+      "de": "100\u00a0W",
+      "fr": "100\u00a0W"
+    },
+    "CH 1 · EQ": {
+      "ru": "Канал 1 · Эквалайзер",
+      "uk": "Канал 1 · Еквалайзер",
+      "de": "Kanal 1 · EQ",
+      "fr": "Canal 1 · Égaliseur"
+    },
+    "CH 1 · Power": {
+      "ru": "Канал 1 · Мощность",
+      "uk": "Канал 1 · Потужність",
+      "de": "Kanal 1 · Leistung",
+      "fr": "Canal 1 · Puissance"
+    },
+    "CH 1 · Normal / Bold": {
+      "ru": "Канал 1 · Normal / Bold",
+      "uk": "Канал 1 · Normal / Bold",
+      "de": "Kanal 1 · Normal / Bold",
+      "fr": "Canal 1 · Normal / Bold"
+    },
+    "CH 1 · Gain": {
+      "ru": "Канал 1 · Усиление",
+      "uk": "Канал 1 · Підсилення",
+      "de": "Kanal 1 · Verstärkung",
+      "fr": "Canal 1 · Gain"
+    },
+    "CH 1 · Master": {
+      "ru": "Канал 1 · Общая громкость",
+      "uk": "Канал 1 · Загальна гучність",
+      "de": "Kanal 1 · Gesamtlautstärke",
+      "fr": "Canal 1 · Volume général"
+    },
+    "CH 1 · Reverb": {
+      "ru": "Канал 1 · Реверберация",
+      "uk": "Канал 1 · Реверберація",
+      "de": "Kanal 1 · Hall",
+      "fr": "Canal 1 · Réverbération"
+    },
+    "CH 1 · Rectifier": {
+      "ru": "Канал 1 · Выпрямитель",
+      "uk": "Канал 1 · Випрямляч",
+      "de": "Kanal 1 · Gleichrichter",
+      "fr": "Canal 1 · Redresseur"
+    },
+    "CH 2 · EQ": {
+      "ru": "Канал 2 · Эквалайзер",
+      "uk": "Канал 2 · Еквалайзер",
+      "de": "Kanal 2 · EQ",
+      "fr": "Canal 2 · Égaliseur"
+    },
+    "CH 2 · Power": {
+      "ru": "Канал 2 · Мощность",
+      "uk": "Канал 2 · Потужність",
+      "de": "Kanal 2 · Leistung",
+      "fr": "Canal 2 · Puissance"
+    },
+    "CH 2 · Normal / Thick": {
+      "ru": "Канал 2 · Normal / Thick",
+      "uk": "Канал 2 · Normal / Thick",
+      "de": "Kanal 2 · Normal / Thick",
+      "fr": "Canal 2 · Normal / Thick"
+    },
+    "CH 2 · Gain": {
+      "ru": "Канал 2 · Усиление",
+      "uk": "Канал 2 · Підсилення",
+      "de": "Kanal 2 · Verstärkung",
+      "fr": "Canal 2 · Gain"
+    },
+    "CH 2 · Master": {
+      "ru": "Канал 2 · Общая громкость",
+      "uk": "Канал 2 · Загальна гучність",
+      "de": "Kanal 2 · Gesamtlautstärke",
+      "fr": "Canal 2 · Volume général"
+    },
+    "CH 2 · Reverb": {
+      "ru": "Канал 2 · Реверберация",
+      "uk": "Канал 2 · Реверберація",
+      "de": "Kanal 2 · Hall",
+      "fr": "Canal 2 · Réverbération"
+    },
+    "CH 2 · Rectifier": {
+      "ru": "Канал 2 · Выпрямитель",
+      "uk": "Канал 2 · Випрямляч",
+      "de": "Kanal 2 · Gleichrichter",
+      "fr": "Canal 2 · Redresseur"
+    },
+    "CH 3 · EQ": {
+      "ru": "Канал 3 · Эквалайзер",
+      "uk": "Канал 3 · Еквалайзер",
+      "de": "Kanal 3 · EQ",
+      "fr": "Canal 3 · Égaliseur"
+    },
+    "CH 3 · Power": {
+      "ru": "Канал 3 · Мощность",
+      "uk": "Канал 3 · Потужність",
+      "de": "Kanal 3 · Leistung",
+      "fr": "Canal 3 · Puissance"
+    },
+    "CH 3 · Normal / Bright": {
+      "ru": "Канал 3 · Normal / Bright",
+      "uk": "Канал 3 · Normal / Bright",
+      "de": "Kanal 3 · Normal / Bright",
+      "fr": "Canal 3 · Normal / Bright"
+    },
+    "CH 3 · Gain": {
+      "ru": "Канал 3 · Усиление",
+      "uk": "Канал 3 · Підсилення",
+      "de": "Kanal 3 · Verstärkung",
+      "fr": "Canal 3 · Gain"
+    },
+    "CH 3 · Master": {
+      "ru": "Канал 3 · Общая громкость",
+      "uk": "Канал 3 · Загальна гучність",
+      "de": "Kanal 3 · Gesamtlautstärke",
+      "fr": "Canal 3 · Volume général"
+    },
+    "CH 3 · Reverb": {
+      "ru": "Канал 3 · Реверберация",
+      "uk": "Канал 3 · Реверберація",
+      "de": "Kanal 3 · Hall",
+      "fr": "Canal 3 · Réverbération"
+    },
+    "CH 3 · Pentode / Triode": {
+      "ru": "Канал 3 · Пентод / Триод",
+      "uk": "Канал 3 · Пентод / Тріод",
+      "de": "Kanal 3 · Pentode / Triode",
+      "fr": "Canal 3 · Pentode / Triode"
+    },
+    "CH 1 · EQ source": {
+      "ru": "Канал 1 · Режим эквалайзера",
+      "uk": "Канал 1 · Режим еквалайзера",
+      "de": "Kanal 1 · EQ-Modus",
+      "fr": "Canal 1 · Mode d’égalisation"
+    },
+    "CH 2 · EQ source": {
+      "ru": "Канал 2 · Режим эквалайзера",
+      "uk": "Канал 2 · Режим еквалайзера",
+      "de": "Kanal 2 · EQ-Modus",
+      "fr": "Canal 2 · Mode d’égalisation"
+    },
+    "CH 3 · EQ source": {
+      "ru": "Канал 3 · Режим эквалайзера",
+      "uk": "Канал 3 · Режим еквалайзера",
+      "de": "Kanal 3 · EQ-Modus",
+      "fr": "Canal 3 · Mode d’égalisation"
+    },
+    "CH 1 · Preset depth": {
+      "ru": "Канал 1 · Глубина пресета",
+      "uk": "Канал 1 · Глибина пресета",
+      "de": "Kanal 1 · Preset-Stärke",
+      "fr": "Canal 1 · Intensité du préréglage"
+    },
+    "CH 2 · Preset depth": {
+      "ru": "Канал 2 · Глубина пресета",
+      "uk": "Канал 2 · Глибина пресета",
+      "de": "Kanal 2 · Preset-Stärke",
+      "fr": "Canal 2 · Intensité du préréglage"
+    },
+    "CH 3 · Preset depth": {
+      "ru": "Канал 3 · Глубина пресета",
+      "uk": "Канал 3 · Глибина пресета",
+      "de": "Kanal 3 · Preset-Stärke",
+      "fr": "Canal 3 · Intensité du préréglage"
+    },
+    "HI · Normal / Tight": {
+      "ru": "HI · Normal / Tight",
+      "uk": "HI · Normal / Tight",
+      "de": "HI · Normal / Tight",
+      "fr": "HI · Normal / Tight"
+    },
+    "HI · Gain": {
+      "ru": "HI · Усиление",
+      "uk": "HI · Підсилення",
+      "de": "HI · Verstärkung",
+      "fr": "HI · Gain"
+    },
+    "HI · Master": {
+      "ru": "HI · Общая громкость",
+      "uk": "HI · Загальна гучність",
+      "de": "HI · Gesamtlautstärke",
+      "fr": "HI · Volume général"
+    },
+    "HI · Presence": {
+      "ru": "HI · Присутствие",
+      "uk": "HI · Присутність",
+      "de": "HI · Präsenz",
+      "fr": "HI · Présence"
+    },
+    "HI · Treble": {
+      "ru": "HI · Высокие частоты",
+      "uk": "HI · Високі частоти",
+      "de": "HI · Höhen",
+      "fr": "HI · Aigus"
+    },
+    "HI · Mid": {
+      "ru": "HI · Средние частоты",
+      "uk": "HI · Середні частоти",
+      "de": "HI · Mitten",
+      "fr": "HI · Médiums"
+    },
+    "HI · Bass": {
+      "ru": "HI · Низкие частоты",
+      "uk": "HI · Низькі частоти",
+      "de": "HI · Bässe",
+      "fr": "HI · Graves"
+    },
+    "HI · Reverb": {
+      "ru": "HI · Реверберация",
+      "uk": "HI · Реверберація",
+      "de": "HI · Hall",
+      "fr": "HI · Réverbération"
+    },
+    "HI · Multi-Soak": {
+      "ru": "HI · Multi-Soak",
+      "uk": "HI · Multi-Soak",
+      "de": "HI · Multi-Soak",
+      "fr": "HI · Multi-Soak"
+    },
+    "LO · Normal / Tight": {
+      "ru": "LO · Normal / Tight",
+      "uk": "LO · Normal / Tight",
+      "de": "LO · Normal / Tight",
+      "fr": "LO · Normal / Tight"
+    },
+    "LO · Gain": {
+      "ru": "LO · Усиление",
+      "uk": "LO · Підсилення",
+      "de": "LO · Verstärkung",
+      "fr": "LO · Gain"
+    },
+    "LO · Master": {
+      "ru": "LO · Общая громкость",
+      "uk": "LO · Загальна гучність",
+      "de": "LO · Gesamtlautstärke",
+      "fr": "LO · Volume général"
+    },
+    "LO · Presence": {
+      "ru": "LO · Присутствие",
+      "uk": "LO · Присутність",
+      "de": "LO · Präsenz",
+      "fr": "LO · Présence"
+    },
+    "LO · Treble": {
+      "ru": "LO · Высокие частоты",
+      "uk": "LO · Високі частоти",
+      "de": "LO · Höhen",
+      "fr": "LO · Aigus"
+    },
+    "LO · Mid": {
+      "ru": "LO · Средние частоты",
+      "uk": "LO · Середні частоти",
+      "de": "LO · Mitten",
+      "fr": "LO · Médiums"
+    },
+    "LO · Bass": {
+      "ru": "LO · Низкие частоты",
+      "uk": "LO · Низькі частоти",
+      "de": "LO · Bässe",
+      "fr": "LO · Graves"
+    },
+    "LO · Reverb": {
+      "ru": "LO · Реверберация",
+      "uk": "LO · Реверберація",
+      "de": "LO · Hall",
+      "fr": "LO · Réverbération"
+    },
+    "LO · Multi-Soak": {
+      "ru": "LO · Multi-Soak",
+      "uk": "LO · Multi-Soak",
+      "de": "LO · Multi-Soak",
+      "fr": "LO · Multi-Soak"
+    },
+    "Clean · Normal / Drive": {
+      "ru": "Clean · Normal / Drive",
+      "uk": "Clean · Normal / Drive",
+      "de": "Clean · Normal / Drive",
+      "fr": "Clean · Normal / Drive"
+    },
+    "Clean · Gain": {
+      "ru": "Clean · Усиление",
+      "uk": "Clean · Підсилення",
+      "de": "Clean · Verstärkung",
+      "fr": "Clean · Gain"
+    },
+    "Clean · Master": {
+      "ru": "Clean · Общая громкость",
+      "uk": "Clean · Загальна гучність",
+      "de": "Clean · Gesamtlautstärke",
+      "fr": "Clean · Volume général"
+    },
+    "Clean · Presence": {
+      "ru": "Clean · Присутствие",
+      "uk": "Clean · Присутність",
+      "de": "Clean · Präsenz",
+      "fr": "Clean · Présence"
+    },
+    "Clean · Treble": {
+      "ru": "Clean · Высокие частоты",
+      "uk": "Clean · Високі частоти",
+      "de": "Clean · Höhen",
+      "fr": "Clean · Aigus"
+    },
+    "Clean · Mid": {
+      "ru": "Clean · Средние частоты",
+      "uk": "Clean · Середні частоти",
+      "de": "Clean · Mitten",
+      "fr": "Clean · Médiums"
+    },
+    "Clean · Bass": {
+      "ru": "Clean · Низкие частоты",
+      "uk": "Clean · Низькі частоти",
+      "de": "Clean · Bässe",
+      "fr": "Clean · Graves"
+    },
+    "Clean · Reverb": {
+      "ru": "Clean · Реверберация",
+      "uk": "Clean · Реверберація",
+      "de": "Clean · Hall",
+      "fr": "Clean · Réverbération"
+    },
+    "Clean · Multi-Soak": {
+      "ru": "Clean · Multi-Soak",
+      "uk": "Clean · Multi-Soak",
+      "de": "Clean · Multi-Soak",
+      "fr": "Clean · Multi-Soak"
     }
   },
   "descriptions": {
@@ -2101,6 +2767,60 @@
       "uk": "Джазовий комбопідсилювач із чистим звуком, вбудованим стереокабінетом 2×12 і двома мікрофонами, які можна переміщувати окремо.",
       "de": "Jazz-Combo mit klarem Klang, integrierter Stereo-Box im Format 2×12 und zwei unabhängig positionierbaren Mikrofonen.",
       "fr": "Combo jazz au son clair avec baffle stéréo 2×12 intégré et deux micros positionnables séparément."
+    },
+    "6e5c01fe-e1be-4e91-8657-74718ac8cb6e": {
+      "name": "Mesa/Boogie Mark IIC+",
+      "uk": "Режими ритму й соло, витяжні перемикачі та п’ятисмуговий графічний еквалайзер.",
+      "de": "Rhythmus- und Lead-Kanal, Zugschalter und grafischer Fünfband-EQ.",
+      "fr": "Modes rythmique et solo, potentiomètres à tirer et égaliseur graphique à cinq bandes."
+    },
+    "d31154a9-8b5f-4abf-b079-d2e728d2c564": {
+      "name": "Mesa/Boogie Mark V",
+      "uk": "Три канали з дев’ятьма режимами, графічний еквалайзер і вихідні лампи 6L6 або EL34.",
+      "de": "Drei Kanäle mit neun Modi, grafischem EQ und wahlweise 6L6- oder EL34-Endröhren.",
+      "fr": "Trois canaux, neuf modes, un égaliseur graphique et des lampes de puissance 6L6 ou EL34."
+    },
+    "2ed4e896-6cf4-40ee-bc12-15f0c4d38b65": {
+      "name": "Mesa/Boogie Triple Crown TC-100",
+      "uk": "Три канали з окремим регулюванням потужності, ревербератор і підсилення соло.",
+      "de": "Drei Kanäle mit separater Leistungsabsenkung, Hall und Solo-Boost.",
+      "fr": "Trois canaux avec atténuation de puissance indépendante, réverbération et boost solo."
+    },
+    "d9aa41f9-4e51-4719-929c-251d07f2f276": {
+      "name": "Mesa/Boogie California Tweed 6V6 4:Forty",
+      "uk": "Чотири лампи 6V6, п’ять рівнів потужності та регулятор пружинної реверберації ззаду.",
+      "de": "Vier 6V6-Röhren, fünf Leistungsstufen und ein Regler für den Federhall auf der Rückseite.",
+      "fr": "Quatre lampes 6V6, cinq niveaux de puissance et un réglage de réverbération à ressort à l’arrière."
+    },
+    "d8ed1280-2df7-55e0-92a0-6210efe7ccf4": {
+      "name": "Mesa/Boogie California Tweed 1×12",
+      "uk": "Один 12-дюймовий динамік, два мікрофони й 12 профілів.",
+      "de": "Ein 12-Zoll-Lautsprecher, zwei Mikrofone und zwölf Profile.",
+      "fr": "Un haut-parleur de 12 pouces, deux micros et douze profils."
+    },
+    "545e40cf-a7e5-5271-9d4b-04982f7bde22": {
+      "name": "Mesa/Boogie Road King 2×12",
+      "uk": "Два 12-дюймові динаміки й вісім профілів кабінету з приміщенням.",
+      "de": "Zwei 12-Zoll-Lautsprecher und acht Boxen- und Raumprofile.",
+      "fr": "Deux haut-parleurs de 12 pouces et huit profils de baffle avec ambiance de salle."
+    },
+    "9bfc2e91-1b54-5308-97af-94e4b3dd5ecf": {
+      "name": "Mesa/Boogie Rectifier Traditional Slant 4×12",
+      "uk": "Скошений кабінет 4×12 із 32 профілями й окремими рівнями мікрофонів.",
+      "de": "Abgeschrägte 4×12-Box mit 32 Profilen und getrennten Mikrofonpegeln.",
+      "fr": "Baffle incliné 4×12 avec 32 profils et niveaux de micros indépendants."
+    },
+    "a1dd6217-0084-5c91-9a8a-7aebc830d19f": {
+      "name": "Mesa/Boogie Road King Vintage 4×12",
+      "uk": "Чотири 12-дюймові динаміки, три профілі й два рухомі мікрофони.",
+      "de": "Vier 12-Zoll-Lautsprecher, drei Profile und zwei frei platzierbare Mikrofone.",
+      "fr": "Quatre haut-parleurs de 12 pouces, trois profils et deux micros à positionnement indépendant."
+    },
+    "fa1de2e2-102b-4edf-b3b5-23ceaeddedf0": {
+      "name": "Ibanez Tube Screamer TS9",
+      "uk": "Овердрайв із трьома регуляторами та перемиканням передискретизації 4×.",
+      "de": "Overdrive mit drei Reglern und zuschaltbarem 4-fachem Oversampling.",
+      "fr": "Overdrive à trois réglages avec suréchantillonnage 4× commutable."
     }
   }
 }

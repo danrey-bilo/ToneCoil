@@ -1,0 +1,576 @@
+{
+  "id": "2ed4e896-6cf4-40ee-bc12-15f0c4d38b65",
+  "name": "Mesa/Boogie Triple Crown TC-100",
+  "family": "Amp",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "key": "Output_MesaTripleCrown",
+      "name": "Output",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.423749923706055
+    },
+    {
+      "key": "Solo_MesaTripleCrown",
+      "name": "Solo",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.737969875335693
+    },
+    {
+      "key": "Channel_MesaTripleCrown",
+      "name": "Channel",
+      "kind": "choice",
+      "items": [
+        "Ch 1",
+        "Ch 2",
+        "Ch 3"
+      ],
+      "value": 2
+    },
+    {
+      "key": "Ch1_NormalTight_MesaTripleCrown",
+      "name": "HI · Normal / Tight",
+      "kind": "choice",
+      "items": [
+        "Normal",
+        "Tight"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch1_Gain_MesaTripleCrown",
+      "name": "HI · Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.956719875335693
+    },
+    {
+      "key": "Ch1_Master_MesaTripleCrown",
+      "name": "HI · Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.502130031585693
+    },
+    {
+      "key": "Ch1_Presence_MesaTripleCrown",
+      "name": "HI · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.6003098487854
+    },
+    {
+      "key": "Ch1_Treble_MesaTripleCrown",
+      "name": "HI · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.66657018661499
+    },
+    {
+      "key": "Ch1_Mid_MesaTripleCrown",
+      "name": "HI · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.740779876708984
+    },
+    {
+      "key": "Ch1_Bass_MesaTripleCrown",
+      "name": "HI · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.865940093994141
+    },
+    {
+      "key": "Ch1_Reverb_MesaTripleCrown",
+      "name": "HI · Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 0
+    },
+    {
+      "key": "Ch1_MultiSoak_MesaTripleCrown",
+      "name": "HI · Multi-Soak",
+      "kind": "choice",
+      "items": [
+        "3 W",
+        "7 W",
+        "20 W",
+        "50 W",
+        "100 W"
+      ],
+      "value": 4
+    },
+    {
+      "key": "Ch2_NormalTight_MesaTripleCrown",
+      "name": "LO · Normal / Tight",
+      "kind": "choice",
+      "items": [
+        "Normal",
+        "Tight"
+      ],
+      "value": 1
+    },
+    {
+      "key": "Ch2_Gain_MesaTripleCrown",
+      "name": "LO · Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 3.1528801918029785
+    },
+    {
+      "key": "Ch2_Master_MesaTripleCrown",
+      "name": "LO · Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.665929794311523
+    },
+    {
+      "key": "Ch2_Presence_MesaTripleCrown",
+      "name": "LO · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.626090049743652
+    },
+    {
+      "key": "Ch2_Treble_MesaTripleCrown",
+      "name": "LO · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.824689865112305
+    },
+    {
+      "key": "Ch2_Mid_MesaTripleCrown",
+      "name": "LO · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.341869354248047
+    },
+    {
+      "key": "Ch2_Bass_MesaTripleCrown",
+      "name": "LO · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.78125
+    },
+    {
+      "key": "Ch2_Reverb_MesaTripleCrown",
+      "name": "LO · Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 1.760779857635498
+    },
+    {
+      "key": "Ch2_MultiSoak_MesaTripleCrown",
+      "name": "LO · Multi-Soak",
+      "kind": "choice",
+      "items": [
+        "3 W",
+        "7 W",
+        "20 W",
+        "50 W",
+        "100 W"
+      ],
+      "value": 4
+    },
+    {
+      "key": "Ch3_NormalDrive_MesaTripleCrown",
+      "name": "Clean · Normal / Drive",
+      "kind": "choice",
+      "items": [
+        "Normal",
+        "Drive"
+      ],
+      "value": 0
+    },
+    {
+      "key": "Ch3_Gain_MesaTripleCrown",
+      "name": "Clean · Gain",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 7.279210090637207
+    },
+    {
+      "key": "Ch3_Master_MesaTripleCrown",
+      "name": "Clean · Master",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.340939998626709
+    },
+    {
+      "key": "Ch3_Presence_MesaTripleCrown",
+      "name": "Clean · Presence",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 6.680930137634277
+    },
+    {
+      "key": "Ch3_Treble_MesaTripleCrown",
+      "name": "Clean · Treble",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.941880226135254
+    },
+    {
+      "key": "Ch3_Mid_MesaTripleCrown",
+      "name": "Clean · Mid",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4.023749828338623
+    },
+    {
+      "key": "Ch3_Bass_MesaTripleCrown",
+      "name": "Clean · Bass",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 5.411250114440918
+    },
+    {
+      "key": "Ch3_Reverb_MesaTripleCrown",
+      "name": "Clean · Reverb",
+      "kind": "control",
+      "unit": "",
+      "min": 0,
+      "max": 10,
+      "step": 0,
+      "value": 4
+    },
+    {
+      "key": "Ch3_MultiSoak_MesaTripleCrown",
+      "name": "Clean · Multi-Soak",
+      "kind": "choice",
+      "items": [
+        "3 W",
+        "7 W",
+        "20 W",
+        "50 W",
+        "100 W"
+      ],
+      "value": 4
+    },
+    {
+      "key": "ReverbOn_MesaTripleCrown",
+      "name": "Reverb",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 1
+    },
+    {
+      "key": "SoloOn_MesaTripleCrown",
+      "name": "Solo switch",
+      "kind": "choice",
+      "items": [
+        "Off",
+        "On"
+      ],
+      "value": 0
+    },
+    {
+      "key": "EL34_6L6_MesaTripleCrown",
+      "name": "Bias select",
+      "kind": "choice",
+      "items": [
+        "EL34",
+        "6L6"
+      ],
+      "value": 0
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.2",
+  "collection": "California Drive",
+  "accent": "#e5b678",
+  "tile": {
+    "width": 244,
+    "height": 122
+  },
+  "instance": 10318,
+  "panel": {
+    "accent": "#e5b678",
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Solo_MesaTripleCrown": [
+          253,
+          317
+        ],
+        "Output_MesaTripleCrown": [
+          253,
+          373
+        ],
+        "Ch1_Presence_MesaTripleCrown": [
+          334,
+          317
+        ],
+        "Ch1_Bass_MesaTripleCrown": [
+          334,
+          381
+        ],
+        "Ch1_Master_MesaTripleCrown": [
+          384,
+          317
+        ],
+        "Ch1_Mid_MesaTripleCrown": [
+          384,
+          381
+        ],
+        "Ch1_Gain_MesaTripleCrown": [
+          424,
+          317
+        ],
+        "Ch1_Treble_MesaTripleCrown": [
+          424,
+          381
+        ],
+        "Ch1_NormalTight_MesaTripleCrown": [
+          356,
+          349
+        ],
+        "Ch1_MultiSoak_MesaTripleCrown": [
+          301,
+          359
+        ],
+        "Ch2_Presence_MesaTripleCrown": [
+          504,
+          317
+        ],
+        "Ch2_Bass_MesaTripleCrown": [
+          504,
+          381
+        ],
+        "Ch2_Master_MesaTripleCrown": [
+          555,
+          317
+        ],
+        "Ch2_Mid_MesaTripleCrown": [
+          555,
+          381
+        ],
+        "Ch2_Gain_MesaTripleCrown": [
+          595,
+          317
+        ],
+        "Ch2_Treble_MesaTripleCrown": [
+          595,
+          381
+        ],
+        "Ch2_NormalTight_MesaTripleCrown": [
+          527,
+          349
+        ],
+        "Ch2_MultiSoak_MesaTripleCrown": [
+          471,
+          359
+        ],
+        "Ch3_Presence_MesaTripleCrown": [
+          675,
+          317
+        ],
+        "Ch3_Bass_MesaTripleCrown": [
+          675,
+          381
+        ],
+        "Ch3_Master_MesaTripleCrown": [
+          725,
+          317
+        ],
+        "Ch3_Mid_MesaTripleCrown": [
+          725,
+          381
+        ],
+        "Ch3_Gain_MesaTripleCrown": [
+          765,
+          317
+        ],
+        "Ch3_Treble_MesaTripleCrown": [
+          765,
+          381
+        ],
+        "Ch3_NormalDrive_MesaTripleCrown": [
+          697,
+          349
+        ],
+        "Ch3_MultiSoak_MesaTripleCrown": [
+          642,
+          359
+        ],
+        "Channel_MesaTripleCrown": [
+          819,
+          319
+        ],
+        "SoloOn_MesaTripleCrown": [
+          587,
+          840
+        ],
+        "ReverbOn_MesaTripleCrown": [
+          641,
+          840
+        ],
+        "Ch3_Reverb_MesaTripleCrown": [
+          587,
+          875
+        ],
+        "Ch2_Reverb_MesaTripleCrown": [
+          641,
+          875
+        ],
+        "Ch1_Reverb_MesaTripleCrown": [
+          695,
+          875
+        ],
+        "EL34_6L6_MesaTripleCrown": [
+          695,
+          840
+        ]
+      },
+      "power": [
+        188,
+        345
+      ],
+      "flip": {
+        "back": [
+          896,
+          0,
+          82,
+          29
+        ],
+        "front": [
+          896,
+          500,
+          82,
+          29
+        ]
+      }
+    },
+    "labels": {},
+    "schema": 1,
+    "tile": {
+      "width": 244,
+      "height": 122
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Front",
+          "ru": "Лицевая панель"
+        },
+        "controls": [
+          "Solo_MesaTripleCrown",
+          "Output_MesaTripleCrown",
+          "Ch1_Gain_MesaTripleCrown",
+          "Ch1_Master_MesaTripleCrown",
+          "Ch1_Presence_MesaTripleCrown",
+          "Ch1_Treble_MesaTripleCrown",
+          "Ch1_Mid_MesaTripleCrown",
+          "Ch1_Bass_MesaTripleCrown",
+          "Ch1_MultiSoak_MesaTripleCrown",
+          "Ch2_Gain_MesaTripleCrown",
+          "Ch2_Master_MesaTripleCrown",
+          "Ch2_Presence_MesaTripleCrown",
+          "Ch2_Treble_MesaTripleCrown",
+          "Ch2_Mid_MesaTripleCrown",
+          "Ch2_Bass_MesaTripleCrown",
+          "Ch2_MultiSoak_MesaTripleCrown",
+          "Ch3_Gain_MesaTripleCrown",
+          "Ch3_Master_MesaTripleCrown",
+          "Ch3_Presence_MesaTripleCrown",
+          "Ch3_Treble_MesaTripleCrown",
+          "Ch3_Mid_MesaTripleCrown",
+          "Ch3_Bass_MesaTripleCrown",
+          "Ch3_MultiSoak_MesaTripleCrown",
+          "Ch1_NormalTight_MesaTripleCrown",
+          "Ch2_NormalTight_MesaTripleCrown",
+          "Ch3_NormalDrive_MesaTripleCrown",
+          "Channel_MesaTripleCrown"
+        ]
+      },
+      {
+        "title": {
+          "en": "Rear",
+          "ru": "Задняя панель"
+        },
+        "controls": [
+          "Ch3_Reverb_MesaTripleCrown",
+          "Ch2_Reverb_MesaTripleCrown",
+          "Ch1_Reverb_MesaTripleCrown",
+          "SoloOn_MesaTripleCrown",
+          "ReverbOn_MesaTripleCrown",
+          "EL34_6L6_MesaTripleCrown"
+        ]
+      }
+    ]
+  }
+}

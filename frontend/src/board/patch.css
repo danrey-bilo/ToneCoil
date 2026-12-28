@@ -435,11 +435,11 @@
   filter: brightness(1.11) drop-shadow(0 9px 10px #000c);
 }
 /* Dim a bypassed head without revealing the cable ends behind its steel. */
-.patch-viewport .patch-unit[data-off=true] :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) {
+.patch-viewport .patch-unit[data-off=true] :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) {
   opacity: 1;
   filter: saturate(.35) brightness(.53) contrast(.91) drop-shadow(0 10px 10px #000b);
 }
-.patch-viewport .patch-unit[data-off=true] .patch-face:hover :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) {
+.patch-viewport .patch-unit[data-off=true] .patch-face:hover :is(.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) {
   filter: saturate(.35) brightness(.64) contrast(.91) drop-shadow(0 9px 10px #000c);
 }
 .patch-viewport [data-photo=true] strong {
@@ -542,16 +542,16 @@
 }
 /* Keep the corner fittings visible on compact cards even with a second
    instance, a selection mark or a split lane. */
-.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .patch-ordinal,
-.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .revision-badge {
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) ~ .patch-ordinal,
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) ~ .revision-badge {
   top:-20px;
   right:-9px;
 }
-.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .revision-badge ~ .patch-ordinal {
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) ~ .revision-badge ~ .patch-ordinal {
   right:20px;
 }
-.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card) ~ .patch-side,
-.patch-viewport .patch-face:has(> :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card)) ~ .selection-mark {
+.patch-viewport [data-photo=true] :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card) ~ .patch-side,
+.patch-viewport .patch-face:has(> :is([data-card=satch-60],[data-card=satch-green],[data-card=hiwatt-cab],[data-card=mesa-cab],.peavey-board-card,.v3m-board-card,.hiamp-board-card,.jet-board-card,.powerball-board-card,.vh4-board-card,.jazz-board-card,.mark-iic-board-card,.study-board-card)) ~ .selection-mark {
   top:-20px;
 }
 .patch-viewport .wire-preview[data-photo=true] .patch-product {
