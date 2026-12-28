@@ -223,7 +223,8 @@
 .module-results .devices .library-item {
   display: grid;
   position: relative;
-  min-height: 0;
+  /* Let the row grow when WebKit wraps a device name during a resize. */
+  min-height: auto;
   gap: 12px;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
