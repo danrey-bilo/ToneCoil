@@ -299,7 +299,11 @@
 .library-name b {
   font-size: 14px;
   font-weight: 610;
-  line-height: 1.15;
+  /* Leave room for Noto Sans descenders and the left edge of J. Keep the
+     original single-line footprint without revealing a clamped third line. */
+  line-height: 1.4;
+  padding: 0 2px;
+  margin: -.125em -2px;
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
