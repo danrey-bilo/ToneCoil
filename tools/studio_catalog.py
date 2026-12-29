@@ -11,7 +11,7 @@ import zipfile
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
-from check_catalog import COLLECTIONS, check_collection
+from check_catalog import COLLECTIONS, bank_folders, check_collection, check_presets
 from embed_factory import check_files, check_module, check_preset, module_public_key, predecessor_revisions
 from mic_levels import add_levels
 from studio_dsp import CABINETS, UNCHANGED, devices, output_path
@@ -144,6 +144,7 @@ def assemble(output):
     # Generate a local signing key only in memory. Keep the release packages untouched.
     signer = Ed25519PrivateKey.generate()
     total = 0
+    all_original, all_staged = {}, {}
     for name in devices():
         src = COLLECTIONS / name
         dest = root / name
@@ -173,6 +174,17 @@ def assemble(output):
         presets_for(src / "presets", dest / "presets", presets, original, staged)
         check_files(dest / "modules", ".tcm", (m["slug"] for m in modules))
         check_files(dest / "presets", ".tonecoilpreset", (p["name"] for p in presets))
+        total += len(presets)
+        all_original.update(original)
+        all_staged.update(staged)
+    slugs = {m["slug"] for m, _ in all_original.values()}
+    for src in bank_folders()[1]:
+        presets = check_presets(src, slugs)
+        dest = root / src.name / "presets"
+        dest.mkdir(exist_ok=True, parents=True)
+        save(dest / "index.json", presets)
+        presets_for(src / "presets", dest, presets, all_original, all_staged)
+        check_files(dest, ".tonecoilpreset", (p["name"] for p in presets))
         total += len(presets)
     pairs = {slug: result[slug] for names in CABINETS.values() for slug in names}
     save(output / "manifest.json", pairs)

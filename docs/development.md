@@ -30,7 +30,7 @@ cmake --build build-2027 --parallel 4
 ctest --test-dir build-2027 --output-on-failure
 ```
 
-The standalone executable and VST3 bundle are under `build-2027/ToneCoil_artefacts/Release/`. The preview uses all seven collections in this branch.
+The standalone executable and VST3 bundle are under `build-2027/ToneCoil_artefacts/Release/`. The preview includes the seven device collections and the [Aqua Archive preset bank](../collections/aqua-archive/README.md).
 
 ## Studio Optimized
 
@@ -137,7 +137,7 @@ Before publishing, check the tag against the CMake version and the tested commit
 ## After a change
 
 * **Manuals** — run `python -B tests/documentation.py` to check local links, headings, collection counts and example presets. CTest runs this check on both configurations.
-* **Processor and preset checks** — run CTest against the build you intend to ship. The `studio_catalog` test checks descriptions, wiring, defaults, microphone levels and predecessor records. `studio_audio` renders all 63 presets at three sample rates. To capture the output, point `TONECOIL_TEST_CAPTURE` at an empty directory and run only `ctest --test-dir build -R '^studio_audio$' --output-on-failure`. For a recall comparison, set `TONECOIL_TEST_PRESET_ROOT` to a directory of saved presets grouped by display name, for example `Crimson Flight/Thunder Riff.tonecoilpreset`. Include all seven collections. Use the same sample rates, buffer sizes and preset order for both captures.
+* **Processor and preset checks** — run CTest against the build you intend to ship. The `studio_catalog` test checks descriptions, wiring, defaults, microphone levels and predecessor records. `studio_audio` renders all 104 presets at three sample rates. To capture the output, point `TONECOIL_TEST_CAPTURE` at an empty directory and run only `ctest --test-dir build -R '^studio_audio$' --output-on-failure`. For a recall comparison, set `TONECOIL_TEST_PRESET_ROOT` to a directory of saved presets grouped by display name, for example `Crimson Flight/Thunder Riff.tonecoilpreset`. Include the seven device collections and Aqua Archive. Use the same sample rates, buffer sizes and preset order for both captures.
 * **Graphics** — see [display sizes](../frontend/README.md#display-sizes) and the [hardware guide](ru/hardware.md). Check the ordinary panel and full zoom in the native window.
 
 * **Editor** — follow the [frontend test instructions](../frontend/README.md#run-and-verify). Check native interactions in the app after the browser tests.

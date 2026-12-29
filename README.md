@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/icon.png" alt="" width="40" height="40" align="top"> ToneCoil</h1>
 
-**Local ToneCoil 2027 preview** · [California Drive](collections/california-drive/dsp/README.md) and [Metal Pedals](collections/metal-pedals/dsp/README.md) bring the library to 46 devices and 63 presets. Open **Metal Pedals → Pedal Check** to try all six new pedals. Use the [isolated build](docs/development.md#tonecoil-2027) to open VXV in a separate profile.
+**Local ToneCoil 2027 preview** · [Aqua Archive](collections/aqua-archive/README.md) adds 41 presets for a total of 104 presets and 46 devices. Try **Juicy** for the Mark V in [California Drive](collections/california-drive/dsp/README.md). Open **Metal Pedals → Pedal Check** to try all [six new pedals](collections/metal-pedals/dsp/README.md). Use the [isolated build](docs/development.md#tonecoil-2027) to open VXV in a separate profile.
 
 <p align="center">
   Plug your guitar into your computer and play through amps and pedals.<br>

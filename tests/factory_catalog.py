@@ -14,7 +14,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from check_catalog import COLLECTIONS, read_index
+from check_catalog import COLLECTIONS, bank_folders, check_presets, read_index
 from embed_factory import check_module, check_preset, program_offset
 from factory_defaults import read_defaults
 from factory_png import check_thumbnail
@@ -87,6 +87,66 @@ class FactoryCatalogTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different revision"):
                 check_preset(changed, preset, devices)
 
+    def test_shared_bank_requires_real_devices_and_revisions(self):
+        collections, shared = bank_folders()
+        archive = COLLECTIONS / "aqua-archive"
+        self.assertIn(archive, shared)
+        self.assertNotIn(archive, collections)
+        lookup = {}
+        for folder in collections:
+            for module in read_index(folder / "modules"):
+                with zipfile.ZipFile(folder / "modules" / (module["slug"] + ".tcm")) as package:
+                    revision = hashlib.sha256(package.read("manifest.json")).hexdigest()
+                lookup[module["id"]] = module, revision
+
+        slugs = {m["slug"] for m, _ in lookup.values()}
+        patches = check_presets(archive, slugs)
+        self.assertEqual(len(patches), 41)
+        self.assertEqual(len({p["case"] for p in patches}), len(patches))
+        for patch in patches:
+            path = archive / "presets" / (patch["name"] + ".tonecoilpreset")
+            check_preset(path, patch, lookup)
+        with self.assertRaisesRegex(ValueError, "unknown device"):
+            check_presets(archive, slugs - {"eq"})
+
+        # A chain can depend on more than one device collection. A missing
+        # shared processor must fail validation even if its slug is in the index.
+        patch = next(p for p in patches if p["case"] == 10316)
+        path = archive / "presets" / "R&R.tonecoilpreset"
+        partial = {uid: pair for uid, pair in lookup.items() if pair[0]["slug"] != "eq"}
+        with self.assertRaisesRegex(ValueError, "Unknown module"):
+            check_preset(path, patch, partial)
+
+    def test_archive_levels_and_bypass(self):
+        archive = COLLECTIONS / "aqua-archive" / "presets"
+
+        def slots(name):
+            return ET.parse(archive / (name + ".tonecoilpreset")).getroot().findall("Effect")
+
+        def controls(slot):
+            return {c.get("key"): float(c.get("value")) for c in slot.findall("Control")}
+
+        def trim(slot):
+            values = controls(slot)
+            level = values.pop("Level")
+            self.assertEqual(values, {k: 0. for k in ("Band100", "Band200", "Band400", "Band800",
+                                                       "Band1600", "Band3200", "Band6400", "HighQuality")})
+            return level
+
+        # Time Machine has separate gain stages in front of the amplifier,
+        # between the cabinet and delays, and after the second delay.
+        chain = slots("Time Machine")
+        self.assertEqual(controls(chain[0]), dict(leftGainDb=0.9374699027525246, rightGainDb=0.9374699027525246))
+        self.assertAlmostEqual(trim(chain[3]), -4.8879)
+        self.assertAlmostEqual(trim(chain[-1]), -1.4062583276248932)
+        self.assertAlmostEqual(trim(slots("Elastic")[-1]), 10.592239152296444)
+        self.assertAlmostEqual(sum(trim(s) for s in slots("Saturday Saturday")[-2:]), -13.359354896646368)
+        eq, level = slots("Pulp Fiction")[-2:]
+        self.assertEqual(eq.get("bypass"), "1")
+        self.assertIsNone(level.get("bypass"))
+        self.assertNotEqual(controls(eq)["Band100"], 0)
+        self.assertAlmostEqual(trim(level), -4.65498)
+
     def test_duplicate_device_name(self):
         with tempfile.TemporaryDirectory() as output:
             folder = Path(output)
@@ -95,9 +155,7 @@ class FactoryCatalogTest(unittest.TestCase):
                 read_index(folder)
 
     def test_one_setup_per_module(self):
-        for folder in COLLECTIONS.iterdir():
-            if not folder.is_dir():
-                continue
+        for folder in bank_folders()[0]:
             modules = folder / "modules"
             index = read_index(modules)
             settings = read_defaults(modules, index)

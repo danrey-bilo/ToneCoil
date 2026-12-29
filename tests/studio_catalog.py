@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from check_catalog import COLLECTIONS, check_collection
+from check_catalog import COLLECTIONS, bank_folders, check_collection, check_presets
 from embed_factory import check_module, module_public_key, predecessor_revisions
 from mic_levels import add_levels
 from studio_dsp import CABINETS, UNCHANGED, devices
@@ -49,6 +49,13 @@ def session(path):
         slot.attrib.pop("version", None)
         slot.attrib.pop("revision", None)
     return ET.tostring(root, encoding="utf-8")
+
+
+def compare_presets(original, dest, patches):
+    for preset in patches:
+        filename = "presets/" + preset["name"] + ".tonecoilpreset"
+        require(session(original / filename) == session(dest / filename),
+                f"Changed sound or routing in {filename}")
 
 
 def check(studio):
@@ -111,10 +118,13 @@ def check(studio):
             require(all(old != current for _, old in versions), f"Old revision for {slug}")
             if versions:
                 known[uid] = versions
-        for preset in patches:
-            filename = "presets/" + preset["name"] + ".tonecoilpreset"
-            require(session(original / filename) == session(dest / filename),
-                    f"Changed sound or routing in {filename}")
+        compare_presets(original, dest, patches)
+    for original in bank_folders()[1]:
+        dest = studio / original.name
+        patches = check_presets(original, slugs)
+        require(check_presets(dest, slugs) == patches, f"Changed preset index in {original.name}")
+        presets += len(patches)
+        compare_presets(original, dest, patches)
     require(owners.keys() == descriptions.keys(), "Device description index has stale entries")
     require(slugs == references.keys(), "Processor reference does not match the catalog")
     upgraded = {s for name, slugs in CABINETS.items() if name != "california-drive" for s in slugs}

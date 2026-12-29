@@ -1,0 +1,68 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae">
+    <Control key="leftGainDb" value="0.9374699027525246" />
+    <Control key="rightGainDb" value="0.9374699027525246" />
+  </Effect>
+  <Effect id="1e170e52-9ff7-40ff-995f-fab2cdef7cf5" version="1.0.3" revision="57c721901a2318440c492651600de08fe622f4067f4244da911f40f67b065a50">
+    <Choice key="Channel_Peavey5150Satriani" index="1" />
+    <Choice key="Ch1_Bright_Peavey5150Satriani" index="0" />
+    <Choice key="Ch1_Crunch_Peavey5150Satriani" index="1" />
+    <Control key="Ch1_PreGain_Peavey5150Satriani" value="7.57812" />
+    <Control key="Ch1_Low_Peavey5150Satriani" value="5.38125" />
+    <Control key="Ch1_Mid_Peavey5150Satriani" value="3.00938" />
+    <Control key="Ch1_High_Peavey5150Satriani" value="2.92812" />
+    <Control key="Ch1_PostGain_Peavey5150Satriani" value="5.23438" />
+    <Control key="Ch2_PreGain_Peavey5150Satriani" value="6.3125" />
+    <Control key="Ch2_Low_Peavey5150Satriani" value="4.0" />
+    <Control key="Ch2_Mid_Peavey5150Satriani" value="1.06969" />
+    <Control key="Ch2_High_Peavey5150Satriani" value="5.97499" />
+    <Control key="Ch2_PostGain_Peavey5150Satriani" value="8.82812" />
+    <Control key="Resonance_Peavey5150Satriani" value="3.4375" />
+    <Control key="Presence_Peavey5150Satriani" value="5.14375" />
+  </Effect>
+  <Effect id="731c81dc-7cb5-5ce6-b218-34595969adc7" version="1.0.3" revision="1a60e8c3262cca6a44ead17a5dec4ab93352c11aa46338f70c5f9d87c80503da">
+    <Choice key="cab.profile" index="5" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-4.8879" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+  <Effect id="1189979a-db5d-4dc1-9228-7bd974d8a8c5" version="1.1.0" revision="fb0c275394c18622c5619c3511335ca8782825afd30c0e44336ea7e9f86729cd">
+    <Control key="Mode" value="4" />
+    <Control key="BPMSync" value="0" />
+    <Control key="BPMMeter" value="6" />
+    <Control key="DelayTime" value="412.0" />
+    <Control key="Feedback" value="11.7188" />
+    <Control key="Filter" value="1830.06" />
+    <Control key="Mix" value="12.0313" />
+    <Control key="OutLevel" value="1.12202" />
+  </Effect>
+  <Effect id="1189979a-db5d-4dc1-9228-7bd974d8a8c5" version="1.1.0" revision="fb0c275394c18622c5619c3511335ca8782825afd30c0e44336ea7e9f86729cd">
+    <Control key="Mode" value="4" />
+    <Control key="BPMSync" value="1" />
+    <Control key="BPMMeter" value="9" />
+    <Control key="DelayTime" value="500.0" />
+    <Control key="Feedback" value="10.1562" />
+    <Control key="Filter" value="1277.07" />
+    <Control key="Mix" value="11.25" />
+    <Control key="OutLevel" value="1.12202" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-1.4062583276248932" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

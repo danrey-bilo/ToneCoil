@@ -460,7 +460,8 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
-/* Keep the model number together above the two-word pedal name. */
+/* Keep the model number together above the pedal name. */
+.patch-viewport .patch-product[data-card=eq] ~ strong,
 .patch-viewport .metal-board-card:has([data-card=boss-hm2]) ~ strong {
   max-width: 100px;
   text-wrap: pretty;

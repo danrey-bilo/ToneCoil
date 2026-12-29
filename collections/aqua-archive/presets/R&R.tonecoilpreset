@@ -1,0 +1,73 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="d31154a9-8b5f-4abf-b079-d2e728d2c564" version="1.0.2" revision="f4afff479aab2979acc4cf1e5232a628abbfd7723a79547171fe9980b08801fe">
+    <Choice key="SoloOn_MesaMarkV" index="0" />
+    <Choice key="Channel_MesaMarkV" index="2" />
+    <Choice key="FullTweed_MesaMarkV" index="0" />
+    <Choice key="Ch1_CleanFatTweed_MesaMarkV" index="0" />
+    <Choice key="Ch1_EqOnOff_MesaMarkV" index="0" />
+    <Choice key="Ch1_Watt_MesaMarkV" index="0" />
+    <Choice key="Ch1_NormalBold_MesaMarkV" index="0" />
+    <Choice key="Ch1_DiodeTube_MesaMarkV" index="0" />
+    <Choice key="Ch2_EdgeCrunchMark1_MesaMarkV" index="0" />
+    <Choice key="Ch2_EqOnOff_MesaMarkV" index="0" />
+    <Choice key="Ch2_Watt_MesaMarkV" index="0" />
+    <Choice key="Ch2_NormalThick_MesaMarkV" index="0" />
+    <Choice key="Ch2_DiodeTube_MesaMarkV" index="0" />
+    <Choice key="Ch3_MK2MK4Extreme_MesaMarkV" index="0" />
+    <Choice key="Ch3_EqOnOff_MesaMarkV" index="1" />
+    <Choice key="Ch3_Watt_MesaMarkV" index="0" />
+    <Choice key="Ch3_NormalBright_MesaMarkV" index="0" />
+    <Choice key="Ch3_PentodeTriode_MesaMarkV" index="1" />
+    <Choice key="SlidersPreset1_MesaMarkV" index="0" />
+    <Choice key="SlidersPreset2_MesaMarkV" index="0" />
+    <Choice key="SlidersPreset3_MesaMarkV" index="0" />
+    <Choice key="EL34_6L6_MesaMarkV" index="1" />
+    <Control key="Output_MesaMarkV" value="4.31827" />
+    <Control key="Solo_MesaMarkV" value="6.97594" />
+    <Control key="Ch1_Gain_MesaMarkV" value="7.50718" />
+    <Control key="Ch1_Master_MesaMarkV" value="2.84984" />
+    <Control key="Ch1_Presence_MesaMarkV" value="5.0" />
+    <Control key="Ch1_Treble_MesaMarkV" value="6.64105" />
+    <Control key="Ch1_Mid_MesaMarkV" value="5.0" />
+    <Control key="Ch1_Bass_MesaMarkV" value="6.94093" />
+    <Control key="Ch1_Reverb_MesaMarkV" value="5.0" />
+    <Control key="Ch2_Gain_MesaMarkV" value="6.99925" />
+    <Control key="Ch2_Master_MesaMarkV" value="6.06515" />
+    <Control key="Ch2_Presence_MesaMarkV" value="4.5969" />
+    <Control key="Ch2_Treble_MesaMarkV" value="4.485" />
+    <Control key="Ch2_Mid_MesaMarkV" value="5.54074" />
+    <Control key="Ch2_Bass_MesaMarkV" value="4.68532" />
+    <Control key="Ch2_Reverb_MesaMarkV" value="2.92031" />
+    <Control key="Ch3_Gain_MesaMarkV" value="5.43786" />
+    <Control key="Ch3_Master_MesaMarkV" value="5.02703" />
+    <Control key="Ch3_Presence_MesaMarkV" value="6.90266" />
+    <Control key="Ch3_Treble_MesaMarkV" value="6.5975" />
+    <Control key="Ch3_Mid_MesaMarkV" value="3.34047" />
+    <Control key="Ch3_Bass_MesaMarkV" value="4.06062" />
+    <Control key="Ch3_Reverb_MesaMarkV" value="1.31625" />
+    <Control key="Eq80Hz_MesaMarkV" value="1.12333" />
+    <Control key="Eq240Hz_MesaMarkV" value="0.0" />
+    <Control key="Eq750Hz_MesaMarkV" value="-1.45703" />
+    <Control key="Eq2200Hz_MesaMarkV" value="-0.1" />
+    <Control key="Eq6600Hz_MesaMarkV" value="0.80246" />
+    <Control key="PresetDepth1_MesaMarkV" value="5.0" />
+    <Control key="PresetDepth2_MesaMarkV" value="5.0" />
+    <Control key="PresetDepth3_MesaMarkV" value="5.0" />
+    <Control key="SendKnob_MesaMarkV" value="5.0" />
+  </Effect>
+  <Effect id="545e40cf-a7e5-5271-9d4b-04982f7bde22" version="1.0.2" revision="45825ced519572bc2fe7244a9b50513cf8bc7d54803c10245c0174048e7a626a">
+    <Choice key="cab.profile" index="4" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="7.341792503935933" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

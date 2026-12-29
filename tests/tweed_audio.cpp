@@ -118,7 +118,7 @@ void checkFactoryAudio(bool everyCollection)
             exercisePreset(processor,item.name,format.first,format.second);
             ++count;
         }
-        require(count==(everyCollection ? 63 : 15),"Incomplete preset catalog");
+        require(count==(everyCollection ? 104 : 15),"Incomplete preset catalog");
         processor.releaseResources();
     }
 }

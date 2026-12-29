@@ -1,0 +1,52 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="2ed4e896-6cf4-40ee-bc12-15f0c4d38b65" version="1.0.2" revision="eaf6c8e570baeb62ce8d84e3c827d7931d9cded201d4b6a70b8e83f835cec4df">
+    <Choice key="Channel_MesaTripleCrown" index="2" />
+    <Choice key="Ch1_NormalTight_MesaTripleCrown" index="1" />
+    <Choice key="Ch1_MultiSoak_MesaTripleCrown" index="4" />
+    <Choice key="Ch2_NormalTight_MesaTripleCrown" index="1" />
+    <Choice key="Ch2_MultiSoak_MesaTripleCrown" index="4" />
+    <Choice key="Ch3_NormalDrive_MesaTripleCrown" index="0" />
+    <Choice key="Ch3_MultiSoak_MesaTripleCrown" index="4" />
+    <Choice key="ReverbOn_MesaTripleCrown" index="1" />
+    <Choice key="SoloOn_MesaTripleCrown" index="0" />
+    <Choice key="EL34_6L6_MesaTripleCrown" index="0" />
+    <Control key="Output_MesaTripleCrown" value="7.42375" />
+    <Control key="Solo_MesaTripleCrown" value="7.73797" />
+    <Control key="Ch1_Gain_MesaTripleCrown" value="4.95672" />
+    <Control key="Ch1_Master_MesaTripleCrown" value="4.50213" />
+    <Control key="Ch1_Presence_MesaTripleCrown" value="5.60031" />
+    <Control key="Ch1_Treble_MesaTripleCrown" value="4.66657" />
+    <Control key="Ch1_Mid_MesaTripleCrown" value="5.74078" />
+    <Control key="Ch1_Bass_MesaTripleCrown" value="6.86594" />
+    <Control key="Ch1_Reverb_MesaTripleCrown" value="0" />
+    <Control key="Ch2_Gain_MesaTripleCrown" value="3.15288" />
+    <Control key="Ch2_Master_MesaTripleCrown" value="4.66593" />
+    <Control key="Ch2_Presence_MesaTripleCrown" value="6.62609" />
+    <Control key="Ch2_Treble_MesaTripleCrown" value="5.82469" />
+    <Control key="Ch2_Mid_MesaTripleCrown" value="5.34187" />
+    <Control key="Ch2_Bass_MesaTripleCrown" value="5.78125" />
+    <Control key="Ch2_Reverb_MesaTripleCrown" value="1.76078" />
+    <Control key="Ch3_Gain_MesaTripleCrown" value="7.27921" />
+    <Control key="Ch3_Master_MesaTripleCrown" value="4.34094" />
+    <Control key="Ch3_Presence_MesaTripleCrown" value="6.68093" />
+    <Control key="Ch3_Treble_MesaTripleCrown" value="5.94188" />
+    <Control key="Ch3_Mid_MesaTripleCrown" value="4.02375" />
+    <Control key="Ch3_Bass_MesaTripleCrown" value="5.41125" />
+    <Control key="Ch3_Reverb_MesaTripleCrown" value="4.0" />
+  </Effect>
+  <Effect id="9bfc2e91-1b54-5308-97af-94e4b3dd5ecf" version="1.0.2" revision="3e8b7075e153798dd1f006e52c9caf7662ffab943d80335b422e8157955138d3">
+    <Choice key="cab.profile" index="9" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-2.2871903779122715" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

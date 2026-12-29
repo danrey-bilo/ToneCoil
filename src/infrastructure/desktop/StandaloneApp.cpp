@@ -26,7 +26,7 @@ using StandaloneHost = juce::StandalonePluginHolder;
 juce::String applicationName()
 {
    #if defined(TONECOIL_2027_PREVIEW)
-    return "ToneCoil 2027 - Metal Pedals";
+    return "ToneCoil 2027 - Aqua Archive";
    #elif defined(TONECOIL_STUDIO_MIC_LEVELS)
     return "ToneCoil - Studio Optimized (Test)";
    #elif defined(TONECOIL_STUDIO_PREVIEW)

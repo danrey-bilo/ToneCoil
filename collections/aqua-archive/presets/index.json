@@ -1,0 +1,436 @@
+[
+  {
+    "name": "40 Years Late",
+    "chain": [
+      "tube-driver",
+      "od-1",
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "eq"
+    ],
+    "case": 10226
+  },
+  {
+    "name": "Black",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10286
+  },
+  {
+    "name": "Bold",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10287
+  },
+  {
+    "name": "Burp",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10289
+  },
+  {
+    "name": "Cali1",
+    "chain": [
+      "split",
+      "california-tweed",
+      "california-tweed-112",
+      "eq"
+    ],
+    "case": 10292
+  },
+  {
+    "name": "Desert Stone",
+    "chain": [
+      "ultimate-octave",
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "eq"
+    ],
+    "case": 10230
+  },
+  {
+    "name": "Driven Rhythm 1",
+    "chain": [
+      "split",
+      "super-sonic",
+      "eq"
+    ],
+    "case": 11202
+  },
+  {
+    "name": "Driven Rhythm 2",
+    "chain": [
+      "split",
+      "super-sonic",
+      "eq"
+    ],
+    "case": 11203
+  },
+  {
+    "name": "DropFun",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10297
+  },
+  {
+    "name": "DynTouch Sonic 1",
+    "chain": [
+      "split",
+      "super-sonic",
+      "eq"
+    ],
+    "case": 11204
+  },
+  {
+    "name": "DynTouch Sonic 2",
+    "chain": [
+      "split",
+      "super-sonic",
+      "eq"
+    ],
+    "case": 11205
+  },
+  {
+    "name": "Elastic",
+    "chain": [
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10298
+  },
+  {
+    "name": "Floyd+Solo",
+    "chain": [
+      "split",
+      "pro",
+      "flanger",
+      "chorus",
+      "eq"
+    ],
+    "case": 10153
+  },
+  {
+    "name": "For The Ballads",
+    "chain": [
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital",
+      "eq"
+    ],
+    "case": 10231
+  },
+  {
+    "name": "Hot Colors",
+    "chain": [
+      "od-1",
+      "ds-1",
+      "split",
+      "sj50",
+      "satch-60",
+      "eq"
+    ],
+    "case": 10232
+  },
+  {
+    "name": "IT",
+    "chain": [
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10301
+  },
+  {
+    "name": "JimiinCali",
+    "chain": [
+      "split",
+      "california-tweed",
+      "california-tweed-112",
+      "eq"
+    ],
+    "case": 10302
+  },
+  {
+    "name": "Juicy",
+    "chain": [
+      "split",
+      "mark-v",
+      "road-king-212",
+      "eq"
+    ],
+    "case": 10303
+  },
+  {
+    "name": "JustCali",
+    "chain": [
+      "split",
+      "california-tweed",
+      "california-tweed-112",
+      "eq"
+    ],
+    "case": 10304
+  },
+  {
+    "name": "Lead 333",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ],
+    "case": 10606
+  },
+  {
+    "name": "Magic",
+    "chain": [
+      "split",
+      "california-tweed",
+      "california-tweed-112",
+      "eq"
+    ],
+    "case": 10307
+  },
+  {
+    "name": "Mark V Almost Clean",
+    "chain": [
+      "split",
+      "mark-v",
+      "road-king-212",
+      "eq"
+    ],
+    "case": 10311
+  },
+  {
+    "name": "Mid Drive",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ],
+    "case": 10607
+  },
+  {
+    "name": "More Drive",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab",
+      "eq"
+    ],
+    "case": 10601
+  },
+  {
+    "name": "On the Road",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab",
+      "eq"
+    ],
+    "case": 10602
+  },
+  {
+    "name": "Palm Muting 333",
+    "chain": [
+      "split",
+      "jca100h",
+      "mesa-cab"
+    ],
+    "case": 10609
+  },
+  {
+    "name": "Play Along",
+    "chain": [
+      "od-1",
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital"
+    ],
+    "case": 10238
+  },
+  {
+    "name": "Pulp Fiction",
+    "chain": [
+      "split",
+      "delay",
+      "merge",
+      "split",
+      "deluxe",
+      "eq",
+      "eq"
+    ],
+    "case": 10159
+  },
+  {
+    "name": "R&R",
+    "chain": [
+      "split",
+      "mark-v",
+      "road-king-212",
+      "eq"
+    ],
+    "case": 10316
+  },
+  {
+    "name": "Satch Crunch Default",
+    "chain": [
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital",
+      "digital",
+      "eq"
+    ],
+    "case": 10241
+  },
+  {
+    "name": "Satch OD Default",
+    "chain": [
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital",
+      "digital",
+      "eq"
+    ],
+    "case": 10242
+  },
+  {
+    "name": "Saturday Saturday",
+    "chain": [
+      "split",
+      "super-sonic",
+      "eq",
+      "eq"
+    ],
+    "case": 11146
+  },
+  {
+    "name": "Stereo Ambience",
+    "chain": [
+      "split",
+      "delay",
+      "merge",
+      "split",
+      "jazz-combo"
+    ],
+    "case": 10698
+  },
+  {
+    "name": "The Mighty Turtle Head",
+    "chain": [
+      "split",
+      "ds-1",
+      "chorus",
+      "merge",
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital",
+      "digital",
+      "eq"
+    ],
+    "case": 10221
+  },
+  {
+    "name": "The Power Cosmic 2000",
+    "chain": [
+      "split",
+      "ultimate-octave",
+      "merge",
+      "split",
+      "jvm410hjs",
+      "satch-60",
+      "digital",
+      "digital",
+      "eq"
+    ],
+    "case": 10222
+  },
+  {
+    "name": "Time Machine",
+    "chain": [
+      "split",
+      "sj50",
+      "satch-green",
+      "eq",
+      "digital",
+      "digital",
+      "eq"
+    ],
+    "case": 10223
+  },
+  {
+    "name": "Triple Drive",
+    "chain": [
+      "split",
+      "triple-crown",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10319
+  },
+  {
+    "name": "Triple Edgy",
+    "chain": [
+      "split",
+      "triple-crown",
+      "road-king-vintage-412",
+      "eq"
+    ],
+    "case": 10320
+  },
+  {
+    "name": "Unexpected Clean",
+    "chain": [
+      "split",
+      "sj50",
+      "satch-60",
+      "digital",
+      "eq"
+    ],
+    "case": 10250
+  },
+  {
+    "name": "Who",
+    "chain": [
+      "split",
+      "hiamp",
+      "hiwatt-cab",
+      "eq"
+    ],
+    "case": 10604
+  },
+  {
+    "name": "ZZDown",
+    "chain": [
+      "split",
+      "mark-iic-plus",
+      "rectifier-traditional-412",
+      "eq"
+    ],
+    "case": 10327
+  }
+]

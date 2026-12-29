@@ -10,7 +10,7 @@ import re
 import xml.etree.ElementTree as ET
 import zipfile
 
-from check_catalog import COLLECTIONS, check_collection
+from check_catalog import COLLECTIONS, bank_folders, check_collection, check_presets
 from factory_png import check_thumbnail
 
 
@@ -166,7 +166,19 @@ def build(stream, studio=None):
     # Shared mechanics belong to the host. A skin update must never change a
     # signed audio module, a preset revision, or the user's installed packages.
     artwork.extend(embed_art(stream, COLLECTIONS.parent / "hardware"))
-    for original in sorted(p for p in COLLECTIONS.iterdir() if p.is_dir()):
+
+    def append_presets(bank, preset_index, devices):
+        folder = bank / "presets"
+        check_files(folder, ".tonecoilpreset", (p["name"] for p in preset_index))
+        for preset in preset_index:
+            path = folder / (preset["name"] + ".tonecoilpreset")
+            raw = check_preset(path, preset, devices)
+            presets.append(append_entry(stream, raw, preset["name"], bank.name.replace("-", " ").title(),
+                                        hashlib.sha256(raw).hexdigest()))
+
+    collections, shared = bank_folders()
+    all_devices = {}
+    for original in collections:
         bank = studio / original.name if studio is not None else original
         device_index, preset_index, defaults = check_collection(bank, owners)
         artwork.extend(embed_art(stream, original))
@@ -187,13 +199,12 @@ def build(stream, studio=None):
             setups.append(setup_row(defaults[module["slug"]]))
             modules.append(append_entry(stream, raw, module["id"], revision, module["sha256"], public_key, program_offset(raw),
                                         description.get("en", ""), description.get("ru", "")))
-        folder = bank / "presets"
-        check_files(folder, ".tonecoilpreset", (p["name"] for p in preset_index))
-        for preset in preset_index:
-            path = folder / (preset["name"] + ".tonecoilpreset")
-            raw = check_preset(path, preset, devices)
-            presets.append(append_entry(stream, raw, preset["name"], bank.name.replace("-", " ").title(),
-                                        hashlib.sha256(raw).hexdigest()))
+        append_presets(bank, preset_index, devices)
+        all_devices.update(devices)
+    slugs = {m["slug"] for m, _ in all_devices.values()}
+    for original in shared:
+        bank = studio / original.name if studio is not None else original
+        append_presets(bank, check_presets(bank, slugs), all_devices)
     if previous:
         raise ValueError(f'Unknown modules in compatibility table {sorted(previous)}')
     if not modules or not presets:

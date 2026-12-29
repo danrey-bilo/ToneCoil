@@ -32,9 +32,35 @@ def read_index(folder):
     return entries
 
 
+def bank_folders(library=COLLECTIONS):
+    """Load device collections before banks that only reference existing devices."""
+    devices, shared = [], []
+    for path in sorted(p for p in library.iterdir() if p.is_dir()):
+        if (path / "presets").is_dir() and not (path / "modules").exists():
+            shared.append(path)
+        else:
+            devices.append(path)
+    return devices, shared
+
+
+def check_presets(folder, slugs):
+    presets = read_index(folder / "presets")
+    for preset in presets:
+        name = preset["name"]
+        chain = preset.get("chain")
+        if not isinstance(chain, list) or not chain:
+            raise ValueError(f"{name} has an empty or invalid chain")
+        for step in chain:
+            if not isinstance(step, str) or (step not in slugs and step not in ROUTING):
+                raise ValueError(f"{name} refers to an unknown device {step!r}")
+        if not slugs.intersection(chain):
+            raise ValueError(f"{name} contains only routing steps")
+
+    return presets
+
+
 def check_collection(folder, owners):
     modules = read_index(folder / "modules")
-    presets = read_index(folder / "presets")
     slugs = set()
     for module in modules:
         name = module["name"]
@@ -52,31 +78,30 @@ def check_collection(folder, owners):
             raise ValueError(f"{name} and {owners[uid]} share the UUID {uid}")
         owners[uid] = name
 
-    for preset in presets:
-        name = preset["name"]
-        chain = preset.get("chain")
-        if not isinstance(chain, list) or not chain:
-            raise ValueError(f"{name} has an empty or invalid chain")
-        for step in chain:
-            if not isinstance(step, str) or (step not in slugs and step not in ROUTING):
-                raise ValueError(f"{name} refers to an unknown device {step!r}")
-        if not slugs.intersection(chain):
-            raise ValueError(f"{name} contains only routing steps")
-
+    presets = check_presets(folder, slugs)
     return modules, presets, read_defaults(folder / "modules", modules)
 
 
 def main():
     owners = {}
     total = 0
-    folders = sorted(path for path in COLLECTIONS.iterdir() if path.is_dir())
+    folders, shared = bank_folders()
+    slugs = set()
     if not folders:
         raise ValueError("No collections found")
     for folder in folders:
         modules, presets, _ = check_collection(folder, owners)
+        for module in modules:
+            if module["slug"] in slugs:
+                raise ValueError(f"Ambiguous processor slug {module['slug']}")
+            slugs.add(module["slug"])
         print(f"{folder.name}  {len(modules)} devices, {len(presets)} presets")
         total += len(presets)
-    print(f"Checked {len(folders)} collections, {len(owners)} devices and {total} presets.")
+    for folder in shared:
+        presets = check_presets(folder, slugs)
+        print(f"{folder.name}  {len(presets)} presets using shared devices")
+        total += len(presets)
+    print(f"Checked {len(folders) + len(shared)} collections, {len(owners)} devices and {total} presets.")
 
 
 if __name__ == "__main__":

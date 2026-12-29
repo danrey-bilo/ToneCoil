@@ -1,0 +1,41 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="e11b1dc5-1f7d-42ad-af30-0539b3646b3c" version="1.1.0" revision="221fed643fa7912bc92078dfd09d1410cd4edbe5d9dd6de5ded0d6df94a84d9c">
+    <Control key="BPMSync" value="0" />
+    <Control key="BPMMeter" value="6" />
+    <Control key="Delay" value="62.0" />
+    <Control key="Feedback" value="23.7207" />
+    <Control key="Level" value="1.4082" />
+  </Effect>
+  <Effect id="106c5187-3728-58eb-ba94-d5942024bee0" />
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="bf860ad9-cd8a-425b-8049-29211fce237a" version="1.1.3" revision="35ae2aa771d3ef86fc005a642903b9a5a4931a3d89e054ed4dab5f1706e0b41b">
+    <Control key="Input_Fender57CustomDeluxe" value="0" />
+    <Control key="Bridge_Fender57CustomDeluxe" value="1" />
+    <Control key="Tone_Fender57CustomDeluxe" value="11.0268" />
+    <Control key="InstVol_Fender57CustomDeluxe" value="3.15918" />
+    <Control key="MicVol_Fender57CustomDeluxe" value="1" />
+    <Choice key="cab.profile" index="5" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89" bypass="1">
+    <Control key="Band100" value="1.0458739772143129" />
+    <Control key="Band200" value="0.0" />
+    <Control key="Band400" value="1.1864962448385334" />
+    <Control key="Band800" value="2.056697650617276" />
+    <Control key="Band1600" value="3.506872588016603" />
+    <Control key="Band3200" value="3.682637617601772" />
+    <Control key="Band6400" value="1.6523328929472796" />
+    <Control key="Level" value="0.0" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-4.65498" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

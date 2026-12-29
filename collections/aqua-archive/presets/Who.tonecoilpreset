@@ -1,0 +1,27 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="26fbbf20-f88e-46de-a76f-5aabd2c8fd8d" version="1.0.3" revision="787d43ad8f4b1391bac618d866fbb268f539d6cdd9921cc324a9640ce2a6add7">
+    <Choice key="Bright_HiAmp" index="1" />
+    <Control key="NormalVolume_HiAmp" value="6.32812" />
+    <Control key="BrightVolume_HiAmp" value="10" />
+    <Control key="Bass_HiAmp" value="6.48438" />
+    <Control key="Middle_HiAmp" value="3.94531" />
+    <Control key="Treble_HiAmp" value="7.0" />
+    <Control key="Presence_HiAmp" value="3.90625" />
+    <Control key="Master_HiAmp" value="5.07812" />
+  </Effect>
+  <Effect id="b323d6f4-b013-5075-a95f-c2e501348ced" version="1.0.3" revision="77561e704e1cde106ff9cdd6fcd4c657397df6b55223a8399a8386ad707626e0">
+    <Choice key="cab.profile" index="13" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-3.7499950721004334" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

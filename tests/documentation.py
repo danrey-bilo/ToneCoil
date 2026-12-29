@@ -44,7 +44,8 @@ def scan(path):
 
 def local_links():
     pages = [ROOT / "README.md", ROOT / "THIRD_PARTY.md", ROOT / "frontend/README.md",
-             DOCS / "index.html", *DOCS.rglob("*.md"), *COLLECTIONS.glob("*/dsp/README.md")]
+             DOCS / "index.html", *DOCS.rglob("*.md"),
+             *COLLECTIONS.glob("*/README.md"), *COLLECTIONS.glob("*/dsp/README.md")]
     issues = []
     count = 0
     for path in pages:
@@ -65,15 +66,15 @@ def local_links():
 
 def library_index():
     table = (DOCS / "collections.md").read_text("utf-8")
-    rows = re.findall(r"^\| \[.+?\]\(\.\./collections/([^/]+)/dsp/README.md\)"
+    rows = re.findall(r"^\| \[.+?\]\(\.\./collections/([^/]+)/(?:dsp/)?README\.md\)"
                       r" \| (\d+) \| (\d+) \| (.+?) \|$", table, re.MULTILINE)
     indexed = {slug for slug, *_ in rows}
-    folders = {index.parents[1].name for index in COLLECTIONS.glob("*/modules/index.json")}
+    folders = {path.name for path in COLLECTIONS.iterdir() if path.is_dir()}
     if not folders or folders != indexed or len(rows) != len(folders):
         raise ValueError("Update the collection links in docs/collections.md")
     for folder, devices, patches, sample in rows:
         base = COLLECTIONS / folder
-        modules = json.loads((base / "modules/index.json").read_text("utf-8"))
+        modules = json.loads((base / "modules/index.json").read_text("utf-8")) if (base / "modules").exists() else []
         presets = json.loads((base / "presets/index.json").read_text("utf-8"))
         if (len(modules), len(presets)) != (int(devices), int(patches)):
             raise ValueError(f"Incorrect catalog totals for {folder}")

@@ -2,7 +2,7 @@
 
 # Factory devices and presets
 
-The [seven factory collections](../collections/) in this branch include **46 devices and 63 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and nine speaker cabinets provide separate level controls for both microphones.
+The [factory library](../collections/) in this branch includes **46 devices and 104 presets** across seven device collections and one shared preset bank. The app and plug-ins share the same processors and control ranges. Seven combo amps and nine speaker cabinets provide separate level controls for both microphones.
 
 | Collection | Devices | Presets | Try first |
 | --- | ---: | ---: | --- |
@@ -13,9 +13,12 @@ The [seven factory collections](../collections/) in this branch include **46 dev
 | [Tweed Custom](../collections/tweed-custom/dsp/README.md) | 10 | 15 | A Deluxe Clean 2 |
 | [California Drive](../collections/california-drive/dsp/README.md) | 9 | 9 | VXV |
 | [Metal Pedals](../collections/metal-pedals/dsp/README.md) | 6 | 1 | Pedal Check |
-| **Total** | **46** | **63** | |
+| [Aqua Archive](../collections/aqua-archive/README.md) | 0 | 41 | Juicy |
+| **Total** | **46** | **104** | |
 
 ## Files and identities
+
+A bank with only a `presets/` directory can use devices from any collection. The packer resolves these banks after all device collections and checks the same UUIDs, versions and revisions. Collections with their own `modules/` directory keep their local chain checks.
 
 * `dsp/` holds the collection generators, model sources and measurements. Common DSP code lives under [include/tonecoil/dsp](../include/tonecoil/dsp/). The four Tweed Custom combos and the four California Drive cabinets also use Crimson Flight’s cabinet reader.
 * `modules/index.json` maps each slug to a UUID, name, category, version and package digest. Keep UUIDs stable across naming, language and artwork changes. Each `.tcm` contains a manifest, a DSP payload and panel data. Signed modules use `modules/publisher.pub` or a `<slug>.pub` for an individually signed package. A public key and signature must always appear together.

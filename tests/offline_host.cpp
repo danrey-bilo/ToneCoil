@@ -202,7 +202,7 @@ void checkFactory()
     checkProgramCache(library, devices);
     const auto root = library.presetDirectory();
     const auto index = presetCatalog::available(root, ids, {});
-    require(index.files.size() == 63, "Incomplete preset catalog");
+    require(index.files.size() == 104, "Incomplete preset catalog");
     {
         juce::WaitableEvent complete;
         presetCatalog::Scanner scanner([&] { complete.signal(); });

@@ -1,0 +1,41 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="6e5c01fe-e1be-4e91-8657-74718ac8cb6e" version="1.0.2" revision="c1b974a0ab105cd0185cf45bcc0a4a4a2a76e607ece46220b50c74e823516e2a">
+    <Choice key="Bright1_MesaMarkIICPlus" index="0" />
+    <Choice key="TrebleShift_MesaMarkIICPlus" index="1" />
+    <Choice key="BassShift_MesaMarkIICPlus" index="0" />
+    <Choice key="Deep_MesaMarkIICPlus" index="1" />
+    <Choice key="Lead_MesaMarkIICPlus" index="1" />
+    <Choice key="Bright2_MesaMarkIICPlus" index="0" />
+    <Choice key="Eq_MesaMarkIICPlus" index="1" />
+    <Choice key="Class_MesaMarkIICPlus" index="0" />
+    <Control key="Volume_MesaMarkIICPlus" value="10" />
+    <Control key="Treble_MesaMarkIICPlus" value="8.09844" />
+    <Control key="Bass_MesaMarkIICPlus" value="5.13188" />
+    <Control key="Middle_MesaMarkIICPlus" value="6.66406" />
+    <Control key="Master_MesaMarkIICPlus" value="6.86281" />
+    <Control key="LeadDrive_MesaMarkIICPlus" value="9.35938" />
+    <Control key="LeadMaster_MesaMarkIICPlus" value="4.92874" />
+    <Control key="Band80Hz_MesaMarkIICPlus" value="5.93573" />
+    <Control key="Band240Hz_MesaMarkIICPlus" value="4.58924" />
+    <Control key="Band750Hz_MesaMarkIICPlus" value="2.92022" />
+    <Control key="Band2200Hz_MesaMarkIICPlus" value="4.61998" />
+    <Control key="Band6600Hz_MesaMarkIICPlus" value="5.9008" />
+    <Control key="Presence_MesaMarkIICPlus" value="7.01969" />
+    <Control key="Reverb_MesaMarkIICPlus" value="0" />
+  </Effect>
+  <Effect id="9bfc2e91-1b54-5308-97af-94e4b3dd5ecf" version="1.0.2" revision="3e8b7075e153798dd1f006e52c9caf7662ffab943d80335b422e8157955138d3">
+    <Choice key="cab.profile" index="5" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="9.834609922339676" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

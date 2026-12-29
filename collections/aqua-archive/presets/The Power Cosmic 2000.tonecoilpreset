@@ -1,0 +1,104 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae">
+    <Control key="leftGainDb" value="-1.171888418215965" />
+    <Control key="rightGainDb" value="-1.171888418215965" />
+  </Effect>
+  <Effect id="84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2" version="1.0.3" revision="8e9f395531bec038b82e28c0c38dc7c6c3fef32abdb50b733b2f3f72083bcb52">
+    <Choice key="Fat" index="1" />
+    <Choice key="OctaveUp" index="1" />
+    <Control key="Dist" value="6.84375" />
+    <Control key="Level" value="2.0" />
+    <Control key="Tone" value="1.71688" />
+  </Effect>
+  <Effect id="106c5187-3728-58eb-ba94-d5942024bee0" />
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="57c43635-a976-46e0-a5c1-ef843bbba616" version="1.0.3" revision="07b9813f5aa179fdef7fbf12d819de67fa3fd17fc69899dcdd009417f8e0e710">
+    <Choice key="Mode_MarshallJVMSatriani" index="1" />
+    <Choice key="Clean_Mode_MarshallJVMSatriani" index="2" />
+    <Choice key="Crunch_Mode_MarshallJVMSatriani" index="0" />
+    <Choice key="OD1_Mode_MarshallJVMSatriani" index="2" />
+    <Choice key="OD2_Mode_MarshallJVMSatriani" index="2" />
+    <Choice key="Clean_Green_GateOn_MarshallJVMSatriani" index="0" />
+    <Choice key="Clean_Orange_GateOn_MarshallJVMSatriani" index="0" />
+    <Choice key="Clean_Red_GateOn_MarshallJVMSatriani" index="0" />
+    <Choice key="Crunch_Green_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="Crunch_Orange_GateOn_MarshallJVMSatriani" index="0" />
+    <Choice key="Crunch_Red_GateOn_MarshallJVMSatriani" index="0" />
+    <Choice key="OD1_Green_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD1_Orange_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD1_Red_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD1_MidShift_MarshallJVMSatriani" index="0" />
+    <Choice key="OD2_Green_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD2_Orange_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD2_Red_GateOn_MarshallJVMSatriani" index="1" />
+    <Choice key="OD2_MidShift_MarshallJVMSatriani" index="0" />
+    <Choice key="Clean_MasterType_MarshallJVMSatriani" index="0" />
+    <Choice key="Crunch_MasterType_MarshallJVMSatriani" index="0" />
+    <Choice key="OD1_MasterType_MarshallJVMSatriani" index="0" />
+    <Choice key="OD2_MasterType_MarshallJVMSatriani" index="0" />
+    <Control key="Clean_Gate_MarshallJVMSatriani" value="5.0" />
+    <Control key="Clean_Volume_MarshallJVMSatriani" value="7.26562" />
+    <Control key="Clean_Bass_MarshallJVMSatriani" value="3.90625" />
+    <Control key="Clean_Middle_MarshallJVMSatriani" value="2.8125" />
+    <Control key="Clean_Treble_MarshallJVMSatriani" value="2.8125" />
+    <Control key="Clean_Gain_MarshallJVMSatriani" value="9.29688" />
+    <Control key="Crunch_Gate_MarshallJVMSatriani" value="3.98438" />
+    <Control key="Crunch_Volume_MarshallJVMSatriani" value="7.73438" />
+    <Control key="Crunch_Bass_MarshallJVMSatriani" value="3.51562" />
+    <Control key="Crunch_Middle_MarshallJVMSatriani" value="4.0625" />
+    <Control key="Crunch_Treble_MarshallJVMSatriani" value="2.50001" />
+    <Control key="Crunch_Gain_MarshallJVMSatriani" value="9.375" />
+    <Control key="OD1_Gate_MarshallJVMSatriani" value="2.0" />
+    <Control key="OD1_Volume_MarshallJVMSatriani" value="8.51562" />
+    <Control key="OD1_Bass_MarshallJVMSatriani" value="3.35938" />
+    <Control key="OD1_Middle_MarshallJVMSatriani" value="3.28125" />
+    <Control key="OD1_Treble_MarshallJVMSatriani" value="3.35938" />
+    <Control key="OD1_Gain_MarshallJVMSatriani" value="10" />
+    <Control key="OD2_Gate_MarshallJVMSatriani" value="2.0" />
+    <Control key="OD2_Volume_MarshallJVMSatriani" value="10" />
+    <Control key="OD2_Bass_MarshallJVMSatriani" value="10" />
+    <Control key="OD2_Middle_MarshallJVMSatriani" value="3.51562" />
+    <Control key="OD2_Treble_MarshallJVMSatriani" value="1.48438" />
+    <Control key="OD2_Gain_MarshallJVMSatriani" value="10" />
+    <Control key="Master1_Volume_MarshallJVMSatriani" value="6.32812" />
+    <Control key="Master1_Reso_MarshallJVMSatriani" value="3.04688" />
+    <Control key="Master1_Presence_MarshallJVMSatriani" value="2.65625" />
+    <Control key="Master2_Volume_MarshallJVMSatriani" value="5.0" />
+    <Control key="Master2_Reso_MarshallJVMSatriani" value="5.0" />
+    <Control key="Master2_Presence_MarshallJVMSatriani" value="5.0" />
+  </Effect>
+  <Effect id="d3c3b223-59f0-5f4c-84e6-bf6f00b0e2a3" version="1.0.3" revision="a2c98f2b1361ec67b2465d8f7fb1cd6c4821492a0401b31d4547b1ee7320e6f9">
+    <Choice key="cab.profile" index="10" />
+  </Effect>
+  <Effect id="1189979a-db5d-4dc1-9228-7bd974d8a8c5" version="1.1.0" revision="fb0c275394c18622c5619c3511335ca8782825afd30c0e44336ea7e9f86729cd">
+    <Control key="Mode" value="4" />
+    <Control key="BPMSync" value="0" />
+    <Control key="BPMMeter" value="8" />
+    <Control key="DelayTime" value="399.0" />
+    <Control key="Feedback" value="5.46875" />
+    <Control key="Filter" value="1830.06" />
+    <Control key="Mix" value="5.78125" />
+    <Control key="OutLevel" value="1.3027" />
+  </Effect>
+  <Effect id="1189979a-db5d-4dc1-9228-7bd974d8a8c5" version="1.1.0" revision="fb0c275394c18622c5619c3511335ca8782825afd30c0e44336ea7e9f86729cd">
+    <Control key="Mode" value="4" />
+    <Control key="BPMSync" value="0" />
+    <Control key="BPMMeter" value="9" />
+    <Control key="DelayTime" value="545.0" />
+    <Control key="Feedback" value="6.25" />
+    <Control key="Filter" value="1830.06" />
+    <Control key="Mix" value="5.78125" />
+    <Control key="OutLevel" value="1.41254" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="-6.0" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>

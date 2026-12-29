@@ -1,0 +1,27 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="463dfedd-67b3-5854-84ad-841d671ab9ae" />
+  <Effect id="d9aa41f9-4e51-4719-929c-251d07f2f276" version="1.0.2" revision="47bb2c7033884a4320a540546472accce757247daf56d64fcb2a43e0c8f0f005">
+    <Choice key="MultiWatt" index="4" />
+    <Control key="Gain_CaliforniaTweed" value="6.62789" />
+    <Control key="Treble_CaliforniaTweed" value="6.06875" />
+    <Control key="Mid_CaliforniaTweed" value="6.49766" />
+    <Control key="Bass_CaliforniaTweed" value="5.05328" />
+    <Control key="Presence_CaliforniaTweed" value="6.37641" />
+    <Control key="Reverb_CaliforniaTweed" value="3.96105" />
+    <Control key="Master_CaliforniaTweed" value="7.51226" />
+  </Effect>
+  <Effect id="d8ed1280-2df7-55e0-92a0-6210efe7ccf4" version="1.0.2" revision="fefcf10ece24c4c2349cafa9877430591f2f0ce2b18aa1a8d7e79f42597c1cca">
+    <Choice key="cab.profile" index="1" />
+  </Effect>
+  <Effect id="8d7ff76e-9273-46b6-95d5-3d7bd667fff2" version="1.1.0" revision="618665e40e99e3ecbd153c2b2664f40e198921e7de2aa3a318e198ca3a248f89">
+    <Control key="Band100" value="0" />
+    <Control key="Band200" value="0" />
+    <Control key="Band400" value="0" />
+    <Control key="Band800" value="0" />
+    <Control key="Band1600" value="0" />
+    <Control key="Band3200" value="0" />
+    <Control key="Band6400" value="0" />
+    <Control key="Level" value="4.8173" />
+    <Control key="HighQuality" value="0" />
+  </Effect>
+</ToneCoil>
