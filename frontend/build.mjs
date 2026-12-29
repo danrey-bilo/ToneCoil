@@ -1,10 +1,13 @@
 import * as esbuild from 'esbuild';
-import { mkdir, copyFile } from 'node:fs/promises';
+import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 
 const dev = process.argv.includes('--serve');
 await mkdir('dist', { recursive: true });
-await copyFile('index.html', 'dist/index.html');
+// WebKitGTK can classify juce://juce.backend/ as binary and miss the HTML
+// charset. A UTF-8 BOM also fixes the fallback encoding of the classic script.
+const html = await readFile('index.html', 'utf8');
+await writeFile('dist/index.html', html.startsWith('\uFEFF') ? html : '\uFEFF' + html);
 const sourceRoots = [resolve('src'), resolve('node_modules')];
 const sourceBoundary = {
   name: 'frontend-source-boundary',

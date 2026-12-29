@@ -100,3 +100,5 @@ Run `node hardware/renderer/display.cjs` after changing masters. Pass an atlas I
 | [Module panels](tests/modulePanels.test.mjs) | Catalog search, unknown categories, recovery, draggable cards and server-rendered controls for synthetic descriptors |
 
 Node tests run without a browser or audio device. Also exercise the affected interactions inside a native WebView.
+
+To check card resizing on Linux, use WebKitGTK with Noto Sans at 120 DPI. In **Library → Amps**, search for `Mesa`. Resize the open window from 915 × 690 to 801 × 648 and back. When the Mark III name wraps, the card should grow to keep the collection label inside its bottom edge. It should shrink again when the name fits on one line.

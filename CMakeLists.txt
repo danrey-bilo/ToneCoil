@@ -31,6 +31,9 @@ FetchContent_Declare(JUCE
     URL_HASH SHA256=3c9aff1431b167a504db8d1723a535eb6a8179058505eaa619f6043a715a3235
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(JUCE)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    include(src/infrastructure/desktop/editor/LinuxWebKit.cmake)
+endif()
 
 add_library(ToneCoilCore STATIC src/core/audio/TunerPitch.cpp)
 add_library(ToneCoilSession STATIC
