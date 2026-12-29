@@ -13,6 +13,7 @@ add_executable(ToneCoilHostTest
     offline_host.cpp
     tweed_audio.cpp
     tweed_controls.cpp
+    metal_pedals.cpp
     module_defaults.cpp
     module_performance.cpp
     audio_reliability.cpp
@@ -33,6 +34,7 @@ add_test(NAME factory COMMAND ToneCoilHostTest factory)
 add_test(NAME interface_languages COMMAND ToneCoilHostTest interface_languages)
 add_test(NAME tweed_audio COMMAND ToneCoilHostTest tweed_audio)
 add_test(NAME tweed_controls COMMAND ToneCoilHostTest tweed_controls)
+add_test(NAME metal_pedals COMMAND ToneCoilHostTest metal_pedals)
 set_tests_properties(tweed_audio PROPERTIES TIMEOUT 360)
 add_test(NAME studio_audio COMMAND ToneCoilHostTest studio_audio)
 set_tests_properties(studio_audio PROPERTIES TIMEOUT 700)
@@ -84,6 +86,8 @@ if(NOT TONECOIL_WEB_DIST)
     endforeach()
     set(item "collections/velvet-room/presets/Stereo Jazz Clean 1.tonecoilpreset")
     configure_file("${CMAKE_CURRENT_SOURCE_DIR}/../${item}" "${web_build}/../${item}" COPYONLY)
+    set(item "collections/metal-pedals/presets/Pedal Check.tonecoilpreset")
+    configure_file("${PROJECT_SOURCE_DIR}/${item}" "${web_build}/../${item}" COPYONLY)
     set(item "collections/california-drive/presets/Mark 2 Crunch.tonecoilpreset")
     configure_file("${PROJECT_SOURCE_DIR}/${item}" "${web_build}/../${item}" COPYONLY)
     file(GLOB web_tests CONFIGURE_DEPENDS "${web_source}/tests/*.test.mjs")

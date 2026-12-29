@@ -20,6 +20,7 @@ void checkLiveMetering();
 void checkInterfaceLanguages();
 void checkFactoryAudio(bool);
 void checkTweedControls();
+void checkMetalPedals();
 void checkModuleDefaults(void (*render)(tonecoil::PluginProcessor&, const juce::String&));
 void checkLocalAudio(const juce::File&);
 void checkNamContainer(const juce::File&);
@@ -190,7 +191,7 @@ void checkFactory()
         require(device.revision.length() == 64 && !ids.contains(device.id), "Incorrect identity");
         ids.add(device.id);
     }
-    require(devices.size() == 40, "Incomplete factory catalog");
+    require(devices.size() == 46, "Incomplete factory catalog");
     require(PackageLibrary::artworkFor("/factory/tweed-custom/hardware/vintage.webp").size > 0,
             "Missing Tweed rotary artwork");
     require(PackageLibrary::artworkFor("/factory/hardware/parts/crown.webp").size > 0,
@@ -201,7 +202,7 @@ void checkFactory()
     checkProgramCache(library, devices);
     const auto root = library.presetDirectory();
     const auto index = presetCatalog::available(root, ids, {});
-    require(index.files.size() == 62, "Incomplete preset catalog");
+    require(index.files.size() == 63, "Incomplete preset catalog");
     {
         juce::WaitableEvent complete;
         presetCatalog::Scanner scanner([&] { complete.signal(); });
@@ -254,6 +255,7 @@ int main(int argc, char** argv)
             profileFactory(std::stoi(argv[2]), std::stoi(argv[3]), std::stoi(argv[4]), argc == 6 ? argv[5] : "dual");
         else if (command == "profile_candidate" && argc == 8)
             profileFactory(std::stoi(argv[2]), std::stoi(argv[3]), std::stoi(argv[4]), argv[5], argv[6], argv[7]);
+        else if (command == "metal_pedals") checkMetalPedals();
         else if (command == "studio_audio") checkFactoryAudio(true);
         else if (command == "tweed_controls") checkTweedControls();
         else if (command == "module_defaults") checkModuleDefaults(render);

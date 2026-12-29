@@ -5,6 +5,7 @@ export type Range = {
   value: number; min: number; max: number; step: number;
   tick?: number; trim?: number; cycle?: boolean; arc?: number;
   cancelOnEscape?: boolean;
+  followTrack?: boolean;
 };
 
 type SliderBinding = {
@@ -88,7 +89,8 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
     if (r.trim && !(e.target as Element).closest('.cap')) {
       const area = 1 - r.trim * 2;
       const pos = ((e.clientY - rect.top) / rect.height - r.trim) / area;
-      raw = clamp(r.min + (1 - pos) * (r.max - r.min), r.min, r.max);
+      const point = r.min + (1 - pos) * (r.max - r.min);
+      raw = r.followTrack ? point : clamp(point, r.min, r.max);
       apply(raw);
     }
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientY, raw, height: rect.height, origin };
@@ -114,7 +116,14 @@ export function bindSlider(button: HTMLButtonElement, binding: SliderBinding) {
       if (!delta) return;
       drag.raw=twistPosition(binding.read(),drag.raw,delta,e.shiftKey);
     } else {
-      drag.raw = dragPosition(binding.read(), drag.raw, drag.last - e.clientY, drag.height, e.shiftKey);
+      const r=binding.read();
+      if(r.followTrack && r.trim){
+        // Keep the virtual pointer outside the travel limits. apply() clamps the
+        // displayed and committed levels. Returning to the grab point restores
+        // its level even after moving far past an end stop.
+        const span=Math.max(1,drag.height*(1-2*r.trim));
+        drag.raw+=(drag.last-e.clientY)*(r.max-r.min)/span*(e.shiftKey ? .15 : 1);
+      }else drag.raw = dragPosition(r, drag.raw, drag.last - e.clientY, drag.height, e.shiftKey);
       drag.last = e.clientY;
     }
     apply(drag.raw, true);

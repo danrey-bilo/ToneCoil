@@ -66,7 +66,7 @@ export function bindTread(button: HTMLButtonElement) {
   window.addEventListener('blur',()=>{
     if(button.classList.contains('depressed'))cancel();
   },{signal});
-  const stop=pressTravel(button,move);
+  const stop=pressTravel(button,move,button.closest('[data-hardware-id=boss-hm2]')?.querySelector('.hp-leaf'));
   return ()=>{
     events.abort();
     stop();

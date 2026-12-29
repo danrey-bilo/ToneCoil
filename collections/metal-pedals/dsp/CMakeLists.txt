@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.24)
+project(MetalPedals LANGUAGES C CXX ASM)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Use the same portable ABI, floating-point environment and FFT as the other Studio banks.
+set(shared "${CMAKE_CURRENT_SOURCE_DIR}/../../crimson-flight/dsp")
+add_subdirectory("${shared}/cabs" cabinet-engine EXCLUDE_FROM_ALL)
+
+function(pedal slug)
+    add_executable(${slug} Module.cpp)
+    set_target_properties(${slug} PROPERTIES SUFFIX ".wasm")
+    target_include_directories(${slug} BEFORE PRIVATE "${slug}")
+    target_link_libraries(${slug} PRIVATE portable unwind)
+endfunction()
+
+pedal(silencer)
+pedal(mxr-m108)
+pedal(mxr-micro-amp)
+pedal(dunlop-gcb95)
+pedal(boss-hm2)
+pedal(tonecoil-pitch-shifter)
+target_include_directories(tonecoil-pitch-shifter PRIVATE "../../california-drive/dsp/amps" "${shared}/amps")
+target_link_libraries(tonecoil-pitch-shifter PRIVATE fft)
+
+function(design slug symbol)
+    set(file "${CMAKE_CURRENT_SOURCE_DIR}/${slug}/designs.bin")
+    set(asm "${CMAKE_CURRENT_BINARY_DIR}/${slug}.s")
+    file(WRITE "${asm}" "")
+    embed("${asm}" "${file}" ${symbol})
+    set_source_files_properties("${asm}" PROPERTIES OBJECT_DEPENDS "${file}")
+    target_sources(${slug} PRIVATE "${asm}")
+endfunction()
+
+design(boss-hm2 metalDistortion2Banks)
+design(tonecoil-pitch-shifter pitchDesigns)

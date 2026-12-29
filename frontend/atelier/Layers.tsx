@@ -4,6 +4,10 @@ import { baffleFor } from '../src/modules/hardware/baffles';
 import { library, type Side } from './bridge';
 
 const groups:Record<string,string>={
+  name:'Название прибора',printing:'Шелкография',graduations:'Шкалы регуляторов',labels:'Подписи регуляторов',
+  shadow:'Тень регулятора',body:'Подвижная часть',index:'Указатель',specular:'Отражения на ручке',
+  'wing-shade':'Тень и подсветка от рукоятки',mould:'Матовый пластик','ps-skirt':'Купол и основание ручки',
+  'contact-shadow':'Тени на корпусе',ferrule:'Гайки и оси','foot-nut':'Гайка ножной кнопки',plunger:'Шток и пята кнопки',
   'ts-in':'Вход с шайбой','ts-out':'Выход с шайбой','dc-socket':'Гнездо питания',
   'ts-diode':'Прозрачный светодиод','ts-light':'Красный индикатор','led-spill':'Отсвет диода',
   'shoulder-return':'Отражение на скосе','key-well':'Посадочное место клавиши',

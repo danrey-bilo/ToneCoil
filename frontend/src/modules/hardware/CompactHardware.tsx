@@ -1,9 +1,11 @@
 import { Fragment, useId, type ReactNode } from 'react';
 import type { Page } from './design';
 import { SurfaceLayer } from './SurfaceLayer';
+import { HMSeat, HeavyMetalName } from './HeavyMetalCase';
 import './compact.css';
 
 const chassis = {
+  'boss-hm2': HeavyMetalName,
   'ds-1': DistortionName,
   'od-1': OverdriveName,
   'metal-zone': MetalZoneName
@@ -28,6 +30,7 @@ export function CompactCasting({ page, slug, fail }: Props) {
       <image key={side} data-layer="sockets" href={casting(slug+'-'+side)}
         x={i?940:0} y={600} width={140} height={270} onError={fail}/>)}
     <SurfaceLayer data-layer="case" href={casting(slug+'-base')} width={936} height={1764} x={72} y={12} onError={fail}/>
+    {slug==='boss-hm2' && <HMSeat fail={fail}/>}
     {mt && <image data-layer="metal" href={casting('metal-zone-board')} x={115} y={40} width={850} height={536} onError={fail}/>}
     {mt && page.controls.filter(c=>c.type==='dial' && c.concentric!=='center').map((c,i)=>{
       // The retaining nuts on the EQ concentric pots are recessed.
@@ -143,17 +146,25 @@ function ThumbShadow() {
 
 export function CompactTread({ page, slug, children, fail }: Props & {children: ReactNode}) {
   const ModelName=chassis[slug];
+  const plane={viewBox:'40 552 1000 1230',preserveAspectRatio:'none',color:page.ink,className:'hp-face'};
+  const separate=slug==='boss-hm2';
+  // The moving lower edge is behind the textured pad. An independent SVG
+  // lets the compositor keep the face rasterized throughout the first press.
+  const underside=<>
+    <SurfaceLayer data-layer="seat" href={casting(slug+'-seat')} width={1000} height={1200} x={40} y={560} onError={fail}/>
+    <image data-layer="apron" href={casting(slug+'-apron')} x={60} y={1660} width={960} height={110} onError={fail}/>
+    <image data-layer="bushing" href={casting(slug+'-bush')} x={442} y={slug==='od-1'?1702:1700} width={196} height={150} onError={fail}/>
+  </>;
   return <div className="hp-projection" data-hinged="true" aria-hidden="true">
     <div className="hp-leaf" data-layer="pedal">
-      <svg viewBox="40 552 1000 1230" preserveAspectRatio="none" color={page.ink} className="hp-face" data-drawing={slug}>
-        <SurfaceLayer data-layer="seat" href={casting(slug+'-seat')} width={1000} height={1200} x={40} y={560} onError={fail}/>
-        <image data-layer="apron" href={casting(slug+'-apron')} x={60} y={1660} width={960} height={110} onError={fail}/>
-        <image data-layer="bushing" href={casting(slug+'-bush')} x={442} y={slug==='od-1'?1702:1700} width={196} height={150} onError={fail}/>
+      {separate&&<svg {...plane}>{underside}</svg>}
+      <svg {...plane} data-drawing={slug}>
+        {!separate&&underside}
         <SurfaceLayer data-layer="finish" href={casting(slug+'-leaf')} width={960} height={1162} x={60} y={574} onError={fail}/>
         {children}
         <ModelName/>
-        <SurfaceLayer data-layer="rubber" href={casting('compact-rubber')} width={896} height={602} x={96} y={1076} onError={fail}/>
-        <image data-layer="emboss" href={casting('compact-badge')} width={704} height={178} x={196} y={1156} onError={fail}/>
+        <SurfaceLayer data-layer="rubber" href={casting(slug==='boss-hm2'?'boss-hm2-rubber':'compact-rubber')} width={896} height={602} x={96} y={1076} onError={fail}/>
+        <image data-layer="emboss" href={casting(slug==='boss-hm2'?'boss-hm2-badge':'compact-badge')} width={704} height={178} x={196} y={1156} onError={fail}/>
         <SurfaceLayer data-layer="raking" href={casting(slug+'-glint')} x={60} y={574} width={960} height={1162} onError={fail}/>
       </svg>
     </div>

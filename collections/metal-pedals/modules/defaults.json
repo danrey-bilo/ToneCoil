@@ -1,0 +1,57 @@
+{
+  "silencer": {
+    "choices": {},
+    "controls": {
+      "Release": 200,
+      "ThresholdDB": -100,
+      "Depth": -60
+    }
+  },
+  "mxr-m108": {
+    "choices": {},
+    "controls": {
+      "Level": 0,
+      "Band31": 0,
+      "Band62": 0,
+      "Band125": 0,
+      "Band250": 0,
+      "Band500": 0,
+      "Band1000": 0,
+      "Band2000": 0,
+      "Band4000": 0,
+      "Band8000": 0,
+      "Band16000": 0
+    }
+  },
+  "mxr-micro-amp": {
+    "choices": {},
+    "controls": {
+      "Gain": 7.03125
+    }
+  },
+  "dunlop-gcb95": {
+    "choices": {
+      "Mode": 0
+    },
+    "controls": {
+      "Wah": 28.125
+    }
+  },
+  "boss-hm2": {
+    "choices": {},
+    "controls": {
+      "Level": 7.734375,
+      "Dist": 8.203125,
+      "ColorL": 5.078125,
+      "ColorH": 2.8125
+    }
+  },
+  "tonecoil-pitch-shifter": {
+    "choices": {},
+    "controls": {
+      "Coarse": 0,
+      "Fine": 10,
+      "Level": 5.15625
+    }
+  }
+}

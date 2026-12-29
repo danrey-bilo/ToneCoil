@@ -1,0 +1,38 @@
+<ToneCoil schema="13" routing="explicit">
+  <Effect id="0455f997-43ca-4c9b-9269-286a19d10d48" version="1.0.1" revision="5a9aca0bc6160b7eaec815b13fef7bb7af3e211786802895aab32cf8ce078484">
+    <Control key="Release" value="200" />
+    <Control key="ThresholdDB" value="-65" />
+    <Control key="Depth" value="-60" />
+  </Effect>
+  <Effect id="6482748e-9382-4ad6-b284-5c29ee50f2d7" version="1.0.1" revision="572e7da6c2347a8a3046ce14d9adeec25d81ee6f7887f68dfd6ada51c07c3e04" bypass="1">
+    <Choice key="Mode" index="0" />
+    <Control key="Wah" value="28.125" />
+  </Effect>
+  <Effect id="e2b29e5c-33a0-41f0-9d54-dc749d371fe0" version="1.0.1" revision="f672cbc54fbe846da40bb094303e8b13c2548eea2f29253167beaf1891567a96" bypass="1">
+    <Control key="Coarse" value="-12" />
+    <Control key="Fine" value="0" />
+    <Control key="Level" value="5" />
+  </Effect>
+  <Effect id="77f0f320-cc4e-44be-9ffe-2f0b679434ae" version="1.0.1" revision="9b4409a6e5ca6ceae9958136dd27d616477d89e5032085153abbfff3ac0408cb" bypass="1">
+    <Control key="Gain" value="3" />
+  </Effect>
+  <Effect id="e5c8acd3-3771-4df9-8d2e-ee33c8dd3d21" version="1.0.1" revision="ec40888cda11e9410d45e3766b69b9fb4da963e0835cb6ed346a7dedabe2cab7" bypass="1">
+    <Control key="Level" value="3.5" />
+    <Control key="Dist" value="8.203125" />
+    <Control key="ColorL" value="5.078125" />
+    <Control key="ColorH" value="2.8125" />
+  </Effect>
+  <Effect id="babadeaf-9c28-4641-8fa9-d7366a3238a2" version="1.0.1" revision="05c38651cec2cb6832ff07b26716a61c21ff99826eff1387842b81771f531c1a">
+    <Control key="Level" value="0" />
+    <Control key="Band31" value="0" />
+    <Control key="Band62" value="0" />
+    <Control key="Band125" value="0" />
+    <Control key="Band250" value="0" />
+    <Control key="Band500" value="0" />
+    <Control key="Band1000" value="0" />
+    <Control key="Band2000" value="0" />
+    <Control key="Band4000" value="0" />
+    <Control key="Band8000" value="0" />
+    <Control key="Band16000" value="0" />
+  </Effect>
+</ToneCoil>

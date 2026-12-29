@@ -91,8 +91,8 @@ def check(studio):
             if slug in UNCHANGED:
                 require((original / file).read_bytes() == (dest / file).read_bytes(), f"Repacked {slug}")
                 continue
-            # California Drive debuts with the two level controls already in its ABI.
-            debut = name == "california-drive"
+            # Preview collections have no predecessor in the released catalog.
+            debut = name in ("california-drive", "metal-pedals")
             if debut:
                 require(uid not in released, f"Unexpected factory predecessor for {slug}")
             versions = [] if debut else list(released[uid])

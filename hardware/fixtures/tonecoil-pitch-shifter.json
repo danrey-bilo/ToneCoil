@@ -1,0 +1,94 @@
+{
+  "id": "e2b29e5c-33a0-41f0-9d54-dc749d371fe0",
+  "name": "ToneCoil Pitch Shifter",
+  "family": "Pitch",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "kind": "control",
+      "key": "Coarse",
+      "name": "Coarse",
+      "min": -24,
+      "max": 24,
+      "step": 1,
+      "value": 0,
+      "unit": "st"
+    },
+    {
+      "kind": "control",
+      "key": "Fine",
+      "name": "Fine",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "value": 10,
+      "unit": "ct"
+    },
+    {
+      "kind": "control",
+      "key": "Level",
+      "name": "Level",
+      "min": 0,
+      "max": 10,
+      "step": 0.001,
+      "value": 5.15625,
+      "unit": ""
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.1",
+  "collection": "Metal Pedals",
+  "panel": {
+    "schema": 1,
+    "accent": "#b8ed66",
+    "tile": {
+      "width": 99,
+      "height": 160
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Coarse",
+          "Fine",
+          "Level"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Coarse": [
+          310,
+          144
+        ],
+        "Fine": [
+          694,
+          144
+        ],
+        "Level": [
+          502,
+          386
+        ]
+      },
+      "power": [
+        502,
+        819
+      ]
+    },
+    "labels": {}
+  },
+  "accent": "#b8ed66",
+  "instance": 10405,
+  "tile": {
+    "width": 99,
+    "height": 160
+  }
+}

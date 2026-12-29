@@ -1,3 +1,9 @@
+import m108 from './panels/mxr-m108';
+import microAmp from './panels/mxr-micro-amp';
+import cryBaby from './panels/dunlop-gcb95';
+import hm2 from './panels/boss-hm2';
+import pitchPedal from './panels/tonecoil-pitch-shifter';
+import silencer from './panels/silencer';
 import { cabinetStudies } from './cabinetStudies';
 import type { Slot } from '../../api';
 import type { Design } from './design';
@@ -28,6 +34,12 @@ import jazzCombo from './panels/jazz-combo';
 // preset names and the user's library order. Layouts from other vendors
 // can use their package descriptors without overriding factory designs.
 export const instruments = new Map<string, Design>([
+  ['e2b29e5c-33a0-41f0-9d54-dc749d371fe0', pitchPedal],
+  ['e5c8acd3-3771-4df9-8d2e-ee33c8dd3d21', hm2],
+  ['6482748e-9382-4ad6-b284-5c29ee50f2d7', cryBaby],
+  ['77f0f320-cc4e-44be-9ffe-2f0b679434ae', microAmp],
+  ['babadeaf-9c28-4641-8fa9-d7366a3238a2', m108],
+  ['0455f997-43ca-4c9b-9269-286a19d10d48', silencer],
   ['67f25e2b-1c3f-40ff-9ad2-635d782416af', ds1],
   ['57c43635-a976-46e0-a5c1-ef843bbba616', jvm410hjs],
   ['fc48618d-3dc3-4d3a-9183-fa3362bd277d', od1],

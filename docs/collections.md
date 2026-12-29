@@ -2,7 +2,7 @@
 
 # Factory devices and presets
 
-The [six factory collections](../collections/) in this branch include **40 devices and 62 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and nine speaker cabinets provide separate level controls for both microphones.
+The [seven factory collections](../collections/) in this branch include **46 devices and 63 presets**. The app and plug-ins share the same processors and control ranges. Seven combo amps and nine speaker cabinets provide separate level controls for both microphones.
 
 | Collection | Devices | Presets | Try first |
 | --- | ---: | ---: | --- |
@@ -12,7 +12,8 @@ The [six factory collections](../collections/) in this branch include **40 devic
 | [Crimson Flight](../collections/crimson-flight/dsp/README.md) | 10 | 12 | Thunder Riff |
 | [Tweed Custom](../collections/tweed-custom/dsp/README.md) | 10 | 15 | A Deluxe Clean 2 |
 | [California Drive](../collections/california-drive/dsp/README.md) | 9 | 9 | VXV |
-| **Total** | **40** | **62** | |
+| [Metal Pedals](../collections/metal-pedals/dsp/README.md) | 6 | 1 | Pedal Check |
+| **Total** | **46** | **63** | |
 
 ## Files and identities
 

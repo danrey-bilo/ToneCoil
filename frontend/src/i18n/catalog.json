@@ -15,6 +15,13 @@
       "de": "Skala {mark} · ToneCoil {parameter}",
       "fr": "Graduation {mark} · ToneCoil {parameter}"
     },
+    "equipment.toe": {
+      "en": "Toe switch view",
+      "ru": "Вид со стороны носка и выключателя",
+      "uk": "Вигляд з боку носка й вимикача",
+      "de": "Ansicht des Fußschalters",
+      "fr": "Vue du contacteur sous la pédale"
+    },
     "equipment.front": {
       "en": "Front",
       "ru": "Спереди",

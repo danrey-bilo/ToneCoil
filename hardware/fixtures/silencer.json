@@ -1,0 +1,94 @@
+{
+  "id": "0455f997-43ca-4c9b-9269-286a19d10d48",
+  "name": "Electro-Harmonix The Silencer",
+  "family": "Gate",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "kind": "control",
+      "key": "Release",
+      "name": "Release",
+      "min": 20,
+      "max": 1500,
+      "step": 0.001,
+      "value": 200,
+      "unit": "ms"
+    },
+    {
+      "kind": "control",
+      "key": "ThresholdDB",
+      "name": "Threshold",
+      "min": -100,
+      "max": 0,
+      "step": 0.001,
+      "value": -100,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Depth",
+      "name": "Reduction",
+      "min": -100,
+      "max": -20,
+      "step": 0.001,
+      "value": -60,
+      "unit": "dB"
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.1",
+  "collection": "Metal Pedals",
+  "panel": {
+    "schema": 1,
+    "accent": "#b8ed66",
+    "tile": {
+      "width": 101,
+      "height": 160
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Release",
+          "ThresholdDB",
+          "Depth"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Release": [
+          284,
+          144
+        ],
+        "ThresholdDB": [
+          722,
+          144
+        ],
+        "Depth": [
+          504,
+          287
+        ]
+      },
+      "power": [
+        502,
+        688
+      ]
+    },
+    "labels": {}
+  },
+  "accent": "#b8ed66",
+  "instance": 10400,
+  "tile": {
+    "width": 101,
+    "height": 160
+  }
+}

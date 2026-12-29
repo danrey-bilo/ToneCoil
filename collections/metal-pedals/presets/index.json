@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Pedal Check",
+    "chain": [
+      "silencer",
+      "dunlop-gcb95",
+      "tonecoil-pitch-shifter",
+      "mxr-micro-amp",
+      "boss-hm2",
+      "mxr-m108"
+    ]
+  }
+]

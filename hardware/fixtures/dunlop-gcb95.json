@@ -1,0 +1,79 @@
+{
+  "id": "6482748e-9382-4ad6-b284-5c29ee50f2d7",
+  "name": "Dunlop Cry Baby GCB95",
+  "family": "Filter",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "kind": "control",
+      "key": "Wah",
+      "name": "Wah",
+      "min": 0,
+      "max": 100,
+      "step": 0.001,
+      "value": 28.125,
+      "unit": "%"
+    },
+    {
+      "kind": "choice",
+      "key": "Mode",
+      "items": [
+        "On",
+        "Auto"
+      ],
+      "value": 0,
+      "name": "Mode"
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.1",
+  "collection": "Metal Pedals",
+  "panel": {
+    "schema": 1,
+    "accent": "#f2b370",
+    "tile": {
+      "width": 64,
+      "height": 160
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Wah",
+          "Mode"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Wah": [
+          500,
+          495
+        ],
+        "Mode": [
+          500,
+          967
+        ]
+      },
+      "power": [
+        500,
+        121
+      ]
+    },
+    "labels": {}
+  },
+  "accent": "#f2b370",
+  "instance": 10403,
+  "tile": {
+    "width": 64,
+    "height": 160
+  }
+}

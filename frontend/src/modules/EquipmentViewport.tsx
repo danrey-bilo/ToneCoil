@@ -1,5 +1,24 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
+// The zoomed drawing has a new size but the keyboard focus does not change.
+// Keep its active control in the viewport without scrolling the document or
+// moving a pointer gesture. Very tall treadles are centered on their grip.
+function revealPedalFocus(pane:HTMLElement,center=false) {
+  const key=document.activeElement;
+  if (!(key instanceof HTMLButtonElement) || !key.matches('.hp-control') || !pane.contains(key)) return false;
+  const box=key.getBoundingClientRect();
+  if (!box.width || !box.height) return false;
+  const area=pane.getBoundingClientRect();
+  function delta(at:number,span:number,room:number) {
+    if (!center && at>=6 && at+span<=room-6) return 0;
+    return at+(span-room)/2;
+  }
+  const x=delta(box.left-area.left-pane.clientLeft,box.width,pane.clientWidth);
+  const y=delta(box.top-area.top-pane.clientTop,box.height,pane.clientHeight);
+  if(x||y)pane.scrollTo({left:pane.scrollLeft+x,top:pane.scrollTop+y,behavior:'instant'});
+  return true;
+}
+
 type Props = { magnified?: boolean; fitOnResize?: boolean; name: string; ratio: number; rear: boolean; children: ReactNode };
 
 export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, children }: Props) {
@@ -22,6 +41,7 @@ export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, c
     if (!pane) return;
     pane.style.removeProperty('--magnified-width');
     if (!magnified) return;
+    const metalPedal = !!pane.querySelector('[data-metal-pedal]');
     // Measure the artwork at its fitted size. Scale all overlays with it so adjacent
     // switches retain their original spacing and a pointer still hits the right key.
     const fit = () => {
@@ -39,6 +59,7 @@ export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, c
       const scale = Math.max(1.7, target / Math.max(1, smallest));
       pane.style.setProperty('--magnified-width', Math.min(3000, body.clientWidth * scale) + 'px');
       const area = pane.getBoundingClientRect();
+      if (metalPedal && revealPedalFocus(pane,true)) return;
       const contacts = [...body.querySelectorAll<HTMLElement>('.hp-rig[data-axial]')];
       if (centerSurface && targets.length === 0) {
         pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
@@ -66,15 +87,21 @@ export function EquipmentViewport({ magnified, fitOnResize, name, ratio, rear, c
       pane.scrollTop = first ? first.top - area.top + pane.scrollTop - pane.clientHeight / 2 : 0;
     };
     let frame = requestAnimationFrame(fit);
-    if (!fitOnResize || !pane.closest('.equipment-dialog,.cabinet-preview')) return () => cancelAnimationFrame(frame);
+    if (!metalPedal && (!fitOnResize || !pane.closest('.equipment-dialog,.cabinet-preview'))) return () => cancelAnimationFrame(frame);
     // Recompute the size and reveal the same capsule on a portrait/landscape
     // change. Coalesce successive sizes and never poll the idle viewport.
     const resize = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(fit);
     };
+    const show = (event:FocusEvent) => {
+      if(event.target instanceof HTMLElement && event.target.matches('.hp-control:focus-visible:not(:active,[data-pointer-focus])'))
+        revealPedalFocus(pane);
+    };
+    if(metalPedal)pane.addEventListener('focusin',show);
     window.addEventListener('resize', resize);
     return () => {
+      if(metalPedal)pane.removeEventListener('focusin',show);
       window.removeEventListener('resize', resize);
       cancelAnimationFrame(frame);
     };

@@ -148,7 +148,7 @@ void checkModuleDefaults(void (*render)(tonecoil::PluginProcessor&, const juce::
     processor.setNonRealtime(true);
     processor.prepareToPlay(48000., 256);
     const auto devices = discover(processor);
-    require(devices.size() == 40, "Incomplete factory library");
+    require(devices.size() == 46, "Incomplete factory library");
     require(!PackageLibrary::defaultsFor(devices.front().id, "different-revision"), "Applied settings to another build");
     require(!processor.resetModule(0), "Reset with no selected device");
     require(!web::parseCommand(web::object({{"action", "resetModule"}, {"instance", "1"}})),

@@ -325,8 +325,8 @@ export class LitPart {
 
 // Audio latches on a native click. Only the mechanical plunger follows the
 // pressure, including a short hold at the bottom of a very fast key stroke.
-export function pressTravel(button: HTMLElement, actuate: (down: boolean) => void = () => {}) {
-  let downAt: number | undefined, timer = 0;
+export function pressTravel(button: HTMLElement, actuate: (down: boolean) => void = () => {}, stroke?:Element|null) {
+  let downAt: number | undefined, timer = 0, pending = 0;
   const listeners: (() => void)[] = [];
   function listen<K extends keyof HTMLElementEventMap>(type: K, callback: (event: HTMLElementEventMap[K]) => void) {
     button.addEventListener(type, callback);
@@ -334,6 +334,7 @@ export function pressTravel(button: HTMLElement, actuate: (down: boolean) => voi
   }
   function press() {
     clearTimeout(timer);
+    cancelAnimationFrame(pending);
     downAt = performance.now();
     button.classList.add('depressed');
     actuate(true);
@@ -342,10 +343,27 @@ export function pressTravel(button: HTMLElement, actuate: (down: boolean) => voi
     if (downAt === undefined) return;
     const hold = motion.matches ? 0 : Math.max(0, 76 - (performance.now() - downAt));
     downAt = undefined;
-    timer = window.setTimeout(() => {
+    const finish = () => {
       button.classList.remove('depressed');
       actuate(false);
-    }, hold);
+    };
+    // A cold SVG can be promoted one or two frames after a short click.
+    // Wait for this press transition to reach its physical end stop. The
+    // extra frame lets the compositor present the stop before release.
+    if (!stroke || motion.matches) {
+      timer = window.setTimeout(finish,hold);
+      return;
+    }
+    function atStop(){
+      if(motion.matches || !button.classList.contains('depressed') ||
+         !stroke?.isConnected || document.hidden){
+        finish();
+        return;
+      }
+      const moving=stroke.getAnimations().some(a=>a instanceof CSSTransition && a.transitionProperty==='transform' && (a.playState==='running' || a.pending));
+      pending=requestAnimationFrame(moving ? atStop : finish);
+    }
+    timer = window.setTimeout(()=>{pending=requestAnimationFrame(atStop)},hold);
   }
   listen('pointerdown', e => { if (e.button === 0 && e.isPrimary) press(); });
   for (const type of ['pointerup', 'pointerleave', 'pointercancel', 'lostpointercapture', 'blur'] as const)
@@ -355,6 +373,7 @@ export function pressTravel(button: HTMLElement, actuate: (down: boolean) => voi
   listen('click', () => { if (!button.classList.contains('depressed')) { press(); release(); } });
   return () => {
     clearTimeout(timer);
+    cancelAnimationFrame(pending);
     button.classList.remove('depressed');
     for (const stop of listeners) stop();
   };

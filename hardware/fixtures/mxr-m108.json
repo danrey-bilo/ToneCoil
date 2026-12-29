@@ -1,0 +1,214 @@
+{
+  "id": "babadeaf-9c28-4641-8fa9-d7366a3238a2",
+  "name": "MXR M108 Ten Band EQ",
+  "family": "EQ",
+  "bypassed": false,
+  "hasFactoryDefaults": true,
+  "fields": [
+    {
+      "kind": "control",
+      "key": "Level",
+      "name": "Volume",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band31",
+      "name": "31.25 Hz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band62",
+      "name": "62.5 Hz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band125",
+      "name": "125 Hz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band250",
+      "name": "250 Hz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band500",
+      "name": "500 Hz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band1000",
+      "name": "1 kHz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band2000",
+      "name": "2 kHz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band4000",
+      "name": "4 kHz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band8000",
+      "name": "8 kHz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    },
+    {
+      "kind": "control",
+      "key": "Band16000",
+      "name": "16 kHz",
+      "min": -15,
+      "max": 15,
+      "step": 0.001,
+      "value": 0,
+      "unit": "dB"
+    }
+  ],
+  "parametersReady": true,
+  "parametersFailed": false,
+  "missing": false,
+  "canBypass": true,
+  "version": "1.0.1",
+  "collection": "Metal Pedals",
+  "panel": {
+    "schema": 1,
+    "accent": "#b8ed66",
+    "tile": {
+      "width": 204,
+      "height": 160
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "Controls",
+          "ru": "Настройки"
+        },
+        "controls": [
+          "Level",
+          "Band31",
+          "Band62",
+          "Band125",
+          "Band250",
+          "Band500",
+          "Band1000",
+          "Band2000",
+          "Band4000",
+          "Band8000",
+          "Band16000"
+        ]
+      }
+    ],
+    "equipment": {
+      "kind": "amp",
+      "anchors": {
+        "Level": [
+          74,
+          472
+        ],
+        "Band31": [
+          172,
+          472
+        ],
+        "Band62": [
+          248,
+          472
+        ],
+        "Band125": [
+          324,
+          472
+        ],
+        "Band250": [
+          401,
+          472
+        ],
+        "Band500": [
+          477,
+          472
+        ],
+        "Band1000": [
+          574,
+          472
+        ],
+        "Band2000": [
+          651,
+          472
+        ],
+        "Band4000": [
+          727,
+          472
+        ],
+        "Band8000": [
+          803,
+          472
+        ],
+        "Band16000": [
+          880,
+          472
+        ]
+      },
+      "power": [
+        500,
+        760
+      ]
+    },
+    "labels": {}
+  },
+  "accent": "#b8ed66",
+  "instance": 10401,
+  "tile": {
+    "width": 204,
+    "height": 160
+  }
+}

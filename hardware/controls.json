@@ -508,5 +508,47 @@
   ],
   "california-tweed/rear": [
     "dial Reverb_CaliforniaTweed"
+  ],
+  "silencer/front": [
+    "dial Depth",
+    "dial Release",
+    "dial ThresholdDB",
+    "switch @power"
+  ],
+  "mxr-m108/front": [
+    "fader Band1000",
+    "fader Band125",
+    "fader Band16000",
+    "fader Band2000",
+    "fader Band250",
+    "fader Band31",
+    "fader Band4000",
+    "fader Band500",
+    "fader Band62",
+    "fader Band8000",
+    "fader Level",
+    "switch @power"
+  ],
+  "mxr-micro-amp/front": [
+    "dial Gain",
+    "switch @power"
+  ],
+  "dunlop-gcb95/front": [
+    "fader Wah",
+    "switch @power",
+    "switch Mode"
+  ],
+  "boss-hm2/front": [
+    "dial ColorH",
+    "dial ColorL",
+    "dial Dist",
+    "dial Level",
+    "switch @power"
+  ],
+  "tonecoil-pitch-shifter/front": [
+    "dial Coarse",
+    "dial Fine",
+    "dial Level",
+    "switch @power"
   ]
 }

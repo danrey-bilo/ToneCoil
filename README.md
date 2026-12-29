@@ -1,6 +1,6 @@
 <h1 align="center"><img src="docs/icon.png" alt="" width="40" height="40" align="top"> ToneCoil</h1>
 
-**Local ToneCoil 2027 preview** · [California Drive](collections/california-drive/dsp/README.md) brings the library to 40 devices and 62 presets. Use the [isolated build](docs/development.md#tonecoil-2027) to open VXV in a separate profile.
+**Local ToneCoil 2027 preview** · [California Drive](collections/california-drive/dsp/README.md) and [Metal Pedals](collections/metal-pedals/dsp/README.md) bring the library to 46 devices and 63 presets. Open **Metal Pedals → Pedal Check** to try all six new pedals. Use the [isolated build](docs/development.md#tonecoil-2027) to open VXV in a separate profile.
 
 <p align="center">
   Plug your guitar into your computer and play through amps and pedals.<br>

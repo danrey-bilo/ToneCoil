@@ -1,0 +1,40 @@
+#pragma once
+namespace reyfx {
+inline constexpr float MD_3650ce8 = 0x1.0000000000000p+0f;
+inline constexpr double MD_3650cf8 = 0x1.0000000000000p-1;
+inline constexpr double MD_3650d00 = 0x1.0000000000000p+0;
+inline constexpr float MD_365db34 = 0x1.0000000000000p-1f;
+inline constexpr float MD_365dbe0 = 0x1.0000000000000p+1f;
+inline constexpr float MD_365dc28 = 0x1.0000000000000p+2f;
+inline constexpr float MD_365dc40 = 0x1.8000000000000p+2f;
+inline constexpr float MD_365dc60 = 0x1.0000000000000p+3f;
+inline constexpr float MD_365dc68 = 0x1.4000000000000p+3f;
+inline constexpr float MD_365dc70 = 0x1.9000000000000p+4f;
+inline constexpr float MD_3672bf0 = 0x1.0000000000000p+4f;
+inline constexpr float MD_3672bfc = 0x1.4000000000000p+4f;
+inline constexpr float MD_3672c3c = 0x1.8000000000000p+6f;
+inline constexpr float MD_3672c74 = -0x1.0000000000000p+1f;
+inline constexpr double MD_367edf0 = 0x1.8000000000000p+4;
+inline constexpr float MD_390dd7c = 0x1.0000000000000p+6f;
+inline constexpr double MD_3c96a50 = 0x1.d6bc12b3cc91cp-40;
+inline constexpr double MD_3c96a60 = 0x1.43a14cdc7f50ap-36;
+inline constexpr double MD_3c96a70 = 0x1.2aaab879a00c5p-35;
+inline constexpr double MD_3c96a78 = 0x1.bdc57e5349c3fp-35;
+inline constexpr double MD_3c96a80 = 0x1.28702215bcd8cp-34;
+inline constexpr double MD_3c96a98 = 0x1.7ef5d1f55d890p-25;
+inline constexpr double MD_3c96aa0 = 0x1.1ce29b3489279p-24;
+inline constexpr double MD_3c96ab0 = 0x1.4bcbf477e6dbdp-24;
+inline constexpr double MD_3c96ac8 = 0x1.a933a6b1c13eep-24;
+inline constexpr double MD_3c96ad0 = 0x1.1ac259177cab1p-23;
+inline constexpr double MD_3c96b38 = 0x1.5a07b352a8438p-14;
+inline constexpr double MD_3c96b60 = 0x1.dbca9691a75cdp-11;
+inline constexpr double MD_3c96b70 = 0x1.4467381d7dbf5p-10;
+inline constexpr double MD_3c96b80 = 0x1.b71758e219653p-10;
+inline constexpr double MD_3c96b90 = 0x1.47ae147ae147bp-9;
+inline constexpr double MD_3c96ba0 = 0x1.b3d07c84b5dccp-9;
+inline constexpr double MD_3c96bc8 = 0x1.be0ded288ce70p-7;
+inline constexpr double MD_3c96be0 = 0x1.9ba5e353f7ceep-6;
+inline constexpr double MD_3c96bf0 = 0x1.3333333333333p-5;
+inline constexpr double MD_3c96c08 = 0x1.989374bc6a7f0p-5;
+inline constexpr float MD_3c96f68 = -0x1.0000000000000p+6f;
+} // namespace reyfx

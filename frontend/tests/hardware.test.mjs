@@ -27,6 +27,12 @@ test('legacy front and rear controls still match the approved panels including b
     ['triple-crown',[28,6]],
     ['california-tweed',[8,1]],
     ['ibanez-ts9',[4]],
+    ['silencer',[4]],
+    ['mxr-m108',[12]],
+    ['mxr-micro-amp',[2]],
+    ['dunlop-gcb95',[3]],
+    ['boss-hm2',[5]],
+    ['tonecoil-pitch-shifter',[4]],
   ]);
   const published=[...hardware.instruments.values()].filter(panel=>!studies.has(panel.slug));
   const oldViews=Object.entries(baseline).filter(([name])=>!studies.has(name.split('/')[0]));

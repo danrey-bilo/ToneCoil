@@ -53,6 +53,17 @@ export function cardInset(effect: Effect, size: Pick<Box,'width'|'height'>) {
   return Math.min(size.width / 2, cardStopsDash(effect)?measured:Math.max(fallback,measured));
 }
 
+// Fractions are measured on the artwork before object-fit letterboxing.
+// Index zero is the mono connection, followed by the two stereo lanes.
+export function socketY(effect: Effect | undefined, size: Pick<Box, 'width' | 'height'>,
+                        centre: number, lane: number, fallback: number) {
+  if (!effect?.tile || !effect.iconUrl) return fallback;
+  const card = cardContacts[effect.id as keyof typeof cardContacts];
+  if (!card || !('socketY' in card) || card.socketY[lane] === undefined) return fallback;
+  const height = Math.min(size.height, size.width * card.height / card.width);
+  return centre + height * (card.socketY[lane] - .5);
+}
+
 // Where the right input meets a calibrated photo, six units of the line
 // are under the frame. Start a fresh dash across those six plus the four
 // units that can fall in a gap. Leave the logical path and hit area intact.
@@ -194,12 +205,17 @@ export function arrange(chain: readonly Slot[], cables: readonly Cable[], index:
     const source = boxes.get(cable.from)!, target = boxes.get(cable.to)!;
     const left = source.x + source.width, right = target.x;
     const outputs = ports.get(cable.from)!.outputs;
-    const sourceY = portY(source, cable.outlet, outputs);
+    const trackStart = portY(source, cable.outlet, outputs);
+    const sourceY = outputs > 2 ? trackStart : socketY(slots.get(cable.from), source,
+      source.y + source.height / 2, outputs === 2 ? cable.outlet + 1 : 0, trackStart);
     const inputs = ports.get(cable.to)!.inputs;
-    const targetY = channelMap && cable.to === 'out' && monoMonitor && inputs === 2
+    const trackEnd = channelMap && cable.to === 'out' && monoMonitor && inputs === 2
       ? stepY / 2 : portY(target, cable.inlet, inputs);
+    const targetY = inputs > 2 ? trackEnd : socketY(slots.get(cable.to), target,
+      target.y + target.height / 2, inputs === 2 ? cable.inlet + 1 : 0, trackEnd);
+    // Keep insertion points on their original tracks, even for offset jacks.
     // A pedal on one side never diverts the other cable.
-    const trackY = cable.lane && outputs === 2 && inputs === 2 ? sourceY : row * stepY;
+    const trackY = cable.lane && outputs === 2 && inputs === 2 ? trackStart : row * stepY;
     // Drawing and drop detection must use the same staggered bends at each router.
     const turn = sourceY === trackY && targetY === trackY ? 0
       : Math.min(maxBend, (right - left) * .4) * (branch > 0 ? 1 - (branch - 1) * .26 : .82);

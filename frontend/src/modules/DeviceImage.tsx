@@ -3,6 +3,7 @@ import './hardware/cabinet-card.css';
 import { memo, useState, type CSSProperties } from 'react';
 import { JetCard } from './hardware/JetCard';
 import { PowerballCard } from './hardware/PowerballCard';
+import { hasMetalCard, MetalCard } from './hardware/MetalCard';
 import { hasStudyCard, StudyCard } from './hardware/StudyCard';
 import { MarkIICCard } from './hardware/MarkIICCard';
 import { VH4Card } from './hardware/VH4Card';
@@ -28,6 +29,9 @@ export const DeviceImage = memo(function DeviceImage({ id, src, thumbnail, class
   const card = art?.slug;
   if (card === 'jazz-combo' && boardValues && unavailable !== id) {
     return <JazzCard className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
+  }
+  if (card && hasMetalCard(card) && boardValues && unavailable !== id) {
+    return <MetalCard name={card} className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;
   }
   if (card && hasStudyCard(card) && boardValues && unavailable !== id) {
     return <StudyCard name={card} className={className} values={boardValues} active={!bypassed} fail={() => setUnavailable(id)}/>;

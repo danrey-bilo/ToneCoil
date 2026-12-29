@@ -6,6 +6,7 @@ import { EquipmentPanel, equipmentFor } from '../modules/EquipmentPanel';
 import { hasMicrophoneLevels } from '../modules/MicrophoneLevels';
 import { PanelFeedback, PanelReadout } from '../modules/hardware/Readout';
 import { BoardSelectors, SelectorContext } from '../modules/hardware/V3MCard';
+import { CryToe } from '../modules/hardware/CryBabyCase';
 import { drawingFor } from '../modules/hardware/registry';
 import { AudioPanel } from '../modules/AudioPedal';
 import { ModuleBrowser } from '../modules/ModuleBrowser';
@@ -49,7 +50,7 @@ export const Chain = memo(function Chain({
   const slot = model.chain[selected];
   const [dialog, setDialog] = useState<{
     instance: string; generation: string; inspector: boolean; magnified?: boolean;
-    choosingModel?: boolean; replacement?: string; speaker?: boolean; rear?: boolean; levelsHidden?: boolean;
+    choosingModel?: boolean; replacement?: string; speaker?: boolean; rear?: boolean; levelsHidden?: boolean; toe?: boolean;
   } | null>(null);
   const openControls = useCallback((instance: string, inspector = false) =>
     setDialog({ instance, generation: model.generation, inspector }), [model.generation]);
@@ -85,7 +86,9 @@ export const Chain = memo(function Chain({
   const pedal = !slot?.missing && !slot?.parametersFailed ? audioPedal(slot) : undefined;
   const hasPanel = !!pedal || !!equipment;
   const showEquipment = hasPanel && !dialog?.inspector;
-  const reversible = showEquipment && dialog && (drawingFor(slot)?.pages.length ?? 0) > 1;
+  const drawing = showEquipment && dialog ? drawingFor(slot) : undefined;
+  const reversible = (drawing?.pages.length ?? 0) > 1;
+  const wah = drawing?.slug === 'dunlop-gcb95';
   const combo = equipment?.kind === 'combo';
   const cabinet = combo && dialog?.speaker ? equipment.cabinet : equipment?.kind === 'cabinet' ? equipment : undefined;
   return <div className="tc-workspace">
@@ -123,8 +126,13 @@ export const Chain = memo(function Chain({
             </button>}
           </div>
         )}
-        {showEquipment && equipment?.kind==='cabinet' && slot.canBypass && <button type="button"
-          data-action="cabinet-power" aria-pressed={!slot.bypassed}
+        {wah && <button type="button" data-action="show-toe" aria-pressed={!!dialog.toe}
+          aria-label={tr('equipment.toe')} title={tr('equipment.toe')}
+          onClick={() => setDialog({ ...dialog, toe: !dialog.toe, magnified: false })}>
+          <Icon name="inspect"/>
+        </button>}
+        {showEquipment && (wah || equipment?.kind==='cabinet') && slot.canBypass && <button type="button"
+          data-action={wah ? 'wah-power' : 'cabinet-power'} aria-pressed={!slot.bypassed}
           aria-label={tr('board.bypass',{name:slot.name})} title={tr('board.bypass',{name:slot.name})}
           onClick={()=>send('bypass',{instance:slot.instance,value:!slot.bypassed,generation})}>
           <Icon name="power"/>
@@ -137,7 +145,7 @@ export const Chain = memo(function Chain({
           </button>}
         {showEquipment && <button type="button" data-action="panel-zoom" aria-pressed={!!dialog.magnified}
           aria-label={tr('equipment.enlarge')} title={tr(dialog.magnified ? 'equipment.fit' : 'equipment.enlarge')}
-          onClick={() => setDialog({ ...dialog, magnified: !dialog.magnified })}>
+          onClick={() => setDialog({ ...dialog, magnified: !dialog.magnified, toe: false })}>
           <Icon name={dialog.magnified ? 'fit' : 'magnify'} />
         </button>}
         {hasPanel && <button type="button" className="panel-toggle" data-action="panel-toggle"
@@ -157,6 +165,7 @@ export const Chain = memo(function Chain({
         magnified={dialog.magnified} /> :
         slot.kind ? <RouterInspector slot={slot} model={model} tr={tr}/> :
         <ModuleInspector slot={slot} index={selected} model={model} openPicker={openPicker} tr={tr}/>}
+      {wah && dialog.toe && <CryToe label={tr('equipment.toe')}/>}
       </PanelFeedback>
     </Dialog>)}
     {removeSlot && <Dialog tr={tr} close={() => setRemoval(null)}

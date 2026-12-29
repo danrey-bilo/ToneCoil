@@ -9,6 +9,7 @@ import { EquipmentViewport } from '../EquipmentViewport';
 import { hasCompactCasting } from './CompactHardware';
 import { equipmentBindings } from '../equipmentBindings';
 import { type Conditions, type Design, POWER } from './design';
+import { isMetalPedal } from './MetalPedals';
 import { hasStudy } from './StudyHead';
 import { Faceplate } from './Faceplate';
 import { Lens } from './Parts';
@@ -37,7 +38,7 @@ export function Instrument({ slot, design, equipment, generation, tr, magnified,
   useLayoutEffect(loadHardwareFonts, []);
   const bindTouch = useCallback((surface: HTMLElement | null) => {
     const { slug } = design;
-    if (!surface || (slug !== 'california-tweed' && slug !== 'mark-v')) return;
+    if (!surface || (slug !== 'california-tweed' && slug !== 'mark-v' && !isMetalPedal(slug))) return;
     // A fast turn can be treated as a fling, consuming the next tap.
     // Only the captured control owns this drag. Leave taps and panning alone.
     const keepDrag = (event: TouchEvent) => {
@@ -78,11 +79,12 @@ export function Instrument({ slot, design, equipment, generation, tr, magnified,
     ? fields.get('EL34_6L6_MesaMarkV')?.value ?? 1
     : rear && design.slug === 'triple-crown' ? fields.get('EL34_6L6_MesaTripleCrown')?.value : undefined;
   const body=<section ref={bindTouch} className="equipment-body hp-body" data-device="amp" data-side={side}
-      data-hardware-id={design.slug} data-study={hasStudy(design.slug)||undefined} data-compact={hasCompactCasting(design.slug)||undefined} data-mounted={slot.family==='Amp'?'head':'pedal'}
-      {...(design.slug==='v3m' || design.slug==='hiamp' || design.slug==='jca100h' || design.slug==='powerball' || design.slug==='vh4' || design.slug==='jazz-combo' || design.slug==='mark-iic-plus'||hasStudy(design.slug) ? controlFocusEvents : {})}
+      data-hardware-id={design.slug} data-metal-pedal={isMetalPedal(design.slug)||undefined} data-study={hasStudy(design.slug)||undefined} data-compact={hasCompactCasting(design.slug)||undefined} data-mounted={slot.family==='Amp'?'head':'pedal'}
+      {...(design.slug==='v3m' || design.slug==='hiamp' || design.slug==='jca100h' || design.slug==='powerball' || design.slug==='vh4' || design.slug==='jazz-combo' || design.slug==='mark-iic-plus'||(isMetalPedal(design.slug)||hasStudy(design.slug)) ? controlFocusEvents : {})}
       onFocusCapture={focusSpan ? event=>revealControl(event,w,focusSpan) : undefined}
       data-on={!slot.bypassed} data-illumination={illumination} data-dialog-entry tabIndex={-1}
       style={{'--art-ratio':ratio,
+        '--m108-diode':design.slug==='mxr-m108'?'url("'+('/factory/hardware/stock/m108-diode.webp')+'")':undefined,
         '--shimmer-ring':design.slug==='shimmer'?'url("'+('/factory/hardware/stock/shimmer-ring.webp')+'")':undefined,
         '--shimmer-led':design.slug==='shimmer'?'url("'+('/factory/hardware/stock/shimmer-lens.webp')+'")':undefined,
         '--octave-ring':design.slug==='ultimate-octave'?'url("'+('/factory/hardware/stock/octave-ring.webp')+'")':undefined,

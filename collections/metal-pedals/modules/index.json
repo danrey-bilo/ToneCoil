@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "silencer",
+    "id": "0455f997-43ca-4c9b-9269-286a19d10d48",
+    "name": "Electro-Harmonix The Silencer",
+    "category": "gate",
+    "version": "1.0.1",
+    "sha256": "d4cb367e842ffa832f2da3f4a3bd2b7d25b734c44f948af12cbe48f7890cbf6d"
+  },
+  {
+    "slug": "mxr-m108",
+    "id": "babadeaf-9c28-4641-8fa9-d7366a3238a2",
+    "name": "MXR M108 Ten Band EQ",
+    "category": "eq",
+    "version": "1.0.1",
+    "sha256": "50bf869d7f7b0631db878b9d682b9292ab38c2c7e91e4201f25cb357f0423260"
+  },
+  {
+    "slug": "mxr-micro-amp",
+    "id": "77f0f320-cc4e-44be-9ffe-2f0b679434ae",
+    "name": "MXR Micro Amp",
+    "category": "overdrive",
+    "version": "1.0.1",
+    "sha256": "7d5c01296d878892c6977dd3c89e9c4300cb62cb71166da9d02ca5cc023313dd"
+  },
+  {
+    "slug": "dunlop-gcb95",
+    "id": "6482748e-9382-4ad6-b284-5c29ee50f2d7",
+    "name": "Dunlop Cry Baby GCB95",
+    "category": "filter",
+    "version": "1.0.1",
+    "sha256": "7f3e3fcd6763c45ee52aa70e136698b114e6fb6b180af8893010779bdedb14a7"
+  },
+  {
+    "slug": "boss-hm2",
+    "id": "e5c8acd3-3771-4df9-8d2e-ee33c8dd3d21",
+    "name": "BOSS HM-2 Heavy Metal",
+    "category": "distortion",
+    "version": "1.0.1",
+    "sha256": "6ff9629abd183a4051d0f3a003e3ae3a1fbccaa16f5e534cc3f1c4f39e29bc00"
+  },
+  {
+    "slug": "tonecoil-pitch-shifter",
+    "id": "e2b29e5c-33a0-41f0-9d54-dc749d371fe0",
+    "name": "ToneCoil Pitch Shifter",
+    "category": "pitch",
+    "version": "1.0.1",
+    "sha256": "06efd926981f43bfbe8604c68667adfc5dc9629d2ea001944f43c75ee11aa759"
+  }
+]

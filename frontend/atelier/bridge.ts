@@ -20,7 +20,7 @@ function model(kind:'nam'|'ir'):Slot {
   };
 }
 export const library:Record<string,Slot>={...window.ToneCoilArt.slots,nam:model('nam'),ir:model('ir')};
-export const families=['Crimson Flight','Sunset Drive','Iron Horizon','Velvet Room','Tweed Custom','California Drive','Локальные модели'];
+export const families=['Crimson Flight','Sunset Drive','Iron Horizon','Velvet Room','Tweed Custom','California Drive','Metal Pedals','Локальные модели'];
 export type Side = 'front'|'rear'|'mics';
 export const labels={front:'Панель',rear:'Задняя панель',mics:'Динамики'};
 export function sides(slug:string):Side[] {

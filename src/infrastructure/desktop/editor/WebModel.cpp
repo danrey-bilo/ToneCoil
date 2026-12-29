@@ -36,6 +36,12 @@ void setBoardValues(DynamicObject& row, const ChainSlot& slot, const ModuleDefau
     if (!defaults) return;
     const bool jazzCombo = slot.id == "0e5b27bd-927f-42ba-976a-7ac7a368c20b";
     const bool usesBoardValues = jazzCombo
+                           || slot.id == "0455f997-43ca-4c9b-9269-286a19d10d48" // Electro-Harmonix The Silencer
+                           || slot.id == "babadeaf-9c28-4641-8fa9-d7366a3238a2" // MXR M108 Ten Band EQ
+                           || slot.id == "77f0f320-cc4e-44be-9ffe-2f0b679434ae" // MXR Micro Amp
+                           || slot.id == "6482748e-9382-4ad6-b284-5c29ee50f2d7" // Dunlop Cry Baby GCB95
+                           || slot.id == "e5c8acd3-3771-4df9-8d2e-ee33c8dd3d21" // BOSS HM-2 Heavy Metal
+                           || slot.id == "e2b29e5c-33a0-41f0-9d54-dc749d371fe0" // ToneCoil Pitch Shifter
                            || slot.id == "84de10c4-22cf-4e69-9c2d-b7fbc7a8cea2" // Ultimate Octave
                            || slot.id == "1520c0ae-a27f-4b36-a73f-942f9cd3e262" // Shimmer Reverb
                            || slot.id == "57c43635-a976-46e0-a5c1-ef843bbba616" // JVM410HJS

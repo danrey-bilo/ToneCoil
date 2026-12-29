@@ -2,7 +2,7 @@ import { createContext, useContext, memo, useEffect, type CSSProperties } from '
 import { Handle, Position, EdgeLabelRenderer, useUpdateNodeInternals,
   type Node, type NodeProps, type Edge, type EdgeProps } from '@xyflow/react';
 import { type Translate } from '../api';
-import { cardInset, cardStopsDash, contactDash, pathColors, stereoOffset, terminalRadius, type Route, type makeRoom } from './boardLayout';
+import { cardInset, cardStopsDash, contactDash, pathColors, socketY, stereoOffset, terminalRadius, type Route, type makeRoom } from './boardLayout';
 import { ChannelFork } from './ChannelFork';
 import { endpointName, laneName, letter } from './routing';
 import { familyName } from '../modules/families';
@@ -153,7 +153,9 @@ export const PatchWire = memo(function PatchWire(props: EdgeProps<Wire>) {
   let d = 'M ' + (left - route.sourceInset) + ' ' + sourceY;
   let landings = '';
   if (inserting && gap) {
-    const sideY = gap.wires.length === 2 ? gap.y + (branch === 0 ? -1 : 1) * stereoOffset : gap.y;
+    const lane = gap.wires.length === 2 ? (branch === 0 ? 1 : 2) : 0;
+    const fallback = lane ? gap.y + (lane === 1 ? -1 : 1) * stereoOffset : gap.y;
+    const sideY = socketY(gap.module, gap.size, gap.y, lane, fallback);
     const start = gap.middle - gap.size.width / 2, end = gap.middle + gap.size.width / 2;
     const inset = cardInset(gap.module, gap.size);
     if (cable.lane === 2 && cardStopsDash(gap.module)) landings += contactDash(start + inset, sideY);

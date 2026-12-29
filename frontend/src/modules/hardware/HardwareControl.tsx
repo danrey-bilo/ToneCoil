@@ -46,7 +46,7 @@ export const HardwareControl = memo(function HardwareControl({ panel, spec, fiel
     motion={type === 'dial' ? 'dial' : 'fader'} sweep={spec.arc}
     update={value => write(field, value)} appearance={{
       className: 'hp-control hp-' + type + '-hit' + (spec.concentric ? ' hp-' + spec.concentric : ''),
-      style, disabled, cancelOnEscape:spec.cancelOnEscape, reverse: spec.flip, trim: type === 'slider' ? .1 : undefined, show,
+      style, disabled, followTrack:spec.followTrack, cancelOnEscape:spec.cancelOnEscape, reverse: spec.flip, trim: type === 'slider' && !spec.relativeSlide ? .1 : undefined, show,
       paint: (amount, dragging) => <DialImage spec={spec} amount={amount} dragging={dragging} selector={!!field.items}/>
     }}/>;
 }, (a, b) => a.panel === b.panel && a.spec === b.spec && a.disabled === b.disabled &&

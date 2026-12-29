@@ -100,7 +100,11 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
       return;
     }
     if (channel || directional || event.ctrlKey || event.metaKey || event.altKey) return;
-    const next = detentKey(stops,event.key);
+    // The software selector reads from left to right. A physical toggle
+    // uses the top stop for Home, but the leftmost option starts this row.
+    const next = spec.visual==='gcb95-mode' && event.key==='Home' ? 0
+      : spec.visual==='gcb95-mode' && event.key==='End' ? count-1
+      : detentKey(stops,event.key);
     if (next === undefined) return;
     event.preventDefault();
     event.stopPropagation();
@@ -113,10 +117,22 @@ export function Switch({ slot, spec, field, linked, disabled, selectors, style, 
     data-lever={lever?(split?type:'mode'):undefined} data-position={value}
     data-state={source} data-power={power||undefined} style={style}
     aria-label={title} aria-pressed={count===2 ? value===1 : undefined} title={title}
-    onFocus={hint ? () => show(hint) : undefined}
+    onFocus={hint ? () => show(hint) : spec.visual || spec.filmedTread ? () => show('') : undefined}
     onKeyDown={keyboard}
-    onClick={directional ? undefined : () => change((value+nextDirection+count)%count)}>
+    onClick={directional ? undefined : event => {
+      if(spec.visual==='gcb95-mode' && event.detail>0){
+        const tiles=event.currentTarget.querySelectorAll<HTMLElement>('[data-mode-index]');
+        for(const tile of tiles){
+          const {left,right}=tile.getBoundingClientRect();
+          if(event.clientX>=left&&event.clientX<right){
+            change(Number(tile.dataset.modeIndex));
+            return;
+          }
+        }
+      }
+      change((value+nextDirection+count)%count);
+    }}>
     <ToggleImage state={flip?1-angle:angle} spec={spec} dragging={hand.dragging}
-      lit={active} lamp={lamp}/>
+      lit={active} lamp={lamp} label={field?.name}/>
   </button>;
 }

@@ -163,5 +163,77 @@
     "width": 303,
     "height": 500,
     "margin": 30
+  },
+  "0455f997-43ca-4c9b-9269-286a19d10d48": {
+    "dashLanding": true,
+    "width": 266,
+    "height": 420,
+    "margin": 5,
+    "socketY": [
+      0.529,
+      0.372,
+      0.529
+    ],
+    "overlap": 4
+  },
+  "babadeaf-9c28-4641-8fa9-d7366a3238a2": {
+    "dashLanding": true,
+    "width": 420,
+    "height": 329,
+    "margin": 7,
+    "socketY": [
+      0.5,
+      0.42,
+      0.58
+    ],
+    "overlap": 4
+  },
+  "77f0f320-cc4e-44be-9ffe-2f0b679434ae": {
+    "dashLanding": true,
+    "width": 247,
+    "height": 420,
+    "margin": 13,
+    "socketY": [
+      0.456,
+      0.42,
+      0.51
+    ],
+    "overlap": 4
+  },
+  "6482748e-9382-4ad6-b284-5c29ee50f2d7": {
+    "dashLanding": true,
+    "width": 169,
+    "height": 420,
+    "margin": 15,
+    "socketY": [
+      0.431,
+      0.406,
+      0.46
+    ],
+    "overlap": 4
+  },
+  "e5c8acd3-3771-4df9-8d2e-ee33c8dd3d21": {
+    "dashLanding": true,
+    "width": 245,
+    "height": 420,
+    "margin": 9,
+    "socketY": [
+      0.401,
+      0.383,
+      0.427
+    ],
+    "overlap": 4
+  },
+  "e2b29e5c-33a0-41f0-9d54-dc749d371fe0": {
+    "dashLanding": true,
+    "width": 260,
+    "height": 420,
+    "margin": 8,
+    "socketY": [
+      0.5775,
+      0.557,
+      0.598
+    ],
+    "overlap": 4
   }
 }

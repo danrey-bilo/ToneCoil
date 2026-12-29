@@ -333,7 +333,7 @@ function inspector(module) {
 test('factory thumbnails and inspector photos always show the same current design', () => {
   const vendor = { ...slot, iconUrl: 'original-icon.webp', photoUrl: 'original-photo.webp' };
   assert.match(inspector(vendor), /original-photo\.webp/);
-  assert.equal(Object.keys(factoryCards).length,40);
+  assert.equal(Object.keys(factoryCards).length,46);
   for (const [id, slug] of Object.entries(factoryCards)) {
     const src = '/factory/hardware/cards/' + slug + '.webp';
     const tile = renderToStaticMarkup(createElement(DeviceImage, { id, src: vendor.iconUrl }));

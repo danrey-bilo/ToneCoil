@@ -1,4 +1,5 @@
 import { memo, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { PedalPart } from './MetalPedals';
 import { slideSpan } from './motion';
 import { LitPart, pressTravel, type ButtonCap, type Part } from './lighting';
 import type { Color, Control } from './design';
@@ -79,6 +80,7 @@ function Skirt({ arc, zero }: { arc: number; zero?: boolean }) {
 export const DialImage = memo(function DialImage({ spec, amount, dragging, selector }: {
   spec: Control; amount: number; dragging: boolean; selector?: boolean;
 }) {
+  if(spec.visual) return <PedalPart spec={spec} amount={amount} dragging={dragging}/>;
   if (spec.type === 'slider') return <span className="hp-track" data-moving={dragging} aria-hidden="true">
     <span className="cap" style={{ top:(.1+.8*(1-amount))*100+'%', '--hp-throw':amount } as CSSProperties} data-layer="fader">
       {spec.fader?<img className="hp-slider-photo" src="/factory/hardware/parts/mark-fader.webp"
@@ -94,8 +96,9 @@ export const DialImage = memo(function DialImage({ spec, amount, dragging, selec
   </span>;
 });
 
-type Face = { state: number; lit: boolean; lamp: Color; spec: Control; dragging: boolean };
-export const ToggleImage = memo(function ToggleImage({ state, lit, lamp, spec, dragging }: Face) {
+type Face = { state: number; lit: boolean; lamp: Color; spec: Control; dragging: boolean; label?: string };
+export const ToggleImage = memo(function ToggleImage({ state, lit, lamp, spec, dragging, label }: Face) {
+  if(spec.visual) return <PedalPart spec={spec} amount={state} dragging={dragging} label={label}/>;
   switch(spec.type) {
     case 'pad': return null; // artwork is the complete hinged lid in Faceplate
     case 'foot': return <PartView id={spec.foot??'foot'} stroke/>;

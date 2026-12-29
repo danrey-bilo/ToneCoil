@@ -34,8 +34,12 @@ export type Control = Item & {
   accent?: Color; face?: 'power-key' | 'ivory' | 'pv-key' | 'dark' | 'silver' | 'glass'; stamp?: string; lever?: 'jet-input' | 'jet-toggle' | 'hi-input' | 'hi-toggle' | 'v3-toggle' | 'mark-toggle' | 'mark-power' | 'tc-power' | 'octave-voice';
   skirtZero?: boolean;
   singlePress?: boolean;
+  // Part variant for the painted control and its mechanism.
+  visual?:string;
   filmedTread?: boolean;
   cancelOnEscape?: boolean;
+  followTrack?: boolean;
+  relativeSlide?: boolean;
   touchRelease?: boolean;
   fader?: 'mark-fader'; foot?: 'driver-foot' | 'octave-bypass' | 'octave-up' | 'shimmer-mode' | 'shimmer-bypass'; states?: readonly string[];
 };

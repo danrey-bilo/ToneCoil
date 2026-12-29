@@ -17,6 +17,7 @@ type Appearance = {
   style?: CSSProperties;
   trim?: number;
   cancelOnEscape?: boolean;
+  followTrack?: boolean;
   reverse?: boolean;
   disabled?: boolean;
   show?(value: string): void;
@@ -40,13 +41,19 @@ export function Rotary({ slot, field, point, frame, motion, sweep, update, tr, f
   const button = useRef<HTMLButtonElement>(null);
   const resetting = useRef(false);
   const value = position(field.value);
-  const describe = (v: number) => choices ? choices[position(v)] : format?.(v) ??
-    [numericText(v, tr), field.kind === 'control' ? unitText(field.unit, tr) : ''].filter(Boolean).join(' ');
+  // A reversed dial (e.g. Reduction) moves clockwise towards more attenuation.
+  // Readouts and accessibility always report its actual processor value.
+  const displayedValue = (v: number) => choices ? v : position(v);
+  const describe = (raw: number) => {
+    const v = displayedValue(raw);
+    return choices ? choices[position(v)] : format?.(v) ??
+      [numericText(v, tr), field.kind === 'control' ? unitText(field.unit, tr) : ''].filter(Boolean).join(' ');
+  };
   const span = max - min;
   const amount = span ? clamp(((draft ?? value) - min) / span, 0, 1) : .5;
   const range: Range = {
     min, max, value, step, tick: choices ? 1 : undefined, cycle: !!choices, trim: appearance?.trim,
-    cancelOnEscape:appearance?.cancelOnEscape,
+    cancelOnEscape:appearance?.cancelOnEscape,followTrack:appearance?.followTrack,
     arc: motion==='fader' || appearance?.trim ? undefined : sweep ?? 270
   };
   const binding = useRef({ range, describe, update, position, appearance });
@@ -94,7 +101,7 @@ export function Rotary({ slot, field, point, frame, motion, sweep, update, tr, f
       ...(motion && frame && frameSize(frame)), ...knobAngle(amount, modeSprite, motion === 'counter', sweep)
     }}
     role="slider" aria-orientation="vertical" aria-label={field.name} aria-valuemin={min} aria-valuemax={max}
-    aria-valuenow={Number(value.toPrecision(10))}
+    aria-valuenow={Number(displayedValue(value).toPrecision(10))}
     aria-valuetext={text}
     title={field.name + ' · ' + text + ' · ' + tr(range.arc?'equipment.turnDial':'equipment.dragUpOrDown')}>
     {appearance ? appearance.paint(amount, draft !== undefined)

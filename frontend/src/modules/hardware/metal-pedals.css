@@ -1,0 +1,179 @@
+.tc-part,.tc-strip,.tc-index{position:absolute;inset:0;pointer-events:none;display:block;width:100%;height:100%;overflow:visible}
+.tc-strip{background-repeat:no-repeat;inset:auto;left:0;top:0}
+.tc-turn{transform-origin:0 0}
+.bench-cap[data-drag=false] .tc-turn{transition:transform 77ms cubic-bezier(.27,.65,.31,1)}
+@media(prefers-reduced-motion:reduce){.bench-cap[data-drag=false] .tc-turn{transition:none}}
+.hp-body[data-hardware-id=silencer] .hp-lens{--gem:151 255 18;--core:244 255 175;--tint:92 126 36;background:radial-gradient(circle at 35% 29%,#b1ce66,#628214 51%,#30470c 65%,#0a2006 83%);box-shadow:0 .06em .12em #0007}
+.hp-body[data-hardware-id=silencer] .hp-glass{inset:3%;background:radial-gradient(ellipse at 42% 33%,#95a943,#779418 50%,#435713 78%,#465900)}
+.hp-body[data-hardware-id=silencer] .hp-glass [data-layer=reflection]{background:radial-gradient(ellipse 29% 15% at 39% 20%,#fffdecc9 5%,#f0ffd09c 50%,transparent 100%),radial-gradient(ellipse 9% 9% at 73% 34%,#fffa,transparent 90%)}
+.hp-body[data-hardware-id=silencer] .hp-lens[data-on=true] .hp-glass{background:radial-gradient(circle at 48% 49%,#feffe1 7%,#f0ff95 40%,#c7ff23 64%,#8bcc0b 82%)}
+.hp-body[data-hardware-id=silencer] .hp-lens[data-on=true] .hp-bloom{background:radial-gradient(circle,#d0ff00bb 4%,#b7fc2555 20%,#a7f0211a 33%,transparent 60%);opacity:.84}
+.hp-body[data-hardware-id=silencer] .hp-control.hp-dial-hit:after{content:'';position:absolute;inset:0 0 -12%;border-radius:50%;background:none;box-shadow:none;border:0}
+.hp-body[data-hardware-id=silencer] .hp-foot{outline-offset:3px}
+.hp-face .ehx-bold{font-family:Arial,sans-serif;font-weight:800;fill:#eff3f9;text-anchor:middle;stroke:#e9f1fb;stroke-width:.7;letter-spacing:1.55px}
+.hp-face .ehx-silver{fill:#b5b1aa;opacity:.82;mix-blend-mode:screen}
+
+.hp-body[data-hardware-id=silencer] [data-layer=contact-shadow]{opacity:.66}
+.hp-face .ehx-bold{paint-order:stroke fill;stroke-width:.35}
+
+.hp-face .ehx-bold .ehx-contrast{stroke:#15181bd9;stroke-width:3.55;stroke-linejoin:round;paint-order:stroke fill;fill:#fff}
+
+/* The two halves of this sheet are the pigmented lens and its softbox
+   reflections. Only the light source and its local spill switch with bypass. */
+.hp-body[data-hardware-id=mxr-m108] .hp-lens{background:none;box-shadow:none}
+.hp-body[data-hardware-id=mxr-m108] .hp-glass,
+.hp-body[data-hardware-id=mxr-m108] .hp-glass [data-layer=reflection]{
+ inset:0;background:var(--m108-diode) left center / 200% 100% no-repeat;box-shadow:none;transform:none
+}
+.hp-body[data-hardware-id=mxr-m108] .hp-glass [data-layer=reflection]{background-position:right center}
+.hp-body[data-hardware-id=mxr-m108] .hp-glass [data-layer=filament]{
+ inset:3.6%;border-radius:50%;
+ background:radial-gradient(circle at 49% 49%,#fffbe5 0 5%,#ffe39a 12%,#ff7b32 23%,#ff2a0a 40%,#f51207ed 65%,#ca04049c 84%,#8d070100 100%)
+}
+.hp-body[data-hardware-id=mxr-m108] .hp-bloom{
+ inset:-60%;
+ background:radial-gradient(closest-side,#ff2d0eb3 0%,#ff260b6b 37%,#ff29172e 56%,#ef200909 78%,transparent 100%)
+}
+
+/* The non-emissive inlay sits on the grip. Its centre reaches the two 10% end stops. */
+.m108-rail>.cap {display:block;position:absolute;left:0;width:100%;height:25.16854%;translate:0 -50%;pointer-events:none}
+.m108-rail>.cap::before{content:'';position:absolute;inset:23% 18%;pointer-events:auto}
+.m108-rail[data-moving=false]>.cap {transition:top 68ms cubic-bezier(.23,.66,.42,1)}
+.hp-body[data-hardware-id=mxr-m108] .hp-slider-hit:focus {outline:none}
+.hp-body[data-hardware-id=mxr-m108] .hp-slider-hit:focus-visible:not([data-pointer-focus]) .m108-rail::after{
+ content:"";position:absolute;inset:3.32% 16.7%;border:max(1.4px,.134cqw) solid #ffc783;border-radius:34% / 5.2%;box-sizing:border-box;pointer-events:none
+}
+@media (forced-colors:active){.hp-body[data-hardware-id=mxr-m108] .hp-slider-hit:focus-visible .m108-rail::after{border-color:Highlight}}
+@media(prefers-reduced-motion:reduce){.m108-rail[data-moving=false]>.cap{transition:none}}
+
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-lens{--gem:255 23 14;--tint:134 4 8;--core:255 228 154;background:radial-gradient(circle,#641013,#190809 90%);box-shadow:none}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-glass{inset:2%;background:radial-gradient(circle at 54% 60%,#720915,#190307 82%);box-shadow:inset 0 .11em .21em #0007}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-glass [data-layer=reflection]{inset:0;background:radial-gradient(ellipse 49% 31% at 41% 101%,#ff454423 15%,transparent 100%);transform:none}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-lens[data-on=true] .hp-bloom{background:radial-gradient(circle,#ff380bcc 4%,#e823145a 26%,#ff482712 46%,transparent 66%)}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-dial-hit:focus-visible{outline:2px solid #934125;outline-offset:1px}
+/* The plunger's tight motion crop sits above the nut. Follow the fixed base
+   in image coordinates, retaining the original button and input bounds. */
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-foot:focus-visible{outline:none}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-foot:focus-visible:not([data-pointer-focus])::after{
+ content:"";position:absolute;inset:-4% -17% -19%;border-radius:50%;pointer-events:none;outline:2px solid #934125;
+}
+@media (forced-colors:active){
+ .hp-body[data-hardware-id=mxr-micro-amp] .hp-foot:focus-visible:not([data-pointer-focus])::after{outline-color:Highlight}
+}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-control[data-pointer-focus]:focus{outline:none}
+
+.hp-body .m133-dial{inset:2.4752475%;width:95.049505%;height:95.049505%}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-glass [data-layer=reflection]::before,
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-glass [data-layer=reflection]::after{
+ content:"";position:absolute;width:18%;height:26%;left:23%;top:26%;transform:rotate(24deg);border-radius:29% 14% 11% 22%;background:linear-gradient(115deg,#ffffed,#fff4e9a1);filter:blur(.026em)
+}
+.hp-body[data-hardware-id=mxr-micro-amp] .hp-glass [data-layer=reflection]::after{
+ width:27%;height:25%;left:56%;top:44%;border-radius:12% 14% 35% 20%;transform:rotate(25deg);background:linear-gradient(110deg,#ffdfdf43,#ffe0e025)
+}
+
+/* GCB95 body seen from above. The press target is on the physical toe. */
+.gcb-tread,.gcb-poses,.gcb-contact,.gcb-toe-hit{position:absolute;display:block;inset:auto;pointer-events:none}
+.gcb-poses{isolation:isolate}
+.gcb-poses .tc-strip{transform-origin:0 0;mix-blend-mode:plus-lighter}
+.gcb-contact,.gcb-toe-hit{inset:0}
+.gcb-inspect{display:block;aspect-ratio:1/1;position:relative;pointer-events:none;filter:drop-shadow(0 2px 3px #0006) drop-shadow(4px 11px 20px #0008)}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control:is(.hp-slider-hit,.hp-foot){border-radius:8% / 3%}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control.hp-foot{border-radius:10% 10% 4% 4%}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control:is(.hp-slider-hit,.hp-foot):focus-visible{outline-offset:0;outline-color:#f5bc76}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control[data-pointer-focus]{outline:none}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control[data-parameter=Mode]{border-radius:7px;overflow:visible;left:50%!important;width:max(136px,76%)!important;transform:translateX(-50%)}
+.gcb-mode{width:100%;height:100%;box-sizing:border-box;display:grid;grid-template-columns:1.04fr 1fr 1fr;align-items:stretch;gap:2px;box-shadow:inset 0 0 0 1px #ffffff42;position:absolute;inset:0;background:#171c20;color:#d1d6d9;border-radius:7px;padding:3px;font:600 clamp(9px,7cqw,15px)/1 'Segoe UI',sans-serif}
+.gcb-mode>b{display:grid;place-items:center;font-weight:450;opacity:.86;font-size:.9em}
+.gcb-mode>span{display:grid;place-items:center;min-height:0;border-radius:5px}
+.gcb-mode[data-auto=true]>span:last-child,.gcb-mode[data-auto=false]>span[data-mode-index="0"]{background:#ffcf95;color:#2c231f}
+@container(max-height:24px){.gcb-mode{padding:1px 2px;border-radius:4px}.gcb-mode>span{border-radius:3px}}
+@media(forced-colors:active){.gcb-mode[data-auto=true]>span:last-child,.gcb-mode[data-auto=false]>span[data-mode-index="0"]{outline:2px solid Highlight}}
+
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control[data-parameter=Mode]::after{content:'';position:absolute;inset:-6px 0;pointer-events:auto}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control[data-parameter=Wah]::after{content:'';position:absolute;inset:99% 3% -7%;pointer-events:auto}
+.hp-body[data-hardware-id=dunlop-gcb95] .hp-control.equipment-power::after{content:'';position:absolute;inset:-5% 2% 99%;pointer-events:auto}
+@container(max-height:24px){.gcb-mode{font-size:11px}}
+@container(max-height:18px){.gcb-mode{height:18px;top:50%;transform:translateY(-50%)}}
+
+.hp-body[data-hardware-id='boss-hm2'] .hp-dial-hit::after{
+  content:'';position:absolute;inset:0 -4% -46%;border-radius:46%;
+  background:none;box-shadow:none;border:0;
+}
+.hp-body[data-hardware-id='boss-hm2'] .hp-face .hp-compact{
+ stroke:currentColor; stroke-width:1.04; stroke-linejoin:round;
+}
+.hp-body[data-hardware-id='boss-hm2'] [data-layer=contact-shadow]{opacity:.85}
+/* Keep the specular pass in a single compositor layer through idle and return. */
+.hp-body[data-hardware-id='boss-hm2'] .hp-projection[data-hinged] [data-layer=raking]{will-change:opacity}
+/* 168-unit shaft hit diameter clears the CHECK lens. The physical silhouette
+   continues below this circle and keeps the original measured projection. */
+.hm2-cap.tc-part{inset:-8.92857143%;height:117.85714286%;width:117.85714286%}
+/* Keep a single projection for the hinged assembly. Promoting each SVG
+   child separately softens the pad and both transfers at the stop. */
+@media(prefers-reduced-motion:no-preference) {
+ .hp-body[data-hardware-id='boss-hm2'] .hp-projection .hp-leaf{will-change:transform}
+ .hp-body[data-hardware-id='boss-hm2']>.hp-face{will-change:transform}
+}
+
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .ps-ink{
+  fill:#1b1009;stroke:#1b1009;stroke-width:.7px;font:700 52px Arial,Helvetica,sans-serif;text-anchor:middle
+}
+.hp-body .hp-dial.ps-dial{
+  display:block;position:absolute;inset:auto;left:-2.5714285714%;top:-6%;width:105.1428571429%;height:105.1428571429%;pointer-events:none
+}
+.ps-dial .ps-plane,.ps-dial .ps-grip,.ps-crown canvas{
+  display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none
+}
+.ps-dial [data-atlas]{display:none}
+.ps-dial:not([data-ready]) .ps-grip{visibility:hidden}
+.ps-crown{
+ display:block;position:absolute;left:50%;top:50%;width:36.9565217391%;height:100%;transform-origin:50% 50%;
+}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-dial-hit{
+ pointer-events:none
+}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-dial-hit::before{
+ content:"";position:absolute;inset:-5.5% 0 4.86%;pointer-events:auto;border-radius:50%
+}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-foot .ps-lens-hit{
+ display:block;position:absolute;pointer-events:auto;left:14%;width:72%;height:66.2970297%;top:-89.1089109%;border-radius:50%;cursor:pointer;touch-action:none
+}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-dial-hit:focus-visible{outline:none}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-dial-hit:focus-visible:not([data-pointer-focus]):not(.held)::before,
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-foot:focus-visible{
+ outline:2px solid #fff3d4;outline-offset:1px
+}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-control[data-pointer-focus]:focus{outline:none}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-lens{--gem:255 22 5;--core:255 241 172;--tint:162 11 3;box-shadow:none;background:#340400}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-glass{inset:2%;background:radial-gradient(circle at 54% 60%,#7f1511,#230204 81%);box-shadow:inset 0 .11em .21em #0007}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-glass [data-layer=reflection]{inset:0;background:radial-gradient(ellipse 29% 15% at 32% 21%,#ffe4d5bb 5%,#f0dfc82f 74%,transparent 100%),radial-gradient(ellipse 8% 12% at 83% 56%,#fff5b9b3,transparent 90%);transform:none}
+.hp-body[data-hardware-id=tonecoil-pitch-shifter] .hp-lens[data-on=true] .hp-bloom{background:radial-gradient(circle,#ff2704e7 4%,#e823145a 26%,#ff4e071c 49%,#ff200000 69%);mix-blend-mode:screen}
+/* Keep the static dome and moving optics on independent compositing surfaces. */
+.ps-dial .ps-grip{transform:translateZ(0)}
+.ps-dial .ps-ao{
+ inset:auto;left:-32.6086956522%;top:-32.6086956522%;width:165.2173913043%;height:165.2173913043%
+}
+/* Optional view of the treadle, in the same live dialog as the playing surface. */
+.equipment-dialog:has(.gcb-inspect)[open] {
+  --wah-room: calc(94dvh - 60px);
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-template-columns: auto auto;
+  column-gap: min(3vw, 36px);
+}
+.equipment-dialog:has(.gcb-inspect) .inspector-actions { grid-column: 1 / -1; }
+.equipment-dialog:has(.gcb-inspect) .hp-body {
+  width: min(37vw, calc(var(--wah-room) * var(--art-ratio)), 760px);
+}
+.equipment-dialog .gcb-inspect { width: min(53vw, calc(var(--wah-room) * .75), 650px); }
+.inspector-actions [data-action=show-toe][aria-pressed=true],
+.inspector-actions [data-action=wah-power][aria-pressed=true] {
+  color: #86e7c7;
+  border-color: #70bea7;
+}
+@media (max-aspect-ratio: 9/10) {
+  .equipment-dialog:has(.gcb-inspect)[open] { grid-template-columns: auto; }
+  .equipment-dialog:has(.gcb-inspect) .hp-body { width: min(90vw, calc(var(--wah-room) * .246)); }
+  .equipment-dialog .gcb-inspect { width: min(88vw, calc(var(--wah-room) * .35)); }
+}

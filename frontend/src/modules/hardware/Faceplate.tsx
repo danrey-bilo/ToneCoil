@@ -1,6 +1,7 @@
 import { memo, useId, type ReactNode } from 'react';
 import { type Control, type Design, type Page, type Hinge } from './design';
 import { Housing } from './Housing';
+import { hasPedalCase, PedalCase } from './MetalPedals';
 import { CompactCasting, CompactTread, hasCompactCasting } from './CompactHardware';
 import { TubeDriver } from './TubeDriver';
 import { JVMHead } from './JVMHead';
@@ -175,7 +176,8 @@ export const Faceplate = memo(function Faceplate({ valveSet, embedded, design, p
         d={'M0 0H'+width+'V'+height+'H0Z'+page.shellStrip.shape}/></clipPath>
       <clipPath id={prefix+'inside'}><path d={page.shellStrip.shape}/></clipPath>
     </defs>}
-    {design.slug==='tube-driver' ? <TubeDriver page={page} prefix={prefix} fail={fail}/> :
+    {hasPedalCase(design.slug) ? <PedalCase slug={design.slug} fail={fail}/> :
+     design.slug==='tube-driver' ? <TubeDriver page={page} prefix={prefix} fail={fail}/> :
      design.slug==='jazz-combo' ? <JazzHead embedded={embedded} fail={fail}/> :
      hasStudy(design.slug) ? <StudyHead slug={design.slug} valveSet={valveSet} offset={design.pages.length>1 && crop[1]>=height/2 ? height/2 : 0} powered={!!powered} fail={fail}/> :
      design.slug==='mark-iic-plus' ? <MarkIICHead rear={crop[1]>=960} powered={!!powered} fail={fail}/> :
